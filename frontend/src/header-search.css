@@ -183,10 +183,17 @@
   background: var(--surface-interactive);
 }
 
-/* The mobile theme options live inside the utility popover to preserve header space. */
+/* Theme options share the settings panel with account actions at every width. */
 .utility-menu-theme {
-  display: none;
+  display: grid;
+  gap: 8px;
+  padding: 10px 8px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: var(--type-meta);
 }
+
+.utility-menu-theme .theme-control { display: flex; }
 
 .search-palette-trigger {
   display: grid;

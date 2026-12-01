@@ -476,7 +476,6 @@ input[type='radio']:focus:not(:focus-visible) {
 }
 
 /* Learning actions and status hierarchy. */
-.utility-menu-theme,
 .utility-account {
   display: grid;
   gap: 8px;
@@ -486,7 +485,6 @@ input[type='radio']:focus:not(:focus-visible) {
 
 .utility-account strong { overflow-wrap: anywhere; }
 .utility-account .text-button { justify-self: start; }
-.utility-menu-theme .theme-control { display: flex; }
 .wrong-note-sort-control { white-space: nowrap; }
 .review-session-count { display: grid; gap: 4px; white-space: nowrap; }
 .quiz-focus-header-actions .quiz-exit-link { width: auto; padding-inline: 12px; }
