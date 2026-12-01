@@ -26,7 +26,7 @@ export function CompareColumn({ concept, side }: { concept: PublicConcept; side:
     }))
   }, [side, concept.id, concept.contentMarkdown])
   return (
-    <section className="compare-column" aria-labelledby={`compare-${side}-title`}>
+    <section className="compare-column" data-compare-side={side} aria-labelledby={`compare-${side}-title`}>
       <header className="compare-column-header">
         <span className="eyebrow">{side === 'left' ? '첫 번째 개념' : '두 번째 개념'}</span>
         <h2 id={`compare-${side}-title`}>{concept.title}</h2>
@@ -64,6 +64,9 @@ export function ConceptComparePage() {
   const loadConcepts = authenticated ? getConcepts : getPublicConcepts
   const { left, right } = useSearch({ from: '/compare' })
   const navigate = useNavigate({ from: '/compare' })
+  const [showPicker, setShowPicker] = useState(false)
+  const [readSide, setReadSide] = useState<'left' | 'right'>('left')
+  const positions = useRef({ left: 0, right: 0 })
   const [term, setTerm] = useState('')
   const [activeSide, setActiveSide] = useState<'left' | 'right'>(left === undefined ? 'left' : 'right')
   const pickerInput = useRef<HTMLInputElement>(null)
@@ -86,6 +89,9 @@ export function ConceptComparePage() {
       : left === undefined ? { left: id } : { left, right: id }
     if (id === (targetSide === 'left' ? right : left)) return
     void navigate({ search })
+    positions.current = { left: 0, right: 0 }
+    setReadSide('left')
+    setShowPicker(false)
     setActiveSide('right')
     setTerm('')
   }
@@ -108,9 +114,9 @@ export function ConceptComparePage() {
     <header className="compare-heading">
       <p className="eyebrow">개념 비교</p>
       <h1>두 개념 나란히 읽기</h1>
-      <p className="lead">내용과 실행 흐름을 직접 비교해 보세요. 원문을 수정하거나 자동으로 차이점을 판정하지 않습니다.</p>
     </header>
-    <section className="compare-selector" aria-label="비교 개념 선택">
+    {first.data && second.data && <button className="secondary-button" type="button" aria-expanded={showPicker} aria-controls="compare-selector" onClick={() => { setShowPicker(!showPicker); setTerm('') }}>비교 대상 {showPicker ? '접기' : '변경'}</button>}
+    <section id="compare-selector" hidden={Boolean(first.data && second.data && !showPicker)} className="compare-selector" aria-label="비교 개념 선택">
       <div className="compare-slots" role="group" aria-label="변경할 개념 선택">
         <button type="button" className={`compare-slot${targetSide === 'left' ? ' selected' : ''}`}
           aria-pressed={targetSide === 'left'} onClick={() => focusSide('left')}>
@@ -169,7 +175,20 @@ export function ConceptComparePage() {
     {left !== undefined && (first.isError || (!first.isPending && !first.data)) &&
       <ErrorState message="첫 번째 개념이 없거나 공개되지 않았습니다." onRetry={() => void first.refetch()} />}
     {duplicate && <div className="compare-notice" role="alert">같은 개념끼리는 비교할 수 없습니다. <button className="text-button" type="button" onClick={clearSecond}>다시 선택</button></div>}
-    {first.data && !duplicate && <div className="compare-grid">
+    {first.data && second.data && <>
+      <div className="compare-pair-summary" aria-label="두 개념 요약">
+        {[first.data, second.data].map((concept) => <div key={concept.id}><h2>{concept.title}</h2><p>{concept.summary}</p></div>)}
+      </div>
+      <div className="compare-read-switch" role="group" aria-label="읽을 개념">
+        {(['left', 'right'] as const).map((side) => <button className="secondary-button" key={side} type="button" aria-pressed={readSide === side} onClick={() => {
+          if (readSide === side) return
+          positions.current[readSide] = window.scrollY
+          setReadSide(side)
+          requestAnimationFrame(() => window.scrollTo(0, positions.current[side]))
+        }}>{side === 'left' ? '첫 번째 개념' : '두 번째 개념'}</button>)}
+      </div>
+    </>}
+    {first.data && !duplicate && <div className="compare-grid" data-read-side={second.data ? readSide : undefined}>
       <CompareColumn key={`left-${left}`} concept={first.data} side="left" />
       {right === undefined ? <div className="compare-placeholder" role="status">
         <strong>두 번째 개념을 선택하세요</strong>

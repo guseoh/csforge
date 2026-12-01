@@ -1,6 +1,6 @@
 import { request } from './http'
 
-export type BookmarkCategory = { id: number; name: string; displayOrder: number }
+export type BookmarkCategory = { id: number; name: string; displayOrder: number; bookmarkCount?: number }
 export type BookmarkAssignment = { categoryId: number | null }
 
 export function getBookmarkCategories(): Promise<BookmarkCategory[]> {

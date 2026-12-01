@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { AuthRecoveryActions } from '../components/AuthRecoveryActions'
 import { startGoogleLogin, getAuthSession } from '../lib/auth-api'
 import { consumeAuthReturnLocation } from '../lib/auth-return'
+import { isPublicPage } from '../lib/access'
 import { ApiRequestError } from '../lib/http'
 
 export function LoginPage() {
@@ -15,7 +16,13 @@ export function LoginPage() {
     staleTime: 5 * 60 * 1000,
   })
 
+  const loginOutcome = new URLSearchParams(window.location.search).get('error')
   useEffect(() => {
+    if (loginOutcome === 'cancelled' && session.data && !session.data.authenticated) {
+      const returnTo = consumeAuthReturnLocation()
+      window.location.replace(returnTo && isPublicPage(new URL(returnTo, window.location.origin).pathname) ? returnTo : '/')
+      return
+    }
     if (session.data?.authenticated) {
       const returnTo = consumeAuthReturnLocation()
       if (returnTo) {
@@ -24,7 +31,7 @@ export function LoginPage() {
         void navigate({ to: '/', replace: true })
       }
     }
-  }, [navigate, session.data])
+  }, [loginOutcome, navigate, session.data])
 
   if (session.isPending) {
     return <p className="route-message">로그인 상태를 확인하는 중입니다…</p>
@@ -60,8 +67,8 @@ export function LoginPage() {
         <p className="eyebrow">CSForge</p>
         <h1 id="login-title">CS·백엔드 학습을 이어가세요</h1>
         <p>개념을 읽고 문제를 풀고, 오답과 복습으로 이어갑니다.</p>
-        {typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('error') &&
-          <p className="auth-error" role="alert">Google 로그인에 실패했거나 취소되었습니다. 다시 시도하거나 공개 학습을 계속하세요.</p>}
+        {loginOutcome === 'oauth' &&
+          <p className="auth-error" role="alert">Google 로그인에 실패했습니다. 다시 시도하거나 공개 학습을 계속하세요.</p>}
         <Link className="text-button" to="/">공개 학습으로 돌아가기</Link>
         <ol className="auth-learning-flow" aria-label="학습 흐름">
           <li>학습</li>

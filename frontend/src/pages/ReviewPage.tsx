@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { ErrorState, PageSkeleton } from '../components/AsyncStates'
@@ -10,7 +11,7 @@ import { useIdempotencyKey } from '../lib/use-idempotency-key'
 
 const timingLabels: Record<ReviewTiming, string> = {
   OVERDUE: '기한 지남',
-  DUE_NOW: '지금 복습',
+  DUE_NOW: '오늘 도래',
   NEXT_24H: '24시간 내',
   NEXT_7D: '7일 내',
   SCHEDULED: '복습 예정',
@@ -29,9 +30,10 @@ const timingClasses: Record<ReviewTiming, string> = {
 const reviewWindowChoices = [
   { value: 'ALL', label: '전체' },
   { value: 'OVERDUE', label: '기한 지남' },
-  { value: 'DUE', label: '지금 복습' },
+  { value: 'DUE', label: '오늘 도래' },
   { value: 'NEXT_24H', label: '24시간 내' },
   { value: 'NEXT_7D', label: '7일 내' },
+  { value: 'MASTERED', label: '완료' },
 ] as const
 
 function reviewTiming(dueAt: string | null, status: ReviewScheduleStatus) {
@@ -43,11 +45,17 @@ export function ReviewPage() {
   const { showToast } = useToast()
   const search = useSearch({ from: '/review' })
   const navigate = useNavigate({ from: '/review' })
+  const [requestedCount, setRequestedCount] = useState(5)
   const reviewCreationRequest = useIdempotencyKey()
   const summary = useQuery({ queryKey: ['review-summary'], queryFn: getReviewSummary })
-  const reviews = useQuery({ queryKey: ['reviews', search], queryFn: () => getReviews({ due: search.due, page: search.page, size: 20 }) })
+  const reviews = useQuery({ queryKey: ['reviews', search], queryFn: () => getReviews({
+    due: search.due === 'MASTERED' ? 'ALL' : search.due,
+    status: search.due === 'MASTERED' ? 'MASTERED' : undefined,
+    page: search.page,
+    size: 20,
+  }) })
   const create = useMutation({
-    mutationFn: () => createReviewQuiz(10, reviewCreationRequest.requestIdFor({ operation: 'review-quiz', count: 10 })),
+    mutationFn: (count: number) => createReviewQuiz(count, reviewCreationRequest.requestIdFor({ operation: 'review-quiz', count })),
     onSuccess: (quiz) => {
       reviewCreationRequest.clear()
       void navigate({ to: '/quiz/$quizId', params: { quizId: String(quiz.quizId) } })
@@ -61,6 +69,7 @@ export function ReviewPage() {
   const updateDue = (due: string) => void navigate({ search: (current) => ({ ...current, due, page: 0 }) })
   const totalSchedules = summary.data.overdue + summary.data.dueNow + summary.data.next24Hours + summary.data.next7Days + summary.data.mastered
   const actionableCount = summary.data.overdue + summary.data.dueNow
+  const sessionCount = Math.min(requestedCount, actionableCount)
   const hasSchedules = totalSchedules > 0
   const reviewCounts: Record<(typeof reviewWindowChoices)[number]['value'], number> = {
     ALL: totalSchedules,
@@ -68,6 +77,7 @@ export function ReviewPage() {
     DUE: summary.data.dueNow,
     NEXT_24H: summary.data.next24Hours,
     NEXT_7D: summary.data.next7Days,
+    MASTERED: summary.data.mastered,
   }
 
   return (
@@ -83,11 +93,14 @@ export function ReviewPage() {
             {hasActionableReviews(summary.data) ? (
               <>
                 <div className="review-primary-copy">
-                  <strong>지금 시작 가능한 복습 {actionableCount}개</strong>
-                  <span>기한 지남 {summary.data.overdue}개 · 지금 도래 {summary.data.dueNow}개 (예정 문항 제외)</span>
+                  <strong>지금 풀 수 있는 {actionableCount}문항</strong>
+                  <span>기한 지남 {summary.data.overdue}개 · 오늘 도래 {summary.data.dueNow}개</span>
                 </div>
-                <button className="primary-button" disabled={create.isPending} onClick={() => create.mutate()}>
-                  {create.isPending ? '문제 준비 중…' : '복습 시작'}
+                <label className="review-session-count">문항 수 <select value={sessionCount} disabled={create.isPending} onChange={(event) => setRequestedCount(Number(event.target.value))}>
+                  {[...new Set([5, 10, 20].map((count) => Math.min(count, actionableCount)))].map((count) => <option key={count} value={count}>{count}문항</option>)}
+                </select></label>
+                <button className="primary-button" disabled={create.isPending} onClick={() => create.mutate(sessionCount)}>
+                  {create.isPending ? '문제 준비 중…' : `${sessionCount}문항 복습 시작`}
                 </button>
               </>
             ) : <span className="helper-text">지금 시작할 복습은 0개입니다. 예정 문항은 해당 날짜가 되면 복습할 수 있습니다.</span>}
@@ -118,8 +131,6 @@ export function ReviewPage() {
                 </button>
               ))}
             </div>
-            <span className="review-mastered-count">정리 완료 <strong>{summary.data.mastered}</strong></span>
-            <p className="review-count-guidance">‘기한 지남’과 ‘지금 복습’은 별도 건수입니다. 24시간·7일 내 예정 문항은 현재 복습 시작 대상에 포함되지 않습니다.</p>
           </div>
 
           {reviews.data.items.length === 0 ? (

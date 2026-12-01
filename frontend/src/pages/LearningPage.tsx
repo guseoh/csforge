@@ -1,7 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { EmptyState, ErrorState, PageSkeleton } from '../components/AsyncStates'
-import { CanonicalBootstrapCard } from '../components/CanonicalBootstrapCard'
 import { getConcepts, getLearningAreas, type AreaSummary, type ConceptListItem } from '../lib/learning-api'
 import { defaultLearningSearch } from '../lib/learning-search'
 import { defaultBookmarksSearch } from '../lib/bookmarks-search'
@@ -103,7 +102,8 @@ export function LearningPage() {
 
       <Link className="secondary-button" to="/bookmarks" search={defaultBookmarksSearch}>내 북마크 모아보기</Link>
 
-      <CanonicalBootstrapCard />
+      {' '}<a className="text-button" href="#learning-areas">전체 영역 바로가기 ↓</a>
+      {!hasPublishedConcepts && <Link className="secondary-button" to="/settings/import">학습 콘텐츠 준비</Link>}
 
       {recentConceptsQuery.isPending && <div className="recent-concepts-state">최근 본 개념 불러오는 중…</div>}
       {recentConceptsQuery.isError && (
@@ -117,12 +117,12 @@ export function LearningPage() {
           <div className="learning-section-heading">
             <div>
               <p className="eyebrow">이어 학습하기</p>
-              <h2 id="recent-concepts-heading">최근 본 개념</h2>
+              <h2 id="recent-concepts-heading">이어 읽기</h2>
             </div>
             <span className="helper-text">최근 기록에서 바로 이동</span>
           </div>
           <div className="recent-concept-list">
-            {recentConcepts.map((concept, index) => <RecentConceptRow key={concept.id} concept={concept} index={index} />)}
+            {recentConcepts.slice(0, 1).map((concept, index) => <RecentConceptRow key={concept.id} concept={concept} index={index} />)}
           </div>
         </section>
       )}
@@ -164,7 +164,7 @@ export function LearningPage() {
       <div className="learning-section-heading learning-area-heading">
         <div>
           <p className="eyebrow">전체 커리큘럼</p>
-          <h2>전체 학습 영역</h2>
+          <h2 id="learning-areas" tabIndex={-1}>전체 학습 영역</h2>
         </div>
         <span className="helper-text">영역을 선택하면 주제와 개념 순서가 이어집니다.</span>
       </div>

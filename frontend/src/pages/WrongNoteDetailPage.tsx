@@ -103,6 +103,7 @@ export function WrongNoteDetailPage() {
   const latestAnswer = latestAttempt?.answerText ?? '답변하지 않음'
   const isMultipleChoice = item.question.questionType === 'MULTIPLE_CHOICE'
   const selectedChoice = item.question.choices.find((choice) => choice.choiceKey === latestAttempt?.selectedChoiceKey)
+  const latestUnanswered = latestAttempt != null && !latestAttempt.selectedChoiceKey && !latestAttempt.answerText?.trim()
   const correctChoice = item.question.choices.find((choice) => choice.choiceKey === item.answer.correctChoiceKey)
   const isShortAnswer = item.question.questionType === 'SHORT_ANSWER'
   const hasAcceptedAnswers = item.answer.acceptedAnswers.length > 0
@@ -129,7 +130,7 @@ export function WrongNoteDetailPage() {
       </header>
 
       <div className="wrong-note-status-row" aria-label="오답 복습 상태">
-        <div><span>오답</span><strong>{item.state.wrongCount}회</strong></div>
+        <div><span>누적 오답</span><strong>{item.state.wrongCount}회</strong></div>
         <div><span>복습 단계</span><strong>{item.state.reviewStage ?? '—'}</strong></div>
         <div><span>복습 일정</span><strong>{wrongNoteReviewLabel(item.state.reviewStatus, item.state.dueAt)}</strong></div>
       </div>
@@ -140,7 +141,7 @@ export function WrongNoteDetailPage() {
             <p className="eyebrow">틀린 지점 확인</p>
             <h2>내 답과 정답 비교</h2>
           </div>
-          {latestAttempt && <span className="chip state-badge state-active">{gradingStatusLabels[latestAttempt.gradingStatus] ?? latestAttempt.gradingStatus}</span>}
+          {latestAttempt && <span className="chip state-badge state-active">{latestUnanswered ? '최근 시도 · 미답변' : gradingStatusLabels[latestAttempt.gradingStatus] ?? latestAttempt.gradingStatus}</span>}
         </div>
 
         <div className="wrong-note-answer-comparison">
@@ -190,11 +191,17 @@ export function WrongNoteDetailPage() {
             <MarkdownContent>{item.question.explanationMarkdown}</MarkdownContent>
           </div>
         )}
+        <div className="wrong-note-retry-area">
+          <button className="primary-button" type="button" onClick={() => retryMutation.mutate()} disabled={retryMutation.isPending}>
+            {retryMutation.isPending ? '새 문제 준비 중…' : '이 문제 다시 풀기'}
+          </button>
+          {retryMutation.isError && <span className="helper-text error-text" role="alert">새 문제를 시작하지 못했습니다. 다시 시도해 주세요.</span>}
+        </div>
       </section>
 
       <section className="detail-section wrong-note-reflection-section">
         <p className="eyebrow">개인 메모</p>
-        <h2>왜 틀렸을까요?</h2>
+        <h2>{latestUnanswered ? '어디에서 막혔나요?' : '왜 틀렸을까요?'}</h2>
         <p className="helper-text">실수 원인과 다음 풀이에서 확인할 기준을 짧게 남겨두세요.</p>
         <textarea rows={5} aria-label="내 오답 원인 메모" value={note} onChange={(event) => updateNote(event.target.value)} placeholder="실수 원인과 다음에 확인할 점을 적어보세요." />
         <p className={`save-state ${noteMutation.isError ? 'error' : noteMutation.isPending ? 'saving' : dirty ? 'saving' : 'saved'}`} role="status">{noteMutation.isError ? '메모 저장 실패 — 입력한 내용은 임시 보관됩니다.' : noteMutation.isPending ? '저장 중' : dirty ? '변경 사항 저장 대기 중' : '저장됨'} · Ctrl/Cmd+S</p>
@@ -213,13 +220,6 @@ export function WrongNoteDetailPage() {
           concepts={item.concepts}
           linkLabel={(concept) => `개념 보기 · ${concept.title}`}
         />
-        <div className="wrong-note-retry-area">
-          <button className="primary-button" type="button" onClick={() => retryMutation.mutate()} disabled={retryMutation.isPending}>
-            {retryMutation.isPending ? '새 문제 준비 중…' : '이 문제 다시 풀기'}
-          </button>
-          <span className="helper-text">관련 개념을 확인한 뒤 다시 풀어보세요. 기존 풀이·오답 이력은 보존되고 새 Quiz가 생성됩니다.</span>
-          {retryMutation.isError && <span className="helper-text error-text" role="alert">새 문제를 시작하지 못했습니다. 다시 시도해 주세요.</span>}
-        </div>
       </section>
 
       {aiAvailable && <section className="detail-section ai-analysis-section wrong-note-secondary-section">

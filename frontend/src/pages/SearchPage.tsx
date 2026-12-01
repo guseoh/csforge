@@ -82,7 +82,7 @@ export function SearchPage() {
   const selectedLevels = csvSearchValues(search.levels)
   const activeFilterCount = selectedTypes.length + selectedAreas.length + selectedTopics.length + selectedLevels.length
   const hasActiveFilters = activeFilterCount > 0
-  const [searchFiltersOpen, setSearchFiltersOpen] = useState(true)
+  const [searchFiltersOpen, setSearchFiltersOpen] = useState(!search.q)
   const visibleTopicGroups = filters.data?.filter((area) => selectedAreas.includes(area.areaSlug)
     || area.topics.some((topic) => selectedTopics.includes(topic.contentKey))) ?? []
   const showTopicRail = visibleTopicGroups.length > 0
@@ -106,6 +106,7 @@ export function SearchPage() {
     const data = new FormData(event.currentTarget)
     const q = String(data.get('q') ?? '').trim()
     if (!q) return
+    setSearchFiltersOpen(false)
     rememberQuery(q, publicOnly)
     update({ q, page: 0 })
   }
@@ -149,8 +150,8 @@ export function SearchPage() {
         onToggle={(event) => setSearchFiltersOpen(event.currentTarget.open)}
       >
         <summary>
-          <span><span className="eyebrow">검색 범위</span><strong>주요 필터</strong></span>
-          <span>{activeFilterCount > 0 ? `${activeFilterCount}개 선택됨` : '유형·레벨·영역'} <span aria-hidden="true">⌄</span></span>
+          <strong>필터</strong>
+          <span>적용 {activeFilterCount}개 <span aria-hidden="true">⌄</span></span>
         </summary>
         <div className="search-primary-filters" aria-label="주요 검색 필터">
         <div className="search-filter-cluster">
@@ -222,7 +223,6 @@ export function SearchPage() {
         </div>
       </details>
 
-      <p className="search-mode-guidance">상단 검색은 제출한 검색어로 전체 문서를 조회합니다. Ctrl/Cmd+K의 입력 중 제안은 제목 바로가기이며, 전체 검색 결과와 다를 수 있습니다.</p>
       <div className={`search-layout search-guide-layout${showTopicRail ? ' with-topic-rail' : ''}`}>
         {showTopicRail && (
           <aside className="search-topic-rail" aria-label="주제 필터">
@@ -280,7 +280,7 @@ export function SearchPage() {
               {results.data.items.map((item) => {
                 const related = relatedConceptDestination(item)
                 const primary = primarySearchDestination(item)
-                const preview = compactMarkdownPreview(item.snippet, 240)
+                const preview = compactMarkdownPreview(item.snippet, Infinity)
                 return (
                   <article className={`search-result-card search-result-${item.documentType.toLowerCase()}`} key={`${item.documentType}:${item.sourceId}`}>
                     <div className="search-result-meta"><span className="search-type-badge">{documentTypeLabels[item.documentType]}</span><span>{resultContext(item)}</span><time dateTime={item.updatedAt}>{new Date(item.updatedAt).toLocaleDateString('ko-KR')}</time></div>

@@ -341,6 +341,7 @@ export function QuizResultPage() {
 
   const result = resultQuery.data
   const hasPendingSelfCheck = hasUnresolvedSelfCheck(result.selfCheckPending)
+  const allUnanswered = result.total > 0 && result.unanswered === result.total
   const accuracyLabel = result.accuracy === null ? '—' : `${Math.round(result.accuracy * 100)}%`
   const accuracyDescription = result.selfCheckPending > 0
     ? `확정 ${result.total - result.selfCheckPending}문항 중 ${result.correct}개 정답 · 자기채점 ${result.selfCheckPending}개 대기`
@@ -379,7 +380,11 @@ export function QuizResultPage() {
       </header>
 
       <div className="quiz-result-summary quiz-result-summary-focused">
-        <div className="quiz-accuracy-card"><span>정확도</span><strong>{accuracyLabel}</strong><p>{accuracyDescription}</p></div>
+        <div className="quiz-accuracy-card">
+          {allUnanswered ? <strong>{result.total}문항 모두 미답변</strong> : <><span>정확도</span><strong>{accuracyLabel}</strong><p>{accuracyDescription}</p></>}
+          {allUnanswered && <button className="primary-button" type="button" disabled={retryMutation.isPending} onClick={() => retryMutation.mutate()}>{retryMutation.isPending ? '준비 중…' : `미답변 ${result.total}문항 다시 풀기`}</button>}
+          {allUnanswered && retryMutation.isError && <p role="alert">문제를 시작하지 못했습니다. 다시 시도해 주세요.</p>}
+        </div>
         <div className="quiz-result-stat-grid">
           <div><span>정답</span><strong>{result.correct}</strong></div>
           <div><span>오답</span><strong>{result.wrong}</strong></div>
@@ -436,7 +441,7 @@ export function QuizResultPage() {
 
       <div className="quiz-result-actions quiz-result-actions-focused">
         <div className="result-next-actions">
-          <button className="primary-button" type="button" disabled={hasPendingSelfCheck || result.wrong + result.unanswered === 0 || retryMutation.isPending} onClick={() => retryMutation.mutate()}>{retryMutation.isPending ? '준비 중…' : retryLabel}</button>
+          {!allUnanswered && <button className="primary-button" type="button" disabled={hasPendingSelfCheck || result.wrong + result.unanswered === 0 || retryMutation.isPending} onClick={() => retryMutation.mutate()}>{retryMutation.isPending ? '준비 중…' : retryLabel}</button>}
           <Link className="secondary-button" to="/wrong-notes" search={{ page: 0, area: '', topic: '', level: '', difficulty: '', status: '', review: 'ALL', analysis: 'ALL', sort: 'RECENT' }}>오답 노트</Link>
           <Link className="secondary-button" to="/review" search={{ page: 0, due: 'ALL' }}>복습 일정</Link>
         </div>
@@ -445,7 +450,7 @@ export function QuizResultPage() {
         {result.wrong + result.unanswered > 0 && (
           <span className="helper-text result-retry-history-note">새 Quiz를 만들어 다시 풀며, 기존 답안·점수·오답 기록은 그대로 보존됩니다.</span>
         )}
-        {retryMutation.isError && <span className="helper-text error-text" role="alert">새 Quiz를 시작하지 못했습니다. 다시 시도해 주세요.</span>}
+        {!allUnanswered && retryMutation.isError && <span className="helper-text error-text" role="alert">새 Quiz를 시작하지 못했습니다. 다시 시도해 주세요.</span>}
       </div>
 
       {result.breakdown.length > 0 && (

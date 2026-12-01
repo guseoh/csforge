@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
@@ -92,7 +93,12 @@ public class CloudSecurityConfiguration {
                         .accessDeniedHandler(accessDeniedHandler))
                 .oauth2Login(oauth2 -> oauth2
                         .defaultSuccessUrl(properties.frontendOrigin(), true)
-                        .failureUrl(properties.frontendOrigin() + "/login?error=oauth"))
+                        .failureHandler((request, response, exception) -> {
+                            boolean denied = exception instanceof OAuth2AuthenticationException oauthError
+                                    && "access_denied".equals(oauthError.getError().getErrorCode());
+                            String outcome = denied ? "cancelled" : "oauth";
+                            response.sendRedirect(properties.frontendOrigin() + "/login?error=" + outcome);
+                        }))
                 .logout(logout -> logout
                         .logoutUrl("/api/auth/logout")
                         .invalidateHttpSession(true)

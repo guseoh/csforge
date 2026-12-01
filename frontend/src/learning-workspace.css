@@ -714,7 +714,8 @@
     padding: 0 12px;
     margin-bottom: 12px;
   }
-  .learning-rail .rail-collapse-toggle::before { content: '학습 목차'; }
+  .area-learning-rail .rail-collapse-toggle::before { content: '주제 선택'; }
+  .concept-learning-rail .rail-collapse-toggle::before { content: '주제의 개념 목록'; }
   .learning-rail-static { padding-right: 0; }
   .learning-rail .rail-back-link { margin-bottom: 12px; }
   .learning-page { width: 100%; }

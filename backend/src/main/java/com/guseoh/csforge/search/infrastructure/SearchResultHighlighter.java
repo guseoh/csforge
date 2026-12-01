@@ -10,7 +10,12 @@ final class SearchResultHighlighter {
     private static final int SNIPPET_LENGTH = 180;
     private static final Pattern WHITESPACE = Pattern.compile("\\s+");
 
+    private static final Pattern VISUALIZATION = Pattern.compile("(?m)^ {0,3}(?:`{3,}|~{3,})[ \\t]*csforge-viz\\b[\\s\\S]*?(?:^ {0,3}(?:`{3,}|~{3,})[ \\t]*$|\\z)");
+    private static final Pattern HEADING = Pattern.compile("(?m)^ {0,3}#{1,6}[ \\t]+|[ \\t]+#+[ \\t]*$");
+
     String snippet(String summary, String body, List<String> queryTerms) {
+        summary = readableText(summary);
+        body = readableText(body);
         String source = hasMatch(summary, queryTerms)
                 ? summary
                 : hasMatch(body, queryTerms) ? body : firstNonBlank(summary, body);
@@ -19,6 +24,14 @@ final class SearchResultHighlighter {
         }
         String compact = compactAroundMatch(source, queryTerms, SNIPPET_LENGTH);
         return highlightAll(compact, queryTerms);
+    }
+
+    private static String readableText(String value) {
+        if (value == null) {
+            return null;
+        }
+        String withoutVisualizations = VISUALIZATION.matcher(value).replaceAll(" ");
+        return HEADING.matcher(withoutVisualizations).replaceAll("");
     }
 
     String highlightAll(String value, List<String> queryTerms) {
@@ -41,10 +54,10 @@ final class SearchResultHighlighter {
     private static String compactAroundMatch(String value, List<String> queryTerms, int maxLength) {
         String compact = WHITESPACE.matcher(value).replaceAll(" ").trim();
         Matcher matcher = pattern(queryTerms).matcher(compact);
-        if (!matcher.find() || compact.length() <= maxLength) {
+        if (compact.length() <= maxLength) {
             return compact;
         }
-        int start = Math.max(0, matcher.start() - 60);
+        int start = matcher.find() ? Math.max(0, matcher.start() - 60) : 0;
         int end = Math.min(compact.length(), start + maxLength);
         if (end - start < maxLength) {
             start = Math.max(0, end - maxLength);

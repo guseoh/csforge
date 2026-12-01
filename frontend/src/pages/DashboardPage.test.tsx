@@ -92,8 +92,8 @@ describe('DashboardPage', () => {
     expect(markup).toContain('풀던 퀴즈 이어가기')
     expect(markup).toContain('10문항 중 3문항까지 답했습니다.')
     expect(markup).toContain('이어 풀기')
-    expect(markup).toContain('오늘 복습 2개')
-    expect(markup).toContain('복습 시작 →')
+    expect(markup).toContain('복습 · 지금 풀 수 있는 2문항')
+    expect(markup).toContain('나중에')
   })
 
   it('renders weak-topic and review empty states when nothing is due', () => {
@@ -102,7 +102,7 @@ describe('DashboardPage', () => {
     expect(markup).toContain('최근 30일에 3회 이상 시도한 약점 주제가 없습니다.')
     expect(markup).not.toContain('이어 풀기')
     expect(markup).toContain('현재 대기 중인 복습이 없습니다.')
-    expect(markup).not.toContain('복습 시작 →')
+    expect(markup).not.toContain('복습 · 지금 풀 수 있는 2문항')
   })
 
   it('uses the most recently viewed concept as the primary continuation when no urgent work exists', () => {
@@ -203,7 +203,7 @@ describe('DashboardPage', () => {
       areaProgress: [{ areaSlug: 'java', areaName: 'Java', completedConceptCount: 1, startedConceptCount: 2, publishedConceptCount: 7, completionPercent: 14, levels: [] }],
     }))
     expect(html).toContain('풀던 퀴즈 이어가기')
-    expect(html).toContain('오늘 복습 2개')
+    expect(html).toContain('복습 · 지금 풀 수 있는 2문항')
     expect(html).toContain('최근에 본 클래스 로딩')
     expect(html).not.toContain('개념 찾기 →')
   })

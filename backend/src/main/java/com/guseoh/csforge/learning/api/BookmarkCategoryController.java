@@ -44,9 +44,9 @@ public class BookmarkCategoryController {
         return new AssignmentResponse(service.assign(conceptId, request.categoryId()));
     }
 
-    public record CategoryResponse(long id, String name, int displayOrder) {
+    public record CategoryResponse(long id, String name, int displayOrder, long bookmarkCount) {
         static CategoryResponse from(BookmarkCategoryView view) {
-            return new CategoryResponse(view.id(), view.name(), view.displayOrder());
+            return new CategoryResponse(view.id(), view.name(), view.displayOrder(), view.bookmarkCount());
         }
     }
 

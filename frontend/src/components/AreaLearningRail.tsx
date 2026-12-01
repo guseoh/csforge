@@ -27,12 +27,12 @@ export function AreaLearningRail({
   const totalConcepts = area.topics.reduce((total, topic) => total + topic.publishedConceptCount, 0)
   const completedConcepts = area.topics.reduce((total, topic) => total + topic.completedConceptCount, 0)
   const progress = completionPercent(completedConcepts, totalConcepts)
-  const toggleLabel = collapsed ? '학습 목차 펼치기' : '학습 목차 접기'
+  const toggleLabel = collapsed ? '주제 선택 펼치기' : '주제 선택 접기'
 
   return (
     <aside
       className="learning-rail area-learning-rail"
-      aria-label={`${area.name} 학습 목차`}
+      aria-label={`${area.name} 주제 선택`}
       data-collapsed={collapsed}
     >
       <button

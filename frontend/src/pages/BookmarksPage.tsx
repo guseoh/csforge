@@ -60,11 +60,14 @@ export function BookmarksPage() {
             <div key={category.id} className="bookmark-category-item">
               <button type="button" className={search.category === category.id ? 'active' : ''}
                 aria-pressed={search.category === category.id}
-                onClick={() => select(category.id)}>{category.name}</button>
-              <button type="button" className="text-button" aria-label={`${category.name} 이름 변경`}
-                onClick={() => { setEditingId(category.id); setDraft(category.name) }}>이름 변경</button>
+                onClick={() => select(category.id)}>{category.name}{category.bookmarkCount !== undefined && ` ${category.bookmarkCount}`}</button>
             </div>)}
     </section>
+    {categories.data && categories.data.length > 0 && <details className="bookmark-manage">
+      <summary>분류 관리</summary>
+      {categories.data.map((category) => <button key={category.id} type="button" className="text-button"
+        onClick={() => { setEditingId(category.id); setDraft(category.name) }}>{category.name} 이름 변경</button>)}
+    </details>}
     {editingId !== null && <form className="bookmark-rename-form" onSubmit={saveName}>
       <label htmlFor="bookmark-rename-input">분류 이름 변경 (최대 60자)</label>
       <input id="bookmark-rename-input" autoFocus required maxLength={60} value={draft}
@@ -78,7 +81,7 @@ export function BookmarksPage() {
     </div>
     {concepts.isPending ? <PageSkeleton rows={4} /> : concepts.isError || !concepts.data ?
       <ErrorState message="북마크 목록을 불러오지 못했습니다." onRetry={() => void concepts.refetch()} /> :
-      concepts.data.items.length === 0 ? <p className="helper-text">이 분류에 저장된 북마크가 없습니다. 개념을 북마크하고 분류를 선택하세요.</p> :
+      concepts.data.items.length === 0 ? <div className="state-card"><strong>{search.category === undefined ? '아직 저장한 개념이 없습니다.' : '이 분류에 저장한 개념이 없습니다.'}</strong><Link className="secondary-button" to="/learning" search={defaultLearningSearch}>개념 찾아보기</Link></div> :
         <div className="bookmark-concept-list">
           {concepts.data.items.map((concept) => <article key={concept.id} className="bookmark-concept">
             <div><h3><Link to="/concepts/$conceptId" params={{ conceptId: String(concept.id) }}>{concept.title}</Link></h3>

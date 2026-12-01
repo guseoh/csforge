@@ -13,11 +13,11 @@ export function LearningInsightsResults({ data }: { data: LearningInsights }) {
   const { current, previous } = data
   return (
     <div className="insights-results">
-      <p className="helper-text">
-        기준: {data.studyDate} · {data.zoneId} · 확정된 답이 있는 풀이만 정확도 분모에 포함합니다.
+      <details className="helper-text"><summary>집계 기준 보기</summary><p>
+        기준  {data.studyDate} · {data.zoneId} · 확정된 답이 있는 풀이만 정확도 분모에 포함합니다.
         미응답·진행 중·자기채점 대기는 분모에서 제외합니다.
-        선택 기간에는 아직 끝나지 않은 오늘이 포함됩니다(기준 시각: {data.asOf}). 이전 기간은 완료된 날짜 전체이므로 실제 관찰 시간은 같지 않습니다.
-      </p>
+        선택 기간에는 아직 끝나지 않은 오늘이 포함됩니다. 이전 기간은 완료된 날짜 전체이므로 실제 관찰 시간은 같지 않습니다.
+      </p></details>
       <div className="insights-periods">
         <div className="insights-period">
           <strong>선택 기간 · {current.from} ~ {current.through}</strong>
@@ -52,7 +52,7 @@ export function LearningInsightsResults({ data }: { data: LearningInsights }) {
       </div>
       <div className="insights-weak">
         <div className="dashboard-section-heading">
-          <div><h3>복습할 이유가 있는 개념</h3><p className="helper-text">최근 오답 횟수 → 최근 오답 시각 → 개념 ID 순서 · 최대 5개</p></div>
+          <div><h3>복습할 이유가 있는 개념</h3></div>
         </div>
         {data.weakConcepts.length === 0
           ? <p className="helper-text">이 기간에는 근거가 있는 오답 개념이 없습니다. 결과가 없어도 숙달을 의미하지 않습니다.</p>

@@ -3,6 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { useQueryClient } from '@tanstack/react-query'
 import { ApiRequestError } from '../lib/http'
 import { clearAppUpdateSafetySignal, setAppUpdateSafetySignal } from '../lib/app-update-safety'
+import { CanonicalBootstrapCard } from '../components/CanonicalBootstrapCard'
 import { applyImports, previewImports, type ImportApply, type ImportItem, type ImportPreview } from '../lib/import-api'
 import { defaultLearningSearch } from '../lib/learning-search'
 
@@ -134,6 +135,22 @@ export function ImportPage() {
         </div>
       </div>
 
+      <CanonicalBootstrapCard />
+      <details className="import-format-guide">
+        <summary>파일 형식 예시</summary>
+        <p><code>contentKey</code>가 같은 개념이나 문제는 미리보기에서 기존 항목과 비교됩니다. 아래 주제·개념 키는 실제 학습 콘텐츠의 키로 바꾸세요.</p>
+        <div className="import-example-grid">
+          <div><h2>개념 Markdown</h2><pre>{[
+            '---', 'kind: concept', 'contentKey: sample-concept', 'topicContentKey: existing-topic',
+            'slug: sample-concept', 'title: 예시 개념', 'level: 1', '---', '', '여기에 개념 설명을 작성합니다.',
+          ].join('\n')}</pre></div>
+          <div><h2>문제 JSON</h2><pre>{JSON.stringify({
+            kind: 'question', contentKey: 'sample-question', conceptKeys: ['sample-concept'],
+            questionType: 'SHORT_ANSWER', difficulty: 'EASY',
+            promptMarkdown: 'TCP는 어떤 전송 모델을 사용하나요?', acceptedAnswers: ['바이트 스트림'],
+          }, null, 2)}</pre></div>
+        </div>
+      </details>
       <WorkflowSteps current={currentStep} />
 
       <label

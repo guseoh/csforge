@@ -5,7 +5,9 @@ describe('Wrong Note display semantics', () => {
   it('distinguishes no schedule, scheduled date and mastery', () => {
     expect(wrongNoteReviewLabel(null, null)).toBe('복습 일정 없음')
     expect(wrongNoteReviewLabel('SCHEDULED', null)).toBe('복습 날짜 확인 필요')
-    expect(wrongNoteReviewLabel('SCHEDULED', '2026-10-22T00:00:00Z')).toContain('복습 예정')
+    const now = Date.parse('2026-10-22T12:00:00Z')
+    expect(wrongNoteReviewLabel('SCHEDULED', '2026-10-23T00:00:00Z', now)).toContain('복습 예정')
+    expect(wrongNoteReviewLabel('SCHEDULED', '2026-10-20T00:00:00Z', now)).toContain('기한 지남')
     expect(wrongNoteReviewLabel('MASTERED', null)).toBe('복습 완료')
   })
 
