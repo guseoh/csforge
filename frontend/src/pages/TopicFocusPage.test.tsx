@@ -66,12 +66,12 @@ describe('TopicFocusPage', () => {
     expect(html).toContain('학습 중이던 개념을 이어서 읽으세요')
     expect(html).toContain('Concept 12')
     expect(html).toContain('출제 가능 3문항')
-    expect(mocks.links.find(item => item.to === '/quiz')?.search).toMatchObject({ areas: 'java', concepts: '11,12,13' })
+    expect(mocks.links.find(item => item.to === '/quiz')?.search).toMatchObject({ areas: 'java', concepts: '11,12,13', count: 3 })
   })
   it('handles empty Topic without allowing an unfiltered Quiz', () => {
     mocks.first.data = page([])
     const html = renderToStaticMarkup(<TopicFocusPage />)
-    expect(html).toContain('이 Topic에 공개된 개념이 없습니다')
+    expect(html).toContain('이 주제에 공개된 개념이 없습니다')
     expect(mocks.queries.find(q => q.key[0] === 'quiz-availability')?.enabled).toBe(false)
     expect(mocks.links.some(item => item.to === '/quiz')).toBe(false)
   })
@@ -94,14 +94,14 @@ describe('TopicFocusPage', () => {
   })
   it('shows existing Quiz resume without automatically creating another session', () => {
     mocks.active.data = { quizId: 123, answeredCount: 2, questionCount: 5 }
-    expect(renderToStaticMarkup(<TopicFocusPage />)).toContain('진행 중인 Quiz 이어 풀기')
+    expect(renderToStaticMarkup(<TopicFocusPage />)).toContain('진행 중인 퀴즈 이어 풀기')
   })
   it('has recoverable errors, and rejects an invalid topic route', () => {
     mocks.area.isError = true
-    expect(renderToStaticMarkup(<TopicFocusPage />)).toContain('Topic 학습 경로를 불러오지 못했습니다')
+    expect(renderToStaticMarkup(<TopicFocusPage />)).toContain('주제 학습 경로를 불러오지 못했습니다')
     mocks.area.isError = false
     mocks.topicId = '-12'
-    expect(renderToStaticMarkup(<TopicFocusPage />)).toContain('유효하지 않은 Topic 번호')
+    expect(renderToStaticMarkup(<TopicFocusPage />)).toContain('유효하지 않은 주제 번호')
   })
   it('does not offer quiz start when published question count is zero', () => {
     mocks.availability.data.availableCount = 0

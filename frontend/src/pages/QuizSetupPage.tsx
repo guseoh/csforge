@@ -320,7 +320,6 @@ export function QuizSetupPage() {
         </div>
       </section>
 
-      <SavedQuizSets current={search} onApply={navigateToSettings} />
 
       <details className="quiz-config-disclosure" open={hasDetailedSettings ? true : undefined}>
         <summary>
@@ -417,6 +416,7 @@ export function QuizSetupPage() {
         <p>{conditionsSummary.join(' · ')}</p>
       </div>
 
+      <SavedQuizSets current={search} onApply={navigateToSettings} />
       <div className="quiz-unified-start" aria-label="문제 풀이 시작">
         <div>
           <strong>{conceptScopedNoQuestions ? 0 : effectiveCount}문제</strong>
@@ -430,7 +430,7 @@ export function QuizSetupPage() {
             disabled={!canStartQuiz(availabilityState, createMutation.isPending)}
             onClick={() => createMutation.mutate()}
           >
-            {createMutation.isPending ? '문제 준비 중…' : conceptScopedNoQuestions ? '등록된 문제 없음' : conceptScopedShortage ? `가능한 ${effectiveCount}문항으로 시작` : '선택 조건으로 시작'}
+            {createMutation.isPending ? '문제 준비 중…' : conceptScopedNoQuestions ? '등록된 문제 없음' : conceptScopedShortage ? `가능한 ${effectiveCount}문항으로 시작` : `${effectiveCount}문제 시작`}
           </button>
         </div>
       </div>

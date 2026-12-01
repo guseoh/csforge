@@ -98,14 +98,14 @@ function ConceptContent({ data, conceptId, tocProps }: { data: ConceptDetailMode
   return (
     <>
       <header className="concept-header concept-reader-header">
-        <p className="concept-kicker">{data.topic.title}</p>
+        <p className="concept-kicker concept-reader-topic">{data.topic.title}</p>
         <h1>{data.title}</h1>
         {data.summary && <p className="lead">{data.summary}</p>}
         <div className="concept-reader-meta" aria-label="개념 정보">
           <span>{data.area.name}</span>
           <span>레벨 {data.level}</span>
           <span>{learningStatusLabels[data.progress.learningStatus]}</span>
-          {data.progress.bookmarked && <span>북마크됨</span>}
+          <BookmarkButton conceptId={conceptId} bookmarked={data.progress.bookmarked} />
         </div>
       </header>
 
@@ -160,7 +160,6 @@ function ConceptContent({ data, conceptId, tocProps }: { data: ConceptDetailMode
               label="복습 필요"
               active={data.progress.learningStatus === 'REVIEW_NEEDED'}
             />
-            <BookmarkButton conceptId={conceptId} bookmarked={data.progress.bookmarked} />
           </div>
           {data.progress.bookmarked && <BookmarkCategoryPicker conceptId={conceptId} />}
         </div>
@@ -237,6 +236,7 @@ function BookmarkButton({ conceptId, bookmarked }: { conceptId: number; bookmark
       void queryClient.invalidateQueries({ queryKey: ['learning-areas'] })
       void queryClient.invalidateQueries({ queryKey: ['learning-area'] })
       void queryClient.invalidateQueries({ queryKey: ['learning-outline'] })
+      void queryClient.invalidateQueries({ queryKey: ['bookmark-categories'] })
       void queryClient.invalidateQueries({ queryKey: ['bookmark-assignment', conceptId] })
     },
     onError: () => showToast('error', '북마크 저장에 실패했습니다.'),
@@ -334,6 +334,9 @@ export function ConceptPage() {
 function ConceptReaderLayout({ data, conceptId }: { data: ConceptDetailModel; conceptId: number }) {
   const { headings, activeId, navigateToHeading } = useConceptArticleToc(conceptId, data.contentMarkdown)
   const tocProps = { headings, activeId, onNavigate: navigateToHeading }
+  useEffect(() => {
+    if (window.location.hash === '#learning-actions') document.getElementById('learning-actions')?.scrollIntoView()
+  }, [conceptId])
 
   return (
     <div className="concept-workspace concept-reading-workspace">
@@ -354,7 +357,7 @@ function ConceptReaderLayout({ data, conceptId }: { data: ConceptDetailModel; co
           <strong>{data.topic.title}</strong>
         </nav>
         <Link className="topic-focus-back-link" to="/learning/$areaSlug/topics/$topicId/focus" params={{ areaSlug: data.area.slug, topicId: String(data.topic.id) }}>
-          Topic 집중 학습으로 돌아가기
+          주제 집중 학습으로 돌아가기
         </Link>
         <ConceptContent key={conceptId} data={data} conceptId={conceptId} tocProps={tocProps} />
       </section>

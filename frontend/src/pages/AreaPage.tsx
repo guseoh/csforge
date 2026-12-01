@@ -236,7 +236,7 @@ export function AreaPage() {
                         </Link>
                       ))}
                     </nav>
-                    <Link className="text-button" to="/learning/$areaSlug/topics/$topicId/focus" params={{ areaSlug: area.slug, topicId: String(selectedTopic.id) }}>이 Topic 집중 학습</Link>
+                    <Link className="text-button" to="/learning/$areaSlug/topics/$topicId/focus" params={{ areaSlug: area.slug, topicId: String(selectedTopic.id) }}>이 주제 집중 학습</Link>
                     {suggestedConcept && (
                       <Link className="topic-next-concept-link" to="/concepts/$conceptId" params={{ conceptId: String(suggestedConcept.id) }}>
                         <span>{suggestedConcept.learningStatus === 'LEARNING' ? '학습 중인 개념 이어가기' : '다음 미학습 개념'}</span>
@@ -280,7 +280,7 @@ export function AreaPage() {
                       <span className="topic-concept-copy">
                         <strong>{concept.title}</strong>
                         <span>{concept.summary ?? '이 개념의 핵심 내용을 읽어보세요.'}</span>
-                        <small>레벨 {concept.level} · {learningStatusLabels[concept.learningStatus]}</small>
+                        <small>레벨 {concept.level}</small>
                       </span>
                       <span className={`topic-concept-status status-${concept.learningStatus.toLowerCase()}`}>
                         {concept.learningStatus === 'COMPLETED' ? '✓ 완료' : learningStatusLabels[concept.learningStatus]}

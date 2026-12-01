@@ -46,7 +46,7 @@ describe('bookmark library', () => {
     expect(html).toContain('어려운 개념')
     expect(html).toContain('면접 대비')
     expect(html).toContain('분류하지 않은 기존 북마크도 전체 목록에 남습니다')
-    expect(html).toContain('이 분류에 저장된 북마크가 없습니다')
+    expect(html).toContain('아직 저장한 개념이 없습니다')
   })
 
   it('shows the active category and a recoverable backend error', () => {

@@ -176,7 +176,7 @@ describe('QuizSetupPage concept practice count', () => {
     const markup = renderSetup({ concepts: '', count: 10, availableCount: 3 })
 
     expect(markup).toContain('<strong>10문제</strong>')
-    expect(markup).toContain('<button class="primary-button" type="button" disabled="">선택 조건으로 시작</button>')
+    expect(markup).toContain('<button class="primary-button" type="button" disabled="">10문제 시작</button>')
     expect(mocks.createMutationFn).not.toBeNull()
   })
 

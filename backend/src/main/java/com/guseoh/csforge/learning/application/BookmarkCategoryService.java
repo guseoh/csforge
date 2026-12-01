@@ -1,6 +1,8 @@
 package com.guseoh.csforge.learning.application;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import com.guseoh.csforge.learning.domain.BookmarkCategory;
 import com.guseoh.csforge.learning.domain.BookmarkCategoryAssignment;
@@ -9,6 +11,7 @@ import com.guseoh.csforge.learning.domain.BookmarkCategoryRepository;
 import com.guseoh.csforge.learning.domain.ConceptProgress;
 import com.guseoh.csforge.learning.domain.ConceptProgressRepository;
 import com.guseoh.csforge.learning.domain.ConceptRepository;
+import com.guseoh.csforge.learning.domain.ContentStatus;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,7 +28,10 @@ public class BookmarkCategoryService {
 
     @Transactional(readOnly = true)
     public List<BookmarkCategoryView> listCategories() {
-        return categories.findAllByOrderByDisplayOrderAscIdAsc().stream().map(this::view).toList();
+        Map<Long, Long> counts = visibleBookmarkCounts();
+        return categories.findAllByOrderByDisplayOrderAscIdAsc().stream()
+                .map(category -> view(category, counts.getOrDefault(category.getId(), 0L)))
+                .toList();
     }
 
     @Transactional(readOnly = true)
@@ -47,7 +53,7 @@ public class BookmarkCategoryService {
         }
         category.rename(normalized);
         categories.flush();
-        return view(category);
+        return view(category, visibleBookmarkCounts().getOrDefault(categoryId, 0L));
     }
 
     @Transactional
@@ -85,7 +91,13 @@ public class BookmarkCategoryService {
                 .orElseThrow(() -> new LearningNotFoundException("Bookmark category not found: " + id));
     }
 
-    private BookmarkCategoryView view(BookmarkCategory category) {
-        return new BookmarkCategoryView(category.getId(), category.getName(), category.getDisplayOrder());
+    private Map<Long, Long> visibleBookmarkCounts() {
+        return assignments.countVisibleBookmarks(ContentStatus.PUBLISHED).stream().collect(Collectors.toMap(
+                BookmarkCategoryAssignmentRepository.CategoryCount::getCategoryId,
+                BookmarkCategoryAssignmentRepository.CategoryCount::getBookmarkCount));
+    }
+
+    private BookmarkCategoryView view(BookmarkCategory category, long bookmarkCount) {
+        return new BookmarkCategoryView(category.getId(), category.getName(), category.getDisplayOrder(), bookmarkCount);
     }
 }

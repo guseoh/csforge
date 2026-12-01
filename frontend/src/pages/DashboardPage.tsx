@@ -1,16 +1,14 @@
-import { Link, useNavigate } from '@tanstack/react-router'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useState } from 'react'
+import { Link } from '@tanstack/react-router'
+import { useQuery } from '@tanstack/react-query'
 import { EmptyState, ErrorState, PageSkeleton } from '../components/AsyncStates'
-import { CanonicalBootstrapCard } from '../components/CanonicalBootstrapCard'
 import { LearningInsightsSection } from '../components/LearningInsightsSection'
 import { getDashboard, type Dashboard, type DashboardHeatmapDay } from '../lib/dashboard-api'
 import { getConcepts } from '../lib/learning-api'
 import { selectRecentConcepts } from '../lib/learning-recent'
-import { createReviewQuiz } from '../lib/review-api'
 import { defaultLearningSearch } from '../lib/learning-search'
 import { defaultQuizSearch } from '../lib/quiz-search'
 import { defaultWrongNoteSearch } from '../lib/wrong-note-search'
-import { useIdempotencyKey } from '../lib/use-idempotency-key'
 
 function percent(value: number | null) {
   return value === null ? '—' : `${Math.round(value)}%`
@@ -62,21 +60,11 @@ function recentQuizPerformanceLabel(quiz: Dashboard['recentQuizzes'][number]) {
 }
 
 export function DashboardPage() {
-  const navigate = useNavigate({ from: '/' })
-  const queryClient = useQueryClient()
-  const reviewCreationRequest = useIdempotencyKey()
+  const [deferredQuizId, setDeferredQuizId] = useState<number | null>(null)
   const dashboardQuery = useQuery({ queryKey: ['dashboard'], queryFn: getDashboard })
   const recentConceptsQuery = useQuery({
     queryKey: ['concepts', { page: 0, size: 4, sort: 'VIEWED' }],
     queryFn: () => getConcepts({ page: 0, size: 4, sort: 'VIEWED' }),
-  })
-  const reviewMutation = useMutation({
-    mutationFn: () => createReviewQuiz(10, reviewCreationRequest.requestIdFor({ operation: 'review-quiz', count: 10 })),
-    onSuccess: (quiz) => {
-      reviewCreationRequest.clear()
-      void queryClient.invalidateQueries({ queryKey: ['dashboard'] })
-      void navigate({ to: '/quiz/$quizId', params: { quizId: String(quiz.quizId) } })
-    },
   })
 
   if (dashboardQuery.isPending) return <PageSkeleton rows={5} />
@@ -99,7 +87,8 @@ export function DashboardPage() {
   const fallbackArea = featuredAreas.find((area) => area.publishedConceptCount > 0)
     ?? dashboard.areaProgress.find((area) => area.publishedConceptCount > 0)
     ?? null
-  const primaryKind = dashboard.activeQuiz
+  const activeQuiz = dashboard.activeQuiz?.quizId === deferredQuizId ? null : dashboard.activeQuiz
+  const primaryKind = activeQuiz
     ? 'quiz'
     : dashboard.today.reviewDueCount > 0
       ? 'review'
@@ -108,35 +97,35 @@ export function DashboardPage() {
         : fallbackArea
           ? 'area'
           : 'learning'
-  const continuationLabel = dashboard.activeQuiz
+  const continuationLabel = activeQuiz
     ? '진행 중인 퀴즈'
     : dashboard.today.reviewDueCount > 0
-      ? '오늘 복습'
+      ? '복습'
       : recentConcept
         ? '최근 본 개념'
         : fallbackArea
           ? '학습 시작'
           : '커리큘럼'
-  const continuationTitle = dashboard.activeQuiz
+  const continuationTitle = activeQuiz
     ? '풀던 퀴즈 이어가기'
     : dashboard.today.reviewDueCount > 0
-      ? `오늘 복습할 ${dashboard.today.reviewDueCount}개 항목`
+      ? `지금 풀 수 있는 ${dashboard.today.reviewDueCount}문항`
       : recentConcept
         ? recentConcept.title
         : fallbackArea
           ? fallbackArea.areaName
           : '학습 영역에서 시작하기'
-  const continuationDescription = dashboard.activeQuiz
-    ? `${dashboard.activeQuiz.questionCount}문항 중 ${dashboard.activeQuiz.answeredCount}문항까지 답했습니다. 마지막 저장 위치에서 바로 이어집니다.`
+  const continuationDescription = activeQuiz
+    ? `${activeQuiz.questionCount}문항 중 ${activeQuiz.answeredCount}문항까지 답했습니다. 마지막 저장 위치에서 바로 이어집니다.`
     : dashboard.today.reviewDueCount > 0
-      ? '오늘 예정된 복습을 먼저 정리한 뒤 새 개념이나 문제로 넘어가세요.'
+      ? '복습할 문항 수를 고르고 시작하세요.'
       : recentConcept
         ? recentConcept.summary ?? `${recentConcept.areaName} · ${recentConcept.topicTitle}에서 읽던 개념입니다.`
         : fallbackArea
           ? '진행 중인 학습이 없습니다. 이 영역의 커리큘럼에서 첫 개념을 골라 시작할 수 있습니다.'
           : '학습 콘텐츠를 준비한 뒤 학습 영역에서 첫 개념을 선택하세요.'
-  const continuationMeta = dashboard.activeQuiz
-    ? `시작 ${formatDate(dashboard.activeQuiz.startedAt)} · 남은 ${Math.max(0, dashboard.activeQuiz.questionCount - dashboard.activeQuiz.answeredCount)}문항`
+  const continuationMeta = activeQuiz
+    ? `시작 ${formatDate(activeQuiz.startedAt)} · 남은 ${Math.max(0, activeQuiz.questionCount - activeQuiz.answeredCount)}문항`
     : dashboard.today.reviewDueCount > 0
       ? '오답 노트와 복습 일정 기준'
       : recentConcept
@@ -144,7 +133,7 @@ export function DashboardPage() {
         : fallbackArea
           ? `${fallbackArea.publishedConceptCount}개 개념${fallbackArea.completedConceptCount > 0 ? ` · ${fallbackArea.completedConceptCount}개 완료` : ''}`
           : '학습 콘텐츠 상태를 확인하세요.'
-  const showReviewFollowUp = dashboard.activeQuiz !== null && dashboard.today.reviewDueCount > 0
+  const showReviewFollowUp = activeQuiz !== null && dashboard.today.reviewDueCount > 0
   const showConceptFollowUp = recentConcept !== null && primaryKind !== 'concept'
   const showNewLearningFollowUp = fallbackArea !== null && primaryKind !== 'area'
     && !(showReviewFollowUp && showConceptFollowUp)
@@ -172,10 +161,13 @@ export function DashboardPage() {
           <span className="home-continuation-meta">{continuationMeta}</span>
         </div>
         <div className="home-continuation-action">
-          {dashboard.activeQuiz ? (
-            <Link className="primary-button" to="/quiz/$quizId" params={{ quizId: String(dashboard.activeQuiz.quizId) }}>이어 풀기</Link>
+          {activeQuiz ? (
+            <>
+              <Link className="primary-button" to="/quiz/$quizId" params={{ quizId: String(activeQuiz.quizId) }}>이어 풀기 · {activeQuiz.questionCount - activeQuiz.answeredCount}문항 남음</Link>
+              <button className="text-button" type="button" onClick={() => setDeferredQuizId(activeQuiz.quizId)}>나중에</button>
+            </>
           ) : dashboard.today.reviewDueCount > 0 ? (
-            <button className="primary-button" type="button" disabled={reviewMutation.isPending} onClick={() => reviewMutation.mutate()}>{reviewMutation.isPending ? '복습 준비 중…' : '복습 시작'}</button>
+            <Link className="primary-button" to="/review" search={{ page: 0, due: 'ALL' }}>복습 일정 보기</Link>
           ) : recentConcept ? (
             <Link className="primary-button" to="/concepts/$conceptId" params={{ conceptId: String(recentConcept.id) }}>계속 읽기</Link>
           ) : fallbackArea ? (
@@ -184,9 +176,10 @@ export function DashboardPage() {
             <Link className="primary-button" to="/learning" search={defaultLearningSearch}>학습 영역 보기</Link>
           )}
         </div>
+        {showReviewFollowUp && <Link className="secondary-button" to="/review" search={{ page: 0, due: 'ALL' }}>복습 · 지금 풀 수 있는 {dashboard.today.reviewDueCount}문항</Link>}
       </section>
 
-      {reviewMutation.isError && <p className="home-inline-state error-text" role="alert">복습 문제를 시작하지 못했습니다. 다시 시도하세요.</p>}
+      {!activeQuiz && dashboard.activeQuiz && <Link className="text-button" to="/quiz/$quizId" params={{ quizId: String(dashboard.activeQuiz.quizId) }}>진행 중인 퀴즈 이어 풀기 →</Link>}
       {recentConceptsQuery.isError && (
         <div className="home-inline-state error-text" role="alert">
           최근 본 개념을 불러오지 못했습니다.
@@ -194,18 +187,12 @@ export function DashboardPage() {
         </div>
       )}
 
-      {(showReviewFollowUp || showConceptFollowUp || showNewLearningFollowUp) && (
+      {(showConceptFollowUp || showNewLearningFollowUp) && (
         <section className="home-follow-up" aria-labelledby="home-follow-up-heading">
           <div className="dashboard-section-heading home-follow-up-heading">
             <div><p className="eyebrow">그다음</p><h2 id="home-follow-up-heading">이어갈 학습</h2></div>
           </div>
           <div className="home-follow-up-list">
-            {showReviewFollowUp && (
-              <div className="home-follow-up-row">
-                <span className="home-follow-up-copy"><span>복습</span><strong>오늘 복습 {dashboard.today.reviewDueCount}개</strong><small>진행 중인 퀴즈를 마친 뒤 이어서 정리할 수 있습니다.</small></span>
-                <button className="text-button" type="button" disabled={reviewMutation.isPending} onClick={() => reviewMutation.mutate()}>{reviewMutation.isPending ? '준비 중…' : '복습 시작 →'}</button>
-              </div>
-            )}
             {showConceptFollowUp && recentConcept && (
               <Link className="home-follow-up-row" to="/concepts/$conceptId" params={{ conceptId: String(recentConcept.id) }}>
                 <span className="home-follow-up-copy"><span>최근 본 개념</span><strong>{recentConcept.title}</strong><small>{recentConcept.areaName} · {recentConcept.topicTitle}</small></span>
@@ -222,7 +209,7 @@ export function DashboardPage() {
         </section>
       )}
 
-      {dashboard.areaProgress.length === 0 && <CanonicalBootstrapCard />}
+      {dashboard.areaProgress.length === 0 && <Link className="secondary-button" to="/settings/import">학습 콘텐츠 준비</Link>}
 
       {dashboard.areaProgress.length > 0 && (
         <section className="dashboard-section dashboard-area-section">

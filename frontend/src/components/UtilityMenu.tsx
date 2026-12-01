@@ -1,21 +1,23 @@
+import type { ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ThemeControl } from './ThemeControl'
 
 type UtilityMenuProps = {
+  children: ReactNode
   open: boolean
   onToggle: () => void
   onClose: () => void
 }
 
-export function UtilityMenu({ open, onToggle, onClose }: UtilityMenuProps) {
+export function UtilityMenu({ children, open, onToggle, onClose }: UtilityMenuProps) {
   return (
     <div className="utility-menu" data-header-popover="utility">
       <button
         className="utility-menu-trigger"
         id="utility-menu-trigger"
         type="button"
-        aria-label="도구 메뉴"
-        title="도구"
+        aria-label="설정 및 계정 메뉴"
+        title="설정 및 계정"
         aria-expanded={open}
         aria-controls="utility-menu-panel"
         onClick={onToggle}
@@ -32,6 +34,7 @@ export function UtilityMenu({ open, onToggle, onClose }: UtilityMenuProps) {
           <span>테마 선택</span>
           <ThemeControl />
         </div>
+        {children}
       </div>
     </div>
   )

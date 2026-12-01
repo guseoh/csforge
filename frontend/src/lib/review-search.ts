@@ -1,6 +1,6 @@
 export interface ReviewSearch { page: number; due: string }
 
-const dueWindows = new Set(['ALL', 'OVERDUE', 'DUE', 'NEXT_24H', 'NEXT_7D'])
+const dueWindows = new Set(['ALL', 'OVERDUE', 'DUE', 'NEXT_24H', 'NEXT_7D', 'MASTERED'])
 
 export function parseReviewSearch(search: Record<string, unknown>): ReviewSearch {
   const number = Number(search.page)

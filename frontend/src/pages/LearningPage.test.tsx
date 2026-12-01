@@ -108,19 +108,19 @@ describe('LearningPage canonical bootstrap recovery', () => {
     mocks.mutation.mutate.mockReset()
   })
 
-  it('shows the bootstrap CTA for EMPTY', () => {
-    expect(renderToStaticMarkup(<LearningPage />)).toContain('기본 학습 콘텐츠 준비')
+  it('links to content setup for an empty curriculum', () => {
+    expect(renderToStaticMarkup(<LearningPage />)).toContain('학습 콘텐츠 준비')
   })
 
-  it('keeps the retry UI mounted after PARTIAL failure with committed topics', () => {
+  it('keeps the existing curriculum visible and links to setup when no concepts are published', () => {
     mocks.areas.data = [area({ topicCount: 1 })]
     mocks.bootstrap.data = bootstrapStatus('PARTIAL')
     mocks.mutation.data = failedBootstrap()
 
     const markup = renderToStaticMarkup(<LearningPage />)
 
-    expect(markup).toContain('기본 학습 콘텐츠를 준비하지 못했습니다.')
-    expect(markup).toContain('다시 시도')
+    expect(markup).toContain('학습 콘텐츠 준비')
+    expect(markup).toContain('전체 학습 영역')
   })
 
   it('hides the first-run bootstrap CTA for READY', () => {
@@ -174,7 +174,7 @@ describe('LearningPage next-step navigation', () => {
     mocks.started.data = { items: [next(12, 'LEARNING')] }
     mocks.unseen.data = { items: [next(13, 'UNSEEN')] }
     const html = renderToStaticMarkup(<LearningPage />)
-    expect(html).toContain('최근 본 개념')
+    expect(html).toContain('이어 읽기')
     expect(html).toContain('다음 개념 11')
     expect(html).toContain('학습 중인 개념 이어가기')
     expect(html).toContain('다음 개념 12')

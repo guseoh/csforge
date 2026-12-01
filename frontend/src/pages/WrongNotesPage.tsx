@@ -111,14 +111,14 @@ export function WrongNotesPage() {
       <div className="page-heading"><div><p className="eyebrow">오답 복습</p><h1>오답 노트</h1><p className="lead">틀린 문제를 다시 이해하고, 다음 복습 시점까지 이어가세요.</p></div><span className="result-count">{query.data.page.totalElements}개</span></div>
       {showFilters && <div className="wrong-note-filters">
         <div className="wrong-note-filter-toolbar">
-          <div className="wrong-note-filter-cluster" role="group" aria-label="학습 상태">
-            <span>상태</span>
+          <div className="wrong-note-filter-cluster" role="group" aria-label="노트 상태">
+            <span>노트 상태</span>
             <FilterChoice label="전체" selected={!search.status} onClick={() => updateFilter('status', '')} />
             <FilterChoice label="진행 중" selected={search.status === 'ACTIVE'} onClick={() => updateFilter('status', 'ACTIVE')} />
             <FilterChoice label="정리 완료" selected={search.status === 'MASTERED'} onClick={() => updateFilter('status', 'MASTERED')} />
           </div>
-          <div className="wrong-note-filter-cluster" role="group" aria-label="복습 상태">
-            <span>복습</span>
+          <div className="wrong-note-filter-cluster" role="group" aria-label="복습 시점">
+            <span>복습 시점</span>
             {(Object.entries(reviewLabels) as [keyof typeof reviewLabels, string][]).map(([value, label]) => <FilterChoice key={value} label={label} selected={search.review === value} onClick={() => updateFilter('review', value)} />)}
           </div>
           <label className="wrong-note-sort-control">정렬

@@ -44,12 +44,12 @@ export function ConceptLearningRail({ concept }: { concept: ConceptDetail }) {
   const totalConcepts = topics.reduce((total, topic) => total + topic.publishedConceptCount, 0)
   const completedConcepts = topics.reduce((total, topic) => total + topic.completedConceptCount, 0)
   const progress = completionPercent(completedConcepts, totalConcepts)
-  const toggleLabel = collapsed ? '학습 목차 펼치기' : '학습 목차 접기'
+  const toggleLabel = collapsed ? '주제의 개념 목록 펼치기' : '주제의 개념 목록 접기'
 
   return (
     <aside
       className="learning-rail concept-learning-rail"
-      aria-label={`${concept.area.name} 학습 목차`}
+      aria-label={`${concept.area.name} 주제의 개념 목록`}
       data-collapsed={collapsed}
     >
       <button

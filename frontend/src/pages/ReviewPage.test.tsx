@@ -59,18 +59,17 @@ describe('ReviewPage timing and recovery', () => {
   it('distinguishes upcoming schedules from actionable reviews', () => {
     mocks.summary.data = { overdue: 0, dueNow: 0, next24Hours: 3, next7Days: 2, mastered: 1 }
     const html = renderToStaticMarkup(<ReviewPage />)
-    expect(html).toContain('지금 시작할 복습은 0개')
-    expect(html).toContain('예정 문항은 현재 복습 시작 대상에 포함되지 않습니다.')
+    expect(html).toContain('지금 시작할 복습은 0개입니다.')
     expect(html).not.toContain('복습 시작</button>')
-    expect(html).toContain('정리 완료')
+    expect(html).toContain('<span>완료</span><strong>1</strong>')
   })
 
   it('allows starting a review when only overdue items exist', () => {
     mocks.summary.data = { overdue: 2, dueNow: 0, next24Hours: 0, next7Days: 0, mastered: 0 }
     const html = renderToStaticMarkup(<ReviewPage />)
-    expect(html).toContain('지금 시작 가능한 복습 2개')
-    expect(html).toContain('기한 지남 2개 · 지금 도래 0개')
-    expect(html).toContain('복습 시작</button>')
+    expect(html).toContain('지금 풀 수 있는 2문항')
+    expect(html).toContain('기한 지남 2개 · 오늘 도래 0개')
+    expect(html).toContain('2문항 복습 시작</button>')
   })
 
   it('offers a clear return path for an empty date filter', () => {

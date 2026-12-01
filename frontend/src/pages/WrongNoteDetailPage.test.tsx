@@ -150,12 +150,12 @@ describe('WrongNoteDetailPage', () => {
     expect(markup).not.toContain('choice-rationale')
     expect(markup).not.toContain('이 선택지가 맞는 이유')
   })
-  it('keeps the last wrong answer, reflection and concept learning ahead of retry', () => {
+  it('offers retry immediately after the last answer and before reflection', () => {
     const html = renderToStaticMarkup(<WrongNoteDetailPage />)
     expect(html.indexOf('내 답과 정답 비교')).toBeLessThan(html.indexOf('왜 틀렸을까요?'))
     expect(html.indexOf('왜 틀렸을까요?')).toBeLessThan(html.indexOf('이어 학습하기'))
-    expect(html.indexOf('이어 학습하기')).toBeLessThan(html.indexOf('이 문제 다시 풀기'))
-    expect(html).toContain('기존 풀이·오답 이력은 보존되고 새 Quiz가 생성됩니다')
+    expect(html.indexOf('내 답과 정답 비교')).toBeLessThan(html.indexOf('이 문제 다시 풀기'))
+    expect(html.indexOf('이 문제 다시 풀기')).toBeLessThan(html.indexOf('왜 틀렸을까요?'))
     expect(html).toContain('내 오답 원인 메모')
   })
 

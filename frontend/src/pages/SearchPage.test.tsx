@@ -142,9 +142,9 @@ describe('SearchPage', () => {
     expect(html).not.toContain('Java Memory Model')
   })
 
-  it('explains title suggestions separately from submitted full results', () => {
+  it('keeps filters collapsed on the results page', () => {
     const html = renderToStaticMarkup(<AccessContext.Provider value={{ authenticated: true, requestLogin: vi.fn() }}><SearchPage /></AccessContext.Provider>)
-    expect(html).toContain('입력 중 제안은 제목 바로가기')
-    expect(html).toContain('상단 검색은 제출한 검색어')
+    expect(html).toContain('<details class="search-filter-disclosure">')
+    expect(html).toContain('적용 0개')
   })
 })
