@@ -342,7 +342,8 @@ describe('QuizResultPage', () => {
     expect(markup).not.toContain('<span class="result-status result-status-wrong">오답</span>')
     expect(markup).toContain('<div><span>오답</span><strong>0</strong></div>')
     expect(markup).toContain('<div><span>미답변</span><strong>1</strong></div>')
-    expect(markup).toContain('미답변 다시 풀기')
+    expect(markup).toContain('1문항 모두 미답변')
+    expect(markup.indexOf('미답변 1문항 다시 풀기')).toBeLessThan(markup.indexOf('답안·해설 보기'))
     expect(markup).not.toContain('/wrong-notes/1')
     expect(markup).not.toContain('복습 일정에 등록됨')
   })
@@ -354,7 +355,8 @@ describe('QuizResultPage', () => {
 
     expect(markup).toContain('<span class="result-status result-status-unanswered">미답변</span>')
     expect(markup).not.toContain('<span class="result-status result-status-wrong">오답</span>')
-    expect(markup).toContain('미답변 다시 풀기')
+    expect(markup).toContain('1문항 모두 미답변')
+    expect(markup.indexOf('미답변 1문항 다시 풀기')).toBeLessThan(markup.indexOf('답안·해설 보기'))
   })
 
   it('keeps answered wrong and unanswered questions separate while retrying both', () => {
