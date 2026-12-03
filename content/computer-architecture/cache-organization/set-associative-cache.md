@@ -24,10 +24,50 @@ references:
 
 예를 들어 4-way 캐시라면 하나의 세트에 최대 네 라인을 둘 수 있다.
 
-```text
-address → set index → [way 0 | way 1 | way 2 | way 3]
-                         │      │      │      │
-                         └──── tag 비교 ──────┘
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "4-Way 집합 연관 캐시의 세트 선택과 태그 비교",
+  "description": "주소의 세트 인덱스로 하나의 세트를 선택한 뒤, 그 세트 안의 4개 way 태그를 병렬 비교해 적중 여부를 판단한다.",
+  "params": {
+    "layers": [
+      {
+        "id": "addr",
+        "title": "주소 분해",
+        "tone": "primary",
+        "nodes": [
+          { "id": "setidx", "label": "세트 인덱스(Set Index)", "detail": "조회할 캐시 세트 하나를 선택한다.", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "ways",
+        "title": "선택된 세트의 4개 Way",
+        "subtitle": "세트 내 모든 way의 태그와 valid 비트를 비교한다",
+        "tone": "neutral",
+        "nodes": [
+          { "id": "w0", "label": "Way 0", "badge": "태그 비교" },
+          { "id": "w1", "label": "Way 1", "badge": "태그 비교" },
+          { "id": "w2", "label": "Way 2", "badge": "태그 비교" },
+          { "id": "w3", "label": "Way 3", "badge": "태그 비교" }
+        ]
+      },
+      {
+        "id": "res",
+        "title": "적중 판정",
+        "tone": "success",
+        "nodes": [
+          { "id": "mux", "label": "일치 Way 선택 또는 미스", "detail": "태그와 valid가 일치하는 way 데이터를 반환하거나 교체 정책을 실행한다.", "tone": "success" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "setidx", "to": "ways", "label": "세트 선택", "tone": "primary" },
+      { "from": "ways", "to": "mux", "label": "4개 태그 비교 결과", "tone": "success" }
+    ]
+  }
+}
 ```
 
 ### 직접 사상보다 충돌을 줄일 수 있다

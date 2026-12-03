@@ -81,6 +81,37 @@ const binaryHexSchema = z.object({
   }),
 }).strict()
 
+const hexValueString = z.string().regex(/^[0-9A-Fa-f]{4}(?:[0-9A-Fa-f]{4})?$/, '4자리 또는 8자리 16진수만 허용합니다.')
+
+const endiannessSchema = z.object({
+  ...v2Base,
+  family: z.literal('bits-memory'),
+  preset: z.literal('endianness'),
+  params: z.object({
+    valueHex: hexValueString,
+    baseAddress: z.number().int().min(0).max(65535).optional(),
+    presets: z.array(z.object({
+      label: plainText(24),
+      valueHex: hexValueString,
+    }).strict()).min(1).max(4).optional(),
+  }).strict(),
+}).strict()
+
+export const cachePolicySchema = z.enum(['LRU', 'FIFO', 'LFU'])
+export type CachePolicy = z.infer<typeof cachePolicySchema>
+
+const cacheEvictionSchema = z.object({
+  ...v2Base,
+  family: z.literal('structure'),
+  preset: z.literal('cache-eviction'),
+  params: z.object({
+    capacity: z.number().int().min(2).max(6),
+    policies: z.array(cachePolicySchema).min(1).max(3),
+    defaultPolicy: cachePolicySchema.optional(),
+    sequence: z.array(plainText(8)).min(3).max(16),
+  }).strict().refine((p) => !p.defaultPolicy || p.policies.includes(p.defaultPolicy)),
+}).strict()
+
 const dpTableSchema = z.object({
   ...v2Base,
   family: z.literal('structure'),
@@ -277,6 +308,8 @@ export const simulationV2Schema = z.union([
   cpuSchedulingSchema,
   twosComplementSchema,
   binaryHexSchema,
+  endiannessSchema,
+  cacheEvictionSchema,
   dpTableSchema,
   isolationLevelsSchema,
   sequenceDiagramSchema,
@@ -292,6 +325,8 @@ export type SimulationCheckpoint = z.infer<typeof checkpointSchema>
 export type CpuSchedulingV2 = z.infer<typeof cpuSchedulingSchema>
 export type TwosComplementV2 = z.infer<typeof twosComplementSchema>
 export type BinaryHexV2 = z.infer<typeof binaryHexSchema>
+export type EndiannessV2 = z.infer<typeof endiannessSchema>
+export type CacheEvictionV2 = z.infer<typeof cacheEvictionSchema>
 export type DpTableV2 = z.infer<typeof dpTableSchema>
 export type IsolationLevelsV2 = z.infer<typeof isolationLevelsSchema>
 export type SequenceDiagramV2 = z.infer<typeof sequenceDiagramSchema>

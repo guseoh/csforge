@@ -52,14 +52,44 @@ references:
 
 버퍼링된 스트림의 `flush()`는 일반적으로 사용자 공간 버퍼에 있던 바이트를 다음 계층으로 전달한다. 다음 계층이 파일이라면 커널 쓰기로 이어질 수 있지만, 이것만으로 파일 시스템이나 저장 장치의 영속성이 보장되는 것은 아니다.
 
-```text
-library buffer flush
-        ↓
-kernel에 전달
-        ↓
-page cache / filesystem
-        ↓
-storage durability는 아직 별도
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "라이브러리 flush() 호출과 저장장치 영속성 경계의 차이이다",
+  "description": "라이브러리 버퍼를 flush()하면 커널과 페이지 캐시로 데이터가 전달되지만, 저장장치 영속성 보장은 별도의 fsync() 경계가 필요하다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "flush",
+        "label": "라이브러리 버퍼 flush()",
+        "detail": "사용자 공간 버퍼에 쌓인 바이트를 비운다.",
+        "tone": "neutral"
+      },
+      {
+        "id": "kernel",
+        "label": "커널에 전달",
+        "detail": "write() 시스템 콜 등으로 커널 계층에 넘긴다.",
+        "tone": "primary"
+      },
+      {
+        "id": "cache",
+        "label": "페이지 캐시 / 파일 시스템 반영",
+        "detail": "커널 메모리와 파일 시스템 상태에 기록된다.",
+        "tone": "warning"
+      },
+      {
+        "id": "durable",
+        "label": "저장장치 영속성은 별도",
+        "badge": "fsync 필요",
+        "detail": "전원 차단 등에서도 유지되려면 fsync 계열 동기화가 필요하다.",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 ### `fsync()`는 더 강한 영속성 경계를 요청한다

@@ -30,13 +30,54 @@ references:
 
 초기 허가 수가 3이라고 하자.
 
-```text
-T1 acquire  3 → 2
-T2 acquire  2 → 1
-T3 acquire  1 → 0
-T4 acquire  0 → wait
-
-누군가 release → 허가 수 증가 → T4 진행 가능
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "허가 수 3인 세마포어의 acquire 감소와 대기·해제 흐름이다",
+  "description": "T1~T3가 허가를 하나씩 가져가 카운트가 0이 되면 T4는 대기 상태에 들어가고, 이후 누군가 release하면 허가 수가 증가해 T4가 진행한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "t1",
+        "label": "T1 acquire",
+        "badge": "3 → 2",
+        "detail": "첫 번째 허가를 획득해 통과한다.",
+        "tone": "success"
+      },
+      {
+        "id": "t2",
+        "label": "T2 acquire",
+        "badge": "2 → 1",
+        "detail": "두 번째 허가를 획득해 통과한다.",
+        "tone": "success"
+      },
+      {
+        "id": "t3",
+        "label": "T3 acquire",
+        "badge": "1 → 0",
+        "detail": "마지막 허가를 획득해 남은 허가가 0이 된다.",
+        "tone": "warning"
+      },
+      {
+        "id": "t4",
+        "label": "T4 acquire → 대기(wait)",
+        "badge": "0 → wait",
+        "detail": "가용 허가가 없어 T4가 대기 큐에 머문다.",
+        "tone": "danger"
+      },
+      {
+        "id": "rel",
+        "label": "release 호출 → T4 진행 가능",
+        "badge": "허가 수 증가",
+        "detail": "기존 점유자가 허가를 반납하면 T4가 깨어나 진행한다.",
+        "tone": "primary"
+      }
+    ]
+  }
+}
 ```
 
 ![Semaphore permit 획득과 반환 흐름](/learning/operating-systems/semaphore-permits.svg)

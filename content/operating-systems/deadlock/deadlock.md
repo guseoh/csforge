@@ -39,11 +39,82 @@ references:
 
 두 스레드가 락을 반대 순서로 잡는 상황을 보자.
 
-```text
-T1: holds L1 ───── waits for L2
-                 ▲             │
-                 │             ▼
-T2: waits for L1 ───── holds L2
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "두 스레드가 서로의 락을 기다리는 교착 상태이다",
+  "description": "T1은 L1을 보유한 채 L2를 기다리고, T2는 L2를 보유한 채 L1을 기다려 어느 쪽도 진행하지 못하는 상태이다.",
+  "params": {
+    "layers": [
+      {
+        "id": "actors",
+        "title": "실행 흐름",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "t1",
+            "label": "T1",
+            "detail": "L1 보유, L2 해제 대기",
+            "tone": "warning"
+          },
+          {
+            "id": "t2",
+            "label": "T2",
+            "detail": "L2 보유, L1 해제 대기",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "id": "resources",
+        "title": "락 자원",
+        "tone": "neutral",
+        "nodes": [
+          {
+            "id": "l1",
+            "label": "L1",
+            "detail": "T1이 점유 중",
+            "tone": "danger"
+          },
+          {
+            "id": "l2",
+            "label": "L2",
+            "detail": "T2가 점유 중",
+            "tone": "danger"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "l1",
+        "to": "t1",
+        "label": "holds L1",
+        "tone": "primary"
+      },
+      {
+        "from": "t1",
+        "to": "l2",
+        "label": "waits for L2",
+        "tone": "danger"
+      },
+      {
+        "from": "l2",
+        "to": "t2",
+        "label": "holds L2",
+        "tone": "primary"
+      },
+      {
+        "from": "t2",
+        "to": "l1",
+        "label": "waits for L1",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 ![두 thread와 두 lock이 서로를 기다리는 deadlock cycle](/learning/operating-systems/deadlock-cycle.svg)

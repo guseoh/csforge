@@ -30,10 +30,65 @@ references:
 
 커널이 인식하는 각 스레드는 독립적인 실행 문맥과 스케줄링 상태를 가진다. 따라서 한 스레드가 입출력을 기다리며 잠든 상태가 되어도 같은 프로세스의 다른 실행 가능한 스레드는 계속 실행될 수 있다.
 
-```text
-프로세스
-├─ 스레드 A → 블로킹 I/O → 대기
-└─ 스레드 B → 실행 가능 → 스케줄러가 CPU 배정 가능
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "동일 프로세스 내 커널 스레드들의 독립적인 대기·실행 구조이다",
+  "description": "커널이 스레드를 개별 스케줄링 단위로 관리하므로 스레드 A가 블로킹 I/O로 대기해도 같은 프로세스의 스레드 B는 CPU를 배정받아 실행할 수 있다.",
+  "params": {
+    "layers": [
+      {
+        "id": "proc",
+        "title": "프로세스",
+        "tone": "neutral",
+        "nodes": [
+          {
+            "id": "p",
+            "label": "단일 프로세스",
+            "detail": "주소 공간과 열린 자원을 스레드들이 공유"
+          }
+        ]
+      },
+      {
+        "id": "threads",
+        "title": "커널 스케줄링 대상 스레드",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "ta",
+            "label": "스레드 A",
+            "badge": "대기",
+            "detail": "블로킹 I/O 호출로 대기 상태 전환",
+            "tone": "warning"
+          },
+          {
+            "id": "tb",
+            "label": "스레드 B",
+            "badge": "실행 가능",
+            "detail": "스케줄러가 독립적으로 CPU 배정 가능",
+            "tone": "success"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "p",
+        "to": "ta",
+        "label": "블로킹 I/O → 대기",
+        "tone": "warning"
+      },
+      {
+        "from": "p",
+        "to": "tb",
+        "label": "독립 스케줄링 → 실행",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 ### 커널은 스레드별 실행 상태를 기준으로 CPU를 배분한다

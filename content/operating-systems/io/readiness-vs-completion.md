@@ -27,12 +27,53 @@ references:
 
 읽기 가능(readable) 이벤트가 왔다는 것은 현재 `read()`를 시도하면 진행할 조건이 있다는 뜻이다. 애플리케이션은 이벤트를 받은 뒤 실제 `read()`를 호출한다.
 
-```text
-커널: fd가 읽기 가능
-      ↓ 준비 알림
-애플리케이션: read()
-      ↓
-바이트 / EOF / 오류 / EAGAIN 처리
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "준비 알림(Readiness) 기반 읽기 처리 흐름이다",
+  "description": "커널이 fd가 읽기 가능함을 알리면 애플리케이션이 직접 read()를 호출해 바이트·EOF·오류·EAGAIN을 처리하는 모델이다.",
+  "params": {
+    "participants": [
+      {
+        "id": "kernel",
+        "label": "커널",
+        "role": "준비 상태 감시",
+        "tone": "neutral"
+      },
+      {
+        "id": "app",
+        "label": "애플리케이션",
+        "role": "I/O 직접 호출",
+        "tone": "primary"
+      }
+    ],
+    "steps": [
+      {
+        "from": "kernel",
+        "to": "app",
+        "label": "준비 알림: fd 읽기 가능",
+        "kind": "async",
+        "tone": "primary"
+      },
+      {
+        "from": "app",
+        "to": "kernel",
+        "label": "read() 호출",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "kernel",
+        "to": "app",
+        "label": "바이트 / EOF / 오류 / EAGAIN 반환",
+        "kind": "response",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 준비됐다고 해서 애플리케이션 메시지 전체가 도착했다는 뜻은 아니다. 현재 준비된 일부 바이트만 읽을 수도 있다.
@@ -41,12 +82,53 @@ references:
 
 완료 기반 모델에서는 애플리케이션이 먼저 읽기·쓰기 연산을 제출하고, 나중에 그 **특정 연산의 결과**를 받는다.
 
-```text
-read(buffer, N) 제출
-        ↓
-I/O 진행
-        ↓
-완료 결과 수신
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "완료 통지(Completion) 기반 읽기 처리 흐름이다",
+  "description": "애플리케이션이 버퍼와 길이를 지정해 read 연산을 제출하면 커널이 I/O를 진행한 뒤 완료 결과를 통지하는 모델이다.",
+  "params": {
+    "participants": [
+      {
+        "id": "app",
+        "label": "애플리케이션",
+        "role": "연산 제출",
+        "tone": "primary"
+      },
+      {
+        "id": "kernel",
+        "label": "커널·I/O 계층",
+        "role": "비동기 수행",
+        "tone": "success"
+      }
+    ],
+    "steps": [
+      {
+        "from": "app",
+        "to": "kernel",
+        "label": "read(buffer, N) 연산 제출",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "kernel",
+        "to": "kernel",
+        "label": "비동기 I/O 진행 및 버퍼 채우기",
+        "kind": "self",
+        "tone": "warning"
+      },
+      {
+        "from": "kernel",
+        "to": "app",
+        "label": "완료 결과 수신",
+        "kind": "async",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 이 경우 버퍼와 연산 식별 정보는 완료 결과를 받을 때까지 적절한 생명주기를 유지해야 한다.

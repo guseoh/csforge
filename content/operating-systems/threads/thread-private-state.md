@@ -23,14 +23,61 @@ references:
 
 두 스레드가 같은 함수를 실행하고 있어도 호출 단계와 매개변수, 지역 변수, 반환 주소는 서로 다를 수 있다.
 
-```text
-공유 코드: handle()
-
-스레드 A 스택         스레드 B 스택
-handle(1)             handle(2)
-  └─ parse()             └─ validate()
-
-각 스레드는 별도 PC/레지스터로 자신의 실행 위치를 기억한다.
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "코드는 공유하지만 호출 스택과 레지스터를 독립 유지하는 스레드별 상태이다",
+  "description": "스레드 A와 B가 같은 handle() 코드를 실행하더라도 각자 별도의 스택과 PC·레지스터를 가져 서로 다른 호출 경로와 지역 변수를 유지한다.",
+  "params": {
+    "layers": [
+      {
+        "id": "code",
+        "title": "프로세스 공유 코드 영역",
+        "tone": "neutral",
+        "nodes": [
+          {
+            "id": "fn",
+            "label": "공유 코드: handle()",
+            "detail": "모든 스레드가 함께 실행하는 명령어 영역"
+          }
+        ]
+      },
+      {
+        "id": "priv",
+        "title": "스레드별 독립 실행 상태(스택·PC·레지스터)",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "sa",
+            "label": "스레드 A 스택",
+            "detail": "handle(1) → parse() 호출 및 전용 PC·레지스터",
+            "tone": "primary"
+          },
+          {
+            "id": "sb",
+            "label": "스레드 B 스택",
+            "detail": "handle(2) → validate() 호출 및 전용 PC·레지스터",
+            "tone": "success"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "fn",
+        "to": "sa",
+        "label": "인자 1 실행"
+      },
+      {
+        "from": "fn",
+        "to": "sb",
+        "label": "인자 2 실행"
+      }
+    ]
+  }
+}
 ```
 
 스케줄러가 스레드 실행을 멈췄다가 나중에 다시 이어 갈 때도 이 독립적인 실행 문맥을 저장하고 복원해야 한다.

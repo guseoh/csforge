@@ -23,9 +23,38 @@ references:
 
 ![디렉터리 항목, 아이노드 메타데이터, 데이터 블록의 관계](/learning/operating-systems/inode-file-layout.svg)
 
-```text
-directory entry
-"a.txt" ──> inode 42 ──> metadata + data block mapping
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "디렉터리 엔트리에서 아이노드와 데이터 블록으로 이어지는 매핑이다",
+  "description": "디렉터리 엔트리는 파일 이름과 아이노드 번호의 대응만 저장하고, 실제 메타데이터와 데이터 블록 위치 정보는 아이노드가 관리한다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "dentry",
+        "label": "디렉터리 엔트리 \"a.txt\"",
+        "detail": "이름과 아이노드 번호 매핑 저장",
+        "tone": "neutral"
+      },
+      {
+        "id": "inode",
+        "label": "inode 42",
+        "badge": "고유 식별자",
+        "detail": "파일 종류·권한·크기·시각 정보 보관",
+        "tone": "primary"
+      },
+      {
+        "id": "blocks",
+        "label": "메타데이터 + 데이터 블록 매핑",
+        "detail": "실제 파일 내용이 저장된 블록 위치 참조",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 ### 여러 이름이 같은 아이노드를 가리킬 수 있다

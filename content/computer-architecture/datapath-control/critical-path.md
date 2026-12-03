@@ -22,10 +22,22 @@ references:
 
 동기식 CPU에서는 한 클록 에지에서 나온 값이 조합 논리를 지나 다음 레지스터 입력에 도착하고, 다음 클록 에지 전에 충분히 안정되어야 한다. 이때 여러 레지스터 사이 경로 중 **가장 오래 걸리는 경로**를 임계 경로라고 한다.
 
-```text
-register ──> combinational logic ──> register
-              ALU / mux / memory
-              <─ longest delay ─>
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "레지스터 간 임계 경로(Critical Path)와 최소 클록 주기",
+  "description": "레지스터에서 출발해 ALU·멀티플렉서·메모리 등 조합 논리를 거쳐 다음 레지스터에 도달하는 최장 지연 경로가 클록 주기의 하한을 결정한다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "reg1", "label": "출발 레지스터", "badge": "클록 에지 출력", "detail": "현재 클록 에지에서 저장된 값이 조합 논리로 출력된다.", "tone": "primary" },
+      { "id": "comb", "label": "최장 조합 논리 경로", "badge": "ALU / MUX / 메모리", "detail": "여러 경로 중 가장 오래 걸리는 지연이 전체 타이밍을 제한한다.", "tone": "danger" },
+      { "id": "reg2", "label": "도착 레지스터", "badge": "다음 에지 전 안정", "detail": "다음 클록 에지 전에 입력이 안정되어야 올바른 상태가 저장된다.", "tone": "success" }
+    ]
+  }
+}
 ```
 
 다른 경로가 아무리 짧아도 가장 느린 경로가 끝나기 전에 다음 상태를 확정할 수는 없다. 그래서 클록 주기는 대략 레지스터 오버헤드, 가장 긴 조합 논리 지연, 타이밍 여유를 모두 감당할 만큼 길어야 한다.

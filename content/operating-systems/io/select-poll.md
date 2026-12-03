@@ -37,14 +37,37 @@ references:
 
 ### 흐름으로 보기
 
-```text
-관심 파일 디스크립터와 이벤트
-          │ select()/poll() 대기
-          ▼
-준비 결과 반환 ── 준비 알림이지 I/O 완료가 아님
-          │
-          ▼
-애플리케이션이 read()/write() 시도
-          │
-          └── 일부만 처리되거나 EAGAIN일 수 있음
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "select()/poll() 기반 이벤트 대기와 I/O 시도 흐름이다",
+  "description": "관심 있는 파일 디스크립터와 이벤트를 등록해 대기한 뒤 준비 알림을 받으면 애플리케이션이 직접 read()/write()를 시도하는 과정이다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "wait",
+        "label": "관심 fd·이벤트 등록 및 대기",
+        "badge": "select/poll",
+        "detail": "감시할 디스크립터 집합을 전달하고 준비될 때까지 대기한다.",
+        "tone": "neutral"
+      },
+      {
+        "id": "ready",
+        "label": "준비 결과 반환",
+        "badge": "완료 아님",
+        "detail": "지금 시도할 수 있다는 준비 알림이지 I/O 완료 통지가 아니다.",
+        "tone": "warning"
+      },
+      {
+        "id": "io",
+        "label": "read()/write() 직접 시도",
+        "detail": "실제 호출 시 일부 바이트만 처리되거나 EAGAIN이 발생할 수 있다.",
+        "tone": "primary"
+      }
+    ]
+  }
+}
 ```

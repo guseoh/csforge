@@ -31,10 +31,26 @@ references:
 
 PC도 명령어 실행으로 바뀌는 아키텍처 상태다. 순차 실행이라면 다음 명령어 주소로 이동하지만 분기나 jump가 실행되면 조건과 목적지에 따라 다른 위치를 가리킨다.
 
-```text
-branch condition
-   ├─ false → 다음 순차 instruction
-   └─ true  → branch target
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "분기 조건 평가에 따른 다음 PC 선택",
+  "description": "분기 명령 실행 시 조건이 거짓이면 다음 순차 명령어 주소로, 참이면 분기 목적지(branch target)로 PC를 갱신한다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "eval", "label": "분기 조건 평가", "detail": "레지스터 비교 등으로 분기 성립 여부를 판단한다.", "tone": "primary",
+        "branches": [
+          { "label": "순차 다음 명령어", "condition": "조건 거짓 (false)", "detail": "PC를 바로 다음 명령어 주소로 증가시킨다.", "tone": "neutral" },
+          { "label": "분기 목적지 (Branch Target)", "condition": "조건 참 (true)", "detail": "계산된 분기 목적지 주소로 PC를 변경한다.", "tone": "warning" }
+        ]
+      },
+      { "id": "fetch", "label": "새 PC로 다음 인출", "detail": "갱신된 PC가 가리키는 명령어를 가져온다.", "tone": "success" }
+    ]
+  }
+}
 ```
 
 실행 중 문제가 생기면 정상적인 다음 명령어로 가지 않을 수도 있다. 지원하지 않는 명령어나 허용되지 않은 메모리 접근은 아키텍처가 정한 예외 경로로 제어를 넘길 수 있다. 그 이후 어떤 정책으로 처리할지는 OS가 담당하는 별도 층이다.

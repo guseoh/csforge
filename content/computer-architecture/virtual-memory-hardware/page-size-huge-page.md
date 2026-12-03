@@ -35,11 +35,36 @@ references:
 
 TLB 엔트리 수가 같다면 페이지 크기가 클수록 더 넓은 가상 주소 범위를 주소 변환 캐시로 덮을 수 있다.
 
-```text
-TLB reach ≈ entry count × page size
-
-512 entries × 4 KiB = 2 MiB
-512 entries × 2 MiB = 1 GiB
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "동일 TLB 엔트리 수(512개)에서 페이지 크기에 따른 TLB Reach 비교",
+  "description": "TLB reach ≈ entry count × page size이므로, 4 KiB 기본 페이지 대신 2 MiB 대형 페이지를 쓰면 같은 512엔트리로 2 MiB에서 1 GiB까지 덮는 범위가 넓어진다.",
+  "params": {
+    "columns": [
+      {
+        "title": "기본 페이지 (4 KiB)",
+        "badge": "TLB Reach = 2 MiB",
+        "tone": "neutral",
+        "items": [
+          { "label": "계산식", "value": "512 entries × 4 KiB = 2 MiB" },
+          { "label": "특징", "value": "세밀한 메모리 관리에 유리하지만 큰 작업 집합에서 TLB 미스 증가", "tone": "warning" }
+        ]
+      },
+      {
+        "title": "대형 페이지 (2 MiB)",
+        "badge": "TLB Reach = 1 GiB",
+        "tone": "success",
+        "items": [
+          { "label": "계산식", "value": "512 entries × 2 MiB = 1 GiB", "tone": "success" },
+          { "label": "특징", "value": "TLB 미스와 페이지 테이블 메모리 감소, 대신 내부 낭비·할당 제약 존재", "tone": "primary" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 실제 CPU는 페이지 크기마다 서로 다른 TLB 구조를 가질 수 있지만, 큰 페이지가 주소 변환 범위를 넓힌다는 기본 원리는 같다. 넓은 작업 집합에서 TLB miss와 페이지 테이블 순회를 줄이는 데 도움이 될 수 있다.

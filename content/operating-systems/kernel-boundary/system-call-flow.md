@@ -39,10 +39,51 @@ references:
 
 서비스가 즉시 끝날 수도 있지만 I/O나 자원을 기다려야 한다면 현재 작업을 대기 상태로 두고 스케줄러가 다른 실행 가능한 작업을 실행할 수 있다.
 
-```text
-서비스 실행
-  ├─ 즉시 완료 가능 → 결과 반환
-  └─ 대기 필요      → 작업 대기 → 사건 발생 → 실행 가능 → 재개
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "커널 시스템 콜 서비스 실행 시 즉시 완료와 대기 경로 분기이다",
+  "description": "인자 검증 후 커널 서비스가 즉시 완료 가능하면 바로 결과를 반환하고, I/O 등 대기가 필요하면 대기 상태와 사건 발생을 거쳐 재개된다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "exec",
+        "label": "커널 서비스 실행",
+        "detail": "검증된 인자로 요청된 커널 작업을 수행한다.",
+        "tone": "primary",
+        "branches": [
+          {
+            "condition": "즉시 완료 가능",
+            "label": "결과 즉시 반환",
+            "detail": "대기 없이 사용자 모드로 복귀해 반환값을 전달한다.",
+            "tone": "success"
+          },
+          {
+            "condition": "대기 필요",
+            "label": "작업 대기(Block) 진입",
+            "detail": "CPU를 다른 작업에 양보하고 조건 충족을 기다린다.",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "id": "event",
+        "label": "사건 발생 및 실행 가능 전환",
+        "detail": "I/O 완료나 자원 해제 시 대기 작업을 깨운다.",
+        "tone": "primary"
+      },
+      {
+        "id": "resume",
+        "label": "스케줄 후 재개 및 결과 반환",
+        "detail": "CPU를 다시 얻어 시스템 콜을 마무리한다.",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 ### 4. 결과를 반환하고 사용자 코드 실행을 재개한다

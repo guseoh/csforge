@@ -24,9 +24,38 @@ references:
 
 예를 들어 산술 명령과 load 명령은 같은 ALU를 사용할 수 있지만 목적이 다르다.
 
-```text
-ADD  → register operand 선택 → ALU add → register write
-LOAD → base + immediate       → ALU add → memory read → register write
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "제어 신호에 따른 ADD와 LOAD 명령어의 경로 차이",
+  "description": "제어 장치는 명령어를 해독해 같은 ALU와 데이터패스 위에서 서로 다른 입력 선택과 메모리·레지스터 쓰기 경로를 활성화한다.",
+  "params": {
+    "columns": [
+      {
+        "title": "ADD 명령어 제어 경로",
+        "badge": "레지스터 연산",
+        "tone": "primary",
+        "items": [
+          { "label": "피연산자 선택", "value": "두 레지스터(rs1, rs2) 값을 ALU 입력으로 선택" },
+          { "label": "ALU·메모리", "value": "ALU add 수행, 메모리 접근 비활성화" },
+          { "label": "상태 기록", "value": "ALU 결과를 목적지 레지스터에 쓰기(RegWrite)", "tone": "success" }
+        ]
+      },
+      {
+        "title": "LOAD 명령어 제어 경로",
+        "badge": "메모리 적재",
+        "tone": "warning",
+        "items": [
+          { "label": "피연산자 선택", "value": "베이스 레지스터와 즉시값(immediate)을 ALU 입력으로 선택" },
+          { "label": "ALU·메모리", "value": "ALU add로 주소 계산 후 메모리 읽기(MemRead)", "tone": "warning" },
+          { "label": "상태 기록", "value": "메모리에서 읽은 데이터를 레지스터에 쓰기(RegWrite)", "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 제어 신호는 이 차이를 데이터패스에 전달한다. 어떤 피연산자를 ALU 입력으로 보낼지, 메모리를 읽거나 쓸지, 레지스터 쓰기를 허용할지, 다음 PC를 어디에서 가져올지를 선택한다.

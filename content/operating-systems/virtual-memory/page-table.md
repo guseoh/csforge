@@ -34,12 +34,51 @@ references:
 
 개념적으로 페이지 테이블 엔트리(page-table entry, PTE)에는 물리 프레임 정보와 읽기·쓰기·실행 같은 보호 상태가 포함될 수 있다. 따라서 가상 주소 범위가 존재한다는 사실과 현재 요청한 접근이 허용된다는 사실은 서로 다른 문제다.
 
-```text
-virtual page
-   │
-   ├─ mapping 없음 → fault 처리 필요
-   ├─ mapping 있음 + permission 위반 → protection fault
-   └─ mapping 있음 + permission 허용 → access 진행
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "페이지 테이블의 매핑 존재 여부와 접근 권한 검사 분기이다",
+  "description": "가상 페이지 접근 시 매핑이 없으면 페이지 폴트가, 매핑이 있어도 권한을 위반하면 보호 폴트가 발생하며 권한이 허용될 때만 접근이 진행된다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "vp",
+        "label": "가상 페이지 접근 요청",
+        "detail": "CPU와 MMU가 해당 가상 페이지의 페이지 테이블 엔트리를 조회한다.",
+        "tone": "neutral"
+      },
+      {
+        "id": "pte",
+        "label": "매핑 및 접근 권한 검사",
+        "detail": "유효 비트와 읽기·쓰기·실행·사용자 권한 비트를 함께 확인한다.",
+        "tone": "primary",
+        "branches": [
+          {
+            "condition": "매핑 없음",
+            "label": "페이지 폴트 처리 필요",
+            "detail": "요구 페이징 적재 또는 잘못된 주소 예외로 분기한다.",
+            "tone": "warning"
+          },
+          {
+            "condition": "매핑 있음 + 권한 위반",
+            "label": "보호 폴트(protection fault)",
+            "detail": "읽기 전용 쓰기 등 권한 위반 시 트랩을 발생시킨다.",
+            "tone": "danger"
+          },
+          {
+            "condition": "매핑 있음 + 권한 허용",
+            "label": "메모리 접근 진행",
+            "detail": "물리 프레임 주소로 변환해 접근을 완료한다.",
+            "tone": "success"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 실제 엔트리의 비트 이름과 의미는 CPU 아키텍처마다 다르므로 `valid`, `present`, `accessed` 같은 특정 비트를 모든 시스템의 공통 규칙으로 일반화하면 안 된다.

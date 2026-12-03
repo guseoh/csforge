@@ -33,14 +33,43 @@ references:
 
 `sendfile()`도 요청한 전체 바이트를 한 번에 전송한다고 보장하지 않는다. 출력 쪽이 지금 받아들일 수 있는 양보다 요청이 크면 일부만 전송될 수 있고, 논블로킹 파일 디스크립터에서는 나중에 다시 시도해야 할 수도 있다.
 
-```text
-전체 전송 길이 N
-   ↓
-sendfile() → n바이트 전송
-   ↓
-offset += n
-   ↓
-남은 길이 > 0 이면 이후 계속 전송
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "sendfile()에서 일부 전송(partial transfer)을 이어가는 반복 흐름이다",
+  "description": "전체 길이 N 중 한 번의 sendfile() 호출이 n바이트만 전송할 수 있으므로 오프셋을 갱신하고 남은 길이가 양수이면 전송을 계속해야 한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "total",
+        "label": "전체 전송 길이 N 설정",
+        "detail": "파일에서 소켓으로 보낼 총 바이트 수를 정한다.",
+        "tone": "neutral"
+      },
+      {
+        "id": "call",
+        "label": "sendfile() 호출로 n바이트 전송",
+        "detail": "커널 버퍼 상황에 따라 요청보다 적은 일부만 전송될 수 있다.",
+        "tone": "primary"
+      },
+      {
+        "id": "offset",
+        "label": "offset += n 갱신",
+        "detail": "이미 전송된 바이트 수만큼 시작 오프셋과 남은 길이를 조정한다.",
+        "tone": "warning"
+      },
+      {
+        "id": "loop",
+        "label": "남은 길이가 양수이면 이어서 전송",
+        "detail": "전체 N바이트가 완료될 때까지 sendfile()을 반복한다.",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 즉 데이터 경로 최적화가 스트림의 부분 쓰기나 백프레셔 문제까지 없애 주는 것은 아니다.

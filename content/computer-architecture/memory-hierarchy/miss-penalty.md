@@ -24,18 +24,24 @@ references:
 
 미스 경로에는 다음과 같은 작업이 포함될 수 있다.
 
-```text
-miss
-  ↓
-victim 선택
-  ↓
-필요하면 dirty line write-back
-  ↓
-lower-level access
-  ↓
-line fill
-  ↓
-원래 access 재개
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "캐시 미스 발생 시 미스 패널티를 구성하는 처리 단계",
+  "description": "미스가 나면 교체 대상 선택, 필요 시 dirty 라인 write-back, 하위 계층 접근과 라인 채우기를 거쳐 원래 접근을 재개한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      { "id": "miss", "label": "캐시 미스 발생", "tone": "danger" },
+      { "id": "victim", "label": "교체 대상(Victim) 선택", "detail": "빈 라인이 없으면 내보낼 기존 라인을 결정한다.", "tone": "warning" },
+      { "id": "wb", "label": "필요 시 Dirty 라인 Write-Back", "detail": "교체 대상이 수정된 상태라면 하위 계층에 먼저 반영한다.", "tone": "warning" },
+      { "id": "lower", "label": "하위 계층 접근 및 라인 채우기", "badge": "Lower-Level + Fill", "detail": "하위 캐시나 DRAM에서 블록을 읽어 캐시 라인에 적재한다.", "tone": "primary" },
+      { "id": "resume", "label": "원래 메모리 접근 재개", "tone": "success" }
+    ]
+  }
+}
 ```
 
 L1 미스가 L2에서 바로 적중하는 경우와 여러 캐시 계층을 모두 지나 DRAM까지 내려가는 경우의 비용은 크게 다르다. 그래서 실제 다단계 메모리 계층에서는 미스 패널티를 하나의 고정 숫자로만 보기 어렵다.
@@ -44,8 +50,22 @@ L1 미스가 L2에서 바로 적중하는 경우와 여러 캐시 계층을 모�
 
 한 단계 캐시를 단순화하면 평균 메모리 접근 시간(Average Memory Access Time)을 다음처럼 생각할 수 있다.
 
-```text
-AMAT = Hit Time + Miss Rate × Miss Penalty
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "AMAT 계산 예시 (Hit Time 1ns, Miss 5%, Penalty 80ns)",
+  "description": "적중률이 95%라도 미스 패널티가 80ns로 크면 평균 미스 비용 4ns가 더해져 AMAT가 5ns까지 증가한다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "ht", "label": "Hit Time = 1 ns", "badge": "기본 조회 비용", "tone": "success" },
+      { "id": "mp", "label": "+ Miss Rate × Penalty", "badge": "0.05 × 80 ns = 4 ns", "detail": "드문 미스라도 패널티가 크면 평균 비용 비중이 커진다.", "tone": "warning" },
+      { "id": "amat", "label": "AMAT = 5 ns", "badge": "평균 메모리 접근 시간", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 예를 들어 적중 시간이 1ns, 미스율이 5%, 미스 패널티가 80ns라면 평균 미스 비용은 4ns이고 AMAT는 약 5ns가 된다. 적중률이 95%여도 드문 미스가 매우 비싸다면 평균 접근 시간에 큰 영향을 줄 수 있다는 뜻이다.

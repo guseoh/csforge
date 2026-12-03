@@ -30,11 +30,54 @@ references:
 
 대표적인 방법이 락 순서(lock ordering)다. 모든 락에 전역 순서를 두고 항상 같은 방향으로만 획득하도록 하면 순환 대기를 구조적으로 막을 수 있다.
 
-```text
-규칙: L1 < L2 < L3
-
-허용: L1 → L2 → L3
-금지: L2 → L1
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "전역 락 획득 순서 규칙으로 순환 대기를 예방한다",
+  "description": "모든 실행 주체가 L1 → L2 → L3의 일관된 전역 순서를 지키면 역방향 대기가 원천적으로 차단되어 교착이 발생하지 않는다.",
+  "params": {
+    "columns": [
+      {
+        "title": "허용되는 획득 순서",
+        "badge": "안전",
+        "tone": "success",
+        "summary": "전역 순서 규칙(L1 → L2 → L3)을 오름차순으로 따른다.",
+        "items": [
+          {
+            "label": "획득 경로",
+            "value": "L1 → L2 → L3 순서로만 추가 락을 요청한다.",
+            "tone": "success"
+          },
+          {
+            "label": "결과",
+            "value": "대기 그래프에 사이클이 형성될 수 없다.",
+            "tone": "success"
+          }
+        ]
+      },
+      {
+        "title": "금지되는 획득 순서",
+        "badge": "규칙 위반",
+        "tone": "danger",
+        "summary": "이미 높은 순서의 락을 보유한 채 낮은 순서의 락을 요청한다.",
+        "items": [
+          {
+            "label": "위반 경로",
+            "value": "L2를 보유한 상태에서 L1을 요청한다(L2 → L1).",
+            "tone": "danger"
+          },
+          {
+            "label": "위험",
+            "value": "다른 스레드의 L1 → L2 경로와 맞물려 순환 대기를 유발한다.",
+            "tone": "warning"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### 어떤 조건을 깨느냐에 따라 비용이 달라진다

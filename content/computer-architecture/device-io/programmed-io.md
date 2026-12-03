@@ -21,13 +21,27 @@ references:
 
 Programmed I/O에서는 CPU가 장치의 제어·상태·데이터 레지스터를 직접 읽고 쓰며 입출력 진행을 제어한다. 가장 단순한 형태는 폴링(polling)이다. CPU가 장치의 준비 상태를 반복해서 확인하고, 준비되면 데이터 레지스터를 읽거나 쓴다.
 
-```text
-CPU ── read status ──> device
-CPU ── read status ──> device
-CPU ── read status ──> device
-             │ ready
-             ▼
-       read/write data
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "Programmed I/O의 반복 상태 폴링과 데이터 전송",
+  "description": "CPU가 장치의 상태 레지스터를 반복 조회하며 준비 완료를 기다린 뒤, 준비가 확인되면 데이터 레지스터를 직접 읽거나 쓴다.",
+  "params": {
+    "participants": [
+      { "id": "cpu", "label": "CPU", "role": "폴링 주체", "tone": "primary" },
+      { "id": "dev", "label": "입출력 장치", "role": "상태·데이터 레지스터", "tone": "warning" }
+    ],
+    "steps": [
+      { "from": "cpu", "to": "dev", "label": "상태 레지스터 읽기 (1차)", "detail": "장치가 준비되었는지 확인한다.", "kind": "request", "tone": "neutral" },
+      { "from": "dev", "to": "cpu", "label": "미준비 (Busy)", "kind": "response", "tone": "warning" },
+      { "from": "cpu", "to": "dev", "label": "상태 레지스터 반복 조회", "detail": "준비될 때까지 CPU 주기를 소비하며 폴링한다.", "kind": "request", "tone": "warning" },
+      { "from": "dev", "to": "cpu", "label": "준비 완료 (Ready)", "kind": "response", "tone": "success" },
+      { "from": "cpu", "to": "dev", "label": "데이터 레지스터 직접 읽기/쓰기", "detail": "CPU가 데이터를 직접 전송한다.", "kind": "request", "tone": "primary" }
+    ]
+  }
+}
 ```
 
 ### 폴링은 단순하지만 CPU가 기다림에 참여한다

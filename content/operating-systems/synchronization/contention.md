@@ -34,10 +34,56 @@ references:
 
 한 번에 하나만 통과할 수 있는 락에서 소유자가 오래 머물수록 다음 대기자의 대기 시간이 길어진다. 그 사이 경쟁자가 계속 도착하면 대기열이 쌓인다.
 
-```text
-waiters ──▶ [W3] [W2] [W1] ──▶ [LOCK OWNER]
-                                      │
-                                  hold time
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "락 소유자의 보유 시간 동안 대기자 행렬이 쌓이는 락 경합 구조이다",
+  "description": "LOCK OWNER가 락을 오래 쥐고 있을수록 W1, W2, W3 대기자들이 순서를 기다리며 지연과 처리량 저하가 커진다.",
+  "params": {
+    "rows": [
+      {
+        "label": "락 경합 대기열",
+        "annotation": "소유자의 hold time이 길수록 대기자 누적 증가",
+        "cells": [
+          {
+            "value": "W3",
+            "sublabel": "대기자 3",
+            "span": 1,
+            "tone": "warning"
+          },
+          {
+            "value": "W2",
+            "sublabel": "대기자 2",
+            "span": 1,
+            "tone": "warning"
+          },
+          {
+            "value": "W1",
+            "sublabel": "대기자 1",
+            "span": 1,
+            "tone": "warning"
+          },
+          {
+            "value": "LOCK OWNER",
+            "sublabel": "hold time 점유",
+            "span": 2,
+            "tone": "danger"
+          }
+        ],
+        "groups": [
+          {
+            "label": "대기자 큐(waiters)",
+            "start": 0,
+            "span": 3,
+            "tone": "warning"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 임계 구역이 짧고 경쟁이 드물다면 락 자체의 비용은 작을 수 있다. 반대로 같은 락을 원하는 스레드가 많거나 락 보유 시간이 길면 직렬 구간이 전체 처리량을 제한하는 병목이 될 수 있다.

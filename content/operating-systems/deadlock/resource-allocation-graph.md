@@ -30,17 +30,130 @@ references:
 
 기본 간선은 다음처럼 읽는다.
 
-```text
-P ──request──> R
-R ──allocated──> P
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "자원 할당 그래프의 요청 간선과 할당 간선이다",
+  "description": "프로세스에서 자원으로 향하는 간선은 요청(request)을, 자원에서 프로세스로 향하는 간선은 할당(allocated)을 나타낸다.",
+  "params": {
+    "layers": [
+      {
+        "id": "proc",
+        "title": "프로세스 정점",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "p",
+            "label": "프로세스 P",
+            "detail": "자원을 요청하거나 보유하는 실행 주체",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "id": "res",
+        "title": "자원 정점",
+        "tone": "neutral",
+        "nodes": [
+          {
+            "id": "r",
+            "label": "자원 R",
+            "detail": "프로세스에 할당되는 시스템 자원",
+            "tone": "warning"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "p",
+        "to": "r",
+        "label": "request(요청)",
+        "tone": "warning"
+      },
+      {
+        "from": "r",
+        "to": "p",
+        "label": "allocated(할당)",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 ![요청 edge와 allocation edge로 만든 resource-allocation graph](/learning/operating-systems/resource-allocation-graph.svg)
 
 예를 들어 다음 순환을 보자.
 
-```text
-R1 → P1 → R2 → P2 → R1
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "state-machine",
+  "title": "자원 할당 그래프의 순환 의존 사이클이다",
+  "description": "R1 → P1 → R2 → P2 → R1으로 닫힌 사이클이 형성되면 단일 인스턴스 자원 환경에서는 즉시 교착 상태가 된다.",
+  "params": {
+    "states": [
+      {
+        "id": "r1",
+        "label": "자원 R1",
+        "description": "P1에 할당되어 있음",
+        "tone": "warning"
+      },
+      {
+        "id": "p1",
+        "label": "프로세스 P1",
+        "description": "R1을 보유하고 R2를 요청 중",
+        "tone": "danger"
+      },
+      {
+        "id": "r2",
+        "label": "자원 R2",
+        "description": "P2에 할당되어 있음",
+        "tone": "warning"
+      },
+      {
+        "id": "p2",
+        "label": "프로세스 P2",
+        "description": "R2를 보유하고 R1을 요청 중",
+        "tone": "danger"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "r1",
+        "to": "p1",
+        "trigger": "allocated",
+        "detail": "R1이 P1에 할당됨",
+        "tone": "primary"
+      },
+      {
+        "from": "p1",
+        "to": "r2",
+        "trigger": "request",
+        "detail": "P1이 R2를 대기함",
+        "tone": "danger"
+      },
+      {
+        "from": "r2",
+        "to": "p2",
+        "trigger": "allocated",
+        "detail": "R2가 P2에 할당됨",
+        "tone": "primary"
+      },
+      {
+        "from": "p2",
+        "to": "r1",
+        "trigger": "request",
+        "detail": "P2가 R1을 대기해 사이클 완성",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 P1은 R1을 보유한 채 R2를 기다리고, P2는 R2를 보유한 채 R1을 기다린다.

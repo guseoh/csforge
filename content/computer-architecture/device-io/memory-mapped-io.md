@@ -23,12 +23,26 @@ Memory-Mapped I/O(MMIO)는 장치의 제어·상태·데이터 레지스터를 C
 
 주소를 사용한다는 점은 RAM 접근과 비슷하지만 **그 주소 뒤에 있는 것은 일반 메모리가 아니라 장치 레지스터**다.
 
-```text
-CPU load/store
-      ↓
-address decode
-   ├─ RAM range    → memory
-   └─ MMIO range   → device register
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "주소 해독을 통한 RAM과 MMIO 장치 레지스터 분기",
+  "description": "CPU가 동일한 load/store 명령으로 주소를 요청하면 주소 해독기가 주소 범위에 따라 일반 RAM 또는 MMIO 장치 레지스터로 연결한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      { "id": "cpu", "label": "CPU Load / Store 요청", "detail": "일반 메모리와 동일한 주소 기반 명령어를 발행한다.", "tone": "primary" },
+      { "id": "dec", "label": "주소 해독 (Address Decode)", "detail": "요청 주소가 어느 물리 주소 범위에 속하는지 판별한다.", "tone": "primary",
+        "branches": [
+          { "label": "메인 메모리 (RAM)", "condition": "RAM 주소 범위", "detail": "일반 캐시 가능 메모리 읽기·쓰기로 처리한다.", "tone": "success" },
+          { "label": "장치 레지스터 (MMIO)", "condition": "MMIO 주소 범위", "detail": "부수 효과·접근 폭·순서 규칙이 따르는 장치 제어/상태 레지스터로 전달한다.", "tone": "warning" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### 읽기와 쓰기가 장치 동작을 만들 수 있다

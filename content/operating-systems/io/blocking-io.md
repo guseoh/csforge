@@ -21,16 +21,56 @@ references:
 
 블로킹 I/O는 호출한 실행 흐름이 지금 원하는 I/O를 진행할 수 없을 때 **조건이 충족될 때까지 기다릴 수 있는 방식**이다. 예를 들어 블로킹 소켓의 `read()`에서 받을 데이터가 없다면 커널은 현재 실행 흐름을 대기 상태로 보내고, 데이터가 도착한 뒤 다시 실행 가능한 상태로 바꿀 수 있다.
 
-```text
-read()
-  ↓
-데이터 있음? ── 예 → 가능한 바이트 반환
-  │
-  아니오
-  ↓
-실행 흐름 대기
-  ↓ 데이터 도착
-다시 실행 가능 → 스케줄됨 → read 완료
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "블로킹 read() 호출의 대기와 재개 흐름이다",
+  "description": "읽을 데이터가 즉시 있으면 바로 반환하고, 없으면 실행 흐름이 대기 상태로 전환되었다가 데이터 도착 후 스케줄되어 완료되는 과정이다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "call",
+        "label": "read() 호출",
+        "detail": "애플리케이션이 블로킹 읽기를 요청한다.",
+        "tone": "neutral"
+      },
+      {
+        "id": "check",
+        "label": "커널 버퍼에 데이터 존재 여부 확인",
+        "tone": "primary",
+        "branches": [
+          {
+            "condition": "예",
+            "label": "가능한 바이트 즉시 반환",
+            "detail": "대기 없이 읽은 데이터를 돌려준다.",
+            "tone": "success"
+          },
+          {
+            "condition": "아니오",
+            "label": "실행 흐름 대기(Block)",
+            "detail": "CPU를 양보하고 데이터 도착을 기다린다.",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "id": "arrive",
+        "label": "데이터 도착 후 실행 가능 전환",
+        "detail": "인터럽트·완료 이벤트로 대기 스레드가 깨어난다.",
+        "tone": "primary"
+      },
+      {
+        "id": "done",
+        "label": "스케줄 후 read() 완료",
+        "detail": "CPU를 다시 할당받아 데이터를 복사하고 반환한다.",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 ### 블로킹은 바쁜 대기와 다르다

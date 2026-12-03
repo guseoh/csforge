@@ -34,14 +34,39 @@ references:
 
 큰 값 몇 개가 작은 인기 값을 밀어내면 키 개수는 많지 않아도 캐시 적중률이 크게 떨어질 수 있습니다. 반대로 자주 쓰이지 않는 작은 값이 많아도 실제 **작업 집합(working set)**과 퇴출 특성은 달라집니다.
 
-```text
-메모리 압박
-   │
-   ├─ 퇴출 증가
-   ├─ 캐시 미스 증가
-   └─ 원본 조회 증가
-          │
-          └─ DB 부하까지 상승 가능
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "캐시 메모리 압박이 원본 DB 부하로 번지는 연쇄 경로",
+  "description": "작업 집합보다 캐시 메모리가 작으면 퇴출과 미스가 연쇄적으로 증가해 결국 원본 DB 지연까지 상승한다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "pressure", "label": "메모리 압박", "badge": "maxmemory 도달", "detail": "큰 값 유입이나 트래픽 증가로 캐시 한계에 도달한다.", "tone": "warning" },
+      { "id": "evict", "label": "퇴출 증가", "badge": "Eviction 급증", "detail": "아직 재사용될 인기 키까지 밀려나기 시작한다.", "tone": "danger" },
+      { "id": "miss", "label": "캐시 미스 증가", "badge": "적중률 하락", "detail": "요청이 캐시에서 충족되지 못하고 원본 경로로 빠진다.", "tone": "warning" },
+      { "id": "db", "label": "원본 DB 부하 상승", "badge": "지연 전파", "detail": "DB 조회와 재생성 비용이 급증하며 전체 응답 시간이 늘어난다.", "tone": "danger" }
+    ]
+  }
+}
+```
+
+```csforge-viz
+{
+  "version": 2,
+  "family": "structure",
+  "preset": "cache-eviction",
+  "title": "캐시 퇴출 정책 비교 (LRU · LFU · FIFO)",
+  "description": "반복 인기 키(A)와 일회성 스캔 키(C, D, E)가 섞일 때 LRU·LFU·FIFO의 적중률과 퇴출 대상 차이를 확인한다.",
+  "params": {
+    "capacity": 3,
+    "policies": ["LRU", "LFU", "FIFO"],
+    "defaultPolicy": "LFU",
+    "sequence": ["A", "A", "B", "A", "C", "D", "A", "B", "E", "A"]
+  }
+}
 ```
 
 그래서 메모리 사용량, 직렬화된 값의 크기, 퇴출 발생률, 캐시 적중률, 미스 이후 원본 조회 비용을 함께 관측합니다.

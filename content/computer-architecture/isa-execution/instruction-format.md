@@ -30,12 +30,28 @@ CPU가 실행하는 명령어도 메모리에 저장된 비트 패턴이다. ISA
 
 RISC-V RV32I를 예로 들면 기본 명령어는 32비트이며 R-type, I-type, S-type처럼 여러 형식을 사용한다. 모든 명령어가 같은 필드를 가지는 것은 아니지만 자주 사용하는 레지스터 필드의 위치를 비슷하게 두어 해독을 단순하게 만드는 구조를 사용한다.
 
-```text
-32-bit instruction
-┌────────┬────────┬────────┬────────┐
-│ opcode │ rs/rd  │ funct  │ imm... │
-└────────┴────────┴────────┴────────┘
-        실제 배치는 format마다 다름
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "32비트 명령어의 논리적 필드 구성 예시",
+  "description": "명령어 비트 패턴은 opcode, 레지스터 번호(rs/rd), 세부 연산(funct), 즉시값(immediate) 필드로 나뉘며 실제 배치는 형식(R/I/S 등)에 따라 달라진다.",
+  "params": {
+    "rows": [
+      {
+        "label": "32-bit Instruction",
+        "annotation": "실제 배치는 명령어 형식마다 다름",
+        "cells": [
+          { "value": "opcode", "sublabel": "연산 종류", "tone": "primary" },
+          { "value": "rs / rd", "sublabel": "레지스터 선택", "tone": "success" },
+          { "value": "funct", "sublabel": "세부 연산 구분", "tone": "warning" },
+          { "value": "imm...", "sublabel": "상수·오프셋", "span": 2, "tone": "neutral" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 필드의 비트 수는 표현 가능한 범위를 제한한다. 예를 들어 5-bit 레지스터 인덱스라면 2^5, 즉 32개의 레지스터 중 하나를 선택할 수 있다. Immediate 필드가 작으면 큰 상수나 먼 목적지를 명령어 하나에 모두 담지 못해 여러 명령어를 조합해야 할 수 있다.

@@ -23,19 +23,24 @@ references:
 
 수신 경로를 단순화하면 CPU/드라이버가 먼저 디스크립터와 버퍼를 준비하고 장치가 데이터를 받은 뒤 DMA로 메모리에 기록할 수 있다. 전송이 끝나면 완료 상태를 남기고 인터럽트 또는 폴링으로 소프트웨어가 이를 확인한다.
 
-```text
-CPU/driver
-  descriptor + buffer 준비
-            ↓
-          device
-            ↓ DMA
-          memory
-            ↓
-     completion state
-            ↓
- interrupt / polling
-            ↓
-   software가 data 소비
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "장치·CPU·메모리 수신 입출력의 전체 경로",
+  "description": "CPU/드라이버가 디스크립터와 버퍼를 준비하면 장치가 DMA로 메모리에 기록하고, 완료 상태와 알림을 거쳐 소프트웨어가 데이터를 소비한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      { "id": "prep", "label": "CPU/드라이버 버퍼 준비", "badge": "Descriptor + Buffer", "detail": "전송에 사용할 메모리 버퍼와 디스크립터를 준비해 장치에 전달한다.", "tone": "primary" },
+      { "id": "dev", "label": "장치 수신 및 DMA 전송", "badge": "Device → Memory", "detail": "장치가 외부 데이터를 수신해 DMA로 메인 메모리에 직접 기록한다.", "tone": "warning" },
+      { "id": "comp", "label": "완료 상태 기록", "badge": "Completion State", "detail": "전송 길이와 오류 여부를 완료 엔트리에 남긴다.", "tone": "neutral" },
+      { "id": "notify", "label": "인터럽트 또는 폴링 확인", "badge": "완료 알림", "detail": "인터럽트 수신이나 완료 큐 폴링으로 전송 완료를 감지한다.", "tone": "primary" },
+      { "id": "consume", "label": "소프트웨어 데이터 소비", "detail": "완료 상태 확인과 동기화를 마친 뒤 상위 소프트웨어가 데이터를 처리한다.", "tone": "success" }
+    ]
+  }
+}
 ```
 
 ### 각 단계의 완료 시점은 서로 다르다
@@ -55,12 +60,22 @@ CPU/driver
 
 CPU가 디스크립터를 제출해 장치에 버퍼를 넘긴 동안에는 소프트웨어가 그 버퍼를 임의로 재사용하면 안 된다. DMA 완료 이후 필요한 동기화를 마친 뒤 다시 CPU가 버퍼를 소유하고 처리할 수 있다.
 
-```text
-CPU prepares
-   ↓ hand-off
-Device transfers
-   ↓ completion
-CPU reclaims
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "DMA 입출력 과정의 버퍼 소유권 이동",
+  "description": "CPU가 준비한 버퍼를 장치에 넘겨준 동안에는 장치가 독점 접근하고, 전송 완료 후 CPU가 소유권을 회수해 처리한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      { "id": "cpu_prep", "label": "CPU 버퍼 준비", "badge": "CPU 소유", "detail": "디스크립터와 버퍼를 구성한 뒤 장치에 소유권을 넘긴다(hand-off).", "tone": "primary" },
+      { "id": "dev_xfer", "label": "장치 DMA 전송 수행", "badge": "Device 소유", "detail": "장치가 전송하는 동안 소프트웨어는 버퍼를 임의로 재사용하지 않는다.", "tone": "warning" },
+      { "id": "cpu_reclaim", "label": "CPU 버퍼 회수 및 처리", "badge": "완료 후 회수", "detail": "DMA 완료와 필요한 동기화를 마친 뒤 CPU가 다시 버퍼를 소유한다.", "tone": "success" }
+    ]
+  }
+}
 ```
 
 ### 완료 알림과 데이터 이동을 분리한다

@@ -22,10 +22,52 @@ references:
 
 멀티코어 CPU는 캐시 계층마다 다른 공유 구조를 사용할 수 있다. 작은 상위 캐시는 각 코어에 독립적으로 두고, 더 큰 하위 캐시는 여러 코어가 공유하는 식의 구성이 대표적이다.
 
-```text
-core A → private cache ─┐
-core B → private cache ─┼─> shared lower-level cache → memory
-core C → private cache ─┘
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "코어별 상위 캐시와 공유 하위 캐시의 계층 조합",
+  "description": "여러 코어가 각자 빠른 코어별 캐시를 두어 지연 시간을 줄이고, 아래의 큰 공유 캐시를 함께 사용해 용량 효율을 높인다.",
+  "params": {
+    "layers": [
+      {
+        "id": "priv",
+        "title": "코어별 캐시 (Private Cache)",
+        "subtitle": "낮은 지연 시간과 코어 지역성 확보",
+        "tone": "primary",
+        "nodes": [
+          { "id": "pa", "label": "Core A → Private Cache", "tone": "primary" },
+          { "id": "pb", "label": "Core B → Private Cache", "tone": "primary" },
+          { "id": "pc", "label": "Core C → Private Cache", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "sh",
+        "title": "공유 하위 캐시 (Shared Lower-Level Cache)",
+        "subtitle": "큰 용량 공동 활용 · 포트 및 용량 경합 발생",
+        "tone": "warning",
+        "nodes": [
+          { "id": "scache", "label": "공유 하위 캐시", "detail": "코어 간 유휴 용량을 유연하게 공유한다.", "tone": "warning" }
+        ]
+      },
+      {
+        "id": "mem",
+        "title": "메인 메모리",
+        "tone": "neutral",
+        "nodes": [
+          { "id": "ram", "label": "메인 메모리 (DRAM)" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "pa", "to": "scache", "tone": "primary" },
+      { "from": "pb", "to": "scache", "tone": "primary" },
+      { "from": "pc", "to": "scache", "tone": "primary" },
+      { "from": "scache", "to": "ram", "label": "미스 시 메모리 접근", "tone": "warning" }
+    ]
+  }
+}
 ```
 
 실제 계층 구성은 CPU마다 다르므로 `L1은 항상 private, L3는 항상 shared`처럼 고정된 규칙으로 외우면 안 된다.

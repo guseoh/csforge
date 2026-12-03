@@ -23,11 +23,50 @@ CPU가 명령어를 순서대로 실행할 때는 다음 PC가 다음 명령어 
 
 조건 분기를 단순화하면 두 가지를 계산한다. 먼저 레지스터 값을 비교해 분기 조건이 참인지 판단하고, 동시에 분기가 선택될 경우 이동할 목적지 주소를 만든다.
 
-```text
-register operands ──> compare ──┐
-                                │
-PC + offset ─────────> target ──┼─> next-PC select ──> PC
-sequential next PC ─────────────┘
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "조건 분기의 비교·목적지 계산과 다음 PC 선택 경로",
+  "description": "분기 조건 비교 결과에 따라 순차 다음 PC와 분기 목적지 주소(PC + offset) 중 하나를 골라 다음 PC에 기록한다.",
+  "params": {
+    "layers": [
+      {
+        "id": "calc",
+        "title": "분기 조건·후보 주소 계산",
+        "tone": "neutral",
+        "nodes": [
+          { "id": "cmp", "label": "레지스터 조건 비교", "detail": "분기 성립(taken) 여부를 판정한다.", "tone": "warning" },
+          { "id": "target", "label": "분기 목적지 (PC + offset)", "detail": "분기 성립 시 이동할 주소를 계산한다.", "tone": "primary" },
+          { "id": "seq", "label": "순차 다음 PC", "detail": "분기 미성립 시 실행할 다음 명령어 주소다.", "tone": "neutral" }
+        ]
+      },
+      {
+        "id": "sel",
+        "title": "다음 PC 선택기 (MUX)",
+        "tone": "primary",
+        "nodes": [
+          { "id": "mux", "label": "Next-PC 선택", "detail": "비교 결과에 따라 target 또는 순차 주소를 선택한다.", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "pc",
+        "title": "제어 흐름 갱신",
+        "tone": "success",
+        "nodes": [
+          { "id": "pcreg", "label": "PC 레지스터", "detail": "선택된 주소로 다음 명령어 인출 위치를 갱신한다.", "tone": "success" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "cmp", "to": "mux", "label": "선택 신호", "tone": "warning" },
+      { "from": "target", "to": "mux", "label": "taken 주소", "tone": "primary" },
+      { "from": "seq", "to": "mux", "label": "not-taken 주소", "tone": "neutral" },
+      { "from": "mux", "to": "pcreg", "label": "다음 PC 기록", "tone": "success" }
+    ]
+  }
+}
 ```
 
 조건이 거짓이면 순차적인 다음 주소를, 참이면 계산한 목적지를 PC에 기록한다. 따라서 분기는 단순한 비교 명령어가 아니라 **제어 흐름을 나타내는 PC 상태를 변경하는 명령어**다.

@@ -44,12 +44,36 @@ JMH 같은 벤치마크 하네스는 워밍업, 측정 반복, fork, 상태와 �
 
 ### 마이크로벤치마크와 전체 성능 측정은 다른 질문이다
 
-```text
-microbenchmark
-→ 작은 operation의 비용이 줄었는가?
-
-end-to-end measurement
-→ 그 operation의 개선이 전체 workload에서 의미 있는가?
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "마이크로벤치마크와 전체 성능 측정(End-to-End)의 질문 경계",
+  "description": "마이크로벤치마크는 작은 연산의 국소 비용 변화를 검증하고, 전체 성능 측정은 그 개선이 실제 작업 부하에서 유의미한지 확인한다.",
+  "params": {
+    "columns": [
+      {
+        "title": "마이크로벤치마크",
+        "badge": "국소 경로 검증",
+        "tone": "primary",
+        "items": [
+          { "label": "핵심 질문", "value": "특정 작은 operation의 비용이 실제로 줄었는가?" },
+          { "label": "주의할 점", "value": "JIT 제거·워밍업·캐시 예열 등 측정 왜곡을 통제해야 함", "tone": "warning" }
+        ]
+      },
+      {
+        "title": "전체 성능 측정 (End-to-End)",
+        "badge": "대표 작업 부하 검증",
+        "tone": "success",
+        "items": [
+          { "label": "핵심 질문", "value": "그 operation의 개선이 전체 workload에서 의미 있는가?" },
+          { "label": "판단 기준", "value": "암달의 법칙에 따라 전체 실행 시간에서 차지하는 비중 확인", "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 암달의 법칙에서 보았듯 해당 연산이 전체 실행 시간에서 차지하는 비율이 작다면 국소적인 속도 향상이 커도 전체 효과는 제한된다.

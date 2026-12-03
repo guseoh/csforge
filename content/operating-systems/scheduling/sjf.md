@@ -24,23 +24,90 @@ SJF(Shortest Job First)는 실행할 작업의 길이를 알고 있다고 가정
 
 FCFS 예제를 그대로 사용하면 차이가 선명하다.
 
-```text
-A = 100 ms
-B = 10 ms
-C = 10 ms
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "SJF 예시에서 비교할 세 작업의 실행 시간 구성이다",
+  "description": "실행 시간이 A 100ms, B 10ms, C 10ms인 세 작업이 주어졌을 때 짧은 작업을 먼저 배치하는 기준이 된다.",
+  "params": {
+    "rows": [
+      {
+        "label": "입력 작업 길이",
+        "annotation": "총 실행 시간 120 ms",
+        "cells": [
+          {
+            "value": "A: 100 ms",
+            "sublabel": "가장 긴 작업",
+            "span": 4,
+            "tone": "warning"
+          },
+          {
+            "value": "B: 10 ms",
+            "sublabel": "짧은 작업",
+            "span": 1,
+            "tone": "primary"
+          },
+          {
+            "value": "C: 10 ms",
+            "sublabel": "짧은 작업",
+            "span": 1,
+            "tone": "success"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 SJF는 B → C → A를 선택한다.
 
-```text
-0   10  20                    120
-| B | C |--------- A ---------|
-
-대기 시간
-B =  0 ms
-C = 10 ms
-A = 20 ms
-평균 = 10 ms
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "SJF 실행 타임라인과 평균 대기 시간 감소 결과이다",
+  "description": "짧은 작업 B와 C를 먼저 끝내고 A를 마지막에 실행하면 대기 시간이 0ms, 10ms, 20ms가 되어 평균 대기 시간이 10ms로 줄어든다.",
+  "params": {
+    "rows": [
+      {
+        "label": "CPU 실행 구간",
+        "annotation": "평균 대기 시간 = (0 + 10 + 20) / 3 = 10 ms",
+        "cells": [
+          {
+            "value": "B (0..10)",
+            "sublabel": "대기 0 ms",
+            "span": 1,
+            "tone": "success"
+          },
+          {
+            "value": "C (10..20)",
+            "sublabel": "대기 10 ms",
+            "span": 1,
+            "tone": "success"
+          },
+          {
+            "value": "A (20..120)",
+            "sublabel": "대기 20 ms",
+            "span": 5,
+            "tone": "primary"
+          }
+        ],
+        "groups": [
+          {
+            "label": "짧은 작업 우선 완료",
+            "start": 0,
+            "span": 2,
+            "tone": "success"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 긴 A를 먼저 실행했던 FCFS보다 평균 대기 시간이 크게 줄어든다.

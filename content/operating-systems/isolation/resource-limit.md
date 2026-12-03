@@ -37,13 +37,46 @@ references:
 
 자원 제한의 핵심은 **자원 사용을 무한히 허용하지 않고 프로세스가 사용할 수 있는 최대 범위를 운영체제 수준에서 명시적인 경계로 만드는 것**이다.
 
-```text
-소프트 제한(현재 적용 상한) ≤ 하드 제한(일반 프로세스가 올릴 수 있는 최대 소프트 제한)
-             │
-             ▼
-자원을 요청하는 연산
-   ├─ 상한 미만: 연산이 계속 진행될 수 있음
-   └─ 상한 도달: 자원별 오류나 실패 조건이 적용됨
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "소프트 제한과 하드 제한에 따른 자원 요청 판정 흐름이다",
+  "description": "소프트 제한은 하드 제한 이하로 유지되며, 자원 요청 연산이 상한 미만이면 진행되고 상한에 도달하면 자원별 오류나 실패가 적용된다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "limit",
+        "label": "소프트 제한 ≤ 하드 제한",
+        "badge": "rlimit 기준",
+        "detail": "소프트 제한이 현재 적용 상한이며 일반 프로세스는 하드 제한까지만 상향할 수 있다.",
+        "tone": "neutral"
+      },
+      {
+        "id": "req",
+        "label": "자원을 요청하는 연산 수행",
+        "detail": "파일 열기, 메모리 할당 등 제한 대상 시스템 연산을 검사한다.",
+        "tone": "primary",
+        "branches": [
+          {
+            "condition": "상한 미만",
+            "label": "연산 계속 진행",
+            "detail": "현재 사용량이 소프트 제한 아래이므로 허용된다.",
+            "tone": "success"
+          },
+          {
+            "condition": "상한 도달",
+            "label": "자원별 오류 또는 실패 적용",
+            "detail": "EMFILE, ENOMEM, 시그널 등 자원별 실패 규칙이 동작한다.",
+            "tone": "danger"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 Linux `RLIMIT_NPROC`는 프로세스 하나의 자식 수가 아니라 호출자의 real UID에 속한 프로세스 수를 기준으로 하며, Linux에서는 스레드도 그 수에 포함한다. 단, real UID 0 또는 `CAP_SYS_ADMIN`/`CAP_SYS_RESOURCE` 권한을 가진 프로세스에는 이 제한이 적용되지 않는다.

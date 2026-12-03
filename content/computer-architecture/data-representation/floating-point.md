@@ -32,8 +32,27 @@ references:
 
 개념적으로는 다음과 같은 형태로 볼 수 있다.
 
-```text
-value ≈ sign × significand × 2^exponent
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "IEEE 754 부동소수점의 세 구성 요소와 근사식",
+  "description": "부동소수점은 부호(sign), 지수(exponent), 유효숫자(significand)를 조합해 넓은 범위의 실수를 근사 표현한다.",
+  "params": {
+    "rows": [
+      {
+        "label": "부동소수점 구조",
+        "annotation": "value ≈ (-1)^sign × significand × 2^exponent",
+        "cells": [
+          { "value": "sign", "sublabel": "부호 (+ / -)", "tone": "warning" },
+          { "value": "exponent", "sublabel": "2의 거듭제곱 스케일", "span": 2, "tone": "primary" },
+          { "value": "significand", "sublabel": "정밀도·유효숫자", "span": 3, "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### IEEE 754 binary32의 필드 배치
@@ -50,8 +69,38 @@ value ≈ sign × significand × 2^exponent
 
 연산 결과도 다시 유한한 비트에 맞춰 반올림된다. 따라서 부동소수점 덧셈은 일반적인 실수 덧셈과 달리 결합 법칙이 그대로 성립하지 않을 수 있다.
 
-```text
-(a + b) + c  !=  a + (b + c)  가능
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "부동소수점 덧셈의 연산 순서에 따른 반올림 차이",
+  "description": "각 연산 단계마다 유한 비트로 반올림이 일어나므로 묶는 순서에 따라 (a + b) + c와 a + (b + c)의 결과가 달라질 수 있다.",
+  "params": {
+    "columns": [
+      {
+        "title": "(a + b) + c 순서",
+        "badge": "왼쪽 결합",
+        "tone": "primary",
+        "items": [
+          { "label": "1단계", "value": "a + b 계산 후 유한 정밀도로 반올림" },
+          { "label": "2단계", "value": "반올림된 중간값에 c를 더해 다시 반올림" },
+          { "label": "특징", "value": "a가 매우 크고 b·c가 작으면 b와 c가 모두 무시될 수 있음", "tone": "warning" }
+        ]
+      },
+      {
+        "title": "a + (b + c) 순서",
+        "badge": "오른쪽 결합",
+        "tone": "success",
+        "items": [
+          { "label": "1단계", "value": "b + c를 먼저 합산해 유효 크기를 키운 뒤 반올림" },
+          { "label": "2단계", "value": "a에 (b + c)를 더해 최종 반올림" },
+          { "label": "특징", "value": "작은 값들이 먼저 모여 a와 더할 때 결과에 반영될 수 있음", "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 IEEE 754에는 일반적인 유한수 외에도 `+∞`, `-∞`, `NaN`, subnormal처럼 특수한 표현이 있다. 특히 `NaN`은 유효한 실수 결과가 아닌 상태를 표현하며 일반 숫자와 다른 비교 규칙을 가진다.

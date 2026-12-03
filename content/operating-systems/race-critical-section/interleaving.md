@@ -23,16 +23,60 @@ references:
 
 초기값이 `counter = 0`이고 T1과 T2가 각각 한 번 증가한다고 하자.
 
-```text
-안전한 순서                      위험한 순서
-T1 read 0                       T1 read 0
-T1 add 1                        T2 read 0
-T1 write 1                      T1 add 1
-T2 read 1                       T1 write 1
-T2 add 1                        T2 add 1
-T2 write 2                      T2 write 1
-
-result = 2                      result = 1
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "안전한 실행 순서와 위험한 실행 교차(Interleaving) 비교이다",
+  "description": "T1과 T2가 counter++(읽기-더하기-쓰기)를 순차적으로 마치면 2가 되지만, 두 스레드가 동시에 0을 읽도록 교차하면 최종 결과가 1이 된다.",
+  "params": {
+    "columns": [
+      {
+        "title": "안전한 순서",
+        "badge": "result = 2",
+        "tone": "success",
+        "summary": "T1의 읽기·더하기·쓰기가 끝난 뒤 T2가 시작한다.",
+        "items": [
+          {
+            "label": "1~3단계 (T1)",
+            "value": "T1 read 0 → add 1 → write 1"
+          },
+          {
+            "label": "4~6단계 (T2)",
+            "value": "T2 read 1 → add 1 → write 2"
+          },
+          {
+            "label": "최종 값",
+            "value": "result = 2 (두 번의 증가 모두 반영)",
+            "tone": "success"
+          }
+        ]
+      },
+      {
+        "title": "위험한 실행 교차",
+        "badge": "result = 1",
+        "tone": "danger",
+        "summary": "T1이 쓰기 전에 T2가 같은 초기값 0을 읽는다.",
+        "items": [
+          {
+            "label": "1~2단계 (교차 읽기)",
+            "value": "T1 read 0, T2 read 0"
+          },
+          {
+            "label": "3~4단계 (T1 반영)",
+            "value": "T1 add 1 → T1 write 1"
+          },
+          {
+            "label": "5~6단계 (T2 덮어쓰기)",
+            "value": "T2 add 1 → T2 write 1 (result = 1)",
+            "tone": "danger"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ![두 스레드의 읽기·수정·쓰기 교차가 일으키는 갱신 손실](/learning/operating-systems/interleaving-lost-update.svg)

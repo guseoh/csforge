@@ -36,10 +36,42 @@ references:
 
 세 작업이 동시에 도착했다고 하자.
 
-```text
-A = 100 ms
-B = 10 ms
-C = 10 ms
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "스케줄링 목표 간 절충을 비교하기 위한 작업 길이 구성이다",
+  "description": "긴 작업 A(100ms)와 짧은 작업 B(10ms), C(10ms)를 어떤 순서로 배치하느냐에 따라 평균 대기 시간과 공정성이 크게 달라진다.",
+  "params": {
+    "rows": [
+      {
+        "label": "작업 집합",
+        "annotation": "긴 작업 1개 + 짧은 작업 2개",
+        "cells": [
+          {
+            "value": "A: 100 ms",
+            "sublabel": "장기 작업",
+            "span": 4,
+            "tone": "warning"
+          },
+          {
+            "value": "B: 10 ms",
+            "sublabel": "단기 작업",
+            "span": 1,
+            "tone": "primary"
+          },
+          {
+            "value": "C: 10 ms",
+            "sublabel": "단기 작업",
+            "span": 1,
+            "tone": "success"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 A를 먼저 실행하면 도착 순서는 지키기 쉽지만 B와 C의 대기 시간과 반환 시간이 길어진다. 반대로 짧은 작업을 먼저 실행하면 평균 완료 지표는 좋아질 수 있지만 긴 작업이 계속 뒤로 밀리는 작업 부하에서는 공정성이 나빠질 수 있다.
