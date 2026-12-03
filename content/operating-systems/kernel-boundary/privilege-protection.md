@@ -24,14 +24,45 @@ references:
 
 CPU의 권한 수준은 현재 모드에서 실행할 수 있는 **특권 명령어(privileged instruction)**와 제어 상태 접근을 제한한다. 메모리 보호는 페이지 매핑과 접근 권한을 통해 어떤 가상 주소를 읽고·쓰고·실행할 수 있는지 제한한다.
 
-```text
-현재 권한 수준
-      │
-      ├─ 명령어 실행 허용 여부
-      └─ 메모리 R/W/X 허용 여부
-               │
-               ├─ 허용 → 실행
-               └─ 거부 → 폴트(fault) / 예외
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "현재 권한 수준에 따른 명령어·메모리 접근 검사 흐름이다",
+  "description": "하드웨어는 현재 CPU 권한 수준을 기준으로 특권 명령어와 메모리 R/W/X 권한을 검사해 허용 시 실행하고 거부 시 폴트나 예외를 발생시킨다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "priv",
+        "label": "현재 권한 수준 확인",
+        "detail": "사용자 모드인지 커널(특권) 모드인지 하드웨어가 판별한다.",
+        "tone": "neutral"
+      },
+      {
+        "id": "check",
+        "label": "명령어·메모리 R/W/X 허용 여부 검사",
+        "detail": "특권 명령어 실행 권한과 페이지 테이블의 읽기·쓰기·실행 비트를 검사한다.",
+        "tone": "primary",
+        "branches": [
+          {
+            "condition": "허용",
+            "label": "정상 실행",
+            "detail": "요청한 명령어 또는 메모리 접근을 수행한다.",
+            "tone": "success"
+          },
+          {
+            "condition": "거부",
+            "label": "폴트(fault) / 예외 발생",
+            "detail": "하드웨어가 실행을 중단하고 커널 예외 처리기로 넘긴다.",
+            "tone": "danger"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### 명령어 특권과 메모리 접근 권한은 서로 다른 보호 축이다

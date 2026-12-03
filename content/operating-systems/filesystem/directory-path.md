@@ -23,10 +23,47 @@ references:
 
 예를 들어 `/var/app/data.txt`는 개념적으로 다음처럼 해석된다.
 
-```text
-/ → "var" → var directory
-  → "app" → app directory
-  → "data.txt" → target file
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "절대 경로 /var/app/data.txt의 단계별 탐색 과정이다",
+  "description": "루트 디렉터리에서 시작해 각 경로 구성 요소를 디렉터리 엔트리에서 순차적으로 조회하여 대상 파일에 도달하는 과정이다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "root",
+        "label": "루트 디렉터리 /",
+        "badge": "시작점",
+        "detail": "절대 경로 해석의 기준 디렉터리",
+        "tone": "neutral"
+      },
+      {
+        "id": "var",
+        "label": "var 디렉터리",
+        "badge": "\"var\" 조회",
+        "detail": "루트에서 var 엔트리 탐색",
+        "tone": "primary"
+      },
+      {
+        "id": "app",
+        "label": "app 디렉터리",
+        "badge": "\"app\" 조회",
+        "detail": "var 디렉터리에서 app 엔트리 탐색",
+        "tone": "primary"
+      },
+      {
+        "id": "file",
+        "label": "대상 파일 data.txt",
+        "badge": "\"data.txt\" 조회",
+        "detail": "app 디렉터리에서 최종 파일 객체 도달",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 중간 구성 요소가 존재하지 않거나 디렉터리가 아니거나 접근 권한이 없으면 최종 파일 객체까지 도달할 수 없다.

@@ -30,8 +30,38 @@ references:
 
 ![파일 디스크립터 항목과 공유되는 열린 파일 상태, 실제 파일 객체의 관계](/learning/operating-systems/file-descriptor-open-state.svg)
 
-```text
-fd entry → open-file state(offset, flags) → filesystem object
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "파일 디스크립터에서 열린 파일 상태를 거쳐 파일 객체로 이어지는 참조 구조이다",
+  "description": "프로세스의 fd 엔트리는 오프셋과 플래그를 보관하는 커널의 열린 파일 상태를 가리키고, 이 상태가 실제 파일 시스템 객체를 참조한다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "fd",
+        "label": "fd 엔트리",
+        "detail": "프로세스 내부 디스크립터 테이블 항목",
+        "tone": "neutral"
+      },
+      {
+        "id": "state",
+        "label": "열린 파일 상태(open-file state)",
+        "badge": "offset, flags",
+        "detail": "현재 읽기·쓰기 오프셋과 접근 모드 보관",
+        "tone": "primary"
+      },
+      {
+        "id": "fsobj",
+        "label": "파일 시스템 객체",
+        "detail": "실제 아이노드 및 파일 데이터",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 ### 같은 파일을 열어도 열린 상태는 다를 수 있다

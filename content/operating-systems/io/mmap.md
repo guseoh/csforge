@@ -27,16 +27,49 @@ references:
 
 큰 파일을 매핑했다고 모든 페이지가 즉시 물리 메모리에 올라오는 것은 아니다. 매핑 단계에서는 먼저 가상 주소 범위와 backing 객체의 관계를 만든다. 실제 페이지는 첫 접근에서 페이지 폴트를 거쳐 준비될 수 있다.
 
-```text
-mmap()
-  ↓
-가상 주소 매핑 생성
-  ↓
-첫 접근(first touch)
-  ↓
-페이지 폴트 가능
-  ↓
-페이지 캐시 또는 backing에서 페이지 준비
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "mmap() 매핑 생성과 첫 접근 시 페이지 준비 흐름이다",
+  "description": "mmap() 호출 시점에는 가상 주소 매핑만 먼저 설정되고, 실제 메모리 접근(first touch)이 일어날 때 페이지 폴트를 통해 페이지가 준비된다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "mmap",
+        "label": "mmap() 호출",
+        "detail": "파일 또는 익명 영역을 주소 공간에 매핑 요청한다.",
+        "tone": "neutral"
+      },
+      {
+        "id": "vma",
+        "label": "가상 주소 매핑 생성",
+        "detail": "프로세스 가상 주소 영역과 매핑 메타데이터를 등록한다.",
+        "tone": "primary"
+      },
+      {
+        "id": "touch",
+        "label": "첫 접근(first touch)",
+        "detail": "애플리케이션이 매핑된 주소를 처음으로 읽거나 쓴다.",
+        "tone": "primary"
+      },
+      {
+        "id": "fault",
+        "label": "페이지 폴트 발생 가능",
+        "detail": "물리 프레임 매핑이 아직 없으면 커널 트랩이 발생한다.",
+        "tone": "warning"
+      },
+      {
+        "id": "ready",
+        "label": "페이지 캐시 또는 백킹에서 준비",
+        "detail": "필요한 페이지를 적재하고 페이지 테이블을 갱신한다.",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 따라서 `mmap()`의 비용은 시스템 콜 한 번으로 끝난다고 보면 안 된다. **접근 지역성, 첫 접근 페이지 폴트, 실제 상주 작업 집합(working set)**까지 함께 봐야 한다.

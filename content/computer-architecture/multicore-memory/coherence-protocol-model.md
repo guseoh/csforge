@@ -28,9 +28,25 @@ MESI 계열에서는 Modified, Exclusive, Shared, Invalid 같은 상태 이름�
 
 Core A와 B가 같은 라인을 읽기 전용 상태로 보유하고 있고 A가 쓰기를 수행하려 한다고 하자. A가 자기 복사본만 수정하면 B가 오래된 값을 계속 읽을 수 있으므로, A는 다른 복사본과 조정해 쓰기 권한을 얻어야 한다.
 
-```text
-A: Shared ── write request ──> write ownership
-B: Shared ── invalidate ─────> Invalid
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "state-machine",
+  "title": "공유(Shared) 라인 쓰기 요청에 따른 상태 전이",
+  "description": "두 코어가 Shared 상태로 보유한 라인에 Core A가 쓰기를 요청하면, Core A는 쓰기 소유권 상태로 전이하고 Core B의 복사본은 Invalid가 된다.",
+  "params": {
+    "states": [
+      { "id": "shared", "label": "Shared (읽기 공유)", "description": "Core A와 B가 같은 라인의 읽기 전용 복사본을 보유한다.", "initial": true, "tone": "neutral" },
+      { "id": "owner", "label": "Write Ownership (A)", "description": "Core A가 단독 쓰기 권한을 확보해 라인을 수정한다.", "tone": "primary" },
+      { "id": "invalid", "label": "Invalid (B)", "description": "Core B의 기존 복사본이 무효화되어 재접근 시 최신 데이터를 요청한다.", "tone": "danger" }
+    ],
+    "transitions": [
+      { "from": "shared", "to": "owner", "trigger": "Core A write request", "detail": "다른 복사본과 조정해 쓰기 소유권을 획득한다.", "tone": "primary" },
+      { "from": "shared", "to": "invalid", "trigger": "Core B invalidate 수신", "detail": "오래된 복사본 사용을 차단하기 위해 무효화한다.", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 A가 소유권을 확보한 뒤 라인을 수정하면 B의 이전 복사본은 더 이상 사용할 수 없다. 이후 B가 다시 읽으려면 캐시 일관성 요청으로 최신 데이터를 받아야 한다.

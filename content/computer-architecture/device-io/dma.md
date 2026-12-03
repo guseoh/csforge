@@ -37,12 +37,22 @@ DMA를 사용해도 CPU는 버퍼를 준비하고 장치를 설정하며 완료 
 
 Linux streaming DMA 매핑을 예로 들면 CPU가 장치에 버퍼를 넘긴 뒤 전송이 끝나고 필요한 동기화가 완료되기 전에 그 버퍼를 재사용하거나 덮어쓰면 장치가 잘못된 데이터를 읽거나 쓸 수 있다. 반대로 장치가 메모리에 쓴 뒤 CPU가 데이터를 사용하기 전에 플랫폼이 요구하는 동기화를 거쳐야 할 수 있다.
 
-```text
-CPU owns buffer
-      ↓ hand off
-Device/DMA owns buffer
-      ↓ completion
-CPU reclaims buffer
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Streaming DMA에서의 버퍼 소유권 경계",
+  "description": "CPU가 버퍼를 장치/DMA에 넘긴 시점부터 전송 완료 및 동기화 전까지는 장치 소유 구간이며, 완료 후 CPU가 버퍼를 회수한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      { "id": "cpu1", "label": "CPU 버퍼 소유 및 준비", "badge": "Hand-off 전", "detail": "CPU가 버퍼와 디스크립터를 준비하고 장치에 전송 권한을 넘긴다.", "tone": "primary" },
+      { "id": "dma", "label": "Device/DMA 버퍼 소유", "badge": "전송 진행 중", "detail": "장치나 DMA 엔진이 메모리에 직접 읽고 쓰며 CPU의 임의 덮어쓰기를 금지한다.", "tone": "warning" },
+      { "id": "cpu2", "label": "CPU 버퍼 회수 및 동기화", "badge": "Completion 이후", "detail": "완료 확인과 플랫폼 동기화를 마친 뒤 CPU가 안전하게 데이터를 사용한다.", "tone": "success" }
+    ]
+  }
+}
 ```
 
 coherent 매핑에서는 플랫폼이 CPU와 장치 사이의 캐시 가시성을 제공할 수 있지만, 디스크립터 공개 순서나 버퍼의 수명 관리까지 자동으로 보장하는 것은 아니다. 필요한 메모리 배리어와 장치 프로토콜은 별도 계약이다.

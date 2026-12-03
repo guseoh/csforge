@@ -24,23 +24,90 @@ FCFS(First Come, First Served)는 준비 큐(ready queue)에 먼저 들어온 �
 
 단일 논리 CPU에서 세 작업이 동시에 도착하고 CPU 버스트를 끝까지 실행하며 문맥 전환 비용은 무시한다고 하자.
 
-```text
-A = 100 ms
-B = 10 ms
-C = 10 ms
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "FCFS 예시에서 도착한 세 작업의 실행 시간 구성이다",
+  "description": "긴 작업 A(100ms) 뒤에 짧은 작업 B(10ms)와 C(10ms)가 도착한 입력 조건이다.",
+  "params": {
+    "rows": [
+      {
+        "label": "도착 작업 길이",
+        "annotation": "총 실행 시간 120 ms",
+        "cells": [
+          {
+            "value": "A: 100 ms",
+            "sublabel": "긴 작업",
+            "span": 4,
+            "tone": "warning"
+          },
+          {
+            "value": "B: 10 ms",
+            "sublabel": "짧은 작업",
+            "span": 1,
+            "tone": "primary"
+          },
+          {
+            "value": "C: 10 ms",
+            "sublabel": "짧은 작업",
+            "span": 1,
+            "tone": "success"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 A → B → C 순서로 실행하면 다음과 같다.
 
-```text
-0          100 110 120
-|---- A ----| B | C |
-
-대기 시간
-A =   0 ms
-B = 100 ms
-C = 110 ms
-평균 = 70 ms
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "FCFS 실행 타임라인과 호위 효과로 증가한 대기 시간이다",
+  "description": "A가 0~100ms를 먼저 점유하면서 B는 100ms, C는 110ms를 기다리게 되어 평균 대기 시간이 70ms로 커진다.",
+  "params": {
+    "rows": [
+      {
+        "label": "CPU 실행 구간",
+        "annotation": "평균 대기 시간 = (0 + 100 + 110) / 3 = 70 ms",
+        "cells": [
+          {
+            "value": "A (0..100)",
+            "sublabel": "대기 0 ms",
+            "span": 5,
+            "tone": "warning"
+          },
+          {
+            "value": "B (100..110)",
+            "sublabel": "대기 100 ms",
+            "span": 1,
+            "tone": "danger"
+          },
+          {
+            "value": "C (110..120)",
+            "sublabel": "대기 110 ms",
+            "span": 1,
+            "tone": "danger"
+          }
+        ],
+        "groups": [
+          {
+            "label": "짧은 작업의 긴 대기(호위 효과)",
+            "start": 1,
+            "span": 2,
+            "tone": "danger"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ![FCFS와 SJF의 비례 시간축 및 평균 대기 시간 비교](/learning/operating-systems/fcfs-sjf-timeline.svg)

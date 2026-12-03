@@ -23,15 +23,51 @@ references:
 
 Unix 계열 모델에서는 `fork`와 `exec`를 구분하면 생성 흐름을 이해하기 쉽다.
 
-```text
-부모
-   │ fork
-   ├──────────────┐
-   ▼              ▼
-부모             자식
-                   │ exec
-                   ▼
-             새 프로그램 이미지
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "fork()와 exec()로 이어지는 프로세스 생성과 프로그램 교체 흐름이다",
+  "description": "부모 프로세스가 fork()로 자식을 복제한 뒤, 자식이 exec()를 호출해 새 프로그램 이미지로 교체하여 실행하는 전형적인 유닉스 모델이다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "parent",
+        "label": "부모 프로세스 fork() 호출",
+        "detail": "현재 실행 중인 부모가 자식 프로세스 생성을 요청한다.",
+        "tone": "primary",
+        "branches": [
+          {
+            "condition": "부모 경로",
+            "label": "부모 프로세스 계속 실행",
+            "detail": "자식 PID를 반환받아 자신의 작업을 이어간다.",
+            "tone": "neutral"
+          },
+          {
+            "condition": "자식 경로",
+            "label": "자식 프로세스 생성",
+            "detail": "부모와 유사한 초기 상태로 분기해 실행을 시작한다.",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "id": "exec",
+        "label": "자식이 exec() 호출",
+        "detail": "자식 프로세스의 주소 공간을 새 실행 파일로 교체한다.",
+        "tone": "warning"
+      },
+      {
+        "id": "image",
+        "label": "새 프로그램 이미지 실행",
+        "detail": "동일한 자식 PID를 유지한 채 새 프로그램의 진입점부터 실행한다.",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 `fork`는 자식 프로세스를 생성하고, `execve`는 성공하면 현재 프로세스의 프로그램 이미지(program image)를 다른 프로그램으로 교체한다.

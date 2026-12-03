@@ -30,9 +30,74 @@ references:
 
 우선순위 스케줄러에서 높은 우선순위 작업이 계속 선택되는 동안 낮은 우선순위 작업 L이 실행 가능한 상태로 남아 있다고 하자.
 
-```text
-dispatch: H1 → H2 → H3 → H4 → ...
-L waits:  ───────────────────────→
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "높은 우선순위 작업이 연속 유입될 때 발생하는 기아 현상이다",
+  "description": "스케줄러가 계속 도착하는 높은 우선순위 작업(H1, H2, H3, H4)만 선택하면서 낮은 우선순위 작업(L)이 무한히 대기하는 흐름이다.",
+  "params": {
+    "participants": [
+      {
+        "id": "sched",
+        "label": "스케줄러",
+        "role": "CPU 배분",
+        "tone": "primary"
+      },
+      {
+        "id": "high",
+        "label": "높은 우선순위",
+        "role": "H1, H2, H3...",
+        "tone": "success"
+      },
+      {
+        "id": "low",
+        "label": "낮은 우선순위 L",
+        "role": "대기 큐 체류",
+        "tone": "danger"
+      }
+    ],
+    "steps": [
+      {
+        "from": "sched",
+        "to": "high",
+        "label": "H1 디스패치",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "low",
+        "to": "low",
+        "label": "L 계속 대기",
+        "kind": "self",
+        "tone": "warning"
+      },
+      {
+        "from": "sched",
+        "to": "high",
+        "label": "H2 디스패치",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "sched",
+        "to": "high",
+        "label": "H3·H4 연속 디스패치",
+        "detail": "신규 높은 우선순위 작업이 끊임없이 도착한다.",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "low",
+        "to": "low",
+        "label": "실행 기회를 얻지 못하고 기아 상태 지속",
+        "kind": "self",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 CPU는 계속 일을 하고 다른 작업도 완료되지만 L은 실행 기회를 받지 못한다.

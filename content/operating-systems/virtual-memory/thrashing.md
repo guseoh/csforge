@@ -23,17 +23,73 @@ references:
 
 ![작업 집합을 담지 못해 페이지 내보내기와 페이지 폴트가 반복되고 유효한 작업이 줄어드는 스래싱 순환](/learning/operating-systems/thrashing-loop.svg)
 
-```text
-working set > available frames
-        ↓
-active page eviction
-        ↓
-곧 다시 같은 page 필요
-        ↓
-page fault / page-in
-        ↓
-다른 active page eviction
-        └──────── 반복
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "state-machine",
+  "title": "작업 집합이 가용 프레임을 초과할 때 반복되는 스래싱 악순환이다",
+  "description": "활성 페이지 축출 → 즉시 재필요 → 페이지 폴트 및 page-in → 또 다른 활성 페이지 축출이 순환하며 시스템이 실제 계산 대신 페이징만 반복한다.",
+  "params": {
+    "states": [
+      {
+        "id": "over",
+        "label": "작업 집합 초과",
+        "description": "working set이 가용 프레임 수를 넘어선 상태",
+        "initial": true,
+        "tone": "warning"
+      },
+      {
+        "id": "evict",
+        "label": "활성 페이지 축출",
+        "description": "당장 필요한 다른 페이지를 메모리에서 내보냄",
+        "tone": "danger"
+      },
+      {
+        "id": "reneed",
+        "label": "곧 다시 필요",
+        "description": "방금 축출한 페이지에 실행 흐름이 다시 접근함",
+        "tone": "warning"
+      },
+      {
+        "id": "fault",
+        "label": "페이지 폴트 / page-in",
+        "description": "디스크에서 페이지를 다시 읽어 오기 위해 대기함",
+        "tone": "danger"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "over",
+        "to": "evict",
+        "trigger": "프레임 부족",
+        "detail": "새 페이지를 올리기 위해 활성 페이지를 밀어낸다.",
+        "tone": "danger"
+      },
+      {
+        "from": "evict",
+        "to": "reneed",
+        "trigger": "지역성 재접근",
+        "detail": "작업 집합 내 페이지이므로 곧 다시 참조된다.",
+        "tone": "warning"
+      },
+      {
+        "from": "reneed",
+        "to": "fault",
+        "trigger": "미상주 접근",
+        "detail": "페이지 폴트와 느린 page-in I/O가 발생한다.",
+        "tone": "danger"
+      },
+      {
+        "from": "fault",
+        "to": "evict",
+        "trigger": "또 다른 활성 페이지 축출",
+        "detail": "빈 프레임이 없어 악순환이 끝없이 반복된다.",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 ### 메모리 압박이 심하면 유효한 작업이 줄어든다

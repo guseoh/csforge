@@ -28,10 +28,73 @@ references:
 
 뮤텍스는 **한 시점에 하나의 실행 흐름만 임계 구역에 들어가도록 만드는 상호 배제(mutual exclusion) 도구**다. 스레드 T1이 뮤텍스를 획득한 상태라면 같은 뮤텍스가 필요한 T2는 T1이 해제할 때까지 보호 구간에 들어갈 수 없다.
 
-```text
-시간 ─────────────────────────────▶
-T1  lock ├──── critical section ────┤ unlock
-T2       └──────── wait ────────────┘ lock ├─ ...
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "뮤텍스로 임계 영역의 상호 배제를 보장하는 실행 순서이다",
+  "description": "T1이 lock을 획득해 임계 영역을 실행하는 동안 T2는 대기하고, T1이 unlock한 뒤에야 T2가 lock을 얻어 진입한다.",
+  "params": {
+    "participants": [
+      {
+        "id": "t1",
+        "label": "스레드 T1",
+        "role": "선행 진입",
+        "tone": "primary"
+      },
+      {
+        "id": "mtx",
+        "label": "Mutex",
+        "role": "상호 배제 락",
+        "tone": "warning"
+      },
+      {
+        "id": "t2",
+        "label": "스레드 T2",
+        "role": "후행 대기",
+        "tone": "neutral"
+      }
+    ],
+    "steps": [
+      {
+        "from": "t1",
+        "to": "mtx",
+        "label": "lock 획득",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "t1",
+        "to": "t1",
+        "label": "임계 영역(critical section) 실행",
+        "kind": "self",
+        "tone": "success"
+      },
+      {
+        "from": "t2",
+        "to": "mtx",
+        "label": "lock 요청 → 점유 중으로 대기(wait)",
+        "kind": "request",
+        "tone": "warning"
+      },
+      {
+        "from": "t1",
+        "to": "mtx",
+        "label": "unlock 해제",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "mtx",
+        "to": "t2",
+        "label": "lock 획득 허용 및 임계 영역 진입",
+        "kind": "response",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 ### 같은 불변 조건은 같은 보호 규칙을 따라야 한다

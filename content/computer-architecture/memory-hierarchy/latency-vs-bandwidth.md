@@ -28,10 +28,22 @@ references:
 
 다음 주소가 앞선 load 결과에 의존하는 포인터 추적을 생각해 보자. 한 요청이 끝나야 다음 요청 주소를 알 수 있으므로 여러 메모리 접근을 동시에 겹치기 어렵다. 이런 작업 부하에서는 각 접근의 지연 시간이 직접적인 병목이 되기 쉽다.
 
-```text
-load A ──wait──> address B
-                 │
-                 └─ load B ──wait──> address C
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "포인터 추적에서 의존성으로 직렬화되는 메모리 지연",
+  "description": "앞선 load의 결과가 돌아와야 다음 접근 주소를 알 수 있으므로 요청을 겹치지 못하고 각 접근의 지연 시간이 그대로 누적된다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "la", "label": "load A 발행", "badge": "대기 (Latency)", "detail": "A를 읽어 다음 포인터 주소 B를 얻기까지 기다린다.", "tone": "warning" },
+      { "id": "lb", "label": "address B 확보 → load B", "badge": "대기 (Latency)", "detail": "A 완료 후에야 B를 요청할 수 있어 대역폭 병렬화가 어렵다.", "tone": "danger" },
+      { "id": "lc", "label": "address C 확보", "detail": "앞선 지연 시간이 모두 직렬로 누적된 뒤에야 다음 주소를 얻는다.", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 ### 독립적인 요청이 많으면 대역폭을 활용할 수 있다

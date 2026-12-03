@@ -24,10 +24,22 @@ RAW 의존성이 있다고 해서 항상 write-back이 끝날 때까지 기다�
 
 포워딩(forwarding) 또는 바이패싱(bypassing)은 이 값을 정상적인 write-back 경로까지 기다리지 않고 다음 명령어의 입력으로 직접 전달하는 방법이다.
 
-```text
-producer ALU result ───────────────┐
-                                  ▼
-register write-back 대신 ──> consumer ALU input
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "포워딩(Forwarding)을 통한 ALU 결과의 직접 우회 전달",
+  "description": "생산자 명령어의 ALU 계산 결과를 레지스터 write-back까지 기다리지 않고 소비자 명령어의 ALU 입력으로 직접 우회 전달한다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "prod", "label": "생산자 ALU 결과 생성", "badge": "EX 단계 완료", "detail": "레지스터 파일에는 아직 기록되지 않았지만 값은 이미 존재한다.", "tone": "primary" },
+      { "id": "bypass", "label": "포워딩 경로로 직접 우회", "badge": "Write-Back 생략 대기", "detail": "파이프라인 내부 바이패스 경로로 결과 값을 즉시 전달한다.", "tone": "success" },
+      { "id": "cons", "label": "소비자 ALU 입력 사용", "detail": "스톨 없이 다음 주기에 최신 피연산자로 연산을 수행한다.", "tone": "success" }
+    ]
+  }
+}
 ```
 
 포워딩은 의존성 자체를 없애는 것이 아니다. **이미 계산된 값을 더 이른 경로로 전달**해 기다리는 시간을 줄이는 방법이다.
@@ -36,18 +48,58 @@ register write-back 대신 ──> consumer ALU input
 
 대표적인 예가 load-use 의존성이다.
 
-```text
-I1: load r1, 0(r2)
-I2: add  r3, r1, r4
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Load-Use 데이터 의존성 예시 (I1: load → I2: add)",
+  "description": "I1의 load 결과가 메모리 단계(MEM) 후에야 준비되므로 바로 뒤 I2의 add가 r1을 필요로 할 때 포워딩만으로 해결할 수 없어 스톨이 필요하다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "i1", "label": "I1: load r1, 0(r2)", "badge": "MEM 단계 후 r1 준비", "detail": "EX에서 주소만 계산하고 실제 r1 값은 메모리 읽기 후에 나온다.", "tone": "primary" },
+      { "id": "bubble", "label": "스톨 (Bubble 삽입)", "badge": "값 준비 대기", "detail": "아직 만들어지지 않은 값을 포워딩할 수 없어 I2 진행을 멈춘다.", "tone": "danger" },
+      { "id": "i2", "label": "I2: add r3, r1, r4", "badge": "r1 확보 후 EX 수행", "detail": "메모리에서 읽은 r1 값을 전달받아 덧셈을 실행한다.", "tone": "success" }
+    ]
+  }
+}
 ```
 
 I1의 주소는 실행 단계에서 계산할 수 있지만 실제 `r1` 값은 메모리 접근이 끝나야 나온다. 단순한 5-stage 파이프라인에서 I2가 바로 다음 주기에 그 값을 필요로 한다면, 아직 존재하지 않는 값을 포워딩할 수는 없다.
 
 이 경우 파이프라인은 I2의 진행을 잠시 멈추고 bubble을 넣는다. 이것이 스톨이다.
 
-```text
-값이 이미 준비됨  → forwarding
-값이 아직 없음    → stall 후 진행
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "RAW 의존성에서 값 준비 시점에 따른 포워딩과 스톨 선택",
+  "description": "필요한 시점에 값이 파이프라인 내부에 이미 계산되어 있으면 포워딩으로 우회하고, 아직 값이 만들어지지 않았으면 스톨로 대기한다.",
+  "params": {
+    "columns": [
+      {
+        "title": "값이 이미 준비된 경우",
+        "badge": "Forwarding",
+        "tone": "success",
+        "items": [
+          { "label": "대응 방식", "value": "파이프라인 내부 우회 경로로 소비자 입력에 직접 전달" },
+          { "label": "성능 영향", "value": "추가 대기(bubble) 없이 연속 실행 가능", "tone": "success" }
+        ]
+      },
+      {
+        "title": "값이 아직 없는 경우",
+        "badge": "Stall 후 진행",
+        "tone": "warning",
+        "items": [
+          { "label": "대응 방식", "value": "값이 생성될 때까지 파이프라인에 bubble을 넣어 대기" },
+          { "label": "성능 영향", "value": "정확성을 위해 처리량 일부를 양보", "tone": "warning" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### 스톨은 정확성을 위한 대기다

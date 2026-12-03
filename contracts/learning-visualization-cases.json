@@ -1023,5 +1023,20 @@
     "name": "v2-diagram-compare-grid-valid",
     "valid": true,
     "source": "{\"version\":2,\"family\":\"diagram\",\"preset\":\"compare-grid\",\"title\":\"프로세스 vs 스레드\",\"description\":\"격리 단위와 공유 자원의 차이를 비교합니다.\",\"params\":{\"columns\":[{\"title\":\"Process\",\"badge\":\"독립 주소 공간\",\"tone\":\"primary\",\"items\":[{\"label\":\"메모리\",\"value\":\"코드·데이터·힙·스택 독립\"}]},{\"title\":\"Thread\",\"badge\":\"경량 실행 단위\",\"tone\":\"success\",\"items\":[{\"label\":\"메모리\",\"value\":\"코드·데이터·힙 공유, 스택만 독립\"}]}]}}"
+  },
+  {
+    "name": "v2-bits-endianness-valid",
+    "valid": true,
+    "source": "{\"version\":2,\"family\":\"bits-memory\",\"preset\":\"endianness\",\"title\":\"Big-Endian vs Little-Endian\",\"description\":\"32비트 정수가 메모리에 저장되는 바이트 순서를 비교합니다.\",\"params\":{\"valueHex\":\"12345678\",\"baseAddress\":1000,\"presets\":[{\"label\":\"0x12345678\",\"valueHex\":\"12345678\"},{\"label\":\"0x0001\",\"valueHex\":\"0001\"}]}}"
+  },
+  {
+    "name": "v2-bits-endianness-hex-invalid",
+    "valid": false,
+    "source": "{\"version\":2,\"family\":\"bits-memory\",\"preset\":\"endianness\",\"title\":\"잘못된 16진수\",\"description\":\"6자리 16진수는 거부합니다.\",\"params\":{\"valueHex\":\"123456\"}}"
+  },
+  {
+    "name": "v2-structure-cache-eviction-valid",
+    "valid": true,
+    "source": "{\"version\":2,\"family\":\"structure\",\"preset\":\"cache-eviction\",\"title\":\"캐시 교체 정책 비교\",\"description\":\"LRU, FIFO, LFU의 적중률과 퇴출 대상을 비교합니다.\",\"params\":{\"capacity\":3,\"policies\":[\"LRU\",\"FIFO\",\"LFU\"],\"defaultPolicy\":\"LRU\",\"sequence\":[\"A\",\"B\",\"C\",\"A\",\"D\",\"B\",\"E\"]}}"
   }
 ]

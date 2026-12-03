@@ -21,13 +21,39 @@ references:
 
 파일 시스템에서 일반 파일(regular file)은 애플리케이션이 영속적인 데이터를 **연속된 바이트 열과 메타데이터를 가진 객체**로 다룰 수 있게 하는 추상화다. 파일의 이름인 경로명(pathname), 프로세스가 연 뒤 사용하는 파일 디스크립터, 커널이 관리하는 열린 상태는 이 파일 객체와 서로 다른 역할을 가진다.
 
-```text
-pathname ── lookup ──> file object
-                         │
-                       open
-                         │
-                         ▼
-                process file descriptor
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "경로명에서 프로세스 파일 디스크립터로 이어지는 파일 추상화 흐름이다",
+  "description": "경로명 조회(lookup)로 실제 파일 객체를 찾은 뒤 open을 통해 프로세스의 파일 디스크립터에 연결하는 구조이다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "path",
+        "label": "경로명(pathname)",
+        "detail": "사용자가 지정한 파일 이름 경로",
+        "tone": "neutral"
+      },
+      {
+        "id": "obj",
+        "label": "파일 객체(file object)",
+        "badge": "lookup",
+        "detail": "디렉터리 탐색을 통해 식별된 실제 파일 객체",
+        "tone": "primary"
+      },
+      {
+        "id": "fd",
+        "label": "프로세스 파일 디스크립터",
+        "badge": "open",
+        "detail": "열린 파일 상태를 가리키는 프로세스 내부 핸들",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 ### 이름과 파일의 정체성을 구분한다

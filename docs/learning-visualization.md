@@ -196,6 +196,8 @@ V1/V2 모두 기존 `DiagramPrimitives`와 흑백 토큰을 재사용한다. 범
 | `timeline` | `cpu-scheduling` | `policies`, `defaultPolicy?`, `quantum{default,min,max}`, `jobs[{id,burst,arrival?,priority?}]` | OS 라운드 로빈 |
 | `bits-memory` | `twos-complement` | `bits: 8`, `initialA(-128..127)`, `initialB?(-128..127)` | CA 2의 보수·오버플로 |
 | `bits-memory` | `binary-hex` | `width(8\|16)`, `initialValue`, `presets?` | CA 2진수와 16진수(개념 #58) |
+| `bits-memory` | `endianness` | `valueHex(4\|8자리)`, `baseAddress?`, `presets?` | CA 바이트 순서(Endianness) |
+| `structure` | `cache-eviction` | `capacity(2..6)`, `policies`, `defaultPolicy?`, `sequence` | OS 페이지 교체 · Cache 퇴출 정책 |
 | `structure` | `dp-table` | `capacity(1..12)`, `items[{name,weight,value}]` | DSA 대표 DP 패턴(0/1 배낭) |
 | `compare` | `isolation-levels` | `scenario`, `levels[2]` | DB READ COMMITTED vs REPEATABLE READ |
 | `diagram` | `sequence` | `participants[2..6]`, `steps[2..12]` | 스텝/전체 보기 시퀀스 도식 |

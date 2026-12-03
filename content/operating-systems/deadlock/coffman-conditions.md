@@ -30,9 +30,82 @@ references:
 
 두 스레드가 서로 다른 락을 하나씩 보유한 채 상대 락을 기다리는 상황에서는 네 조건이 모두 나타날 수 있다.
 
-```text
-T1 holds L1 → waits L2
-T2 holds L2 → waits L1
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "상호 점유와 순환 대기로 형성되는 교착 상태이다",
+  "description": "T1과 T2가 서로 다른 락을 보유한 채 상대방이 가진 락을 기다리면서 코프먼 조건이 동시에 성립하는 구조이다.",
+  "params": {
+    "layers": [
+      {
+        "id": "threads",
+        "title": "실행 스레드",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "t1",
+            "label": "스레드 T1",
+            "detail": "L1 보유 중, L2 대기",
+            "tone": "warning"
+          },
+          {
+            "id": "t2",
+            "label": "스레드 T2",
+            "detail": "L2 보유 중, L1 대기",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "id": "locks",
+        "title": "공유 락 자원",
+        "tone": "neutral",
+        "nodes": [
+          {
+            "id": "l1",
+            "label": "락 L1",
+            "detail": "T1에 할당됨",
+            "tone": "danger"
+          },
+          {
+            "id": "l2",
+            "label": "락 L2",
+            "detail": "T2에 할당됨",
+            "tone": "danger"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "l1",
+        "to": "t1",
+        "label": "보유(holds)",
+        "tone": "primary"
+      },
+      {
+        "from": "t1",
+        "to": "l2",
+        "label": "대기(waits)",
+        "tone": "danger"
+      },
+      {
+        "from": "l2",
+        "to": "t2",
+        "label": "보유(holds)",
+        "tone": "primary"
+      },
+      {
+        "from": "t2",
+        "to": "l1",
+        "label": "대기(waits)",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 ### 네 조건은 필요 조건이지 현재 교착 상태의 직접 증명은 아니다

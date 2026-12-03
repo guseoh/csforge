@@ -23,9 +23,62 @@ references:
 
 예를 들어 블록 크기가 4KiB라면 오프셋 9000은 세 번째 논리 블록(0-based 블록 번호 2)의 **블록 내부 오프셋 808**, 즉 블록 안에서 1부터 세면 809번째 바이트에 해당한다.
 
-```text
-9000 / 4096 = logical block 2
-9000 % 4096 = block offset 808
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "바이트 오프셋 9000을 4096B 파일 시스템 블록으로 변환한 배치이다",
+  "description": "오프셋 9000을 블록 크기 4096으로 나눈 몫 2가 논리 블록 번호가 되고, 나머지 808이 해당 블록 내부의 시작 오프셋이 된다.",
+  "params": {
+    "rows": [
+      {
+        "label": "논리 블록 (4096B 단위)",
+        "annotation": "9000 / 4096 = 블록 2, 9000 % 4096 = +808",
+        "cells": [
+          {
+            "value": "Block 0",
+            "sublabel": "0..4095",
+            "span": 2,
+            "tone": "neutral"
+          },
+          {
+            "value": "Block 1",
+            "sublabel": "4096..8191",
+            "span": 2,
+            "tone": "neutral"
+          },
+          {
+            "value": "Block 2 앞부분",
+            "sublabel": "8192..8999",
+            "span": 1,
+            "tone": "primary"
+          },
+          {
+            "value": "대상 위치 +808",
+            "sublabel": "offset 9000",
+            "span": 1,
+            "tone": "success"
+          },
+          {
+            "value": "Block 2 뒷부분",
+            "sublabel": "9001..12287",
+            "span": 1,
+            "tone": "primary"
+          }
+        ],
+        "groups": [
+          {
+            "label": "논리 블록 2 (오프셋 808 위치)",
+            "start": 2,
+            "span": 3,
+            "tone": "primary"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 논리 블록들이 저장 장치에서 반드시 연속된 물리 위치에 놓이는 것은 아니다.

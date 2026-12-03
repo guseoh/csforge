@@ -26,18 +26,103 @@ ALU(Arithmetic Logic Unit)는 덧셈·뺄셈·논리 연산·비교 같은 계�
 
 레지스터끼리 더하는 명령은 다음처럼 단순화할 수 있다.
 
-```text
-register rs1 ─┐
-              ├─▶ ALU(add) ─▶ result ─▶ register rd
-register rs2 ─┘
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "레지스터 덧셈(ADD) 명령어의 데이터패스 흐름",
+  "description": "두 소스 레지스터 rs1과 rs2에서 읽은 값이 ALU 덧셈을 거쳐 결과 레지스터 rd에 기록된다.",
+  "params": {
+    "layers": [
+      {
+        "id": "src",
+        "title": "피연산자 읽기",
+        "tone": "neutral",
+        "nodes": [
+          { "id": "rs1", "label": "레지스터 rs1", "badge": "입력 A" },
+          { "id": "rs2", "label": "레지스터 rs2", "badge": "입력 B" }
+        ]
+      },
+      {
+        "id": "exec",
+        "title": "연산 수행",
+        "tone": "primary",
+        "nodes": [
+          { "id": "alu", "label": "ALU (ADD)", "detail": "두 레지스터 값을 더해 산술 결과를 생성한다.", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "wb",
+        "title": "상태 기록",
+        "tone": "success",
+        "nodes": [
+          { "id": "rd", "label": "목적지 레지스터 rd", "detail": "계산된 결과를 아키텍처 상태에 저장한다.", "tone": "success" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "rs1", "to": "alu", "tone": "primary" },
+      { "from": "rs2", "to": "alu", "tone": "primary" },
+      { "from": "alu", "to": "rd", "label": "연산 결과", "tone": "success" }
+    ]
+  }
+}
 ```
 
 Load 명령에서는 같은 ALU가 최종 데이터가 아니라 메모리 주소를 계산하는 데 사용될 수 있다.
 
-```text
-base register ─┐
-               ├─▶ ALU(add) ─▶ address ─▶ memory ─▶ register rd
-immediate ─────┘
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "메모리 적재(LOAD) 명령어의 데이터패스 흐름",
+  "description": "같은 ALU가 베이스 레지스터와 즉시값을 더해 메모리 주소를 계산하고, 해당 주소에서 읽은 데이터를 레지스터 rd에 기록한다.",
+  "params": {
+    "layers": [
+      {
+        "id": "src",
+        "title": "주소 피연산자",
+        "tone": "neutral",
+        "nodes": [
+          { "id": "base", "label": "베이스 레지스터", "badge": "기준 주소" },
+          { "id": "imm", "label": "즉시값 (Immediate)", "badge": "오프셋" }
+        ]
+      },
+      {
+        "id": "exec",
+        "title": "유효 주소 계산",
+        "tone": "primary",
+        "nodes": [
+          { "id": "alu", "label": "ALU (ADD)", "detail": "베이스 주소와 오프셋을 더해 접근 주소를 만든다.", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "mem",
+        "title": "메모리 읽기",
+        "tone": "warning",
+        "nodes": [
+          { "id": "dmem", "label": "데이터 메모리", "detail": "계산된 주소에서 데이터를 읽어온다.", "tone": "warning" }
+        ]
+      },
+      {
+        "id": "wb",
+        "title": "레지스터 기록",
+        "tone": "success",
+        "nodes": [
+          { "id": "rd", "label": "목적지 레지스터 rd", "detail": "메모리에서 읽은 값을 레지스터에 저장한다.", "tone": "success" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "base", "to": "alu", "tone": "primary" },
+      { "from": "imm", "to": "alu", "tone": "primary" },
+      { "from": "alu", "to": "dmem", "label": "유효 주소", "tone": "warning" },
+      { "from": "dmem", "to": "rd", "label": "적재 데이터", "tone": "success" }
+    ]
+  }
+}
 ```
 
 즉 같은 하드웨어 구성 요소를 여러 명령어가 공유하되 **어떤 값을 입력으로 선택하고 결과를 어디에 기록할지**가 달라진다. 이 선택을 다음 Concept의 제어 장치가 담당한다.

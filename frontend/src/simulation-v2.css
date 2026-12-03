@@ -1130,3 +1130,30 @@
   font-size: var(--type-label, 0.75rem);
   color: var(--text-muted);
 }
+
+/* Endianness & Cache eviction simulators */
+.viz-endian-slot {
+  cursor: pointer;
+}
+
+.viz-endian-slot.is-selected {
+  box-shadow: 0 0 0 2px var(--viz-primary-stroke);
+}
+
+.viz-seq-access-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.viz-access-chip {
+  min-width: 36px;
+  font-family: var(--font-mono, monospace);
+  font-weight: 700;
+}
+
+.viz-cache-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}

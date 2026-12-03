@@ -22,11 +22,32 @@ references:
 
 컴퓨터는 결국 0과 1의 조합으로 정보를 표현한다. **비트(bit)** 는 0 또는 1 하나를 저장하는 가장 작은 논리 단위이고, **바이트(byte)** 는 일반적으로 8개의 비트를 묶은 단위다. 현대의 일반적인 바이트 주소 지정(byte-addressable) 컴퓨터에서는 메모리 주소 하나가 바이트 하나를 가리킨다.
 
-```text
-address 1000 → 1 byte
-address 1001 → 1 byte
-address 1002 → 1 byte
-...
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "바이트 주소 지정(Byte-Addressable) 메모리의 주소 배치",
+  "description": "바이트 주소 지정 메모리에서는 연속된 주소 1000, 1001, 1002 각각이 정확히 1바이트(8비트) 저장 공간을 가리킨다.",
+  "params": {
+    "rows": [
+      {
+        "label": "메모리 주소 공간",
+        "annotation": "주소 1 증가 = 1 byte 이동",
+        "cells": [
+          { "value": "1 byte", "sublabel": "address 1000", "tone": "primary" },
+          { "value": "1 byte", "sublabel": "address 1001", "tone": "primary" },
+          { "value": "1 byte", "sublabel": "address 1002", "tone": "primary" },
+          { "value": "1 byte", "sublabel": "address 1003", "tone": "primary" },
+          { "value": "...", "sublabel": "이후 주소" }
+        ],
+        "groups": [
+          { "label": "32-bit 값 (4 bytes)", "start": 0, "span": 4, "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 **워드(word)** 는 바이트처럼 고정된 보편 단위가 아니라 프로세서 아키텍처가 자연스럽게 다루는 데이터 폭과 관련된 개념이다. 예를 들어 64-bit 아키텍처에서는 범용 레지스터나 포인터 폭이 64비트인 경우가 많지만, 그렇다고 모든 명령어가 항상 8바이트만 읽고 쓰는 것은 아니다. 바이트, 16-bit, 32-bit 연산처럼 더 작은 폭도 사용할 수 있다.

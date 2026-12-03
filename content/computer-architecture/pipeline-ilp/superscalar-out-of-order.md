@@ -28,10 +28,38 @@ references:
 
 다음 흐름을 생각해 보자.
 
-```text
-A: 오래 걸리는 load
-B: A 결과가 필요함
-C: A와 독립적인 계산
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "순차 실행 vs 비순차 실행의 독립 명령어(C) 처리 차이",
+  "description": "오래 걸리는 load(A)와 이에 의존하는 B 뒤에 독립적인 계산 C가 있을 때, 비순차 실행은 준비된 C를 먼저 실행해 대기 시간을 숨긴다.",
+  "params": {
+    "columns": [
+      {
+        "title": "순차 실행 (In-Order)",
+        "badge": "A 지연 시 B·C 함께 대기",
+        "tone": "warning",
+        "items": [
+          { "label": "A: 오래 걸리는 load", "value": "메모리 응답을 기다리며 진행 정체" },
+          { "label": "B: A 결과 필요", "value": "A 의존성으로 인해 대기" },
+          { "label": "C: A와 독립 계산", "value": "앞선 A·B에 막혀 함께 대기", "tone": "danger" }
+        ]
+      },
+      {
+        "title": "비순차 실행 (Out-of-Order)",
+        "badge": "독립 명령어 C 선행 실행",
+        "tone": "success",
+        "items": [
+          { "label": "A: 오래 걸리는 load", "value": "백그라운드에서 메모리 응답 대기" },
+          { "label": "C: A와 독립 계산", "value": "피연산자 준비 완료 → A 완료 전에 먼저 실행", "tone": "success" },
+          { "label": "B 및 최종 확정", "value": "B는 A 완료 후 실행하며, 최종 retire는 A→B→C 순서 보존", "tone": "primary" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 순차 실행에서는 A가 막히면 뒤의 B와 C도 함께 기다릴 수 있다. 비순차 실행 CPU는 C의 피연산자와 실행 장치가 준비되어 있다면 C를 먼저 실행해 A의 대기 시간을 일부 숨길 수 있다.

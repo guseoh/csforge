@@ -28,10 +28,36 @@ references:
 
 RISC-V RVWMO 같은 약한 메모리 모델에서는 모든 메모리 연산의 프로그램 순서를 전역 순서에 그대로 강제하지 않는다. 대신 같은 주소에 대한 의존성, 명시적 동기화, fence, acquire/release 같은 규칙으로 **반드시 보존해야 하는 순서**를 정의한다.
 
-```text
-program order:   store A → store B
-observed order:  항상 동일하다고 가정할 수 없음
-                 └─ 필요한 ordering rule/fence가 있어야 함
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "약한 메모리 모델에서의 프로그램 순서와 관찰 순서 차이",
+  "description": "store A 다음에 store B를 작성했더라도 명시적 순서 규칙이나 fence가 없으면 다른 코어가 같은 순서로 관찰한다고 가정할 수 없다.",
+  "params": {
+    "columns": [
+      {
+        "title": "프로그램 순서 (Program Order)",
+        "badge": "코드 작성 순서",
+        "tone": "primary",
+        "items": [
+          { "label": "실행 흐름", "value": "store A → store B 순서로 명령어 배치" },
+          { "label": "단일 코어 관점", "value": "같은 주소 의존성 규칙 안에서 자연스럽게 동작" }
+        ]
+      },
+      {
+        "title": "다른 코어의 관찰 순서",
+        "badge": "재배치 가능",
+        "tone": "warning",
+        "items": [
+          { "label": "기본 보장", "value": "store A가 store B보다 먼저 관찰된다고 항상 보장되지 않음", "tone": "warning" },
+          { "label": "해결 방법", "value": "필요한 곳에 fence·acquire/release 등 명시적 순서 규칙 적용", "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 이 자유 덕분에 하드웨어는 메모리 연산을 더 유연하게 겹쳐 처리할 수 있지만, 여러 코어가 공유 상태를 주고받을 때 필요한 순서는 명시적으로 만들어야 한다.
@@ -40,13 +66,26 @@ observed order:  항상 동일하다고 가정할 수 없음
 
 캐시 일관성은 같은 메모리 위치의 여러 캐시 복사본이 서로 모순되지 않도록 관리한다. 그러나 `data`와 `ready`처럼 서로 다른 위치 사이의 순서를 캐시 일관성 하나만으로 보장할 수는 없다.
 
-```text
-producer:
-  data  = 42
-  ready = 1
-
-consumer:
-  if (ready == 1) read data
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "생산자-소비자 패턴에서 서로 다른 두 주소(data, ready)의 순서 문제",
+  "description": "생산자가 data=42 후 ready=1을 쓰더라도 적절한 순서 보장이 없으면 소비자가 ready==1을 보고도 이전 data를 읽을 수 있다.",
+  "params": {
+    "participants": [
+      { "id": "prod", "label": "생산자 (Producer)", "role": "data·ready 쓰기", "tone": "primary" },
+      { "id": "cons", "label": "소비자 (Consumer)", "role": "ready 확인 후 data 읽기", "tone": "warning" }
+    ],
+    "steps": [
+      { "from": "prod", "to": "prod", "label": "1. data = 42 쓰기", "kind": "self", "tone": "primary" },
+      { "from": "prod", "to": "prod", "label": "2. ready = 1 쓰기 (공개)", "detail": "동기화·순서 보장이 없으면 두 쓰기의 관찰 순서가 뒤바뀔 수 있다.", "kind": "self", "tone": "warning" },
+      { "from": "prod", "to": "cons", "label": "ready == 1 관찰", "kind": "async", "tone": "primary" },
+      { "from": "cons", "to": "cons", "label": "data 읽기 수행", "detail": "최신 data(42)를 보장하려면 아키텍처·언어의 동기화 계약이 필요하다.", "kind": "self", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 소비자가 `ready`를 본 뒤 반드시 최신 `data`를 보아야 한다면 해당 아키텍처나 언어에서 요구하는 동기화·순서 보장이 필요하다.

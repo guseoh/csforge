@@ -36,16 +36,100 @@ references:
 
 버퍼링은 생산자와 소비자의 속도나 처리 단위가 다를 때 **데이터를 잠시 모아 두어 I/O 호출 시점과 실제 전송 시점을 분리하는 방식**이다. 하나의 I/O 경로에는 사용자 공간 라이브러리 버퍼, 커널 페이지 캐시, 장치 큐처럼 여러 버퍼가 연속해서 존재할 수 있다.
 
-```text
-애플리케이션
-   ↓
-사용자 공간 버퍼
-   ↓
-커널 / 페이지 캐시
-   ↓
-블록·장치 계층
-   ↓
-저장장치
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "애플리케이션에서 저장장치까지 이어지는 다계층 버퍼링 경로이다",
+  "description": "입출력 데이터는 사용자 공간 버퍼와 커널 페이지 캐시, 블록·장치 계층을 거쳐 최종적으로 저장장치에 도달한다.",
+  "params": {
+    "layers": [
+      {
+        "id": "app",
+        "title": "애플리케이션",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "n-app",
+            "label": "애플리케이션 코드",
+            "detail": "읽기·쓰기 요청 생성"
+          }
+        ]
+      },
+      {
+        "id": "ubuf",
+        "title": "사용자 공간 버퍼",
+        "tone": "neutral",
+        "nodes": [
+          {
+            "id": "n-ubuf",
+            "label": "라이브러리·런타임 버퍼",
+            "detail": "작은 쓰기를 모아 시스템 콜 횟수 감소"
+          }
+        ]
+      },
+      {
+        "id": "kcache",
+        "title": "커널 / 페이지 캐시",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "n-kcache",
+            "label": "페이지 캐시",
+            "detail": "커널 메모리에서 파일 블록 캐싱"
+          }
+        ]
+      },
+      {
+        "id": "blk",
+        "title": "블록·장치 계층",
+        "tone": "warning",
+        "nodes": [
+          {
+            "id": "n-blk",
+            "label": "블록 계층 및 드라이버",
+            "detail": "요청 병합·정렬 후 장치에 전달"
+          }
+        ]
+      },
+      {
+        "id": "disk",
+        "title": "저장장치",
+        "tone": "success",
+        "nodes": [
+          {
+            "id": "n-disk",
+            "label": "SSD / HDD",
+            "detail": "영속 저장 매체"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "n-app",
+        "to": "n-ubuf",
+        "label": "버퍼 기록"
+      },
+      {
+        "from": "n-ubuf",
+        "to": "n-kcache",
+        "label": "시스템 콜"
+      },
+      {
+        "from": "n-kcache",
+        "to": "n-blk",
+        "label": "페이지 쓰기·읽기"
+      },
+      {
+        "from": "n-blk",
+        "to": "n-disk",
+        "label": "장치 입출력"
+      }
+    ]
+  }
+}
 ```
 
 ### 사용자 공간 버퍼는 작은 호출을 모을 수 있다

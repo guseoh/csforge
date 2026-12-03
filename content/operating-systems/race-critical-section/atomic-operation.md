@@ -50,12 +50,58 @@ references:
 
 ### 흐름으로 보기
 
-```text
-비원자적 증가의 한 실행 순서
-Thread A: read 10 ───────── write 11
-Thread B:      read 10 ───────── write 11
-결과: 11  (두 번 증가했지만 한 번의 갱신이 사라짐)
-
-원자적 증가
-10 → 11 → 12
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "비원자적 증가에서의 갱신 손실과 원자적 증가의 비교이다",
+  "description": "비원자적 증가에서는 두 스레드가 같은 값 10을 읽고 모두 11을 써서 한 번의 갱신이 사라지지만, 원자적 증가에서는 10 → 11 → 12로 보존된다.",
+  "params": {
+    "columns": [
+      {
+        "title": "비원자적 증가(갱신 손실)",
+        "badge": "최종 결과 11",
+        "tone": "danger",
+        "summary": "읽기와 쓰기 사이에 다른 스레드가 끼어들어 한 번의 증가가 덮어써진다.",
+        "items": [
+          {
+            "label": "Thread A",
+            "value": "read 10 수행 후 연산 중 write 11"
+          },
+          {
+            "label": "Thread B",
+            "value": "A가 쓰기 전에 read 10 수행 후 write 11"
+          },
+          {
+            "label": "결과",
+            "value": "두 번 증가했지만 최종 값은 11로 손실 발생",
+            "tone": "danger"
+          }
+        ]
+      },
+      {
+        "title": "원자적 증가(Atomic)",
+        "badge": "최종 결과 12",
+        "tone": "success",
+        "summary": "읽기-수정-쓰기가 중간 개입 없이 하나의 단위로 실행된다.",
+        "items": [
+          {
+            "label": "1차 연산",
+            "value": "10 → 11로 원자적 갱신 완료"
+          },
+          {
+            "label": "2차 연산",
+            "value": "11 → 12로 원자적 갱신 완료"
+          },
+          {
+            "label": "결과",
+            "value": "모든 증가가 누락 없이 반영되어 12가 된다.",
+            "tone": "success"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```

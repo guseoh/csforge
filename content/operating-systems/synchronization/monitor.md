@@ -21,14 +21,79 @@ references:
 
 락과 조건 변수를 여러 호출자가 제각각 조합하면 어떤 상태를 어느 락 아래에서 바꿔야 하는지, 어떤 조건에서 언제 신호를 보내야 하는지가 쉽게 흩어진다. **모니터는 공유 상태, 그 상태를 조작하는 연산, 상호 배제와 조건 대기 규칙을 하나의 추상화 안에 묶는 방식**이다.
 
-```text
-┌──────────── Monitor ────────────┐
-│ protected state                │
-│                                │
-│ operation A    operation B     │
-│   │              │             │
-│ mutual exclusion + condition   │
-└────────────────────────────────┘
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "보호 상태·연산·상호 배제·조건 대기를 하나로 묶은 모니터 구조이다",
+  "description": "모니터는 공유 상태와 이를 다루는 연산(operation A, B)을 상호 배제와 조건 동기화 경계 안에 캡슐화한다.",
+  "params": {
+    "layers": [
+      {
+        "id": "state",
+        "title": "보호되는 공유 상태",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "pstate",
+            "label": "protected state",
+            "detail": "외부에서 직접 접근할 수 없는 캡슐화된 데이터",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "id": "ops",
+        "title": "모니터 진입 연산",
+        "tone": "success",
+        "nodes": [
+          {
+            "id": "op-a",
+            "label": "operation A",
+            "detail": "상태를 안전하게 읽고 수정하는 메서드"
+          },
+          {
+            "id": "op-b",
+            "label": "operation B",
+            "detail": "조건에 따라 대기하거나 신호를 보내는 메서드"
+          }
+        ]
+      },
+      {
+        "id": "sync",
+        "title": "내장 동기화 메커니즘",
+        "tone": "warning",
+        "nodes": [
+          {
+            "id": "mech",
+            "label": "mutual exclusion + condition",
+            "detail": "한 번에 하나의 실행 흐름만 진입하고 조건 대기 지원",
+            "tone": "warning"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "op-a",
+        "to": "pstate",
+        "label": "상태 접근"
+      },
+      {
+        "from": "op-b",
+        "to": "pstate",
+        "label": "상태 접근"
+      },
+      {
+        "from": "mech",
+        "to": "ops",
+        "label": "상호 배제·조건 제어",
+        "tone": "warning"
+      }
+    ]
+  }
+}
 ```
 
 예를 들어 크기가 제한된 버퍼(bounded buffer) 모니터는 큐와 용량을 내부 상태로 소유하고, `enqueue`와 `dequeue` 안에서 `notFull`, `notEmpty` 같은 조건을 함께 관리할 수 있다.

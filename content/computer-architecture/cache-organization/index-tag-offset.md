@@ -34,9 +34,22 @@ references:
 
 캐시 용량을 `C`, 라인 크기를 `B`, 연관도를 `A`라고 하면 다음처럼 계산할 수 있다.
 
-```text
-line count = C / B
-set count  = (C / B) / A
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "캐시 매개변수에서 주소 비트 폭 계산 흐름",
+  "description": "캐시 용량(C), 라인 크기(B), 연관도(A)로부터 전체 라인 수와 세트 수를 순차적으로 계산해 오프셋·인덱스·태그 비트 폭을 결정한다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "lines", "label": "전체 라인 수 = C / B", "badge": "예: 32KiB/64B = 512", "detail": "캐시 용량을 라인 크기로 나누어 총 라인 개수를 구한다.", "tone": "primary" },
+      { "id": "sets", "label": "세트 수 = (C / B) / A", "badge": "예: 512 / 4 = 128", "detail": "라인 수를 연관도(way 수)로 나누어 세트 수를 구한다.", "tone": "primary" },
+      { "id": "bits", "label": "오프셋·인덱스·태그 분할", "badge": "6b / 7b / 19b", "detail": "log2(B)는 오프셋, log2(세트 수)는 인덱스, 나머지는 태그가 된다.", "tone": "success" }
+    ]
+  }
+}
 ```
 
 예를 들어 32KiB 캐시, 64-byte 라인, 4-way 캐시라면 전체 라인은 512개이고 세트는 128개다.

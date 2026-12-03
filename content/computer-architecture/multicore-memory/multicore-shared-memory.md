@@ -22,10 +22,48 @@ references:
 
 멀티코어 프로세서에서는 여러 코어가 같은 물리 메모리를 공유할 수 있다. 하지만 각 코어에는 자기 레지스터, 파이프라인, store buffer와 코어별 캐시가 있을 수 있으므로 모든 load/store가 하나의 중앙 메모리에서 순서대로 처리되는 것은 아니다.
 
-```text
-core A ── private cache ─┐
-                        ├─ shared memory hierarchy ── DRAM
-core B ── private cache ─┘
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "멀티코어 코어별 캐시와 공유 메모리 계층 구조",
+  "description": "각 코어가 독립된 코어별 캐시를 거쳐 공유 메모리 계층과 DRAM에 연결되므로 캐시 복사본 일관성과 메모리 순서 관리가 필요하다.",
+  "params": {
+    "layers": [
+      {
+        "id": "cores",
+        "title": "프로세서 코어 및 코어별 캐시",
+        "tone": "primary",
+        "nodes": [
+          { "id": "ca", "label": "Core A + Private Cache", "badge": "독립 캐시", "tone": "primary" },
+          { "id": "cb", "label": "Core B + Private Cache", "badge": "독립 캐시", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "shared",
+        "title": "공유 메모리 계층",
+        "tone": "warning",
+        "nodes": [
+          { "id": "llc", "label": "공유 하위 캐시 · 인터커넥트", "detail": "일관성 프로토콜과 메모리 요청을 중재한다.", "tone": "warning" }
+        ]
+      },
+      {
+        "id": "dram",
+        "title": "주 기억장치",
+        "tone": "neutral",
+        "nodes": [
+          { "id": "mem", "label": "공유 DRAM", "detail": "모든 코어가 공유하는 단일 물리 메모리 공간이다." }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "ca", "to": "llc", "tone": "primary" },
+      { "from": "cb", "to": "llc", "tone": "primary" },
+      { "from": "llc", "to": "mem", "label": "하위 메모리 접근", "tone": "warning" }
+    ]
+  }
+}
 ```
 
 같은 메모리를 여러 코어가 접근할 수 있다는 장점과 함께, 여러 캐시에 존재하는 복사본을 어떻게 일관되게 유지할지와 메모리 연산의 순서를 어떻게 관찰할지가 문제가 된다.
@@ -42,9 +80,36 @@ core B ── private cache ─┘
 
 즉 두 질문을 분리해야 한다.
 
-```text
-coherence       → 같은 location의 값과 ownership
-memory ordering → 여러 memory operation 사이의 관찰 순서
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "캐시 일관성(Coherence)과 메모리 순서(Memory Ordering)의 구분",
+  "description": "캐시 일관성은 단일 위치의 값과 소유권을 다루고, 메모리 순서는 여러 메모리 연산 간의 관찰 순서를 다룬다.",
+  "params": {
+    "columns": [
+      {
+        "title": "캐시 일관성 (Coherence)",
+        "badge": "같은 위치 기준",
+        "tone": "primary",
+        "items": [
+          { "label": "대상", "value": "동일한 메모리 주소(캐시 라인)의 여러 복사본" },
+          { "label": "보장 범위", "value": "최신 값 가시성과 쓰기 소유권 조정" }
+        ]
+      },
+      {
+        "title": "메모리 순서 (Memory Ordering)",
+        "badge": "여러 연산 기준",
+        "tone": "warning",
+        "items": [
+          { "label": "대상", "value": "서로 다른 주소를 포함한 여러 load/store 연산" },
+          { "label": "보장 범위", "value": "다른 코어에 관찰될 수 있는 연산 순서 계약" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### 원자성도 별도 문제다

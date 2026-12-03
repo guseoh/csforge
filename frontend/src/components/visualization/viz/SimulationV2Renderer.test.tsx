@@ -100,6 +100,36 @@ describe('Simulation Kit v2 renderers (T22-T26)', () => {
     expect(html).toContain('16-bit (2 byte)')
   })
 
+  it('renders endianness and cache-eviction simulators cleanly', () => {
+    const endianSource = JSON.stringify({
+      version: 2,
+      family: 'bits-memory',
+      preset: 'endianness',
+      title: '바이트 순서 비교',
+      description: 'Big-Endian과 Little-Endian의 주소 배치를 비교한다.',
+      params: { valueHex: '12345678', baseAddress: 1000 },
+    })
+    const endianHtml = renderToStaticMarkup(<LearningVisualization source={endianSource} />)
+    expect(endianHtml).toContain('data-sim-preset="endianness"')
+    expect(endianHtml).toContain('Big-Endian')
+    expect(endianHtml).toContain('Little-Endian')
+    expect(endianHtml).toContain('0x12')
+
+    const cacheSource = JSON.stringify({
+      version: 2,
+      family: 'structure',
+      preset: 'cache-eviction',
+      title: '캐시 교체 시뮬레이터',
+      description: 'LRU/FIFO/LFU를 단계별로 비교한다.',
+      params: { capacity: 3, policies: ['LRU', 'FIFO', 'LFU'], sequence: ['A', 'B', 'C', 'A', 'D'] },
+    })
+    const cacheHtml = renderToStaticMarkup(<LearningVisualization source={cacheSource} />)
+    expect(cacheHtml).toContain('data-sim-preset="cache-eviction"')
+    expect(cacheHtml).toContain('LRU')
+    expect(cacheHtml).toContain('FIFO')
+    expect(cacheHtml).toContain('Cache MISS')
+  })
+
   it('renders all 6 declarative diagram presets cleanly', () => {
     const cases = [
       {

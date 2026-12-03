@@ -35,10 +35,53 @@ CPU 코어 수보다 실행 가능한 프로세스가 많다면 일부 프로세
 
 기다리던 사건이 발생하면 프로세스가 곧바로 실행 상태가 되는 것은 아니다. 다시 실행 가능 상태가 된 뒤 스케줄러가 CPU를 배정해야 실제 실행을 재개한다.
 
-```text
-I/O 완료
-    ↓
-대기 → 준비 → 스케줄러가 CPU 배정 → 실행
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "state-machine",
+  "title": "I/O 완료 후 대기 상태에서 준비 상태를 거쳐 실행으로 전환되는 흐름이다",
+  "description": "I/O가 끝나도 프로세스가 곧바로 CPU를 차지하는 것이 아니라 먼저 준비 상태로 이동한 뒤 스케줄러의 배정을 받아 실행 상태가 된다.",
+  "params": {
+    "states": [
+      {
+        "id": "blocked",
+        "label": "대기(Blocked)",
+        "description": "I/O 등 외부 사건 완료를 기다리는 상태",
+        "initial": true,
+        "tone": "warning"
+      },
+      {
+        "id": "ready",
+        "label": "준비(Ready)",
+        "description": "실행 가능하며 CPU 차례를 기다리는 상태",
+        "tone": "primary"
+      },
+      {
+        "id": "running",
+        "label": "실행(Running)",
+        "description": "CPU를 배정받아 명령어를 실행 중인 상태",
+        "tone": "success"
+      }
+    ],
+    "transitions": [
+      {
+        "from": "blocked",
+        "to": "ready",
+        "trigger": "I/O 완료",
+        "detail": "대기하던 사건이 끝나 실행 가능 큐로 이동한다.",
+        "tone": "primary"
+      },
+      {
+        "from": "ready",
+        "to": "running",
+        "trigger": "스케줄러 CPU 배정",
+        "detail": "디스패치되어 실제 CPU 실행을 시작한다.",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 ### 같은 준비 상태로 전이되어도 원인이 다를 수 있다

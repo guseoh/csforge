@@ -26,10 +26,26 @@ CPU가 캐시에 있는 라인을 수정하면 상위 캐시와 하위 메모리
 
 Write-through 캐시는 캐시 라인을 수정하면서 같은 쓰기를 다음 메모리 계층에도 전달한다.
 
-```text
-CPU write
-   ├─ cache update
-   └─ lower level write
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Write-Through 캐시의 쓰기 적중 반영 흐름",
+  "description": "CPU 쓰기가 캐시에 적중하면 캐시 라인을 갱신하는 동시에 하위 메모리 계층에도 같은 쓰기를 전달한다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "cpu", "label": "CPU 쓰기 적중", "detail": "캐시에 존재하는 라인의 값을 수정한다.", "tone": "primary",
+        "branches": [
+          { "label": "캐시 라인 갱신", "detail": "현재 캐시 복사본에 최신 값을 즉시 반영한다.", "tone": "success" },
+          { "label": "하위 계층 쓰기 전달", "detail": "다음 메모리 계층에도 같은 쓰기를 함께 보낸다.", "tone": "warning" }
+        ]
+      },
+      { "id": "sync", "label": "하위 계층 일관 유지", "detail": "write buffer를 통해 지연 영향을 완화하며 최신 값을 반영한다.", "tone": "neutral" }
+    ]
+  }
+}
 ```
 
 하위 계층이 빠르게 최신 값을 받는다는 장점이 있지만, 같은 라인을 여러 번 수정하면 쓰기 트래픽도 반복해서 발생한다. 실제 하드웨어는 write buffer를 사용해 CPU가 모든 하위 계층 쓰기 완료를 매번 직접 기다리지 않도록 할 수 있다.
@@ -38,10 +54,22 @@ CPU write
 
 Write-back 캐시는 쓰기 적중에서 캐시 복사본을 수정하고 하위 계층과 달라진 상태를 추적한다(예: dirty bit). 다른 캐시와 쓰기 권한을 조정해야 하는 경우도 있다. 같은 라인을 여러 번 수정해도 하위 계층에는 매번 쓰지 않고, dirty 라인을 교체하기 전 또는 명시적인 clean 등 필요한 경우 수정된 내용을 다음 계층에 반영한다.
 
-```text
-CPU write → cache line 수정 + dirty 표시
-                         │
-                         └─ eviction 시 lower level에 write-back
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Write-Back 캐시의 지연 반영 및 교체 흐름",
+  "description": "쓰기 적중 시 캐시 라인만 수정하고 dirty 표시를 남겼다가, 나중에 해당 라인이 교체될 때 하위 계층에 한꺼번에 기록한다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "write", "label": "CPU 쓰기 적중", "detail": "하위 계층에 매번 쓰지 않고 캐시에서만 갱신한다.", "tone": "primary" },
+      { "id": "dirty", "label": "캐시 수정 및 Dirty 표시", "badge": "dirty = 1", "detail": "하위 계층과 값이 달라졌음을 dirty 비트로 추적한다.", "tone": "warning" },
+      { "id": "evict", "label": "교체 시 하위 계층 반영", "badge": "Eviction Write-Back", "detail": "dirty 라인을 내보낼 때 수정된 블록을 하위 계층에 기록한다.", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 쓰기 트래픽을 줄일 수 있지만 dirty 라인을 교체할 때 추가 비용이 생긴다. 또한 하위 계층이 잠시 이전 값을 가지고 있을 수 있으므로 캐시 일관성 같은 다른 하드웨어 메커니즘과 함께 동작해야 한다.

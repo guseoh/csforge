@@ -25,18 +25,73 @@ references:
 
 블로킹 방식의 `wait`에서 대상 자식이 아직 종료되지 않았다면 부모는 대기 상태가 될 수 있다.
 
-```text
-부모가 wait() 호출
-       ↓
-자식이 아직 실행 중
-       ↓
-부모 대기
-       │
-자식 종료
-       ↓
-부모가 다시 실행 가능 상태
-       ↓
-종료 상태 수집 + reap
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "부모의 wait() 대기와 자식 종료 후 reap 수거 흐름이다",
+  "description": "자식이 아직 실행 중일 때 부모가 wait()를 호출하면 대기 상태에 들어가고, 자식이 종료된 뒤 깨어나 종료 상태를 수집하고 reap을 완료한다.",
+  "params": {
+    "participants": [
+      {
+        "id": "parent",
+        "label": "부모 프로세스",
+        "role": "wait() 호출",
+        "tone": "primary"
+      },
+      {
+        "id": "kernel",
+        "label": "커널",
+        "role": "상태 관리·reap",
+        "tone": "neutral"
+      },
+      {
+        "id": "child",
+        "label": "자식 프로세스",
+        "role": "작업 수행",
+        "tone": "success"
+      }
+    ],
+    "steps": [
+      {
+        "from": "parent",
+        "to": "kernel",
+        "label": "wait() 호출",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "kernel",
+        "to": "parent",
+        "label": "자식 실행 중 → 부모 대기 진입",
+        "kind": "response",
+        "tone": "warning"
+      },
+      {
+        "from": "child",
+        "to": "kernel",
+        "label": "자식 작업 완료 및 종료",
+        "kind": "async",
+        "tone": "success"
+      },
+      {
+        "from": "kernel",
+        "to": "parent",
+        "label": "부모 실행 가능 상태로 전환",
+        "kind": "async",
+        "tone": "primary"
+      },
+      {
+        "from": "kernel",
+        "to": "parent",
+        "label": "종료 상태 수집 및 reap 완료",
+        "kind": "response",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 즉 `wait`는 단순한 수면이 아니라 **자식 프로세스의 생명주기 사건과 동기화하고 결과를 회수하는 인터페이스**다.

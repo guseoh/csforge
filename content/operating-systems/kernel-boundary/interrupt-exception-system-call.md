@@ -25,8 +25,32 @@ references:
 
 타이머 만료나 장치 작업 완료는 현재 CPU가 실행 중인 명령어 자체와 무관하게 도착할 수 있다. 이런 외부 사건이 CPU에 전달되는 것이 **인터럽트(interrupt)**다.
 
-```text
-장치 / 타이머 ── 비동기 ──> 인터럽트
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "장치와 타이머에서 비동기적으로 발생하는 인터럽트 흐름이다",
+  "description": "하드웨어 장치나 타이머는 현재 실행 중인 명령어와 무관하게 비동기 신호로 CPU에 인터럽트를 발생시킨다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "src",
+        "label": "장치 / 타이머",
+        "detail": "입출력 완료, 타이머 만료 등 외부 사건 발생",
+        "tone": "warning"
+      },
+      {
+        "id": "intr",
+        "label": "인터럽트(Interrupt)",
+        "badge": "비동기",
+        "detail": "현재 명령어 흐름을 잠시 멈추고 커널 처리기로 진입",
+        "tone": "primary"
+      }
+    ]
+  }
+}
 ```
 
 ### 예외는 현재 명령어 실행과 연결된 동기 사건이다
@@ -41,15 +65,40 @@ references:
 
 예를 들어 RISC-V에서는 `ECALL` 명령이 환경 호출 예외(environment-call exception)를 발생시키고, 운영체제는 이 트랩 진입을 시스템 콜 요청을 처리하는 경계로 사용할 수 있다.
 
-```text
-애플리케이션의 의도
-시스템 콜 요청
-      ↓
-운영체제 / ABI
-시스템 콜 번호 + 인자
-      ↓
-ISA 메커니즘
-예: ECALL → 동기 예외 → 트랩 처리기
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "시스템 콜 의도가 ABI와 ISA 트랩을 거쳐 커널로 전달되는 과정이다",
+  "description": "애플리케이션의 서비스 요청은 운영체제 ABI의 시스템 콜 번호·인자로 인코딩된 뒤 ECALL 같은 ISA 명령으로 동기 예외와 트랩 처리기를 호출한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "intent",
+        "label": "애플리케이션의 의도",
+        "badge": "시스템 콜 요청",
+        "detail": "사용자 공간 코드가 커널 서비스를 의도적으로 요청한다.",
+        "tone": "neutral"
+      },
+      {
+        "id": "abi",
+        "label": "운영체제 / ABI",
+        "badge": "번호 + 인자",
+        "detail": "약속된 레지스터에 시스템 콜 번호와 인자를 배치한다.",
+        "tone": "primary"
+      },
+      {
+        "id": "isa",
+        "label": "ISA 메커니즘",
+        "badge": "ECALL → 트랩",
+        "detail": "동기 예외를 일으켜 커널 트랩 처리기로 제어권을 넘긴다.",
+        "tone": "warning"
+      }
+    ]
+  }
+}
 ```
 
 ### 같은 커널 진입 기반을 사용해도 처리 의미는 다르다
