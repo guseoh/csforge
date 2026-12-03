@@ -38,12 +38,41 @@ LIMIT 20;
 
 `member_id`, `created_at`은 탐색·정렬에 사용하는 인덱스 키입니다. `status`, `total_amount`는 검색 순서를 만들 필요 없이 반환 데이터로 저장할 수 있습니다.
 
-```text
-Index entry
-┌───────────────────────────────┐
-│ member_id | created_at        │  ← search/order key
-│ status | total_amount         │  ← INCLUDE payload
-└───────────────────────────────┘
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "커버링 인덱스 엔트리 내부 구조 (KEY vs INCLUDE)",
+  "description": "탐색·정렬에 참여하는 키 컬럼과 리프 페이지에 반환용으로만 동봉되는 INCLUDE 페이로드의 역할을 구분한다.",
+  "params": {
+    "layers": [
+      {
+        "id": "key-layer",
+        "title": "Search / Order Key 컬럼",
+        "subtitle": "B-tree 내부·리프 노드의 탐색 및 정렬 기준",
+        "tone": "primary",
+        "nodes": [
+          { "id": "member-id", "label": "member_id", "badge": "WHERE =", "detail": "동등 조건 탐색의 선두 키", "tone": "primary" },
+          { "id": "created-at", "label": "created_at DESC", "badge": "ORDER BY", "detail": "정렬된 순서로 스캔해 별도 Sort 생략", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "include-layer",
+        "title": "INCLUDE Payload 컬럼",
+        "subtitle": "리프 엔트리에만 저장되어 SELECT 반환에 사용 (정렬·유일성 미참여)",
+        "tone": "success",
+        "nodes": [
+          { "id": "status", "label": "status", "badge": "반환 전용", "detail": "힙 페이지 방문 없이 인덱스에서 즉시 반환", "tone": "success" },
+          { "id": "total-amount", "label": "total_amount", "badge": "반환 전용", "detail": "키 크기를 불필요하게 키우지 않으면서 프로젝션 충족", "tone": "success" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "key-layer", "to": "include-layer", "label": "리프 도달 후 힙 없이 반환 (all-visible 시)", "tone": "success" }
+    ]
+  }
+}
 ```
 
 ![PostgreSQL Index-only scan: 인덱스 값과 가시성 확인](/learning/database/index-covering.svg)

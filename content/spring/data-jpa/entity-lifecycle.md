@@ -42,17 +42,47 @@ public void rename(long id, String name) {
 
 `find()`가 반환한 Entity가 현재 영속성 컨텍스트의 managed 객체라면 JPA provider는 flush 과정에서 변경을 감지해 UPDATE SQL을 만들 수 있습니다.
 
-```text
-SELECT member
-   │
-   ▼
-managed Member 변경 추적
-   │ Java 상태 변경
-   ▼
-flush 시 변경 감지
-   │
-   ▼
-UPDATE SQL
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "managed 엔티티의 변경 감지(Dirty Checking) 흐름",
+  "description": "영속성 컨텍스트가 관리하는 엔티티의 필드 변경은 즉시 UPDATE를 날리지 않고 flush 시점에 스냅샷과 비교해 SQL로 변환된다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "select", "label": "SELECT 조회", "badge": "1차 캐시 적재", "detail": "DB에서 읽어 managed 상태와 초기 스냅샷을 함께 보관한다.", "tone": "primary" },
+      { "id": "mutate", "label": "Java 상태 변경", "badge": "메모리만 변경", "detail": "member.rename(name) 호출 시점에는 아직 UPDATE SQL이 나가지 않는다.", "tone": "neutral" },
+      { "id": "flush", "label": "flush 변경 감지", "badge": "스냅샷 비교", "detail": "commit 전·명시적 flush·JPQL 실행 전에 변경된 필드를 찾아낸다.", "tone": "warning" },
+      { "id": "sql", "label": "UPDATE SQL 실행", "badge": "DB 반영", "detail": "감지된 변경만 UPDATE SQL로 전송한다.", "tone": "success" }
+    ]
+  }
+}
+```
+
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "state-machine",
+  "title": "JPA Entity 영속성 상태 전이 탐색",
+  "description": "각 상태를 눌러 현재 영속성 컨텍스트에서 가능한 전이(persist·detach·merge·remove)를 직접 추적해 본다.",
+  "params": {
+    "states": [
+      { "id": "new", "label": "NEW (비영속)", "initial": true, "description": "단순 new로 생성되어 영속성 컨텍스트가 아직 모르는 Java 객체다.", "tone": "neutral" },
+      { "id": "managed", "label": "MANAGED (영속)", "description": "영속성 컨텍스트가 객체 정체성과 변경 감지를 추적하는 상태다.", "tone": "success" },
+      { "id": "detached", "label": "DETACHED (준영속)", "description": "한번 관리됐으나 컨텍스트 종료·detach/clear로 추적이 끊긴 상태다.", "tone": "warning" },
+      { "id": "removed", "label": "REMOVED (삭제 예약)", "terminal": true, "description": "flush 시 DELETE SQL이 실행되도록 예약된 상태다.", "tone": "danger" }
+    ],
+    "transitions": [
+      { "from": "new", "to": "managed", "trigger": "em.persist(entity)", "detail": "영속성 컨텍스트에 등록하고 INSERT를 예약한다.", "tone": "primary" },
+      { "from": "managed", "to": "detached", "trigger": "트랜잭션 종료 / detach() / clear()", "detail": "변경 감지 대상에서 제외된다.", "tone": "warning" },
+      { "from": "detached", "to": "managed", "trigger": "em.merge(detached)", "detail": "상태를 복사한 새로운 managed 인스턴스를 반환한다.", "tone": "primary" },
+      { "from": "managed", "to": "removed", "trigger": "em.remove(entity)", "detail": "flush 시점 DELETE SQL 실행을 예약한다.", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 여기서 `rename()`을 호출하는 순간 바로 DB 네트워크 I/O가 일어난다고 단정하면 안 됩니다. SQL 반영은 트랜잭션 commit 전 flush, 명시적 `flush()`, 쿼리 실행에 앞선 flush 등 여러 조건과 JPA provider의 동작에 따라 이어질 수 있습니다.
