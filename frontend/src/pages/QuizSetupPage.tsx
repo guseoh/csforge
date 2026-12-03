@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { Link, useLocation, useNavigate, useSearch } from '@tanstack/react-router'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQueries, useQuery } from '@tanstack/react-query'
 import { ErrorState, PageSkeleton } from '../components/AsyncStates'
 import { SavedQuizSets } from '../components/SavedQuizSets'
 import {
@@ -11,7 +11,7 @@ import {
   type QuestionType,
   type QuizSetupPayload,
 } from '../lib/quiz-api'
-import { getLearningAreas } from '../lib/learning-api'
+import { getConcept, getLearningAreas } from '../lib/learning-api'
 import {
   csvParam,
   csvValues,
@@ -139,6 +139,16 @@ function quickPreset(settings: QuizSetupPayload): Exclude<QuizQuickPreset, 'DEFA
   return null
 }
 
+/** Names the concepts a deep link scoped the quiz to, instead of exposing their numeric IDs. */
+function ConceptScopeText({ conceptIds }: { conceptIds: number[] }) {
+  const shown = conceptIds.slice(0, 3)
+  const titles = useQueries({
+    queries: shown.map((id) => ({ queryKey: ['concept', id], queryFn: () => getConcept(id), staleTime: 5 * 60 * 1000 })),
+  }).map((query, index) => query.data?.title ?? `개념 ${index + 1}`)
+  const rest = conceptIds.length - shown.length
+  return <>{titles.join('·')}{rest > 0 ? ` 외 ${rest}개` : ''}</>
+}
+
 export function QuizSetupPage() {
   const location = useLocation()
   const search = useSearch({ from: '/quiz' })
@@ -243,8 +253,10 @@ export function QuizSetupPage() {
   const selectedAreaNames = settings.areas.map((slug) =>
     areasQuery.data.find((area) => area.slug === slug)?.name ?? slug,
   )
+  const scopeSummary = settings.concepts.length > 0
+    ? <ConceptScopeText conceptIds={settings.concepts} />
+    : selectedAreaNames.length > 0 ? selectedAreaNames.join('·') : '모든 영역'
   const conditionsSummary = [
-    settings.concepts.length > 0 ? `개념 ${settings.concepts.length}개` : selectedAreaNames.length > 0 ? selectedAreaNames.join('·') : '모든 영역',
     stateDescription,
     settings.levels.length > 0 ? `L${settings.levels.join('·L')}` : '전체 레벨',
     settings.difficulties.length > 0 ? `난이도 ${settings.difficulties.map((value) => difficulties.find((item) => item.value === value)?.label ?? value).join('·')}` : null,
@@ -293,9 +305,9 @@ export function QuizSetupPage() {
         <div className="quiz-resume-banner">
           <div>
             <strong>진행 중인 문제가 있습니다.</strong>
-            <span>{activeQuery.data.answeredCount}/{activeQuery.data.questionCount}개 풀이 완료</span>
+            <span>{activeQuery.data.answeredCount}/{activeQuery.data.questionCount}개 풀이 완료 · 새로 시작하기 전에 이어서 끝낼 수 있습니다.</span>
           </div>
-          <Link className="secondary-button" to="/quiz/$quizId" params={{ quizId: String(activeQuery.data.quizId) }}>
+          <Link className="primary-button" to="/quiz/$quizId" params={{ quizId: String(activeQuery.data.quizId) }}>
             이어 풀기
           </Link>
         </div>
@@ -303,7 +315,7 @@ export function QuizSetupPage() {
 
       <section className="quiz-quick-start" aria-labelledby="quiz-quick-start-heading">
         <div className="quiz-quick-intro">
-          <p className="eyebrow">빠른 시작</p>
+          <p className="eyebrow">{activeQuery.data ? '새로 시작' : '빠른 시작'}</p>
           <h2 id="quiz-quick-start-heading">어떤 문제를 풀까요?</h2>
           <span>자주 쓰는 범위를 먼저 고르고, 아래에서 한 번만 시작합니다.</span>
         </div>
@@ -365,12 +377,12 @@ export function QuizSetupPage() {
             </div>
           </div>
 
-          <details className="quiz-advanced-options" open={settings.concepts.length > 0}>
+          <details className="quiz-advanced-options">
             <summary><span>고급 설정</span><small>문제 상태, 문항 수, 제한 시간</small><span className="disclosure-chevron" aria-hidden="true" /></summary>
             <div className="quiz-advanced-grid">
               {settings.concepts.length > 0 && (
                 <div className="quiz-deep-link-field">
-                  <span className="chip">연결된 개념 {settings.concepts.length}개</span>
+                  <span className="chip">연결된 개념: <ConceptScopeText conceptIds={settings.concepts} /></span>
                   <button className="text-button" type="button" onClick={() => update('concepts', [])}>개념 범위 해제</button>
                 </div>
               )}
@@ -404,15 +416,10 @@ export function QuizSetupPage() {
         </div>
       </details>
 
-      <div className="quiz-selection-summary" aria-label="현재 적용된 문제 조건">
-        <strong>현재 조건</strong>
-        <p>{conditionsSummary.join(' · ')}</p>
-      </div>
-
       <SavedQuizSets current={search} onApply={navigateToSettings} />
       <div className="quiz-unified-start" aria-label="문제 풀이 시작">
         <div>
-          <span className="quiz-start-conditions" aria-label="현재 적용된 문제 조건">{conditionsSummary.join(' · ')}</span>
+          <span className="quiz-start-conditions" aria-label="현재 적용된 문제 조건">{scopeSummary} · {conditionsSummary.join(' · ')}</span>
           <strong>{conceptScopedNoQuestions ? 0 : effectiveCount}문제</strong>
           <span className={availabilityState === 'ERROR' || (availabilityState === 'INSUFFICIENT' && !conceptScopedNoQuestions) ? 'helper-text error-text' : 'helper-text'}>{availabilityMessage}</span>
         </div>
