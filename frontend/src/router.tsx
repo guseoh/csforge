@@ -182,13 +182,13 @@ function AuthActions({ onClose }: { onClose: () => void }) {
 
   if (!session.data.authenticated) return <button className="secondary-button" type="button" onClick={() => { onClose(); requestLogin() }}>로그인</button>
 
-  const email = session.data.email ?? 'Cloud 계정'
+  const email = session.data.email ?? '로그인한 계정'
 
   return (
     <div className="utility-account" aria-label="계정">
       <div className="account-menu-copy">
         <strong>{email}</strong>
-        <span>Cloud 환경</span>
+        <span>CSForge 소유자 계정</span>
       </div>
       <button
         className="text-button"

@@ -121,7 +121,7 @@ export function PublicConceptPage() {
     <article className="concept-reading-content" aria-label={`${concept.title} 학습 본문`}><MarkdownContent dedupeLeadingHeading={concept.title}>{concept.contentMarkdown}</MarkdownContent></article>
     <section className="detail-section" id="references"><h2>함께 볼 자료</h2>{concept.references.length ? <ConceptReferences references={concept.references} /> : <p>등록된 자료가 없습니다.</p>}</section>
     <section className="detail-section" id="learning-actions"><h2>학습 기록 남기기</h2><p>소유자로 로그인하면 읽기 진도와 개인 노트를 저장할 수 있습니다.</p>
-      <div className="public-reader-actions"><button className="secondary-button" type="button" onClick={() => requestLogin(`${window.location.pathname}${window.location.search}#learning-actions`)}>로그인하고 학습 기록 저장</button>
+      <div className="public-reader-actions"><button className="secondary-button" type="button" onClick={() => requestLogin(`${window.location.pathname}${window.location.search}#learning-actions`, 'PROGRESS')}>로그인하고 학습 기록 저장</button>
         <Link className="primary-button" to="/quiz" search={{ ...defaultQuizSearch, concepts: String(concept.id), areas: concept.area.slug }}>관련 문제 풀기</Link></div></section>
     <nav aria-label="이전 다음 개념">{concept.previous && <Link to="/concepts/$conceptId" params={{ conceptId: String(concept.previous.id) }}>← {concept.previous.title}</Link>}
       {concept.next && <Link to="/concepts/$conceptId" params={{ conceptId: String(concept.next.id) }}>{concept.next.title} →</Link>}</nav>

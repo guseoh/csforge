@@ -1,11 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { useEffect } from 'react'
-import { AuthRecoveryActions } from '../components/AuthRecoveryActions'
-import { startGoogleLogin, getAuthSession } from '../lib/auth-api'
-import { consumeAuthReturnLocation } from '../lib/auth-return'
+import { AuthPanel, type AuthPanelVariant } from '../components/AuthPanel'
 import { isPublicPage } from '../lib/access'
-import { ApiRequestError } from '../lib/http'
+import { getAuthSession } from '../lib/auth-api'
+import { consumeAuthReturnLocation } from '../lib/auth-return'
+import { markLoginCancelled } from '../lib/login-cancel-notice'
 
 export function LoginPage() {
   const navigate = useNavigate({ from: '/login' })
@@ -18,8 +18,9 @@ export function LoginPage() {
 
   const loginOutcome = new URLSearchParams(window.location.search).get('error')
   useEffect(() => {
-    if (loginOutcome === 'cancelled' && session.data && !session.data.authenticated) {
+    if (loginOutcome === 'cancelled' && session.data && !session.data.authenticated && !session.data.deniedAccount) {
       const returnTo = consumeAuthReturnLocation()
+      markLoginCancelled()
       window.location.replace(returnTo && isPublicPage(new URL(returnTo, window.location.origin).pathname) ? returnTo : '/')
       return
     }
@@ -33,54 +34,27 @@ export function LoginPage() {
     }
   }, [loginOutcome, navigate, session.data])
 
-  if (session.isPending) {
-    return <p className="route-message">로그인 상태를 확인하는 중입니다…</p>
-  }
-
-  if (session.error instanceof ApiRequestError && session.error.status === 403) {
-    return (
-      <section className="auth-page" aria-labelledby="login-denied-title">
-        <div className="auth-card">
-          <p className="eyebrow">CSForge</p>
-          <h1 id="login-denied-title">접근이 거부되었습니다</h1>
-          <p>이 Cloud 배포에 허용된 Google 계정으로 로그인해 주세요.</p>
-          <AuthRecoveryActions />
-        </div>
-      </section>
-    )
-  }
-
-  if (session.isError && !(session.error instanceof ApiRequestError && session.error.status === 401)) {
-    return (
-      <div className="route-message error" role="alert">
-        <span>로그인 상태를 확인하지 못했습니다. 잠시 후 다시 시도해 주세요.</span>
-        <button className="secondary-button" type="button" disabled={session.isFetching} onClick={() => void session.refetch()}>
-          {session.isFetching ? '확인 중…' : '다시 시도'}
-        </button>
-      </div>
-    )
-  }
+  let variant: AuthPanelVariant = 'sign-in'
+  if (session.isPending || session.data?.authenticated) variant = 'checking'
+  else if (session.data?.deniedAccount) variant = 'denied'
+  else if (session.isError) variant = 'session-error'
+  else if (loginOutcome && loginOutcome !== 'cancelled') variant = 'oauth-failed'
 
   return (
-    <section className="auth-page" aria-labelledby="login-title">
-      <div className="auth-card">
-        <p className="eyebrow">CSForge</p>
-        <h1 id="login-title">CS·백엔드 학습을 이어가세요</h1>
-        <p>개념을 읽고 문제를 풀고, 오답과 복습으로 이어갑니다.</p>
-        {loginOutcome === 'oauth' &&
-          <p className="auth-error" role="alert">Google 로그인에 실패했습니다. 다시 시도하거나 공개 학습을 계속하세요.</p>}
-        <Link className="text-button" to="/">공개 학습으로 돌아가기</Link>
-        <ol className="auth-learning-flow" aria-label="학습 흐름">
-          <li>학습</li>
-          <li>문제</li>
-          <li>오답 노트</li>
-          <li>복습</li>
-        </ol>
-        <button className="primary-button" type="button" onClick={startGoogleLogin}>
-          Google로 로그인
-        </button>
-        <Link className="text-button" to="/">공개 학습으로 돌아가기</Link>
-      </div>
-    </section>
+    <div className="auth-layout">
+      <header className="auth-brand-bar">
+        <Link className="brand" to="/"><span className="brand-mark" aria-hidden="true">CF</span><span>CSForge</span></Link>
+      </header>
+      <section className="auth-page">
+        <div className="auth-card">
+          <AuthPanel
+            variant={variant}
+            titleId="login-title"
+            deniedAccount={session.data?.deniedAccount}
+            onRetrySession={() => void session.refetch()}
+          />
+        </div>
+      </section>
+    </div>
   )
 }

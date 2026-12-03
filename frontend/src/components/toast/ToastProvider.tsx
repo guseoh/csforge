@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type PropsWithChildren } from 'react'
 
-export type ToastTone = 'success' | 'error'
+export type ToastTone = 'success' | 'error' | 'info'
 
 interface ToastItem {
   id: number

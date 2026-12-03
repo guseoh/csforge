@@ -12,6 +12,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.oauth2.core.OAuth2AuthenticationException;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
@@ -71,7 +72,8 @@ public class CloudSecurityConfiguration {
             CsrfTokenRepository csrfTokenRepository,
             CsrfTokenRequestHandler csrfTokenRequestHandler,
             SecurityApiAuthenticationEntryPoint authenticationEntryPoint,
-            SecurityApiAccessDeniedHandler accessDeniedHandler) throws Exception {
+            SecurityApiAccessDeniedHandler accessDeniedHandler,
+            ClientRegistrationRepository clientRegistrationRepository) throws Exception {
         http
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers(HttpMethod.GET, "/api/auth/session",
@@ -92,6 +94,8 @@ public class CloudSecurityConfiguration {
                         .authenticationEntryPoint(authenticationEntryPoint)
                         .accessDeniedHandler(accessDeniedHandler))
                 .oauth2Login(oauth2 -> oauth2
+                        .authorizationEndpoint(endpoint -> endpoint.authorizationRequestResolver(
+                                new SelectAccountAuthorizationRequestResolver(clientRegistrationRepository)))
                         .defaultSuccessUrl(properties.frontendOrigin(), true)
                         .failureHandler((request, response, exception) -> {
                             boolean denied = exception instanceof OAuth2AuthenticationException oauthError
