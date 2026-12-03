@@ -13,3 +13,11 @@ CREATE TABLE question_rubric_item (
 
 CREATE INDEX question_rubric_item_question_order_idx
     ON question_rubric_item (question_id, display_order, id);
+
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'csforge_content_sync') THEN
+        GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.question_rubric_item TO csforge_content_sync;
+        GRANT USAGE ON SEQUENCE public.question_rubric_item_id_seq TO csforge_content_sync;
+    END IF;
+END $$;
