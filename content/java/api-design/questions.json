@@ -4,7 +4,7 @@
     "contentKey": "java.core.api-design.static-factory-method.q1",
     "promptMarkdown": "정적 팩터리 메서드의 가장 직접적인 장점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.static-factory-method"
@@ -43,7 +43,7 @@
     "contentKey": "java.core.api-design.static-factory-method.q2",
     "promptMarkdown": "다음 코드의 실행 결과는?\n\n```java\nInteger a = Integer.valueOf(100);\nInteger b = Integer.valueOf(100);\nSystem.out.println(a == b);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.static-factory-method"
@@ -82,7 +82,7 @@
     "contentKey": "java.core.api-design.static-factory-method.q3",
     "promptMarkdown": "생성자 대신 정적 팩터리를 사용했을 때 가능한 설계는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.static-factory-method"
@@ -121,7 +121,7 @@
     "contentKey": "java.core.api-design.static-factory-method.q4",
     "promptMarkdown": "다음 API에서 `of`와 `from`이라는 이름이 전달하는 차이로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.static-factory-method"
@@ -160,7 +160,7 @@
     "contentKey": "java.core.api-design.static-factory-method.q5",
     "promptMarkdown": "정적 팩터리의 단점으로 볼 수 있는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.static-factory-method"
@@ -199,7 +199,7 @@
     "contentKey": "java.core.api-design.static-factory-method.q6",
     "promptMarkdown": "계정 생성 팩터리가 다음 정책을 사용한다.\n\n1. Role별로 가변 `Account` 한 개를 캐시한다.\n2. 두 호출자에게 같은 `GUEST` 계정을 반환한다.\n3. 첫 호출자가 `displayName`을 바꾸자 두 번째 호출자의 이름도 바뀐다.\n\nRole별 하위 구현 선택은 유지하면서 각 계정의 독립 상태와 이름 검증을 보장하려면 어떻게 수정해야 하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.static-factory-method"
@@ -238,7 +238,7 @@
     "contentKey": "java.core.api-design.builder-pattern-construction.q1",
     "promptMarkdown": "Builder가 특히 유용한 상황은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.builder-pattern-construction"
@@ -277,7 +277,7 @@
     "contentKey": "java.core.api-design.builder-pattern-construction.q2",
     "promptMarkdown": "Builder의 `build()`가 수행해야 할 역할로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.builder-pattern-construction"
@@ -316,7 +316,7 @@
     "contentKey": "java.core.api-design.builder-pattern-construction.q3",
     "promptMarkdown": "기간 Builder를 다음 순서로 재사용한다.\n\n1. `start(10)`, `end(20)`을 설정하고 첫 객체 `a`를 만든다.\n2. 같은 빌더에 `end(5)`를 설정한다.\n3. 두 번째 `build()`를 호출한다.\n\n`build()`는 `start <= end`를 검사하고 두 `int`를 새 객체에 복사한다. 각 호출의 결과와 빌더 재사용에 대한 설계 판단으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.builder-pattern-construction"
@@ -355,7 +355,7 @@
     "contentKey": "java.core.api-design.builder-pattern-construction.q4",
     "promptMarkdown": "Builder를 무조건 도입하면 안 되는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.builder-pattern-construction"
@@ -394,7 +394,7 @@
     "contentKey": "java.core.api-design.dependency-injection-construction.q1",
     "promptMarkdown": "plain Java에서 생성자 주입의 핵심 효과는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.dependency-injection-construction"
@@ -433,7 +433,7 @@
     "contentKey": "java.core.api-design.dependency-injection-construction.q2",
     "promptMarkdown": "다음 코드의 테스트가 쉬운 이유는?\n\n```java\nfinal class UserService {\n  private final UserRepository repository;\n  UserService(UserRepository repository) { this.repository = repository; }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.dependency-injection-construction"
@@ -472,7 +472,7 @@
     "contentKey": "java.core.api-design.dependency-injection-construction.q3",
     "promptMarkdown": "다음 출력과 테스트 격리 방법으로 옳은 것은?\n\n```java\nclass Rate { int value = 2; }\nclass Price {\n  final Rate rate;\n  Price(Rate rate) { this.rate = rate; }\n  int quote(int n) { return rate.value * n; }\n}\nRate shared = new Rate();\nPrice a = new Price(shared), b = new Price(shared);\nshared.value = 3;\nSystem.out.println(a.quote(10) + \"/\" + b.quote(10));\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.dependency-injection-construction"
@@ -511,7 +511,7 @@
     "contentKey": "java.core.api-design.dependency-injection-construction.q4",
     "promptMarkdown": "다음 중 의존성 주입과 가장 거리가 먼 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.dependency-injection-construction"
@@ -550,7 +550,7 @@
     "contentKey": "java.core.api-design.dependency-injection-construction.q5",
     "promptMarkdown": "생성자 주입에 별도 인터페이스를 도입할 실질적인 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.dependency-injection-construction"
@@ -589,7 +589,7 @@
     "contentKey": "java.core.api-design.minimize-accessibility-api-surface.q1",
     "promptMarkdown": "API surface를 작게 유지하는 주된 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.minimize-accessibility-api-surface"
@@ -628,7 +628,7 @@
     "contentKey": "java.core.api-design.minimize-accessibility-api-surface.q2",
     "promptMarkdown": "package-private helper를 선택할 수 있는 상황은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.minimize-accessibility-api-surface"
@@ -667,7 +667,7 @@
     "contentKey": "java.core.api-design.minimize-accessibility-api-surface.q3",
     "promptMarkdown": "배포된 라이브러리의 현재 계약과 변경 목표는 다음과 같다.\n\n- 기존 API: `public ArrayList<String> entries()`가 수정 가능한 복사본을 반환한다.\n- 기존 호출자: 반환값을 `ArrayList` 변수에 대입하고 `add`를 호출한다.\n- 변경 목표: 내부 저장소를 교체하고 새 읽기-only API를 제공한다.\n\n기존 소스·사용 계약을 보존하려면 어떻게 진화해야 하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.minimize-accessibility-api-surface"
@@ -706,7 +706,7 @@
     "contentKey": "java.core.api-design.minimize-accessibility-api-surface.q4",
     "promptMarkdown": "public API에 구현 세부 타입을 노출했을 때 생기는 위험은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.minimize-accessibility-api-surface"
@@ -745,7 +745,7 @@
     "contentKey": "java.core.api-design.method-contract-parameter-validation.q1",
     "promptMarkdown": "메서드 매개변수 검증을 경계에서 하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.method-contract-parameter-validation"
@@ -784,7 +784,7 @@
     "contentKey": "java.core.api-design.method-contract-parameter-validation.q2",
     "promptMarkdown": "다음 코드에서 `Objects.requireNonNull`의 의미는?\n\n```java\nthis.name = Objects.requireNonNull(name);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.method-contract-parameter-validation"
@@ -823,7 +823,7 @@
     "contentKey": "java.core.api-design.method-contract-parameter-validation.q3",
     "promptMarkdown": "기간 객체에서 start > end가 허용되지 않는다. 여러 호출자가 생성자와 팩터리를 모두 사용한다면 이 규칙을 어디에서 보호하는 것이 적절한가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.method-contract-parameter-validation"
@@ -862,7 +862,7 @@
     "contentKey": "java.core.api-design.method-contract-parameter-validation.q4",
     "promptMarkdown": "닫힌 파일 모델의 읽기(int length)에서 length >= 0 검사만으로 충분하지 않은 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.method-contract-parameter-validation"
@@ -901,7 +901,7 @@
     "contentKey": "java.core.api-design.method-contract-parameter-validation.q5",
     "promptMarkdown": "불변 객체 생성 시 검증 실패가 가장 바람직한 시점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.method-contract-parameter-validation"
@@ -940,7 +940,7 @@
     "contentKey": "java.core.api-design.method-contract-parameter-validation.q6",
     "promptMarkdown": "`reserve`의 계약과 호출 상태는 다음과 같다.\n\n- 양수 수량만 받는다.\n- 재고 부족이면 예외를 던지고 기존 재고를 보존해야 한다.\n- 현재 `available=5`에서 `reserve(7)`을 호출한다.\n\n```java\nvoid reserve(int n) {\n  if (n <= 0) throw new IllegalArgumentException();\n  available -= n;\n  if (available < 0) throw new IllegalStateException();\n}\n```\n\n현재 구현의 문제와 올바른 수정은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.method-contract-parameter-validation"
@@ -979,7 +979,7 @@
     "contentKey": "java.core.api-design.static-factory-method.q7",
     "promptMarkdown": "`Money` 생성 API가 통화별 scale 검증을 수행하고, 자주 쓰는 통화별 zero 값을 재사용하며, 호출자에게는 구체 구현 타입을 숨기고 싶다. 생성자보다 정적 팩터리가 이 요구를 표현하기 좋은 이유를 설명하라. 정적 팩터리를 쓴다고 자동으로 보장되지 않는 것도 함께 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.static-factory-method"
@@ -992,7 +992,7 @@
     "contentKey": "java.core.api-design.dependency-injection-construction.q6",
     "promptMarkdown": "`ReportService`는 생성자로 `ReportRepository`를 주입받지만, 메서드 안에서 매번 `new ExternalMailer()`를 만들어 메일을 전송한다. 이 설계에서 의존성이 여전히 숨겨져 있다고 볼 수 있는 이유와 생성자 주입으로 바꿨을 때 테스트·설정·생명주기 측면에서 달라지는 점을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.dependency-injection-construction"
@@ -1005,7 +1005,7 @@
     "contentKey": "java.core.api-design.method-contract-parameter-validation.q7",
     "promptMarkdown": "`transfer(Account from, Account to, Money amount)`에서 `from`, `to`, `amount`는 각각 null이 아니고 amount도 양수다. 그래도 `from == to`인 이체는 허용하지 않는다. 인자 사이의 규칙을 호출부마다 검사하지 않고 이체 처리 경계에서 검증해야 하는 이유와 조기 실패의 장점을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.method-contract-parameter-validation"
@@ -1018,7 +1018,7 @@
     "contentKey": "java.core.api-design.builder-pattern-construction.q8",
     "promptMarkdown": "주문 생성 도메인 객체에 필수 인자 3개(`orderId`, `buyerId`, `amount`)와 선택 인자 5개(쿠폰, 메모, 배송 요청사항 등)가 있다. `@Builder`를 모든 필드에 기계적으로 열어둘 때 생기는 불변식 위반 위험과, 필수 인자 안전성을 지키는 설계 방법을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.api-design.builder-pattern-construction"

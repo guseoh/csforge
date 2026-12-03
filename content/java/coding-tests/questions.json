@@ -4,7 +4,7 @@
     "contentKey": "java.core.coding-tests.fast-input-bufferedreader-tokenizer.q1",
     "promptMarkdown": "다음 코드에서 `line`에 저장되는 값은?\n\n```java\nBufferedReader reader = new BufferedReader(new StringReader(\"10 20\\n\"));\nString line = reader.readLine();\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.fast-input-bufferedreader-tokenizer"
@@ -43,7 +43,7 @@
     "contentKey": "java.core.coding-tests.fast-input-bufferedreader-tokenizer.q2",
     "promptMarkdown": "다음 코드에서 두 번째 `readLine()` 결과는?\n\n```java\nBufferedReader reader = new BufferedReader(new StringReader(\"A\\n\"));\nreader.readLine();\nString eof = reader.readLine();\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.fast-input-bufferedreader-tokenizer"
@@ -82,7 +82,7 @@
     "contentKey": "java.core.coding-tests.fast-input-bufferedreader-tokenizer.q3",
     "promptMarkdown": "다음 코드의 세 번째 `nextToken()` 호출은 어떻게 되는가?\n\n```java\nStringTokenizer tokenizer = new StringTokenizer(\"1 2\");\ntokenizer.nextToken();\ntokenizer.nextToken();\nString token = tokenizer.nextToken();\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.fast-input-bufferedreader-tokenizer"
@@ -121,7 +121,7 @@
     "contentKey": "java.core.coding-tests.fast-input-bufferedreader-tokenizer.q4",
     "promptMarkdown": "각 입력 값은 `int` 범위지만 최대 100,000개의 값을 더한 합계가 `int` 범위를 넘을 수 있다. 어떤 타입 판단이 적절한가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.fast-input-bufferedreader-tokenizer"
@@ -160,7 +160,7 @@
     "contentKey": "java.core.coding-tests.fast-input-bufferedreader-tokenizer.q5",
     "promptMarkdown": "문제는 공백으로 구분된 N개의 정수를 제공하지만 한 줄에 모두 있다는 보장은 없다. 입력 구현으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.fast-input-bufferedreader-tokenizer"
@@ -199,7 +199,7 @@
     "contentKey": "java.core.coding-tests.fast-input-bufferedreader-tokenizer.q6",
     "promptMarkdown": "N개의 정수가 반드시 있어야 하는데 N-1개를 읽은 뒤 EOF가 왔다. 파서가 취할 행동으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.fast-input-bufferedreader-tokenizer"
@@ -238,7 +238,7 @@
     "contentKey": "java.core.coding-tests.buffered-output-stringbuilder.q1",
     "promptMarkdown": "코딩테스트에서 반복 결과를 `StringBuilder`에 모으는 대표적인 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.buffered-output-stringbuilder"
@@ -277,7 +277,7 @@
     "contentKey": "java.core.coding-tests.buffered-output-stringbuilder.q2",
     "promptMarkdown": "`BufferedWriter.flush()`의 의미로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.buffered-output-stringbuilder"
@@ -316,7 +316,7 @@
     "contentKey": "java.core.coding-tests.buffered-output-stringbuilder.q3",
     "promptMarkdown": "다음 코드의 핵심 효과는?\n\n```java\nStringBuilder result = new StringBuilder();\nfor (int value : values) {\n    result.append(value).append('\\n');\n}\nSystem.out.print(result);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.buffered-output-stringbuilder"
@@ -355,7 +355,7 @@
     "contentKey": "java.core.coding-tests.buffered-output-stringbuilder.q4",
     "promptMarkdown": "직접 생성한 `BufferedWriter`를 사용할 때 함께 고려해야 하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.buffered-output-stringbuilder"
@@ -394,7 +394,7 @@
     "contentKey": "java.core.coding-tests.buffered-output-stringbuilder.q5",
     "promptMarkdown": "출력 문자열이 수백 MB까지 커질 수 있는데 모든 결과를 `StringBuilder` 하나에 끝까지 모으는 설계의 트레이드오프는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.buffered-output-stringbuilder"
@@ -433,7 +433,7 @@
     "contentKey": "java.core.coding-tests.buffered-output-stringbuilder.q6",
     "promptMarkdown": "중간 결과가 즉시 다른 소비자에게 보여야 하는 출력이라면 어떤 판단이 적절한가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.buffered-output-stringbuilder"
@@ -472,7 +472,7 @@
     "contentKey": "java.core.coding-tests.sorting-arrays-collections.q1",
     "promptMarkdown": "`Arrays.sort(int[])`을 호출하면 기본적으로 어떻게 되는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.sorting-arrays-collections"
@@ -511,7 +511,7 @@
     "contentKey": "java.core.coding-tests.sorting-arrays-collections.q2",
     "promptMarkdown": "다음 중 `Comparator<Integer>`를 직접 전달해 정렬할 수 있는 대상은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.sorting-arrays-collections"
@@ -550,7 +550,7 @@
     "contentKey": "java.core.coding-tests.sorting-arrays-collections.q3",
     "promptMarkdown": "원본 `int[]`을 보존하면서 정렬 결과가 필요하다. 적절한 구현은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.sorting-arrays-collections"
@@ -589,7 +589,7 @@
     "contentKey": "java.core.coding-tests.sorting-arrays-collections.q4",
     "promptMarkdown": "`List<Integer> values`에 사용자 Comparator를 적용해 리스트 자체를 정렬하는 호출은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.sorting-arrays-collections"
@@ -628,7 +628,7 @@
     "contentKey": "java.core.coding-tests.sorting-arrays-collections.q5",
     "promptMarkdown": "다음 코드가 컴파일되지 않는 핵심 이유는?\n\n```java\nint[] numbers = {3, 1, 2};\nArrays.sort(numbers, Comparator.reverseOrder());\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.sorting-arrays-collections"
@@ -667,7 +667,7 @@
     "contentKey": "java.core.coding-tests.sorting-arrays-collections.q6",
     "promptMarkdown": "`Arrays.sort(values, fromIndex, toIndex)` 범위 정렬을 해석할 때 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.sorting-arrays-collections"
@@ -706,7 +706,7 @@
     "contentKey": "java.core.coding-tests.comparator-for-coding-tests.q1",
     "promptMarkdown": "두 `int` 값을 overflow 위험 없이 오름차순 비교하는 방법으로 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.comparator-for-coding-tests"
@@ -745,7 +745,7 @@
     "contentKey": "java.core.coding-tests.comparator-for-coding-tests.q2",
     "promptMarkdown": "`Comparator.comparingInt(Node::distance)`가 만드는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.comparator-for-coding-tests"
@@ -784,7 +784,7 @@
     "contentKey": "java.core.coding-tests.comparator-for-coding-tests.q3",
     "promptMarkdown": "거리 오름차순, 거리가 같으면 id 오름차순을 표현하는 조합은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.comparator-for-coding-tests"
@@ -823,7 +823,7 @@
     "contentKey": "java.core.coding-tests.comparator-for-coding-tests.q4",
     "promptMarkdown": "이미 `score 오름차순 → name 오름차순`으로 조립한 Comparator 전체에 마지막으로 `.reversed()`를 호출하면 어떻게 되는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.comparator-for-coding-tests"
@@ -862,7 +862,7 @@
     "contentKey": "java.core.coding-tests.comparator-for-coding-tests.q5",
     "promptMarkdown": "다음 비교자의 가장 큰 문제는?\n\n```java\nComparator<Node> order = (a, b) -> a.distance() - b.distance();\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.comparator-for-coding-tests"
@@ -901,7 +901,7 @@
     "contentKey": "java.core.coding-tests.comparator-for-coding-tests.q6",
     "promptMarkdown": "거리 오름차순, 거리가 같으면 id만 내림차순이어야 한다. 가장 자연스러운 구성은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.comparator-for-coding-tests"
@@ -940,7 +940,7 @@
     "contentKey": "java.core.coding-tests.comparator-for-coding-tests.q7",
     "promptMarkdown": "다음 순서로 참가자를 정렬해야 한다.\n\n1. 점수는 높은 순\n2. 점수가 같으면 소요 시간은 짧은 순\n3. 둘 다 같으면 참가자 id는 작은 순\n\n`score`, `time`, `id`가 모두 `int` 전체 범위를 사용할 수 있다고 할 때 overflow와 `reversed()` 범위까지 고려한 Comparator 설계를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.comparator-for-coding-tests"
@@ -953,7 +953,7 @@
     "contentKey": "java.core.coding-tests.arraydeque-stack-queue.q1",
     "promptMarkdown": "다음 코드가 FIFO 큐처럼 동작하도록 빈칸에 들어갈 조합은?\n\n```java\nDeque<String> queue = new ArrayDeque<>();\nqueue.____(\"A\");\nString first = queue.____();\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.arraydeque-stack-queue"
@@ -992,7 +992,7 @@
     "contentKey": "java.core.coding-tests.arraydeque-stack-queue.q2",
     "promptMarkdown": "다음 코드의 출력은?\n\n```java\nDeque<Integer> stack = new ArrayDeque<>();\nstack.push(1);\nstack.push(2);\nSystem.out.println(stack.pop());\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.arraydeque-stack-queue"
@@ -1031,7 +1031,7 @@
     "contentKey": "java.core.coding-tests.arraydeque-stack-queue.q3",
     "promptMarkdown": "빈 `ArrayDeque`에서 다음 코드를 실행할 때 맞는 설명은?\n\n```java\nString a = deque.pollFirst();\nString b = deque.removeFirst();\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.arraydeque-stack-queue"
@@ -1070,7 +1070,7 @@
     "contentKey": "java.core.coding-tests.arraydeque-stack-queue.q4",
     "promptMarkdown": "다음 코드는 어떻게 되는가?\n\n```java\nDeque<String> deque = new ArrayDeque<>();\ndeque.addLast(null);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.arraydeque-stack-queue"
@@ -1109,7 +1109,7 @@
     "contentKey": "java.core.coding-tests.arraydeque-stack-queue.q5",
     "promptMarkdown": "다음 코드에서 `first`와 `last`는 각각 무엇인가?\n\n```java\nDeque<Integer> deque = new ArrayDeque<>();\ndeque.addLast(1);\ndeque.addLast(2);\nint first = deque.pollFirst();\ndeque.addFirst(3);\nint last = deque.pollLast();\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.arraydeque-stack-queue"
@@ -1148,7 +1148,7 @@
     "contentKey": "java.core.coding-tests.arraydeque-stack-queue.q6",
     "promptMarkdown": "한 `ArrayDeque`에서 `push/pop`과 `addLast/pollFirst`를 무계획하게 섞으면 문제를 추론하기 어려워지는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.arraydeque-stack-queue"
@@ -1187,7 +1187,7 @@
     "contentKey": "java.core.coding-tests.priorityqueue-coding-tests.q1",
     "promptMarkdown": "별도 Comparator 없이 생성하고 Integer 원소를 하나 이상 넣은 PriorityQueue<Integer>의 헤드는 어떤 원소인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.priorityqueue-coding-tests"
@@ -1226,7 +1226,7 @@
     "contentKey": "java.core.coding-tests.priorityqueue-coding-tests.q2",
     "promptMarkdown": "`PriorityQueue.peek()`과 `poll()`의 차이는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.priorityqueue-coding-tests"
@@ -1265,7 +1265,7 @@
     "contentKey": "java.core.coding-tests.priorityqueue-coding-tests.q3",
     "promptMarkdown": "정수의 최대값이 헤드가 되는 PriorityQueue를 만드는 방법으로 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.priorityqueue-coding-tests"
@@ -1304,7 +1304,7 @@
     "contentKey": "java.core.coding-tests.priorityqueue-coding-tests.q4",
     "promptMarkdown": "PriorityQueue를 for-each로 순회한 결과를 정렬된 전체 순서로 믿으면 안 되는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.priorityqueue-coding-tests"
@@ -1343,7 +1343,7 @@
     "contentKey": "java.core.coding-tests.priorityqueue-coding-tests.q5",
     "promptMarkdown": "PriorityQueue에 넣은 가변 `Node`의 `priority` 필드를 나중에 더 작은 값으로 바꾸면 어떻게 되는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.priorityqueue-coding-tests"
@@ -1382,7 +1382,7 @@
     "contentKey": "java.core.coding-tests.priorityqueue-coding-tests.q6",
     "promptMarkdown": "같은 우선순위를 가진 작업을 반드시 입력 순서대로 처리해야 한다. PriorityQueue에 기대할 수 있는 기본 보장은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.priorityqueue-coding-tests"
@@ -1421,7 +1421,7 @@
     "contentKey": "java.core.coding-tests.priorityqueue-coding-tests.q7",
     "promptMarkdown": "작업을 `priority` 오름차순, 같은 우선순위면 입력 순번 오름차순으로 처리해야 한다. 그런데 `Job` 객체를 PriorityQueue에 넣은 뒤 외부 코드가 `priority`를 수정할 수 있다. 안정적인 구현을 위해 데이터 모델과 Comparator를 어떻게 구성할지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.priorityqueue-coding-tests",
@@ -1435,7 +1435,7 @@
     "contentKey": "java.core.coding-tests.hashmap-hashset-counting.q1",
     "promptMarkdown": "`counts.getOrDefault(\"java\", 0)`에서 `\"java\"` 키가 없으면 어떻게 되는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.hashmap-hashset-counting"
@@ -1474,7 +1474,7 @@
     "contentKey": "java.core.coding-tests.hashmap-hashset-counting.q2",
     "promptMarkdown": "`visited.add(position)`이 `true`를 반환했다는 의미는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.hashmap-hashset-counting"
@@ -1513,7 +1513,7 @@
     "contentKey": "java.core.coding-tests.hashmap-hashset-counting.q3",
     "promptMarkdown": "빈도 계산에서 `counts.merge(word, 1, Integer::sum)`의 의미는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.hashmap-hashset-counting"
@@ -1552,7 +1552,7 @@
     "contentKey": "java.core.coding-tests.hashmap-hashset-counting.q4",
     "promptMarkdown": "HashMap을 순회한 키 순서를 그대로 정답 출력 순서로 사용하면 위험한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.hashmap-hashset-counting"
@@ -1591,7 +1591,7 @@
     "contentKey": "java.core.coding-tests.hashmap-hashset-counting.q5",
     "promptMarkdown": "다음 타입을 `HashSet`의 방문 좌표 키로 사용할 때 record가 편리한 이유는?\n\n```java\nrecord Position(int row, int col) {}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.hashmap-hashset-counting"
@@ -1630,7 +1630,7 @@
     "contentKey": "java.core.coding-tests.hashmap-hashset-counting.q6",
     "promptMarkdown": "단어 빈도를 HashMap에 셌고 결과를 단어 사전순으로 출력해야 한다. 가장 자연스러운 다음 단계는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.hashmap-hashset-counting"
@@ -1669,7 +1669,7 @@
     "contentKey": "java.core.coding-tests.hashmap-hashset-counting.q7",
     "promptMarkdown": "입력 단어의 빈도를 세고 `빈도 높은 순 → 빈도가 같으면 단어 사전순`으로 모두 출력해야 한다. HashMap, 정렬, Comparator를 어떻게 조합할지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.hashmap-hashset-counting",
@@ -1684,7 +1684,7 @@
     "contentKey": "java.core.coding-tests.priorityqueue-coding-tests.q8",
     "promptMarkdown": "작업 큐는 `PriorityQueue<JobEntry>`에 불변 `(taskId, priority, version)` entry를 넣는다. 대기 중인 작업의 우선순위가 바뀌면 현재 상태를 갱신하고 새 entry를 넣지만, 큐에서 이전 entry를 찾아 제거하지는 않는다. 오래된 entry가 `poll()`됐을 때 왜 바로 실행하면 안 되는지, 최신 entry인지 확인하는 방법을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.priorityqueue-coding-tests"
@@ -1697,7 +1697,7 @@
     "contentKey": "java.core.coding-tests.arraydeque-stack-queue.q8",
     "promptMarkdown": "Java에서 BFS 큐나 단조 스택을 구현할 때 `java.util.Stack`이나 `LinkedList` 대신 `ArrayDeque`를 선택해야 하는 성능·메모리 이유와, `ArrayDeque` 사용 시 주의해야 할 `null` 제약을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.coding-tests.arraydeque-stack-queue"

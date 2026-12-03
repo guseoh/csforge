@@ -4,7 +4,7 @@
     "contentKey": "spring.core.transaction-aop.transaction-proxy.q1",
     "promptMarkdown": "기본 `Propagation.REQUIRED`인 `@Transactional` 메서드를 이미 트랜잭션이 있는 호출자가 proxy를 통해 호출했다. 가장 일반적인 동작은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.transaction-aop.transaction-proxy"
@@ -43,7 +43,7 @@
     "contentKey": "spring.core.transaction-aop.transaction-proxy.q2",
     "promptMarkdown": "다음 순서로 작업이 진행된다.\n\n1. `repository.save()` 호출\n2. 다음 줄의 로그 출력\n3. 대상 메서드 반환\n4. 트랜잭션 commit 과정에서 UNIQUE 제약 위반\n\n`save` 줄을 지났으니 이미 commit됐다는 설명이 왜 틀렸는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.transaction-aop.transaction-proxy",
@@ -57,7 +57,7 @@
     "contentKey": "spring.core.transaction-aop.self-invocation.q1",
     "promptMarkdown": "다음 코드에서 `saveOrder()`의 `@Transactional` 트랜잭션 부가 동작(advice)이 새 경계로 적용되지 않을 수 있는 핵심 원인을 한 구절로 쓰라.\n```java\npublic void place(){ saveOrder(); }\n@Transactional public void saveOrder(){...}\n```",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.transaction-aop.self-invocation"
@@ -74,7 +74,7 @@
     "contentKey": "spring.core.transaction-aop.self-invocation.q2",
     "promptMarkdown": "다음 호출 관계를 생각하자.\n\n- `batch()`: `REQUIRED` 트랜잭션\n- `saveOne()`: `REQUIRES_NEW`\n- 호출 방식: 같은 Bean 내부 호출\n- 기대: 항목마다 독립 트랜잭션\n\n실제 위험과 가장 읽기 쉬운 해결 방향을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.transaction-aop.self-invocation"
@@ -87,7 +87,7 @@
     "contentKey": "spring.core.transaction-aop.rollback-rule.q1",
     "promptMarkdown": "별도 설정 없는 `@Transactional` 메서드가 검사 예외(checked exception)인 `IOException`을 밖으로 던졌다. 기본 Spring rollback 규칙에 대한 설명으로 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.transaction-aop.rollback-rule"
@@ -126,7 +126,7 @@
     "contentKey": "spring.core.transaction-aop.rollback-rule.q2",
     "promptMarkdown": "다음 트랜잭션 상태 변화를 생각하자.\n\n1. 내부 작업이 참여 중인 트랜잭션을 `rollback-only`로 표시한다.\n2. 바깥 메서드가 예외를 catch하고 정상 반환한다.\n3. 완료 시점에 commit을 시도한다.\n\n이때 rollback 또는 `UnexpectedRollbackException`이 발생할 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.transaction-aop.rollback-rule"
@@ -139,7 +139,7 @@
     "contentKey": "spring.core.transaction-aop.rollback-rule.q3",
     "promptMarkdown": "DB 트랜잭션 안에서 외부 결제 API가 성공한 뒤 `RuntimeException`이 발생했다. DB rollback만으로 결제까지 원복되지 않는 이유와 필요한 추가 설계 방향을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.transaction-aop.rollback-rule"
@@ -152,7 +152,7 @@
     "contentKey": "spring.core.transaction-aop.transaction-proxy.q3",
     "promptMarkdown": "외부 Bean이 기본 `Propagation.REQUIRED`인 `@Transactional` 메서드를 호출했고 기존 트랜잭션이 없었다. 일반적으로 proxy가 요청하는 동작은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.transaction-aop.transaction-proxy"
@@ -191,7 +191,7 @@
     "contentKey": "spring.core.transaction-aop.transaction-proxy.q4",
     "promptMarkdown": "다음 코드에서 외부 컨트롤러가 `orderService.archive(1L)`를 호출했을 때, Spring AOP 프록시 기반 `@Transactional`이 적용되지 않는 직접적인 이유는?\n```java\n@Service\npublic class OrderService {\n    @Transactional\n    private void archive(long orderId) {\n        // 상태 변경 및 저장\n    }\n}\n```\n(단, 별도 AspectJ 위빙 없이 기본 프록시 모드를 사용한다.)",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.transaction-aop.transaction-proxy"
@@ -230,7 +230,7 @@
     "contentKey": "spring.core.transaction-aop.self-invocation.q3",
     "promptMarkdown": "다음 코드에서 컨트롤러가 `orderService.place(cmd)`를 호출했다. `place()`에는 `@Transactional`이 없고, 같은 클래스의 `saveOrder()`에만 `@Transactional`이 붙어 있다. 기본 프록시 모드에서 가장 정확한 실행 결과는?\n```java\n@Service\npublic class OrderService {\n    public void place(OrderCommand cmd) {\n        validate(cmd);\n        saveOrder(cmd);\n    }\n\n    @Transactional\n    public void saveOrder(OrderCommand cmd) {\n        orderRepository.save(Order.from(cmd));\n        throw new IllegalStateException(\"fail\");\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.transaction-aop.self-invocation"
@@ -269,7 +269,7 @@
     "contentKey": "spring.core.transaction-aop.self-invocation.q4",
     "promptMarkdown": "다음 코드에서 `outer()`는 `@Transactional`이고, 같은 Bean 내부의 `inner()`는 `@Transactional(propagation = Propagation.REQUIRES_NEW)`다. 외부에서 `outer()`를 호출했을 때 `inner()` 실행 중의 트랜잭션 상태로 옳은 것은?\n```java\n@Service\npublic class BillingService {\n    @Transactional\n    public void outer() {\n        inner();\n    }\n\n    @Transactional(propagation = Propagation.REQUIRES_NEW)\n    public void inner() {\n        auditRepository.save(AuditLog.recorded());\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.transaction-aop.self-invocation",
@@ -309,7 +309,7 @@
     "contentKey": "spring.core.transaction-aop.rollback-rule.q4",
     "promptMarkdown": "다음 코드에서 `outer()`가 `innerService.write()`를 호출한 뒤 `RuntimeException`을 catch하여 정상 반환했다. 두 메서드 모두 기본 `Propagation.REQUIRED`일 때 최종 결과로 가장 정확한 것은?\n```java\n@Service\npublic class OuterService {\n    private final InnerService innerService;\n\n    @Transactional\n    public void outer() {\n        orderRepository.save(order);\n        try {\n            innerService.write(); // RuntimeException 발생\n        } catch (RuntimeException ignored) {\n            // 무시하고 계속 진행\n        }\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.transaction-aop.rollback-rule"

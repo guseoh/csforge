@@ -146,7 +146,7 @@ export function ImportPage() {
           ].join('\n')}</pre></div>
           <div><h2>문제 JSON</h2><pre>{JSON.stringify({
             kind: 'question', contentKey: 'sample-question', conceptKeys: ['sample-concept'],
-            questionType: 'SHORT_ANSWER', difficulty: 'EASY',
+            questionType: 'SHORT_ANSWER', difficulty: 'LEVEL_1',
             promptMarkdown: 'TCP는 어떤 전송 모델을 사용하나요?', acceptedAnswers: ['바이트 스트림'],
           }, null, 2)}</pre></div>
         </div>

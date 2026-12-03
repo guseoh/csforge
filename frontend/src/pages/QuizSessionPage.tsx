@@ -22,8 +22,10 @@ function questionTypeLabel(type: string) {
   } as Record<string, string>)[type] ?? type
 }
 
+import { formatQuestionDifficulty } from '../lib/question-difficulty'
+
 function difficultyLabel(difficulty: string) {
-  return ({ EASY: '쉬움', MEDIUM: '보통', HARD: '어려움' } as Record<string, string>)[difficulty] ?? difficulty
+  return formatQuestionDifficulty(difficulty)
 }
 
 function sourceLabel(source: string) {

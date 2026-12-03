@@ -4,7 +4,7 @@
     "contentKey": "java.core.modern-language.optional-return-boundary.q1",
     "promptMarkdown": "Optional을 return 타입으로 사용할 때 주로 표현하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.optional-return-boundary"
@@ -43,7 +43,7 @@
     "contentKey": "java.core.modern-language.optional-return-boundary.q2",
     "promptMarkdown": "`Optional.ofNullable(value)`가 유용한 경우는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.optional-return-boundary"
@@ -82,7 +82,7 @@
     "contentKey": "java.core.modern-language.optional-return-boundary.q3",
     "promptMarkdown": "값이 이미 있는 Optional에서 다음 두 표현의 차이는?\n\n```java\noptional.orElse(expensive());\noptional.orElseGet(() -> expensive());\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.optional-return-boundary"
@@ -121,7 +121,7 @@
     "contentKey": "java.core.modern-language.optional-return-boundary.q4",
     "promptMarkdown": "다음 중 Optional의 일반적인 사용 경계로 가장 자연스러운 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.optional-return-boundary"
@@ -160,7 +160,7 @@
     "contentKey": "java.core.modern-language.optional-return-boundary.q5",
     "promptMarkdown": "`find(id).map(User::name).orElseThrow()`의 실행을 가장 정확히 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.optional-return-boundary"
@@ -199,7 +199,7 @@
     "contentKey": "java.core.modern-language.optional-return-boundary.q6",
     "promptMarkdown": "조회 결과의 정상적인 미존재와 저장소 장애를 구분해야 할 때 가장 적절한 설계는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.optional-return-boundary"
@@ -238,7 +238,7 @@
     "contentKey": "java.core.modern-language.record-data-modeling.q1",
     "promptMarkdown": "record 구성 요소 `name`의 기본 accessor 이름은 일반적으로 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.record-data-modeling"
@@ -277,7 +277,7 @@
     "contentKey": "java.core.modern-language.record-data-modeling.q2",
     "promptMarkdown": "record의 shallow immutability를 가장 정확하게 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.record-data-modeling"
@@ -316,7 +316,7 @@
     "contentKey": "java.core.modern-language.record-data-modeling.q3",
     "promptMarkdown": "record가 특히 잘 맞는 모델은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.record-data-modeling"
@@ -355,7 +355,7 @@
     "contentKey": "java.core.modern-language.record-data-modeling.q4",
     "promptMarkdown": "record의 canonical/compact 생성자를 직접 작성하는 유용한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.record-data-modeling"
@@ -394,7 +394,7 @@
     "contentKey": "java.core.modern-language.record-data-modeling.q5",
     "promptMarkdown": "다음 record에 원본 List를 전달한 뒤 호출자가 같은 List에 원소를 추가했다. record에서 변경된 내용이 보일 수 있는 이유는?\n\n```java\nrecord Basket(List<String> items) {}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.record-data-modeling"
@@ -433,7 +433,7 @@
     "contentKey": "java.core.modern-language.record-data-modeling.q6",
     "promptMarkdown": "record가 제공하는 `equals/hashCode`에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.record-data-modeling"
@@ -472,7 +472,7 @@
     "contentKey": "java.core.modern-language.record-data-modeling.q7",
     "promptMarkdown": "record `OrderLine`을 DTO로 사용하다가 검증, 상태 변화, lazy-loaded 연관관계가 필요한 domain 객체로 확장하려 한다. record를 그대로 유지할지 일반 클래스로 바꿀지 판단 기준을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.record-data-modeling"
@@ -485,7 +485,7 @@
     "contentKey": "java.core.modern-language.sealed-types-closed-hierarchy.q1",
     "promptMarkdown": "sealed 타입이 표현하는 의도는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.sealed-types-closed-hierarchy"
@@ -524,7 +524,7 @@
     "contentKey": "java.core.modern-language.sealed-types-closed-hierarchy.q2",
     "promptMarkdown": "sealed hierarchy의 permitted direct 하위 타입이 명시해야 하는 확장 정책으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.sealed-types-closed-hierarchy"
@@ -563,7 +563,7 @@
     "contentKey": "java.core.modern-language.sealed-types-closed-hierarchy.q3",
     "promptMarkdown": "sealed hierarchy가 switch 설계에 주는 대표 장점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.sealed-types-closed-hierarchy"
@@ -602,7 +602,7 @@
     "contentKey": "java.core.modern-language.sealed-types-closed-hierarchy.q4",
     "promptMarkdown": "`Result`가 `Success`와 `Failure`만 허용하고 모든 경우를 다루는 switch이 두 타입을 처리한다. 새 permitted 하위 타입을 추가하면 어떤 점을 다시 확인해야 하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.sealed-types-closed-hierarchy"
@@ -641,7 +641,7 @@
     "contentKey": "java.core.modern-language.local-variable-type-inference-var.q1",
     "promptMarkdown": "`var`에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.local-variable-type-inference-var"
@@ -680,7 +680,7 @@
     "contentKey": "java.core.modern-language.local-variable-type-inference-var.q2",
     "promptMarkdown": "`var` 지역 변수 선언에 필요한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.local-variable-type-inference-var"
@@ -719,7 +719,7 @@
     "contentKey": "java.core.modern-language.local-variable-type-inference-var.q3",
     "promptMarkdown": "다음 코드가 컴파일될까? `anotherList`의 정적 타입은 `List<String>`이다.\n\n```java\nvar names = new ArrayList<String>();\nnames = anotherList;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.local-variable-type-inference-var"
@@ -758,7 +758,7 @@
     "contentKey": "java.core.modern-language.local-variable-type-inference-var.q4",
     "promptMarkdown": "`var` 대신 명시적 타입이 더 읽기 쉬울 수 있는 경우는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.local-variable-type-inference-var"
@@ -797,7 +797,7 @@
     "contentKey": "java.core.modern-language.local-variable-type-inference-var.q5",
     "promptMarkdown": "다음 선언에서 `x`의 제네릭 타입 정보에 대한 설명으로 옳은 것은?\n\n```java\nvar x = new ArrayList<String>();\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.local-variable-type-inference-var"
@@ -836,7 +836,7 @@
     "contentKey": "java.core.modern-language.local-variable-type-inference-var.q6",
     "promptMarkdown": "다음 두 선언의 컴파일 여부로 옳은 것은?\n\n```java\nvar a = 1;\nvar b = null;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.local-variable-type-inference-var"
@@ -875,7 +875,7 @@
     "contentKey": "java.core.modern-language.switch-expressions.q1",
     "promptMarkdown": "switch expression의 핵심 특징은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.switch-expressions"
@@ -914,7 +914,7 @@
     "contentKey": "java.core.modern-language.switch-expressions.q2",
     "promptMarkdown": "switch expression의 block case에서 분기 결과값을 제공하는 문법은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.switch-expressions"
@@ -953,7 +953,7 @@
     "contentKey": "java.core.modern-language.switch-expressions.q3",
     "promptMarkdown": "다음 코드에서 `n`의 값은?\n\n```java\nint n = switch (2) {\n    case 1 -> 10;\n    case 2 -> 20;\n    default -> 30;\n};\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.switch-expressions"
@@ -992,7 +992,7 @@
     "contentKey": "java.core.modern-language.switch-expressions.q4",
     "promptMarkdown": "기존 switch statement가 case 1에는 `ONE`, case 2에는 `TWO`를 결과 변수에 대입했다. 같은 의미를 switch expression으로 옮기는 방법으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.switch-expressions"
@@ -1031,7 +1031,7 @@
     "contentKey": "java.core.modern-language.pattern-matching.q1",
     "promptMarkdown": "`if (value instanceof String text)`에서 `text`를 사용할 수 있는 기본 경로는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.pattern-matching"
@@ -1070,7 +1070,7 @@
     "contentKey": "java.core.modern-language.pattern-matching.q2",
     "promptMarkdown": "`value instanceof String text && !text.isBlank()`에서 오른쪽의 `text` 사용이 유효한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.pattern-matching"
@@ -1109,7 +1109,7 @@
     "contentKey": "java.core.modern-language.pattern-matching.q3",
     "promptMarkdown": "`value instanceof String text || text.isBlank()`가 일반적으로 유효하지 않은 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.pattern-matching"
@@ -1148,7 +1148,7 @@
     "contentKey": "java.core.modern-language.pattern-matching.q4",
     "promptMarkdown": "패턴 switch에서 `case Object o`를 `case String s`보다 먼저 둘 수 없는 이유로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.pattern-matching"
@@ -1187,7 +1187,7 @@
     "contentKey": "java.core.modern-language.pattern-matching.q5",
     "promptMarkdown": "`someString`의 길이가 4일 때 다음 코드의 출력은?\n\n```java\nObject value = someString;\nif (value instanceof String text) {\n    value = 1;\n    System.out.println(text.length());\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.pattern-matching"
@@ -1226,7 +1226,7 @@
     "contentKey": "java.core.modern-language.pattern-matching.q6",
     "promptMarkdown": "Pattern matching을 sealed hierarchy와 함께 사용할 때의 대표적인 조합상 이점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.pattern-matching"
@@ -1265,7 +1265,7 @@
     "contentKey": "java.core.modern-language.text-blocks.q1",
     "promptMarkdown": "텍스트 block을 사용하는 대표적인 목적은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.text-blocks"
@@ -1304,7 +1304,7 @@
     "contentKey": "java.core.modern-language.text-blocks.q2",
     "promptMarkdown": "텍스트 block의 incidental indentation에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.text-blocks"
@@ -1343,7 +1343,7 @@
     "contentKey": "java.core.modern-language.text-blocks.q3",
     "promptMarkdown": "텍스트 block에서도 `\\s`나 line continuation 같은 escape가 필요한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.text-blocks"
@@ -1382,7 +1382,7 @@
     "contentKey": "java.core.modern-language.text-blocks.q4",
     "promptMarkdown": "JSON 텍스트 block을 HTTP body로 전송하려 한다. 텍스트 block 문법과 별도로 확인해야 할 항목은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.text-blocks"
@@ -1421,7 +1421,7 @@
     "contentKey": "java.core.modern-language.default-static-interface-methods.q1",
     "promptMarkdown": "인터페이스의 기본 메서드(default method)는 주로 어떤 목적으로 사용하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.default-static-interface-methods"
@@ -1460,7 +1460,7 @@
     "contentKey": "java.core.modern-language.default-static-interface-methods.q2",
     "promptMarkdown": "인터페이스 static 메서드를 호출하는 자연스러운 방식은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.default-static-interface-methods"
@@ -1499,7 +1499,7 @@
     "contentKey": "java.core.modern-language.default-static-interface-methods.q3",
     "promptMarkdown": "서로 우선순위가 없는 두 인터페이스가 같은 시그니처의 기본 메서드를 제공하고 한 클래스가 둘 다 구현한다면 일반적으로 무엇이 필요한가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.default-static-interface-methods"
@@ -1538,7 +1538,7 @@
     "contentKey": "java.core.modern-language.default-static-interface-methods.q4",
     "promptMarkdown": "`A`와 `B`가 충돌하는 기본 메서드 `label()`을 제공하고 클래스 `C`가 둘 다 구현한다. `C.label()` 안에서 A의 기본 구현을 선택하는 표현은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.default-static-interface-methods"
@@ -1577,7 +1577,7 @@
     "contentKey": "java.core.modern-language.sealed-types-closed-hierarchy.q5",
     "promptMarkdown": "`PaymentResult`가 `Success`, `Failure`만 허용하는 sealed hierarchy이고 여러 모듈에서 모든 경우를 다루는 switch으로 처리하고 있다. 새 `Pending` 하위 타입을 추가하려 한다. Sealed hierarchy가 변경 영향을 줄여 주는 도구이면서 동시에 기존 처리 코드를 다시 검토하게 만드는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.sealed-types-closed-hierarchy"
@@ -1590,7 +1590,7 @@
     "contentKey": "java.core.modern-language.optional-return-boundary.q7",
     "promptMarkdown": "Repository가 DB 타임아웃과 ‘조회 결과 없음’을 모두 `Optional.empty()`로 반환한다. Service는 비어 있음을 보고 404를 반환한다. 이 설계가 장애와 정상 부재를 어떻게 혼동하는지 설명하고, Optional과 예외를 각각 어떤 의미에 사용하는 것이 좋은지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.optional-return-boundary"
@@ -1603,7 +1603,7 @@
     "contentKey": "java.core.modern-language.local-variable-type-inference-var.q8",
     "promptMarkdown": "Java 지역 변수 타입 추론(`var`)이 코드 가독성을 높여 주는 좋은 사용 예와, 오히려 가독성과 유지보수성을 해쳐 피해야 하는 사용 예를 각각 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.modern-language.local-variable-type-inference-var"

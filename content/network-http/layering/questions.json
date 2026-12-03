@@ -4,7 +4,7 @@
     "contentKey": "network-http.core.layering.why-layering.q1",
     "promptMarkdown": "링크 기술이 Ethernet에서 Wi-Fi로 바뀌어도 상위 애플리케이션 프로토콜을 그대로 유지하기 쉽게 만드는 네트워크 계층화의 성질은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.why-layering"
@@ -43,7 +43,7 @@
     "contentKey": "network-http.core.layering.why-layering.q2",
     "promptMarkdown": "네트워크 계층화가 장애 원인을 계층별로 좁히는 데 어떻게 도움을 주며, 하위 계층의 성공이 상위 계층의 성공을 보장하지 않는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.why-layering"
@@ -56,7 +56,7 @@
     "contentKey": "network-http.core.layering.why-layering.q3",
     "promptMarkdown": "사내 클라이언트가 Ethernet에서는 정상 동작했지만 Wi-Fi와 VPN 환경으로 옮기자 실패했다. 조사해 보니 애플리케이션 코드가 HTTP 요청뿐 아니라 Ethernet 프레임 구조와 특정 NIC 정보까지 직접 다루고 있었다. 계층화 관점에서 문제와 수정 방향을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.why-layering"
@@ -69,7 +69,7 @@
     "contentKey": "network-http.core.layering.link-network-transport-application.q1",
     "promptMarkdown": "일반적인 송신 흐름에서 애플리케이션 메시지가 링크로 내려가는 계층 순서는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.link-network-transport-application"
@@ -108,7 +108,7 @@
     "contentKey": "network-http.core.layering.link-network-transport-application.q2",
     "promptMarkdown": "전송 계층과 애플리케이션 계층의 책임 차이를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.link-network-transport-application"
@@ -121,7 +121,7 @@
     "contentKey": "network-http.core.layering.link-network-transport-application.q3",
     "promptMarkdown": "개발팀이 TCP 기반 HTTP 클라이언트에서 패킷 손실을 줄이겠다며 애플리케이션 코드가 TCP 시퀀스 번호를 추적하고 손실 세그먼트를 직접 재전송하게 만들려 한다. 왜 잘못된 접근이며 애플리케이션이 실제로 판단해야 할 재시도는 무엇인가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.link-network-transport-application"
@@ -134,7 +134,7 @@
     "contentKey": "network-http.core.layering.encapsulation.q1",
     "promptMarkdown": "캡슐화(encapsulation)를 가장 잘 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.encapsulation"
@@ -173,7 +173,7 @@
     "contentKey": "network-http.core.layering.encapsulation.q2",
     "promptMarkdown": "HTTP 메시지가 TCP 세그먼트와 IP 패킷 안에 들어가는 관계를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.encapsulation"
@@ -186,7 +186,7 @@
     "contentKey": "network-http.core.layering.encapsulation.q3",
     "promptMarkdown": "클라이언트와 원본 서버 사이에 역방향 프록시가 추가된 뒤 패킷 캡처에서 클라이언트→프록시와 프록시→원본 서버의 IP·TCP 포트는 달라졌지만 HTTP 메서드·경로·본문은 대부분 유지된다. 캡슐화와 연결 경계 관점에서 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.encapsulation"
@@ -199,7 +199,7 @@
     "contentKey": "network-http.core.layering.decapsulation.q1",
     "promptMarkdown": "역캡슐화(decapsulation)는 언제 일어나는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.decapsulation"
@@ -238,7 +238,7 @@
     "contentKey": "network-http.core.layering.decapsulation.q2",
     "promptMarkdown": "수신 호스트에서 프레임·패킷·세그먼트·메시지가 차례로 처리되는 흐름을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.decapsulation"
@@ -251,7 +251,7 @@
     "contentKey": "network-http.core.layering.decapsulation.q3",
     "promptMarkdown": "목적지 MAC이 잘못된 프레임 때문에 요청이 사라졌는데 애플리케이션 로그에서만 원인을 찾으려 하면 어려운 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.decapsulation"
@@ -264,7 +264,7 @@
     "contentKey": "network-http.core.layering.frame-packet-segment-message.q1",
     "promptMarkdown": "프레임·패킷·세그먼트·메시지의 관계를 바르게 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.frame-packet-segment-message"
@@ -303,7 +303,7 @@
     "contentKey": "network-http.core.layering.frame-packet-segment-message.q2",
     "promptMarkdown": "TCP 세그먼트와 IP 패킷의 역할을 구분하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.frame-packet-segment-message"
@@ -316,7 +316,7 @@
     "contentKey": "network-http.core.layering.frame-packet-segment-message.q3",
     "promptMarkdown": "TCP 캡처에서 HTTP 요청의 첫 500바이트와 뒤 800바이트가 다른 세그먼트에 실려 도착합니다. 요청 두 개로 해석하면 왜 잘못이며 TCP 재조립과 HTTP 프레이밍의 책임은 어떻게 나뉠까요?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.frame-packet-segment-message"
@@ -329,7 +329,7 @@
     "contentKey": "network-http.core.layering.mtu.q1",
     "promptMarkdown": "MTU가 제한하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.mtu"
@@ -368,7 +368,7 @@
     "contentKey": "network-http.core.layering.mtu.q2",
     "promptMarkdown": "경로 MTU보다 큰 IP 패킷이 생겼을 때 IPv4와 IPv6에서 가능한 처리를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.mtu"
@@ -381,7 +381,7 @@
     "contentKey": "network-http.core.layering.mtu.q3",
     "promptMarkdown": "VPN을 지나는 경로에서 작은 API 요청은 정상인데 큰 응답만 반복해서 시간 초과된다. MTU 문제를 의심할 근거와 검증·개선 방법을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.mtu"
@@ -394,7 +394,7 @@
     "contentKey": "network-http.core.layering.decapsulation.q5",
     "promptMarkdown": "네트워크 패킷이 송신 호스트에서 라우터를 3번 거쳐 수신 호스트에 도달할 때, L2(이더넷 MAC 주소) 헤더와 L3(IP 주소) 헤더의 변화로 가장 정확한 것은? (NAT 없음 가정)",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.decapsulation"
@@ -433,7 +433,7 @@
     "contentKey": "network-http.core.layering.decapsulation.q6",
     "promptMarkdown": "이더넷 MTU가 `1500 바이트`일 때, 표준 IPv4 헤더(20B)와 TCP 헤더(20B)를 제외한 TCP 세그먼트의 최대 페이로드 크기(MSS, Maximum Segment Size)와 MTU 초과 시 위험은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.layering.decapsulation"

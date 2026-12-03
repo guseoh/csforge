@@ -4,7 +4,7 @@
     "contentKey": "backend.core.domain.entity.q1",
     "promptMarkdown": "Domain Entity의 핵심 특징으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.domain.entity"
@@ -43,7 +43,7 @@
     "contentKey": "backend.core.domain.entity.q2",
     "promptMarkdown": "DB surrogate key와 외부 주문 번호를 분리할 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.domain.entity"
@@ -56,7 +56,7 @@
     "contentKey": "backend.core.domain.entity.q3",
     "promptMarkdown": "`setStatus(PAID)` 같은 setter가 많은 Order Entity에서 어떤 lifecycle 문제가 생길 수 있는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.domain.entity"
@@ -69,7 +69,7 @@
     "contentKey": "backend.core.domain.value-object.q1",
     "promptMarkdown": "Value Object를 도입하기 좋은 상황은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.domain.value-object"
@@ -108,7 +108,7 @@
     "contentKey": "backend.core.domain.value-object.q2",
     "promptMarkdown": "`Money`를 단순 `BigDecimal` 대신 Value Object로 만들 때 얻는 경계상의 장점을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.domain.value-object"
@@ -121,7 +121,7 @@
     "contentKey": "backend.core.domain.value-object.q3",
     "promptMarkdown": "외부 List를 그대로 저장하는 Value Object를 만들었더니 생성 후 원본 List 수정으로 값이 바뀐다. 무엇이 깨졌는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.domain.value-object"
@@ -134,7 +134,7 @@
     "contentKey": "backend.core.domain.invariant-lifecycle.q1",
     "promptMarkdown": "Invariant에 대한 설명으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.domain.invariant-lifecycle"
@@ -173,7 +173,7 @@
     "contentKey": "backend.core.domain.invariant-lifecycle.q2",
     "promptMarkdown": "상태 enum을 선언하는 것만으로 lifecycle 모델링이 충분하지 않은 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.domain.invariant-lifecycle"
@@ -186,7 +186,7 @@
     "contentKey": "backend.core.domain.invariant-lifecycle.q3",
     "promptMarkdown": "Order는 `DRAFT`에서 `items`가 비어 있지 않을 때 `place()`되어 `PLACED`가 되고, 결제 요청은 그 시점의 total을 읽는다. 이후에도 public `setItems()`가 열려 있어 두 요청이 동시에 실행되었다.\n\n1. 결제 요청은 total 10,000원을 읽었다.\n2. 다른 요청이 line을 바꿔 total을 8,000원으로 저장했다.\n3. 첫 요청은 10,000원을 결제해 `PAID`로 저장하려 한다.\n\n합계와 생명주기 불변식을 어떻게 보호할지 Domain API와 DB 동시성 경계를 포함해 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.domain.invariant-lifecycle",
@@ -202,7 +202,7 @@
     "contentKey": "backend.core.domain.entity.q4",
     "promptMarkdown": "도메인 모델에서 `Order`(Entity)와 `Address`(Value Object)의 동일성(Equality)을 비교할 때 가장 올바른 기준은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.domain.entity"
@@ -241,7 +241,7 @@
     "contentKey": "backend.core.domain.invariant-lifecycle.q4",
     "promptMarkdown": "아래 두 가지 주문 취소 구현 중 도메인 불변식(Invariant) 보호 관점에서 더 나은 설계와 그 이유는?\n\n```java\n// 방식 A: 서비스에서 상태 직접 변경\norder.setStatus(OrderStatus.CANCELLED);\norder.setCancelledAt(now);\n\n// 방식 B: 도메인 상태 전이 메서드\norder.cancel(now); // 내부에서 CREATED/PAID 상태 검증 후 status·cancelledAt 동시 변경\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.domain.invariant-lifecycle"
@@ -280,7 +280,7 @@
     "contentKey": "backend.core.domain.value-object.q4",
     "promptMarkdown": "Java에서 금액·이메일·기간 같은 개념을 단순 `long`/`String` 대신 불변 Value Object(`record`)로 감싸면 얻는 가장 큰 설계 이점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.domain.value-object"

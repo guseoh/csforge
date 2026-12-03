@@ -114,7 +114,7 @@ class WrongAnswerAnalysisIntegrationTest {
                 Long.class, topicId, "ai-concept", "ai-concept", "AI concept", "AI concept body", 1, "PUBLISHED", 1);
         questionId = jdbc.queryForObject(
                 "INSERT INTO question (content_key, prompt_markdown, question_type, difficulty, status, explanation_markdown) VALUES (?, ?, ?, ?, ?, ?) RETURNING id",
-                Long.class, "ai-question", "Which answer?", "MULTIPLE_CHOICE", "MEDIUM", "PUBLISHED", "Canonical explanation");
+                Long.class, "ai-question", "Which answer?", "MULTIPLE_CHOICE", "LEVEL_3", "PUBLISHED", "Canonical explanation");
         long choiceA = jdbc.queryForObject(
                 "INSERT INTO question_choice (question_id, choice_key, content_markdown, display_order) VALUES (?, ?, ?, ?) RETURNING id",
                 Long.class, questionId, "A", "Distractor", 0);
@@ -306,7 +306,7 @@ class WrongAnswerAnalysisIntegrationTest {
     private long insertSecondWrongNote() {
         long secondQuestionId = jdbc.queryForObject(
                 "INSERT INTO question (content_key, prompt_markdown, question_type, difficulty, status, explanation_markdown) VALUES (?, ?, ?, ?, ?, ?) RETURNING id",
-                Long.class, "ai-question-2", "Which second answer?", "MULTIPLE_CHOICE", "EASY", "PUBLISHED", "Second explanation");
+                Long.class, "ai-question-2", "Which second answer?", "MULTIPLE_CHOICE", "LEVEL_2", "PUBLISHED", "Second explanation");
         long choiceA = jdbc.queryForObject(
                 "INSERT INTO question_choice (question_id, choice_key, content_markdown, display_order) VALUES (?, ?, ?, ?) RETURNING id",
                 Long.class, secondQuestionId, "A", "Second distractor", 0);

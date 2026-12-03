@@ -4,7 +4,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.virtual-physical-address.q1",
     "promptMarkdown": "두 프로세스가 같은 가상 주소 `0x1000`을 사용하고 있다. 이에 대한 설명으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.virtual-physical-address"
@@ -43,7 +43,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.virtual-physical-address.q2",
     "promptMarkdown": "4KiB 페이지를 사용하는 바이트 단위 주소 지정 페이징 모델에서 가상 주소를 가상 페이지 번호와 페이지 오프셋으로 나눌 때 오프셋이 12비트인 이유와 주소 변환 뒤에도 오프셋이 유지되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.virtual-physical-address"
@@ -56,7 +56,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.virtual-physical-address.q3",
     "promptMarkdown": "한 JVM 프로세스가 매우 큰 가상 주소 범위를 예약했지만 RSS는 훨씬 작다. 이것이 모순이 아닌 이유와, 가상 주소 공간 크기만 보고 실제 RAM 사용량을 판단하면 안 되는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.virtual-physical-address"
@@ -69,7 +69,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.mmu.q1",
     "promptMarkdown": "MMU의 역할로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.mmu"
@@ -108,7 +108,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.mmu.q2",
     "promptMarkdown": "MMU가 보호 위반을 발견했을 때의 책임과, 이후 OS가 수행하는 책임을 구분해 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.mmu"
@@ -121,7 +121,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.mmu.q3",
     "promptMarkdown": "같은 물리 페이지를 프로세스 A에는 읽기 전용으로, 프로세스 B에는 읽기·쓰기로 매핑했다고 하자. MMU가 두 프로세스에 다른 접근 결과를 줄 수 있는 이유와 이 사례가 `물리 페이지의 속성만으로 권한이 정해진다`는 설명이 틀린 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.mmu"
@@ -134,7 +134,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.page-table-walk.q1",
     "promptMarkdown": "TLB 미스가 발생했지만 페이지 테이블에 유효하고 허용된 매핑이 있다. 가장 자연스러운 다음 흐름은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.page-table-walk"
@@ -173,7 +173,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.page-table-walk.q2",
     "promptMarkdown": "다단계 페이지 테이블 순회가 실제 데이터 접근 전에 추가 지연 시간을 만들 수 있는 이유와, `4단계 테이블이면 항상 DRAM을 정확히 네 번 더 읽는다`고 단정하면 안 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.page-table-walk"
@@ -186,7 +186,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.page-table-walk.q3",
     "promptMarkdown": "큰 포인터 기반 인덱스를 무작위로 탐색하는 서비스에서 데이터 캐시 미스와 TLB 미스가 동시에 증가했다. 두 종류의 미스가 각각 어떤 추가 경로를 만들고, 왜 둘을 같은 미스로 기록하면 원인 분석이 어려워지는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.page-table-walk"
@@ -199,7 +199,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.tlb.q1",
     "promptMarkdown": "TLB가 주로 캐시하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.tlb"
@@ -238,7 +238,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.tlb.q2",
     "promptMarkdown": "TLB 적중과 TLB 미스가 메모리 접근 경로를 어떻게 다르게 만드는지, 그리고 TLB 미스가 페이지 fault와 동일하지 않은 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.tlb"
@@ -251,7 +251,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.tlb.q3",
     "promptMarkdown": "TLB 엔트리가 512개라고 단순화하자. 4KiB 페이지와 2MiB 페이지를 각각 사용할 때 이론적인 TLB reach를 계산하고, 대형 페이지가 TLB 압박을 줄일 수 있는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.tlb"
@@ -264,7 +264,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.multi-level-page-table.q1",
     "promptMarkdown": "다단계 페이지 테이블이 큰 희소 가상 주소 공간에 유리한 주된 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.multi-level-page-table"
@@ -303,7 +303,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.multi-level-page-table.q2",
     "promptMarkdown": "단일 페이지 테이블과 다단계 페이지 테이블을 페이지 테이블 메모리 사용량과 TLB 미스 시 순회 비용 관점에서 비교하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.multi-level-page-table"
@@ -316,7 +316,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.multi-level-page-table.q3",
     "promptMarkdown": "대형 페이지 매핑이 다단계 페이지 테이블 순회를 마지막 단계까지 내려가지 않고 중간 단계에서 끝낼 수 있는 이유와, 이 방식이 페이지 테이블 메모리 사용량에 주는 영향을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.multi-level-page-table"
@@ -329,7 +329,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.page-size-huge-page.q1",
     "promptMarkdown": "대형 페이지(huge page)가 넓은 메모리 작업 집합에서 성능에 도움을 줄 수 있는 대표 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.page-size-huge-page"
@@ -368,7 +368,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.page-size-huge-page.q2",
     "promptMarkdown": "페이지 크기를 크게 할 때 TLB/페이지 테이블 측면의 이점과 메모리 할당 측면의 비용을 각각 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.page-size-huge-page"
@@ -381,7 +381,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.page-size-huge-page.q3",
     "promptMarkdown": "JVM 힙이 크다는 이유만으로 Linux HugeTLB 또는 Transparent Huge Pages를 바로 켜면 안 되는 이유를 설명하고, 적용 전후 비교할 지표를 제시하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.page-size-huge-page"
@@ -394,7 +394,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.mmu.q5",
     "promptMarkdown": "CPU 내부의 MMU(Memory Management Unit)가 매 메모리 접근마다 하드웨어 수준에서 함께 수행하는 두 가지 핵심 기능은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.mmu"
@@ -433,7 +433,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.multi-level-page-table.q5",
     "promptMarkdown": "x86-64 리눅스가 48비트 가상 주소 공간(4KB 페이지)을 4단계 페이지 테이블(`PGD → P4D/PUD → PMD → PTE`)로 나누어 관리하는 이유와, TLB 미스 시의 비용은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.multi-level-page-table"
@@ -472,7 +472,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.page-size-huge-page.q5",
     "promptMarkdown": "수십 GB 힙을 사용하는 대규모 PostgreSQL이나 JVM 서버에서 `4 KB` 기본 페이지 대신 `2 MB` 대형 페이지(HugePage)를 적용할 때 얻을 수 있는 성능 이점과 주의점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.page-size-huge-page"
@@ -511,7 +511,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.page-table-walk.q5",
     "promptMarkdown": "TLB 미스가 발생했을 때 하드웨어 페이지 테이블 워커(Page Table Walker)가 물리 주소를 찾아오는 과정에서, 가상화(VM) 환경의 2단계 주소 변환(EPT/NPT)이 일반 베어메탈 대비 TLB 미스 비용이 훨씬 큰 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.page-table-walk"
@@ -550,7 +550,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.tlb.q5",
     "promptMarkdown": "프로세스 문맥 전환(Context Switch) 시 다른 프로세스의 가상 주소 변환 항목이 섞이는 것을 막기 위해 과거에는 TLB 전체를 플러시(Flush)했지만, 현대 CPU가 PCID(x86) / ASID(ARM) 태그를 TLB 엔트리에 함께 저장하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.tlb"
@@ -589,7 +589,7 @@
     "contentKey": "computer-architecture.core.virtual-memory-hardware.virtual-physical-address.q5",
     "promptMarkdown": "두 개의 독립된 프로세스 A와 B가 디버거에서 모두 동일한 가상 주소 `0x7fff12340000`에 변수를 저장했는데도 서로의 값이 덮어쓰이지 않는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.virtual-memory-hardware.virtual-physical-address"

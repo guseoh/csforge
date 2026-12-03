@@ -4,7 +4,7 @@
     "contentKey": "system-design.core.requirements.functional-nonfunctional.q1",
     "promptMarkdown": "사용자가 할 수 있는 동작과 지연 시간·가용성 같은 품질 조건을 각각 무엇이라 부르는가? 순서대로 두 이름을 쉼표로 구분해 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.requirements.functional-nonfunctional"
@@ -32,7 +32,7 @@
     "contentKey": "system-design.core.requirements.functional-nonfunctional.q2",
     "promptMarkdown": "기획자가 검색을 “실시간”으로 제공해 달라고 했다.\n\n설계 전에 다음 표현을 어떤 측정 가능한 요구사항으로 바꿀지 설명하라.\n\n- 응답 지연 시간과 최대 부하\n- 결과 최신성\n- 오류와 일부 결과를 허용하는 범위\n- 보존 기간·권한·비용",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.requirements.functional-nonfunctional"
@@ -45,7 +45,7 @@
     "contentKey": "system-design.core.requirements.functional-nonfunctional.q3",
     "promptMarkdown": "검색 시스템은 다음 요구 사이에서 절충해야 한다.\n\n- 지연 시간\n- 최신성\n- 가용성\n- 비용\n\n반드시 지켜야 할 불변 조건과 조정 가능한 선호 조건을 구분하고, 각각의 검증 방법을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.requirements.functional-nonfunctional"
@@ -58,7 +58,7 @@
     "contentKey": "system-design.core.requirements.capacity-data.q1",
     "promptMarkdown": "용량을 추정할 때 평균 QPS뿐 아니라 최대 QPS와 요청 구성을 확인해야 하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.requirements.capacity-data"
@@ -97,7 +97,7 @@
     "contentKey": "system-design.core.requirements.capacity-data.q2",
     "promptMarkdown": "API 부하는 다음과 같다.\n\n| 항목 | 값 |\n| --- | --- |\n| 일일 평균 요청 수 | 100만 건 |\n| 캠페인 기간 급증 | 평소의 10배 |\n| 요청당 DB 질의 | 평균 3회 |\n| 요청당 쓰기 데이터 | 2KB |\n\n초기 추산에서 어떤 수치와 배수를 먼저 모델링해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.requirements.capacity-data"
@@ -110,7 +110,7 @@
     "contentKey": "system-design.core.requirements.capacity-data.q3",
     "promptMarkdown": "용량 추정에 낮음·기준·높음 시나리오와 불확실성을 포함해야 하는 이유를 설명하라.\n\n또한 어떤 조건에서 아키텍처 결정을 다시 검토할지 정하는 기준을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.requirements.capacity-data"
@@ -123,7 +123,7 @@
     "contentKey": "system-design.core.requirements.ownership-boundaries.q1",
     "promptMarkdown": "기준 데이터(source of truth)와 파생 뷰(derived projection)의 관계에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.requirements.ownership-boundaries"
@@ -162,7 +162,7 @@
     "contentKey": "system-design.core.requirements.ownership-boundaries.q2",
     "promptMarkdown": "주문 상태를 다음 두 저장소에서 모두 수정하고 있다.\n\n- API 데이터베이스\n- 검색 색인\n\n장애 복구 후 서로 다른 상태가 보인다면 데이터 소유권 경계를 어떻게 바로잡아야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.requirements.ownership-boundaries"
@@ -175,7 +175,7 @@
     "contentKey": "system-design.core.requirements.ownership-boundaries.q3",
     "promptMarkdown": "팀별로 서비스를 분리할 데이터 소유권 경계를 정할 때 다음 요소를 함께 고려해야 하는 이유를 설명하라.\n\n- 애그리거트(aggregate)와 불변 조건\n- API와 쓰기 권한\n- 스키마 변경·마이그레이션\n- 복구와 파생 뷰 재구성",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.requirements.ownership-boundaries"
@@ -188,7 +188,7 @@
     "contentKey": "system-design.core.requirements.functional-nonfunctional.q4",
     "promptMarkdown": "기획자가 “검색 결과를 실시간으로 빠르게 보여 주세요”라고 요청했다. 아키텍처 설계 착수 전에 이를 **측정 가능한 비기능 요구사항(NFR)**으로 구체화한 가장 좋은 표현은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.requirements.functional-nonfunctional"
@@ -227,7 +227,7 @@
     "contentKey": "system-design.core.requirements.functional-nonfunctional.q5",
     "promptMarkdown": "다음 중 **기능 요구사항(Functional Requirement)**과 **비기능 요구사항(Non-Functional Requirement)**을 올바르게 구분한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.requirements.functional-nonfunctional"
@@ -266,7 +266,7 @@
     "contentKey": "system-design.core.requirements.capacity-data.q4",
     "promptMarkdown": "일일 API 요청이 `8,640,000건`이고, 피크 시간대 트래픽이 일평균의 `5배`, 읽기:쓰기 비율이 `9:1`인 서비스의 **평균 QPS**와 **피크 쓰기 QPS**는 각각 얼마인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.requirements.capacity-data"
@@ -305,7 +305,7 @@
     "contentKey": "system-design.core.requirements.capacity-data.q5",
     "promptMarkdown": "일일 신규 레코드가 `100만 건`, 행당 평균 크기(인덱스 포함)가 `1KB`인 로그 테이블을 1년간(365일) 보존할 때 대략적인 연간 디스크 증가량과 가장 먼저 검토할 운영 전략은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.requirements.capacity-data"
@@ -344,7 +344,7 @@
     "contentKey": "system-design.core.requirements.ownership-boundaries.q4",
     "promptMarkdown": "기준 데이터(Source of Truth)와 파생 데이터(Derived Data: Redis 캐시, 검색 색인, 통계 테이블)의 소유권 원칙으로 가장 올바른 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.requirements.ownership-boundaries"
@@ -383,7 +383,7 @@
     "contentKey": "system-design.core.requirements.ownership-boundaries.q5",
     "promptMarkdown": "결제 모듈과 주문 모듈을 분리할 때, 결제 모듈이 주문 모듈의 내부 테이블 `orders`를 직접 SQL로 `SELECT/UPDATE`하는 대신 주문 모듈의 명시적 API/서비스 인터페이스나 이벤트만 사용하도록 강제하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.requirements.ownership-boundaries"

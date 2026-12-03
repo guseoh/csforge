@@ -4,7 +4,7 @@
     "contentKey": "network-http.core.http-methods.safe-method.q1",
     "promptMarkdown": "안전한 메서드(safe method)의 의미는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.safe-method"
@@ -43,7 +43,7 @@
     "contentKey": "network-http.core.http-methods.safe-method.q2",
     "promptMarkdown": "GET이 안전한 메서드여도 접근 로그나 분석 지표가 변할 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.safe-method"
@@ -56,7 +56,7 @@
     "contentKey": "network-http.core.http-methods.safe-method.q3",
     "promptMarkdown": "GET /accounts/42?delete=true 링크를 관리 화면에 넣었습니다. 미리 보기 봇이 해당 링크를 방문한 직후 계정이 삭제됐습니다. HTTP 안전성 관점에서 원인을 설명하고 엔드포인트·보안 계약을 어떻게 바꿀지 제안하세요.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.safe-method"
@@ -69,7 +69,7 @@
     "contentKey": "network-http.core.http-methods.idempotent-method.q1",
     "promptMarkdown": "멱등 메서드(idempotent method)의 의미는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.idempotent-method"
@@ -108,7 +108,7 @@
     "contentKey": "network-http.core.http-methods.idempotent-method.q2",
     "promptMarkdown": "멱등성과 '응답이 매번 같다'는 주장이 다른 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.idempotent-method"
@@ -121,7 +121,7 @@
     "contentKey": "network-http.core.http-methods.idempotent-method.q3",
     "promptMarkdown": "PUT 응답을 읽기 전에 연결이 끊겼을 때 클라이언트가 같은 요청을 재시도할 수 있는 HTTP 의미상의 근거와 주의점을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.idempotent-method"
@@ -134,7 +134,7 @@
     "contentKey": "network-http.core.http-methods.get-head.q1",
     "promptMarkdown": "HEAD가 GET과 다른 점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.get-head"
@@ -173,7 +173,7 @@
     "contentKey": "network-http.core.http-methods.get-head.q2",
     "promptMarkdown": "HEAD가 큰 표현의 메타데이터 확인에 유용하면서도 `Content-Length` 같은 필드가 항상 존재한다고 가정하면 안 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.get-head"
@@ -186,7 +186,7 @@
     "contentKey": "network-http.core.http-methods.get-head.q3",
     "promptMarkdown": "HTTP/1.1 연결에서 HEAD /file 응답 뒤 GET /next를 보냅니다. 서버가 HEAD의 Content-Length에 맞춰 실제 파일 바이트까지 전송하여 중개자가 다음 응답을 파싱하지 못합니다. HEAD 응답의 올바른 본문·헤더 계약을 설명하세요.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.get-head"
@@ -199,7 +199,7 @@
     "contentKey": "network-http.core.http-methods.get-head.q4",
     "promptMarkdown": "`HEAD` 메서드가 대용량 파일 다운로드 전이나 헬스체크에서 유용하게 쓰이는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.get-head"
@@ -238,7 +238,7 @@
     "contentKey": "network-http.core.http-methods.post.q1",
     "promptMarkdown": "POST의 일반적인 의미는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.post"
@@ -277,7 +277,7 @@
     "contentKey": "network-http.core.http-methods.post.q2",
     "promptMarkdown": "POST를 HTTP 메서드 자체의 기본 멱등 의미로 볼 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.post"
@@ -290,7 +290,7 @@
     "contentKey": "network-http.core.http-methods.post.q3",
     "promptMarkdown": "결제 POST /payments가 서버에서 처리됐을 수 있지만 응답 수신 전에 연결이 끊겼습니다. 클라이언트가 같은 결제를 재시도할 때 중복 청구와 서로 다른 요청이 같은 키를 사용하는 문제를 어떻게 방지할까요? 외부 결제 결과가 불명확한 경우도 고려하세요.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.post"
@@ -303,7 +303,7 @@
     "contentKey": "network-http.core.http-methods.put.q1",
     "promptMarkdown": "PUT의 대상 의미는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.put"
@@ -342,7 +342,7 @@
     "contentKey": "network-http.core.http-methods.put.q2",
     "promptMarkdown": "PUT이 HTTP 의미에서 멱등으로 정의되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.put"
@@ -355,7 +355,7 @@
     "contentKey": "network-http.core.http-methods.put.q3",
     "promptMarkdown": "PUT /profiles/42는 전체 표현 교체로 문서화돼 있습니다. 기존 nickname과 bio 중 nickname만 담아 전송하자 bio가 그대로 유지됩니다. 누락 필드의 계약을 어떻게 정하고 부분 변경 및 동시 수정은 어떻게 다룰까요?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.put"
@@ -368,7 +368,7 @@
     "contentKey": "network-http.core.http-methods.patch.q1",
     "promptMarkdown": "PATCH의 의미는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.patch"
@@ -407,7 +407,7 @@
     "contentKey": "network-http.core.http-methods.patch.q2",
     "promptMarkdown": "PATCH 문서의 여러 변경 중 하나가 실패했다. 일부 변경만 남겨도 되는가? PATCH의 원자성과 멱등성을 구분해 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.patch"
@@ -420,7 +420,7 @@
     "contentKey": "network-http.core.http-methods.patch.q3",
     "promptMarkdown": "ETag가 \"v7\"인 카운터 10에 PATCH increment 1을 전송했으나 응답이 유실됐습니다. 그대로 재시도하면 12가 될 수 있습니다. 연산 ID나 If-Match를 적용할 때 성공·412 결과를 어떻게 해석하고 확인할까요?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.patch"
@@ -433,7 +433,7 @@
     "contentKey": "network-http.core.http-methods.patch.q4",
     "promptMarkdown": "RFC 9110과 RFC 5789 기준으로 `PUT`과 `PATCH`의 차이를 가장 정확하게 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.patch"
@@ -472,7 +472,7 @@
     "contentKey": "network-http.core.http-methods.delete.q1",
     "promptMarkdown": "RFC 9110에서 DELETE가 직접 요청하는 것은 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.delete"
@@ -511,7 +511,7 @@
     "contentKey": "network-http.core.http-methods.delete.q2",
     "promptMarkdown": "DELETE가 멱등이어도 기반 데이터가 반드시 물리 삭제되거나 반복 응답이 같다고 말할 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.delete"
@@ -524,7 +524,7 @@
     "contentKey": "network-http.core.http-methods.delete.q3",
     "promptMarkdown": "DELETE 응답을 읽기 전에 연결이 끊긴 클라이언트가 재시도를 검토할 수 있는 이유와 별도로 확인할 상태를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.delete"
@@ -537,7 +537,7 @@
     "contentKey": "network-http.core.http-methods.protocol-idempotency-boundary.q1",
     "promptMarkdown": "HTTP 메서드의 멱등성과 애플리케이션 멱등성 키(idempotency key)의 차이는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.protocol-idempotency-boundary"
@@ -576,7 +576,7 @@
     "contentKey": "network-http.core.http-methods.protocol-idempotency-boundary.q2",
     "promptMarkdown": "PUT처럼 HTTP상 멱등인 메서드에서도 애플리케이션 수준 중복 방지가 필요할 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.protocol-idempotency-boundary"
@@ -589,7 +589,7 @@
     "contentKey": "network-http.core.http-methods.protocol-idempotency-boundary.q3",
     "promptMarkdown": "멱등성 키 필드 `Idempotency-Key`를 받지만 키를 사용자별로 분리하지 않은 API의 보안·정확성 문제를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.protocol-idempotency-boundary"
@@ -602,7 +602,7 @@
     "contentKey": "network-http.core.http-methods.delete.q5",
     "promptMarkdown": "`DELETE /orders/42`에 204를 응답한 서버가 DB 행을 지우지 않고 `deleted_at`만 기록했다. HTTP 관점에서 이 구현을 어떻게 평가해야 하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.delete"
@@ -641,7 +641,7 @@
     "contentKey": "network-http.core.http-methods.delete.q6",
     "promptMarkdown": "`DELETE` 요청이 대용량 첨부 파일 정리 작업을 큐에 넣고 바로 응답한다. 클라이언트가 최종 완료 여부를 알 수 있게 하는 응답 설계로 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.delete"

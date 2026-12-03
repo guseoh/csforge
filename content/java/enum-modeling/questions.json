@@ -4,7 +4,7 @@
     "contentKey": "java.core.enum-modeling.enum-closed-values-behavior.q1",
     "promptMarkdown": "enum을 문자열 상수보다 선택하기 좋은 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enum-closed-values-behavior"
@@ -43,7 +43,7 @@
     "contentKey": "java.core.enum-modeling.enum-closed-values-behavior.q2",
     "promptMarkdown": "다음 코드에 대한 설명으로 옳은 것은?\n\n```java\nenum Status { READY, DONE }\nStatus value = Status.valueOf(\"READY\");\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enum-closed-values-behavior"
@@ -82,7 +82,7 @@
     "contentKey": "java.core.enum-modeling.enum-closed-values-behavior.q3",
     "promptMarkdown": "각 주문은 자기 사용 횟수를 독립적으로 가져야 한다. 다음 코드의 출력과 모델링 수정으로 옳은 것은?\n\n```java\nenum Mode { STANDARD; int uses; void used() { uses++; } }\nMode a = Mode.STANDARD, b = Mode.STANDARD;\na.used(); b.used();\nSystem.out.println(a.uses + \"/\" + b.uses);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enum-closed-values-behavior"
@@ -121,7 +121,7 @@
     "contentKey": "java.core.enum-modeling.enum-closed-values-behavior.q4",
     "promptMarkdown": "enum의 `name()`이 반환하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enum-closed-values-behavior"
@@ -160,7 +160,7 @@
     "contentKey": "java.core.enum-modeling.enum-closed-values-behavior.q5",
     "promptMarkdown": "동적으로 관리자가 추가할 수 있는 배송 상태를 enum으로만 모델링하기 어려운 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enum-closed-values-behavior"
@@ -199,7 +199,7 @@
     "contentKey": "java.core.enum-modeling.enum-ordinal-name-persistence.q1",
     "promptMarkdown": "설정 파일에 enum.ordinal()을 저장하면 위험한 가장 직접적인 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enum-ordinal-name-persistence"
@@ -238,7 +238,7 @@
     "contentKey": "java.core.enum-modeling.enum-ordinal-name-persistence.q2",
     "promptMarkdown": "설정 파일에 enum.name()을 저장하고 Enum.valueOf로 읽는다. 상수 순서만 바꾸는 변경과 이름을 바꾸는 변경을 비교하면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enum-ordinal-name-persistence"
@@ -277,7 +277,7 @@
     "contentKey": "java.core.enum-modeling.enum-ordinal-name-persistence.q3",
     "promptMarkdown": "V1의 enum은 LOW(\"low\"), HIGH(\"high\")이고 파일에는 코드인 \"low\"를 저장했다. V2는 URGENT(\"urgent\"), NORMAL(\"low\"), HIGH(\"high\")로 바뀐다. V1 파일을 읽고 다시 써도 \"low\"가 유지되어야 한다. 적절한 경로는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enum-ordinal-name-persistence"
@@ -316,7 +316,7 @@
     "contentKey": "java.core.enum-modeling.enum-ordinal-name-persistence.q4",
     "promptMarkdown": "`name()`을 저장한 데이터와 enum 식별자 변경의 관계는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enum-ordinal-name-persistence"
@@ -355,7 +355,7 @@
     "contentKey": "java.core.enum-modeling.enumset.q1",
     "promptMarkdown": "EnumSet의 특징은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enumset"
@@ -394,7 +394,7 @@
     "contentKey": "java.core.enum-modeling.enumset.q2",
     "promptMarkdown": "다음 결과는?\n\n```java\nenum Permission { READ, WRITE }\nEnumSet<Permission> set = EnumSet.of(Permission.READ);\nset.add(Permission.READ);\nSystem.out.println(set.size());\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enumset"
@@ -433,7 +433,7 @@
     "contentKey": "java.core.enum-modeling.enumset.q3",
     "promptMarkdown": "출력은?\n\n```java\nenum P { READ, WRITE, EXECUTE }\nEnumSet<P> a = EnumSet.of(P.WRITE);\nEnumSet<P> b = EnumSet.complementOf(a);\na.add(P.READ);\nb.retainAll(a);\nb.add(P.EXECUTE);\nSystem.out.println(b);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enumset"
@@ -472,7 +472,7 @@
     "contentKey": "java.core.enum-modeling.enumset.q4",
     "promptMarkdown": "EnumSet에 null을 넣으려 하면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enumset"
@@ -511,7 +511,7 @@
     "contentKey": "java.core.enum-modeling.enummap.q1",
     "promptMarkdown": "EnumMap에서 enum이 요구되는 위치는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enummap"
@@ -550,7 +550,7 @@
     "contentKey": "java.core.enum-modeling.enummap.q2",
     "promptMarkdown": "다음 코드에서 일요일의 결과는?\n\n```java\nenum Day { MONDAY, SUNDAY }\nEnumMap<Day, Integer> hours = new EnumMap<>(Day.class);\nhours.put(Day.MONDAY, 8);\nint sunday = hours.getOrDefault(Day.SUNDAY, 0);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enummap"
@@ -589,7 +589,7 @@
     "contentKey": "java.core.enum-modeling.enummap.q3",
     "promptMarkdown": "다음 결과는?\n\n```java\nenum Day { MONDAY, TUESDAY, SUNDAY }\nEnumMap<Day, Integer> hours = new EnumMap<>(Day.class);\nhours.put(Day.SUNDAY, null);\nhours.put(Day.MONDAY, 8);\nInteger a = hours.getOrDefault(Day.SUNDAY, 0);\nInteger b = hours.getOrDefault(Day.TUESDAY, 0);\nSystem.out.println(a + \"/\" + b + \"/\" + hours.keySet());\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enummap"
@@ -628,7 +628,7 @@
     "contentKey": "java.core.enum-modeling.enummap.q4",
     "promptMarkdown": "EnumMap을 HashMap보다 선택하기 좋은 상황은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enummap"
@@ -667,7 +667,7 @@
     "contentKey": "java.core.enum-modeling.enum-ordinal-name-persistence.q5",
     "promptMarkdown": "외부 시스템이 문자열 상태 코드를 보내고 애플리케이션은 이를 enum으로 변환한다. 새 버전의 외부 시스템이 아직 우리 코드에는 없는 `\"paused\"` 값을 보내기 시작했다. 단순 `Enum.valueOf()`에만 의존하면 어떤 호환성 문제가 생기며, 외부 코드와 내부 enum을 매핑할 때 어떤 대체 처리/오류 정책을 명시해야 하는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enum-ordinal-name-persistence"
@@ -680,7 +680,7 @@
     "contentKey": "java.core.enum-modeling.enum-closed-values-behavior.q8",
     "promptMarkdown": "주문 상태(`CREATED`, `PAID`, `SHIPPED`, `CANCELLED`)에 따른 취소 가능 여부와 전이 규칙이 서비스 여러 곳에 `if/switch`로 중복되어 새 상태 추가 시 누락 버그가 잦다. Java `enum`에 정책 행동을 응집시키는 리팩토링 방향을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.enum-modeling.enum-closed-values-behavior"

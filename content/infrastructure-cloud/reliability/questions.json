@@ -4,7 +4,7 @@
     "contentKey": "infrastructure.core.reliability.storage-models.q1",
     "promptMarkdown": "객체 저장소와 블록 저장소의 차이를 가장 잘 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.storage-models"
@@ -43,7 +43,7 @@
     "contentKey": "infrastructure.core.reliability.storage-models.q2",
     "promptMarkdown": "다음 순서로 파일 업로드를 처리했다.\n\n1. 파일 본문은 객체 저장소에 저장되었다.\n2. DB 메타데이터 트랜잭션은 실패했다.\n3. 재시작 뒤 DB에서 참조하지 않는 고아 객체가 남았다.\n\n왜 이런 상태가 생길 수 있고 어떻게 다뤄야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.storage-models"
@@ -56,7 +56,7 @@
     "contentKey": "infrastructure.core.reliability.storage-models.q3",
     "promptMarkdown": "업로드 파일의 저장 위치를 다음 후보 중 선택하려 한다.\n\n- 객체 저장소\n- 블록 볼륨\n- 데이터베이스 BLOB\n\n내구성, 접근 방식, 백업, 가용성을 비교하는 기준을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.storage-models"
@@ -69,7 +69,7 @@
     "contentKey": "infrastructure.core.reliability.backup-restore.q1",
     "promptMarkdown": "장애 시 허용 가능한 데이터 손실 시점을 나타내는 복구 목표의 약어는 무엇인가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.backup-restore"
@@ -86,7 +86,7 @@
     "contentKey": "infrastructure.core.reliability.backup-restore.q2",
     "promptMarkdown": "다음 두 결과가 서로 다르다.\n\n- 매일 실행되는 백업 작업: 성공\n- 실제 복구: 아카이브 일부가 손상되어 실패\n\n어떤 검증을 추가해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.backup-restore"
@@ -99,7 +99,7 @@
     "contentKey": "infrastructure.core.reliability.backup-restore.q3",
     "promptMarkdown": "고가용성 복제본이 있는데도 독립 백업과 복구 리허설이 필요한 이유를 PostgreSQL 같은 기준 데이터베이스를 예로 들어 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.backup-restore"
@@ -112,7 +112,7 @@
     "contentKey": "infrastructure.core.reliability.iac-rollout.q1",
     "promptMarkdown": "Infrastructure as Code의 목표 상태(desired state)와 drift를 설명한 것으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.iac-rollout"
@@ -151,7 +151,7 @@
     "contentKey": "infrastructure.core.reliability.iac-rollout.q2",
     "promptMarkdown": "Rolling 배포 중 다음 상태가 관측된다.\n\n1. 새 버전의 readiness probe는 통과한다.\n2. 하위 시스템의 스키마는 아직 준비되지 않았다.\n3. 실제 요청은 오류를 반환한다.\n\n어떤 배포 순서와 보호 장치를 검토해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.iac-rollout"
@@ -164,7 +164,7 @@
     "contentKey": "infrastructure.core.reliability.iac-rollout.q3",
     "promptMarkdown": "IaC 변경을 rollback했지만 결과는 다음과 같다.\n\n- 컴퓨팅과 네트워크: 이전 상태로 복구됨\n- 데이터베이스 마이그레이션: 유지됨\n- 외부 결제 설정: 유지됨\n\n이 경계에서 안전한 배포·되돌리기 계약을 어떻게 설계할지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.iac-rollout"
@@ -177,7 +177,7 @@
     "contentKey": "infrastructure.core.reliability.failure-domains.q1",
     "promptMarkdown": "App 인스턴스 4대가 두 AZ에 분산됐지만 PostgreSQL은 자동 전환이나 다른 AZ의 대기 인스턴스가 없는 단일 기본 인스턴스다. 이 구조에서 가장 적절한 설명은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.failure-domains"
@@ -216,7 +216,7 @@
     "contentKey": "infrastructure.core.reliability.failure-domains.q2",
     "promptMarkdown": "측정된 정상 상태에서 인스턴스 한 대의 성공 처리 용량은 최대 100 req/s라고 가정한다. AZ A와 B에 각각 App 두 대가 준비되어 있고, AZ A가 완전히 중단됐다. 장애 중 유입은 220 req/s이다.\n\n이 단순 모델에서 남은 App 용량, 초과 유입량을 계산하고, 실제 서비스의 SLO 달성을 따로 검증해야 하는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.failure-domains"
@@ -229,7 +229,7 @@
     "contentKey": "infrastructure.core.reliability.failure-domains.q3",
     "promptMarkdown": "API 인스턴스와 LB를 서로 다른 AZ에 배치했지만, DB의 기본 인스턴스·블록 스토리지와 내부 인증 의존성의 장애 범위는 확인하지 않았다. 단일 AZ 장애를 가정한 설계 리뷰에서 다음을 어떤 순서로 확인할지 설명하라.\n\n- 필수 의존성의 영역별 배치\n- DB 전환과 데이터 RPO/RTO\n- App readiness 및 트래픽 전환\n- 남은 영역의 처리 용량과 유입 제어\n- 복구 검증 방법",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.failure-domains"
@@ -242,7 +242,7 @@
     "contentKey": "infrastructure.core.reliability.storage-models.q4",
     "promptMarkdown": "사용자가 업로드하는 프로필 이미지·대용량 첨부 파일(1MB~100MB)과 메타데이터(작성자, 파일명, 권한)를 저장하는 가장 표준적인 클라우드 스토리지 조합은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.storage-models"
@@ -281,7 +281,7 @@
     "contentKey": "infrastructure.core.reliability.storage-models.q5",
     "promptMarkdown": "파일 업로드 흐름에서 ① 객체 저장소(S3)에 파일 업로드 성공 → ② DB 메타데이터 저장 트랜잭션 실패가 발생했다. 객체 저장소에 남겨진 고아 객체(Orphan Object)를 운영에서 깔끔하게 다루는 전략은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.storage-models"
@@ -320,7 +320,7 @@
     "contentKey": "infrastructure.core.reliability.backup-restore.q4",
     "promptMarkdown": "장애 복구 목표에서 **RPO = 5분**, **RTO = 30분**이 의미하는 바로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.backup-restore"
@@ -359,7 +359,7 @@
     "contentKey": "infrastructure.core.reliability.backup-restore.q5",
     "promptMarkdown": "매일 새벽 `pg_basebackup` 백업 작업이 1년째 `SUCCESS` 로그를 남기고 있다. 그럼에도 “복구가 보장된다”고 단정할 수 없는 가장 중요한 이유와 검증 방법은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.backup-restore"
@@ -398,7 +398,7 @@
     "contentKey": "infrastructure.core.reliability.iac-rollout.q4",
     "promptMarkdown": "Terraform으로 운영 인프라를 관리 중인데, 긴급 장애 대응 시 누군가 AWS 콘솔에서 직접 보안 그룹 포트와 RDS 파라미터를 수동 변경한 뒤 코드에 반영하지 않았다. 이 상태의 명칭과 위험은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.iac-rollout"
@@ -437,7 +437,7 @@
     "contentKey": "infrastructure.core.reliability.iac-rollout.q5",
     "promptMarkdown": "IaC(`terraform apply`)로 새 RDS 파라미터와 앱 배포를 적용한 뒤 문제가 생겨 이전 Git 커밋으로 `terraform apply`를 되돌렸다. 이때 “자동으로 되돌려지지 않을 수 있는 상태”를 가장 정확히 짚은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.iac-rollout"
@@ -476,7 +476,7 @@
     "contentKey": "infrastructure.core.reliability.failure-domains.q4",
     "promptMarkdown": "API 인스턴스 4대를 AZ-A(2대)와 AZ-B(2대)에 분산 배치했다. 평소 최대 트래픽은 `300 req/s`이고 인스턴스 1대의 안정 최대 처리량은 `100 req/s`다. AZ-A 전체에 장애가 발생했을 때의 결과와 올바른 N+1/AZ 여유 용량 설계는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.failure-domains"
@@ -515,7 +515,7 @@
     "contentKey": "infrastructure.core.reliability.failure-domains.q5",
     "promptMarkdown": "멀티 AZ 아키텍처에서 API 서버와 로드밸런서는 2개 AZ에 분산했지만, PostgreSQL Primary는 단일 AZ에만 있고 자동 Failover Standby가 없다. 이 시스템의 실질적인 단일 장애점(SPOF)과 개선 방향은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.reliability.failure-domains"

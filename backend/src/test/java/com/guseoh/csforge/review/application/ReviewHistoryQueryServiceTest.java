@@ -35,7 +35,7 @@ class ReviewHistoryQueryServiceTest {
         when(question.getId()).thenReturn(7L);
         when(question.getPromptMarkdown()).thenReturn("트랜잭션 전파 옵션이란?");
         when(question.getQuestionType()).thenReturn(QuestionType.SHORT_ANSWER);
-        when(question.getDifficulty()).thenReturn(QuestionDifficulty.MEDIUM);
+        when(question.getDifficulty()).thenReturn(QuestionDifficulty.LEVEL_3);
 
         QuizSession session = mock(QuizSession.class);
         when(session.getId()).thenReturn(55L);

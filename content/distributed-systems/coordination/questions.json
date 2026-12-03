@@ -4,7 +4,7 @@
     "contentKey": "distributed.core.coordination.leases-fencing.q1",
     "promptMarkdown": "임대(Lease)만으로 이전 소유자의 부수 효과를 완전히 막을 수 없는 이유는 무엇인가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.coordination.leases-fencing"
@@ -17,7 +17,7 @@
     "contentKey": "distributed.core.coordination.leases-fencing.q2",
     "promptMarkdown": "다음 순서로 Lease 소유자가 바뀌었다.\n\n1. 워커 A의 Lease가 만료된다.\n2. 워커 B가 새 Lease와 더 큰 펜싱 토큰을 얻는다.\n3. 네트워크 지연 뒤 A가 저장소 쓰기를 재개한다.\n\n이때 저장소가 강제해야 할 안전 조건은 무엇인가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.coordination.leases-fencing"
@@ -30,7 +30,7 @@
     "contentKey": "distributed.core.coordination.leases-fencing.q3",
     "promptMarkdown": "조정 시스템과 실제 자원 쓰기 주체의 계약을 다음 조건을 포함해 설계하라.\n\n- Lease TTL과 갱신 주기\n- 작업 수행 시간\n- 이전 소유자가 뒤늦게 실행될 위험\n- Lease API가 펜싱 토큰을 제공하지 않는 경우",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.coordination.leases-fencing"
@@ -43,7 +43,7 @@
     "contentKey": "distributed.core.coordination.saga-compensation.q1",
     "promptMarkdown": "Saga의 핵심 구성으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.coordination.saga-compensation"
@@ -82,7 +82,7 @@
     "contentKey": "distributed.core.coordination.saga-compensation.q2",
     "promptMarkdown": "다음 순서로 Saga가 진행되었다.\n\n1. 결제 승인이 완료된다.\n2. 배송 예약이 실패한다.\n3. 결제 승인 DB 행을 삭제하려 한다.\n\nDB 행을 단순히 삭제하면 안 되는 이유와 어떤 상태·보상 흐름이 필요한가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.coordination.saga-compensation"
@@ -95,7 +95,7 @@
     "contentKey": "distributed.core.coordination.saga-compensation.q3",
     "promptMarkdown": "마이크로서비스 Saga에서 코레오그래피(choreography)와 오케스트레이션(orchestration)을 비교하라.\n\n다음 경계를 포함해 선택 기준을 설명해야 한다.\n\n- 전체 업무 흐름의 소유권과 관측성\n- 로컬 트랜잭션 사이의 격리 공백\n- 보상 작업\n- 이벤트 발행 신뢰성",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.coordination.saga-compensation"
@@ -108,7 +108,7 @@
     "contentKey": "distributed.core.coordination.cap-tradeoffs.q1",
     "promptMarkdown": "Gilbert-Lynch가 정식화한 CAP 정리의 네트워크 분할 상황을 가장 정확히 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.coordination.cap-tradeoffs"
@@ -147,7 +147,7 @@
     "contentKey": "distributed.core.coordination.cap-tradeoffs.q2",
     "promptMarkdown": "네트워크 분할 중 두 종류의 데이터에 갱신 요청이 들어온다.\n\n| 데이터 | 핵심 성질 |\n| --- | --- |\n| 좋아요 수 | 충돌 후 병합 가능 |\n| 계좌 잔액 | 중복 지출(double spend)을 허용할 수 없음 |\n\n두 데이터에 같은 정책을 적용하면 안 되는 이유와 각각의 복구 방식을 비교하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.coordination.cap-tradeoffs"
@@ -160,7 +160,7 @@
     "contentKey": "distributed.core.coordination.cap-tradeoffs.q3",
     "promptMarkdown": "정식 CAP 정리와 실제 제품의 일관성 계약을 구분해 설명하고, 네트워크 분할 중 작업 처리와 복구 정책을 어떻게 명시해야 하는지 서술하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.coordination.cap-tradeoffs"
@@ -173,7 +173,7 @@
     "contentKey": "distributed.core.coordination.leases-fencing.q4",
     "promptMarkdown": "분산 락(Lease)과 펜싱 토큰(Fencing Token)을 적용한 스토리지 갱신 SQL이 다음과 같다. 워커 A(토큰 `33`)가 긴 STW GC로 멈춘 사이 워커 B(토큰 `34`)가 새 락을 얻어 이미 갱신한 뒤, 깨어난 워커 A가 늦게 보낸 요청은 어떻게 되는가?\n```sql\nUPDATE settlement_batch\nSET status = 'DONE', fencing_token = :token\nWHERE id = :batchId AND fencing_token < :token;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.coordination.leases-fencing"
@@ -212,7 +212,7 @@
     "contentKey": "distributed.core.coordination.leases-fencing.q5",
     "promptMarkdown": "분산 락의 Lease TTL을 `5초`로 잡았는데 실제 작업은 평균 `2초`, p99 `12초`가 걸린다. 별도 Lease 갱신(heartbeat/renewal)이나 펜싱 토큰 없이 운영할 때 발생하는 가장 흔한 장애는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.coordination.leases-fencing"
@@ -251,7 +251,7 @@
     "contentKey": "distributed.core.coordination.saga-compensation.q4",
     "promptMarkdown": "주문 Saga(`재고 예약 → 결제 승인 → 배송 접수`)에서 3단계 `배송 접수`가 실패해 2단계 `결제 승인`과 1단계 `재고 예약`을 보상(Compensation)하려 한다. 보상 트랜잭션이 반드시 만족해야 하는 핵심 성질은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.coordination.saga-compensation"
@@ -290,7 +290,7 @@
     "contentKey": "distributed.core.coordination.saga-compensation.q5",
     "promptMarkdown": "Saga에서 단계가 6개 이상으로 복잡하고 실패 분기·타임아웃·상태 가시성이 중요한 주문 결제 워크플로우에서 **코레오그래피(Choreography)**보다 **오케스트레이션(Orchestration)**을 선호하는 주된 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.coordination.saga-compensation"
@@ -329,7 +329,7 @@
     "contentKey": "distributed.core.coordination.cap-tradeoffs.q4",
     "promptMarkdown": "CAP 정리와 이를 확장한 **PACELC** 모델에 대한 설명으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.coordination.cap-tradeoffs"
@@ -368,7 +368,7 @@
     "contentKey": "distributed.core.coordination.cap-tradeoffs.q5",
     "promptMarkdown": "네트워크 분할이 발생했을 때, 은행 계좌 출금 API와 SNS 게시글 '좋아요' 카운터에 각각 적용할 가장 적절한 분할 정책 조합은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.coordination.cap-tradeoffs"

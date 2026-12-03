@@ -4,7 +4,7 @@
     "contentKey": "computer-architecture.core.device-io.interrupt-exception-trap.q1",
     "promptMarkdown": "RISC-V 문맥에서 인터럽트(interrupt), 예외(exception), 트랩(trap)의 관계를 가장 정확하게 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.interrupt-exception-trap"
@@ -43,7 +43,7 @@
     "contentKey": "computer-architecture.core.device-io.interrupt-exception-trap.q2",
     "promptMarkdown": "ECALL이 소프트웨어가 의도적으로 요청한 동작인데도 RISC-V에서 동기 예외와 트랩 흐름으로 설명할 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.interrupt-exception-trap"
@@ -56,7 +56,7 @@
     "contentKey": "computer-architecture.core.device-io.interrupt-exception-trap.q3",
     "promptMarkdown": "CPU가 명령어 A를 실행하는 중 타이머 인터럽트가 대기 상태가 되었고, 다음 명령어 B는 잘못된 명령어다. 타이머 사건과 B의 잘못된 명령어 사건을 각각 인터럽트/예외로 분류하고, 둘 모두 최종적으로 어떤 공통 제어 이동 메커니즘으로 처리될 수 있는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.interrupt-exception-trap"
@@ -69,7 +69,7 @@
     "contentKey": "computer-architecture.core.device-io.interrupt-handler-entry.q1",
     "promptMarkdown": "RISC-V machine-mode 트랩 진입에서 역할의 연결이 올바른 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.interrupt-handler-entry"
@@ -108,7 +108,7 @@
     "contentKey": "computer-architecture.core.device-io.interrupt-handler-entry.q2",
     "promptMarkdown": "트랩 진입이 mepc/mcause 같은 일부 아키텍처 상태를 저장한다고 해서 처리기 소프트웨어가 범용 레지스터 보존을 무시할 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.interrupt-handler-entry"
@@ -121,7 +121,7 @@
     "contentKey": "computer-architecture.core.device-io.interrupt-handler-entry.q3",
     "promptMarkdown": "레벨 트리거 장치 인터럽트의 처리기가 완료 상태를 읽었지만 인터럽트 원인을 acknowledge/clear하지 않고 복귀한다. CPU 사용률과 애플리케이션 지연 시간에 어떤 현상이 생길 수 있는지 처리기 진입 흐름으로 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.interrupt-handler-entry"
@@ -134,7 +134,7 @@
     "contentKey": "computer-architecture.core.device-io.programmed-io.q1",
     "promptMarkdown": "바쁜 대기 폴링을 사용하는 프로그램 제어 I/O와 인터럽트 기반 I/O의 트레이드오프를 올바르게 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.programmed-io"
@@ -173,7 +173,7 @@
     "contentKey": "computer-architecture.core.device-io.programmed-io.q2",
     "promptMarkdown": "장치가 작업 시작 후 120 μs에 준비되고 CPU가 50 μs 간격으로 상태를 폴링한다. 첫 폴링을 0 μs에 수행했다면 준비 상태를 처음 관찰하는 시점은 몇 μs인가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.programmed-io"
@@ -190,7 +190,7 @@
     "contentKey": "computer-architecture.core.device-io.programmed-io.q3",
     "promptMarkdown": "초저지연 장치는 보통 5 μs 안에 완료되지만 초당 수십만 번 사건이 발생한다. 무조건 인터럽트가 폴링보다 낫다고 결론 내릴 수 없는 이유를 CPU 비용, 깨우기 지연 시간, 사건 발생률 관점에서 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.programmed-io"
@@ -203,7 +203,7 @@
     "contentKey": "computer-architecture.core.device-io.memory-mapped-io.q1",
     "promptMarkdown": "MMIO 레지스터 접근을 일반 RAM 접근과 동일하게 취급할 수 없는 이유로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.memory-mapped-io"
@@ -242,7 +242,7 @@
     "contentKey": "computer-architecture.core.device-io.memory-mapped-io.q2",
     "promptMarkdown": "게시형(posted) MMIO 쓰기 때문에 소스 코드의 `레지스터 A 쓰기; 레지스터 B 쓰기;` 순서와 장치가 실제로 관찰하는 완료 시점이 단순히 같다고 볼 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.memory-mapped-io"
@@ -255,7 +255,7 @@
     "contentKey": "computer-architecture.core.device-io.memory-mapped-io.q3",
     "promptMarkdown": "어떤 장치의 상태 레지스터는 읽으면 지워지는(read-to-clear) 방식이다. 드라이버가 디버깅을 위해 같은 레지스터를 두 번 연속 읽고 두 번째 값만 처리했다. 어떤 오류가 생길 수 있으며 왜 일반 메모리 변수를 읽는 것과 다른지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.memory-mapped-io"
@@ -268,7 +268,7 @@
     "contentKey": "computer-architecture.core.device-io.dma.q1",
     "promptMarkdown": "DMA 버퍼와 주소에 대한 설명으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.dma"
@@ -307,7 +307,7 @@
     "contentKey": "computer-architecture.core.device-io.dma.q2",
     "promptMarkdown": "DMA 스트리밍 매핑에서 CPU가 장치에 버퍼 소유권을 넘긴 뒤 해당 버퍼를 계속 수정하면 안 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.dma"
@@ -320,7 +320,7 @@
     "contentKey": "computer-architecture.core.device-io.dma.q3",
     "promptMarkdown": "NIC 송신 디스크립터에 버퍼 A를 제출한 직후 애플리케이션이 해당 메모리를 객체 풀에 반환했고 다른 요청이 A를 덮어썼다. DMA 완료는 아직 오지 않았다. 전송 데이터가 깨질 수 있는 이유와 안전한 수명 경계를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.dma"
@@ -333,7 +333,7 @@
     "contentKey": "computer-architecture.core.device-io.device-cpu-memory-path.q1",
     "promptMarkdown": "DMA 기반 수신 경로의 일반적인 순서로 가장 자연스러운 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.device-cpu-memory-path"
@@ -372,7 +372,7 @@
     "contentKey": "computer-architecture.core.device-io.device-cpu-memory-path.q2",
     "promptMarkdown": "`write()`나 `send()` 같은 소프트웨어 API가 성공해 반환한 시점과 물리 장치가 실제 전송을 완료한 시점을 일반적으로 같은 순간으로 볼 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.device-cpu-memory-path"
@@ -385,7 +385,7 @@
     "contentKey": "computer-architecture.core.device-io.device-cpu-memory-path.q3",
     "promptMarkdown": "저장장치 큐 깊이를 4에서 128로 높였더니 처리량은 증가했지만 p99 요청 지연 시간과 처리 중 메모리가 크게 늘었다. 장치-CPU-메모리 경로 관점에서 이 현상을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.device-cpu-memory-path"
@@ -398,7 +398,7 @@
     "contentKey": "computer-architecture.core.device-io.device-cpu-memory-path.q5",
     "promptMarkdown": "NVMe SSD나 NIC 같은 고속 주변 장치와 메인 메모리(RAM)·CPU 사이의 데이터 이동 경로에서 PCIe 버스와 DMA 컨트롤러가 결합될 때의 핵심 이점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.device-cpu-memory-path"
@@ -437,7 +437,7 @@
     "contentKey": "computer-architecture.core.device-io.dma.q5",
     "promptMarkdown": "DMA(Direct Memory Access)가 메인 메모리에 직접 데이터를 쓰고 있을 때, CPU 캐시에 같은 메모리 주소의 오래된 사본이 남아 있으면 발생할 수 있는 문제와 해결책은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.dma"
@@ -476,7 +476,7 @@
     "contentKey": "computer-architecture.core.device-io.interrupt-exception-trap.q5",
     "promptMarkdown": "하드웨어 인터럽트(Interrupt), 예외(Exception/Fault), 트랩(Trap/Syscall)의 발생 원인과 성격 구분으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.interrupt-exception-trap"
@@ -515,7 +515,7 @@
     "contentKey": "computer-architecture.core.device-io.interrupt-handler-entry.q5",
     "promptMarkdown": "초당 수십만 패킷이 쏟아지는 고속 NIC 환경에서 매 패킷마다 인터럽트 핸들러가 실행되면 발생하는 '인터럽트 폭풍(Interrupt Storm / Receive Livelock)'을 리눅스 커널이 완화하는 대표 기법은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.interrupt-handler-entry"
@@ -554,7 +554,7 @@
     "contentKey": "computer-architecture.core.device-io.memory-mapped-io.q5",
     "promptMarkdown": "메모리 사상 입출력(Memory-Mapped I/O, MMIO) 영역에 접근할 때 CPU 캐싱과 컴파일러 최적화를 반드시 제어(Uncacheable + `volatile`/메모리 배리어)해야 하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.memory-mapped-io"
@@ -593,7 +593,7 @@
     "contentKey": "computer-architecture.core.device-io.programmed-io.q5",
     "promptMarkdown": "프로그램 제어 입출력(Programmed I/O, 폴링 루프) 방식이 대용량 디스크/네트워크 전송에 비효율적인 이유와, 반대로 극저지연 환경(예: DPDK, 초고속 NVMe 폴링)에서 폴링이 다시 활용되는 조건은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.device-io.programmed-io"

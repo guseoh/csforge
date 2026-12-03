@@ -4,7 +4,7 @@
     "contentKey": "backend.core.external.timeouts.q1",
     "promptMarkdown": "외부 HTTP 호출에서 TCP 연결 시도가 오래 걸린다. 우선 어떤 timeout을 확인해야 하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.external.timeouts"
@@ -43,7 +43,7 @@
     "contentKey": "backend.core.external.timeouts.q2",
     "promptMarkdown": "현재 설정은 다음과 같다.\n\n- 상위 API deadline: 800ms\n- 외부 client connect timeout: 1초\n- 외부 client 응답 타임아웃: 2초\n\n질문: 이 설정의 위험을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.external.timeouts"
@@ -56,7 +56,7 @@
     "contentKey": "backend.core.external.timeouts.q3",
     "promptMarkdown": "상황: 결제 요청이 timeout되어 retry하려 한다.\n\n질문: timeout이 remote에서 작업되지 않았다는 증거가 아닌 이유와 먼저 확인할 설계 요소를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.external.timeouts"
@@ -69,7 +69,7 @@
     "contentKey": "backend.core.external.remote-errors.q1",
     "promptMarkdown": "외부 API가 HTTP 200을 반환했지만 body의 필수 `orderId`가 없다. 내부에서 성공 처리하기 전에 필요한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.external.remote-errors"
@@ -108,7 +108,7 @@
     "contentKey": "backend.core.external.remote-errors.q2",
     "promptMarkdown": "외부 API가 `200`과 `success=false`를 반환하는 경우 HTTP status만 검사하면 안 되는 이유와 adapter의 책임을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.external.remote-errors"
@@ -121,7 +121,7 @@
     "contentKey": "backend.core.external.remote-errors.q3",
     "promptMarkdown": "외부 API의 malformed body, 429, 500, timeout을 모두 같은 `ExternalApiException`으로 던질 때 생기는 운영·정책 문제와 개선 방향을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.external.remote-errors"
@@ -134,7 +134,7 @@
     "contentKey": "backend.core.external.circuit-fallback.q1",
     "promptMarkdown": "Circuit breaker가 OPEN 상태일 때 일반적으로 하는 동작은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.external.circuit-fallback"
@@ -173,7 +173,7 @@
     "contentKey": "backend.core.external.circuit-fallback.q2",
     "promptMarkdown": "추천 API가 circuit OPEN으로 차단되었을 때 오래된 추천 목록을 `stale`로 표시해 반환하는 대체 처리와 결제 승인 실패를 성공으로 반환하는 대체 처리가 다른 이유는?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.external.circuit-fallback"
@@ -186,7 +186,7 @@
     "contentKey": "backend.core.external.circuit-fallback.q3",
     "promptMarkdown": "Circuit breaker의 CLOSED, OPEN, HALF_OPEN 상태 전이를 실패 window와 probe 관점에서 설명하고, bulkhead의 resource isolation이 별도인 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.external.circuit-fallback"
@@ -199,7 +199,7 @@
     "contentKey": "backend.core.external.circuit-fallback.q4",
     "promptMarkdown": "상품 상세 API가 내부에서 추천 서비스(외부 HTTP)를 호출한다. 추천 서비스 장애로 타임아웃이 연속 발생해 Circuit Breaker가 `OPEN` 상태가 되었을 때, 가장 적절한 동작과 Fallback 설계는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.external.circuit-fallback"
@@ -238,7 +238,7 @@
     "contentKey": "backend.core.external.remote-errors.q4",
     "promptMarkdown": "외부 배송사 API를 호출하는 어댑터 계층에서 원격 오류 응답을 처리할 때 가장 올바른 오류 번역(Error Translation) 전략은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.external.remote-errors"
@@ -277,7 +277,7 @@
     "contentKey": "backend.core.external.timeouts.q4",
     "promptMarkdown": "외부 결제 승인 API를 호출하는 아래 설정에서, 클라이언트 전체 SLA가 `2초`일 때 발생할 수 있는 가장 위험한 문제는?\n\n```yaml\npayment-client:\n  connect-timeout: 2s\n  read-timeout: 5s\n  max-retries: 3\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.external.timeouts"

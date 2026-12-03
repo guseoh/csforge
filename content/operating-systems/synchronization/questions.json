@@ -4,7 +4,7 @@
     "contentKey": "operating-systems.core.synchronization.mutex.q1",
     "promptMarkdown": "뮤텍스를 올바르게 사용하기 위한 가장 중요한 조건은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.mutex"
@@ -43,7 +43,7 @@
     "contentKey": "operating-systems.core.synchronization.mutex.q2",
     "promptMarkdown": "뮤텍스의 소유권 의미가 카운팅 세마포어와 어떻게 다른지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.mutex"
@@ -56,7 +56,7 @@
     "contentKey": "operating-systems.core.synchronization.mutex.q3",
     "promptMarkdown": "뮤텍스를 잡은 채 평균 300 ms가 걸리는 외부 API를 호출하고, 같은 락을 50개 요청이 경쟁한다. 어떤 문제가 예상되는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.mutex"
@@ -69,7 +69,7 @@
     "contentKey": "operating-systems.core.synchronization.semaphore.q1",
     "promptMarkdown": "초기 허가 수가 3인 카운팅 세마포어에서 3개 작업이 획득한 뒤 아직 반환하지 않았다. 네 번째 작업이 다시 획득하려 하면 일반적으로 어떻게 되는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.semaphore"
@@ -108,7 +108,7 @@
     "contentKey": "operating-systems.core.synchronization.semaphore.q2",
     "promptMarkdown": "이진 세마포어(binary semaphore)와 뮤텍스가 항상 완전히 같은 동기화 도구라고 볼 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.semaphore"
@@ -121,7 +121,7 @@
     "contentKey": "operating-systems.core.synchronization.semaphore.q3",
     "promptMarkdown": "외부 API 동시 호출을 20개로 제한하는 세마포어에서 예외 경로가 허가를 반환하지 않는다. 시간이 지나면 어떤 장애가 가능한가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.semaphore"
@@ -134,7 +134,7 @@
     "contentKey": "operating-systems.core.synchronization.semaphore.q4",
     "promptMarkdown": "실제 자원 용량이 5인데 잘못된 코드가 세마포어를 과도하게 반환해 사용 가능한 허가가 7이 되었다. 왜 정확성 문제가 되는가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.semaphore"
@@ -147,7 +147,7 @@
     "contentKey": "operating-systems.core.synchronization.condition-variable.q1",
     "promptMarkdown": "조건 변수(condition variable)가 주로 표현하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.condition-variable"
@@ -186,7 +186,7 @@
     "contentKey": "operating-systems.core.synchronization.condition-variable.q2",
     "promptMarkdown": "조건 대기를 보통 `if`가 아니라 `while` 조건 검사 안에서 사용하는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.condition-variable"
@@ -199,7 +199,7 @@
     "contentKey": "operating-systems.core.synchronization.condition-variable.q3",
     "promptMarkdown": "다음 순서로 두 스레드가 실행된다.\n\n1. 소비자가 큐가 비었음을 확인한다.\n2. 소비자가 뮤텍스를 풀고 잠들려고 한다.\n3. 그 사이 생산자가 항목을 넣고 신호를 보낸다.\n\n질문: 대기 연산이 뮤텍스 해제와 경쟁에 안전하게 연결되지 않으면 어떤 문제가 생길 수 있는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.condition-variable"
@@ -212,7 +212,7 @@
     "contentKey": "operating-systems.core.synchronization.condition-variable.q4",
     "promptMarkdown": "생산자가 큐에 항목 하나를 넣고 대기 중인 C1에 signal을 보낸다. 생산자가 mutex를 놓은 뒤 C2가 먼저 획득하여 유일한 항목을 꺼내고 mutex를 놓는다. C1이 mutex를 재획득했다면 큐의 상태와 C1이 해야 할 동작은 무엇인가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.condition-variable"
@@ -225,7 +225,7 @@
     "contentKey": "operating-systems.core.synchronization.monitor.q1",
     "promptMarkdown": "모니터 추상화의 핵심 구성으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.monitor"
@@ -264,7 +264,7 @@
     "contentKey": "operating-systems.core.synchronization.monitor.q2",
     "promptMarkdown": "모니터 추상화가 낮은 수준의 락 조합보다 불변 조건 관리에 도움이 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.monitor"
@@ -277,7 +277,7 @@
     "contentKey": "operating-systems.core.synchronization.monitor.q3",
     "promptMarkdown": "모니터 안에서 외부 콜백을 호출했더니 콜백이 다시 같은 모니터 연산을 호출하거나 오래 블로킹된다. 어떤 위험을 검토해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.monitor"
@@ -290,7 +290,7 @@
     "contentKey": "operating-systems.core.synchronization.read-write-lock.q1",
     "promptMarkdown": "읽기-쓰기 잠금에서 여러 읽기 작업이 동시에 진입할 수 있는 조건으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.read-write-lock"
@@ -329,7 +329,7 @@
     "contentKey": "operating-systems.core.synchronization.read-write-lock.q2",
     "promptMarkdown": "읽기 비율이 99%라는 사실만으로 읽기-쓰기 잠금이 뮤텍스보다 빠르다고 결론 내릴 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.read-write-lock"
@@ -342,7 +342,7 @@
     "contentKey": "operating-systems.core.synchronization.read-write-lock.q3",
     "promptMarkdown": "읽기 작업을 우선하는 정책에서 읽기 요청이 계속 유입되어 쓰기 작업이 오래 실행되지 못한다. 이 현상을 무엇으로 보고 어떤 절충을 조정해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.read-write-lock"
@@ -355,7 +355,7 @@
     "contentKey": "operating-systems.core.synchronization.lock-granularity.q1",
     "promptMarkdown": "거친 잠금(coarse-grained lock)의 대표적인 절충으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.lock-granularity"
@@ -394,7 +394,7 @@
     "contentKey": "operating-systems.core.synchronization.lock-granularity.q2",
     "promptMarkdown": "해시 테이블의 전역 락을 버킷별 락으로 나눌 때 조회·갱신은 빨라질 수 있지만 크기 조정(resize)이 어려워지는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.lock-granularity"
@@ -407,7 +407,7 @@
     "contentKey": "operating-systems.core.synchronization.lock-granularity.q3",
     "promptMarkdown": "경합을 측정하지 않고 전역 락을 64개 샤드 락으로 바꿨더니 결함과 지연 시간이 모두 늘었다. 가능한 원인을 분석하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.lock-granularity"
@@ -420,7 +420,7 @@
     "contentKey": "operating-systems.core.synchronization.contention.q1",
     "promptMarkdown": "잠금 경합(lock contention)이 높다는 의미로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.contention"
@@ -459,7 +459,7 @@
     "contentKey": "operating-systems.core.synchronization.contention.q2",
     "promptMarkdown": "락 보유 시간이 길어질수록 같은 요청 도착률에서 대기열이 커질 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.contention"
@@ -472,7 +472,7 @@
     "contentKey": "operating-systems.core.synchronization.contention.q3",
     "promptMarkdown": "락 없는(lock-free) 원자적 카운터로 바꿨는데 CPU 코어 수를 늘릴수록 확장성이 나빠질 수 있는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.contention"
@@ -485,7 +485,7 @@
     "contentKey": "operating-systems.core.synchronization.contention.q4",
     "promptMarkdown": "동기화 최적화 전에 최소한 어떤 지표를 함께 확인해야 하는가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.contention"
@@ -498,7 +498,7 @@
     "contentKey": "operating-systems.core.synchronization.lock-granularity.q5",
     "promptMarkdown": "Java `ConcurrentHashMap`이 `Collections.synchronizedMap(new HashMap<>())`보다 멀티코어 환경에서 훨씬 높은 동시 처리량을 내는 핵심 설계 차이는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.lock-granularity"
@@ -537,7 +537,7 @@
     "contentKey": "operating-systems.core.synchronization.monitor.q5",
     "promptMarkdown": "Java 모니터 락(`synchronized` + `wait()`/`notifyAll()`)으로 생산자-소비자 유한 버퍼를 구현할 때, `wait()` 조건 검사를 `if`가 아니라 반드시 **`while` 루프**로 감싸야 하는 이유는?\n\n```java\nsynchronized (lock) {\n    while (queue.isEmpty()) {\n        lock.wait();\n    }\n    return queue.poll();\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.monitor"
@@ -576,7 +576,7 @@
     "contentKey": "operating-systems.core.synchronization.mutex.q5",
     "promptMarkdown": "뮤텍스(Mutex)와 이진 세마포어(Binary Semaphore, 초기값 1)의 가장 본질적인 의미적 차이는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.mutex"
@@ -615,7 +615,7 @@
     "contentKey": "operating-systems.core.synchronization.read-write-lock.q5",
     "promptMarkdown": "읽기-쓰기 락(`ReentrantReadWriteLock`)이 일반 배타 뮤텍스보다 효과적인 워크로드와, 반대로 주의해야 할 함정은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.synchronization.read-write-lock"

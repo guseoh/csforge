@@ -4,7 +4,7 @@
     "contentKey": "security.core.access.ownership.q1",
     "promptMarkdown": "모든 고객이 ROLE_USER이고 주문 조회 API도 ROLE_USER만 확인한다. 이 구조가 다른 사용자의 주문을 막지 못하는 이유와 필요한 검사를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.access.ownership"
@@ -17,7 +17,7 @@
     "contentKey": "security.core.access.bola-idor.q1",
     "promptMarkdown": "순차적으로 발급한 주문 ID를 UUID로 바꿔도 반드시 필요한 서버 측 검사는?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.access.bola-idor"
@@ -35,7 +35,7 @@
     "contentKey": "security.core.access.vertical.q1",
     "promptMarkdown": "일반 사용자가 `/admin/refund`를 직접 호출해 성공했다. 누락된 핵심 보안 경계는?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.access.vertical"
@@ -53,7 +53,7 @@
     "contentKey": "security.core.access.ownership.q2",
     "promptMarkdown": "주문 조회 흐름은 다음과 같다.\n\n1. `findById(orderId)`로 주문을 조회한다.\n2. 컨트롤러에서 현재 사용자와 소유자를 비교한다.\n\n이 방식의 보안 검토에서 누락되기 쉬운 경계와 보완 방법을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.access.ownership"
@@ -66,7 +66,7 @@
     "contentKey": "security.core.access.bola-idor.q2",
     "promptMarkdown": "`GET /users/{userId}/orders/{orderId}`에서 `orderId`가 존재한다는 이유만으로 반환하면 BOLA가 되는 이유와 검사를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.access.bola-idor"
@@ -79,7 +79,7 @@
     "contentKey": "security.core.access.vertical.q2",
     "promptMarkdown": "일반 사용자 요청이 `role=ADMIN` 필드를 요청 본문에 넣어도 관리자 환불이 실행되면 안 되는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.access.vertical"
@@ -92,7 +92,7 @@
     "contentKey": "security.core.access.bola-idor.q4",
     "promptMarkdown": "아래 주문 상세 조회 API에서 인증된 사용자 A(`memberId = 10`)가 URL의 `orderId`만 `1002`(사용자 B의 주문)로 바꿔 호출했더니 B의 주문과 주소가 그대로 조회되었다. 이 취약점의 이름과 정확한 수정 방법은?\n\n```java\n@GetMapping(\"/api/orders/{orderId}\")\npublic OrderResponse getOrder(@PathVariable long orderId) {\n    Order order = orderRepository.findById(orderId).orElseThrow();\n    return OrderResponse.from(order);\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.access.bola-idor"
@@ -131,7 +131,7 @@
     "contentKey": "security.core.access.bola-idor.q5",
     "promptMarkdown": "타인의 비공개 주문(`orderId=999`)에 접근을 시도했을 때, 보안 정책상 존재 여부 자체를 숨기고 싶다면 `403 Forbidden` 대신 `404 Not Found`를 반환하는 패턴의 의도는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.access.bola-idor"
@@ -170,7 +170,7 @@
     "contentKey": "security.core.access.ownership.q4",
     "promptMarkdown": "리소스 소유권 기반 인가를 구현할 때, '조회 후 소유자 비교'와 '쿼리 조건에 `ownerId` 포함' 중 실무에서 쿼리 조건 포함(`WHERE id = :id AND owner_id = :memberId`)이 가지는 장점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.access.ownership"
@@ -209,7 +209,7 @@
     "contentKey": "security.core.access.ownership.q5",
     "promptMarkdown": "주문(`Order`)에 속한 배송지 수정 API `PATCH /api/orders/{orderId}/shipping-address/{addressId}`에서 `orderId`의 소유권만 확인하고 `addressId`가 실제로 그 `orderId`에 속하는지 확인하지 않으면 어떤 문제가 발생하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.access.ownership"
@@ -248,7 +248,7 @@
     "contentKey": "security.core.access.vertical.q4",
     "promptMarkdown": "아래 Spring 서비스 클래스에 `@PreAuthorize(\"hasRole('ADMIN')\")`을 붙였지만, 일반 사용자가 `handleBulkPublish()`를 통해 호출했을 때 관리자 권한 검사가 우회되어 실행되었다. 가장 정확한 원인은?\n\n```java\n@Service\npublic class CatalogService {\n    public void handleBulkPublish(List<Long> ids) {\n        for (Long id : ids) {\n            this.publishItem(id); // 내부 self-invocation\n        }\n    }\n    @PreAuthorize(\"hasRole('ADMIN')\")\n    public void publishItem(Long id) { ... }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.access.vertical"
@@ -287,7 +287,7 @@
     "contentKey": "security.core.access.vertical.q5",
     "promptMarkdown": "Spring Security URL 인가 규칙을 아래와 같이 작성했을 때 발생하는 수직 권한 상승 버그는?\n\n```java\nhttp.authorizeHttpRequests(auth -> auth\n    .requestMatchers(\"/api/**\").authenticated()\n    .requestMatchers(\"/api/admin/**\").hasRole(\"ADMIN\")\n    .anyRequest().denyAll()\n);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.access.vertical"

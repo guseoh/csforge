@@ -65,7 +65,7 @@ class WrongNoteCommandServiceTest {
                 .thenReturn(created);
 
         WrongNoteBulkRetryCommand command = new WrongNoteBulkRetryCommand(
-                "database", null, (short) 2, QuestionDifficulty.HARD, null, 10);
+                "database", null, (short) 2, QuestionDifficulty.LEVEL_5, null, 10);
         QuizCreatedResult result = service.retryFiltered(command, UUID.randomUUID());
 
         assertEquals(77L, result.quizId());
@@ -73,7 +73,7 @@ class WrongNoteCommandServiceTest {
         verify(searchRepository).search(captor.capture(), eq(PageRequest.of(0, 10)));
         assertEquals("database", captor.getValue().areaSlug());
         assertEquals(WrongNoteStatus.ACTIVE, captor.getValue().status());
-        assertEquals(QuestionDifficulty.HARD, captor.getValue().difficulty());
+        assertEquals(QuestionDifficulty.LEVEL_5, captor.getValue().difficulty());
     }
 
     @Test

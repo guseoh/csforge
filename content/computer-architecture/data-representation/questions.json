@@ -4,7 +4,7 @@
     "contentKey": "computer-architecture.core.data-representation.bit-byte-word.q1",
     "promptMarkdown": "비트(bit), 바이트(byte), 워드(word)에 대한 설명으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.bit-byte-word"
@@ -43,7 +43,7 @@
     "contentKey": "computer-architecture.core.data-representation.bit-byte-word.q2",
     "promptMarkdown": "바이트 단위로 주소를 지정하는 메모리에서 주소 `0x1000`부터 4바이트 값을 저장했다. 이 값이 차지하는 바이트 주소 범위를 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.bit-byte-word"
@@ -60,7 +60,7 @@
     "contentKey": "computer-architecture.core.data-representation.bit-byte-word.q3",
     "promptMarkdown": "64비트 CPU에서 3바이트 프로토콜 필드를 읽는 파서가 `워드가 8바이트이므로 오프셋도 항상 8씩 증가시킨다`고 구현되었다. 왜 잘못된지 머신 워드와 전송 필드의 폭을 구분해 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.bit-byte-word"
@@ -73,7 +73,7 @@
     "contentKey": "computer-architecture.core.data-representation.binary-hex.q1",
     "promptMarkdown": "2진수 `1010 0111`과 같은 비트 패턴을 16진수로 표현한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.binary-hex"
@@ -112,7 +112,7 @@
     "contentKey": "computer-architecture.core.data-representation.binary-hex.q2",
     "promptMarkdown": "16비트 비트 패턴 `1111 0000 1010 0101`을 16진수로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.binary-hex"
@@ -128,7 +128,7 @@
     "contentKey": "computer-architecture.core.data-representation.binary-hex.q3",
     "promptMarkdown": "로그에 `0xFF`만 남아 있다. 이 값이 255인지 -1인지 즉시 단정할 수 없는 이유와, 장애 분석에 추가로 필요한 정보를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.binary-hex"
@@ -141,7 +141,7 @@
     "contentKey": "computer-architecture.core.data-representation.signed-twos-complement.q1",
     "promptMarkdown": "8비트 2의 보수(two's complement) 비트 패턴 `1111 1111`을 부호 있는 정수로 해석한 값은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.signed-twos-complement"
@@ -180,7 +180,7 @@
     "contentKey": "computer-architecture.core.data-representation.signed-twos-complement.q2",
     "promptMarkdown": "8비트 2의 보수에서 `1000 0000`의 부호 있는 값과, 그 값을 같은 8비트 부호 있는 범위 안에서 양수로 표현할 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.signed-twos-complement"
@@ -193,7 +193,7 @@
     "contentKey": "computer-architecture.core.data-representation.signed-twos-complement.q3",
     "promptMarkdown": "Java `byte b = (byte)0xFF`를 프로토콜의 부호 없는 8비트 길이 값으로 사용해야 한다. `int len = b;`만 수행하면 어떤 값이 되고, 0~255 의미를 얻으려면 왜 부호 없는 해석 단계가 필요한지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.signed-twos-complement"
@@ -206,7 +206,7 @@
     "contentKey": "computer-architecture.core.data-representation.fixed-width-overflow.q1",
     "promptMarkdown": "부호 없는 8비트 산술에서 `255 + 1`의 저장 결과 비트 패턴은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.fixed-width-overflow"
@@ -245,7 +245,7 @@
     "contentKey": "computer-architecture.core.data-representation.fixed-width-overflow.q2",
     "promptMarkdown": "부호 있는 8비트 2의 보수에서 `127 + 1`의 8비트 결과 패턴과 부호 있는 해석 값을 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.fixed-width-overflow"
@@ -261,7 +261,7 @@
     "contentKey": "computer-architecture.core.data-representation.fixed-width-overflow.q3",
     "promptMarkdown": "Java의 부호 있는 32비트 `int`인 `count * elementSize`로 할당 바이트 수를 계산하는 코드에서 두 입력은 각각 양수이고 개별 범위 검사도 통과했다. 곱셈 오버플로가 보안·정합성 문제로 이어질 수 있는 경로를 설명하고 안전한 검증 순서를 제시하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.fixed-width-overflow"
@@ -274,7 +274,7 @@
     "contentKey": "computer-architecture.core.data-representation.floating-point.q1",
     "promptMarkdown": "2진 부동소수점에서 10진수 0.1이 정확히 표현되지 않을 수 있는 주된 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.floating-point"
@@ -313,7 +313,7 @@
     "contentKey": "computer-architecture.core.data-representation.floating-point.q2",
     "promptMarkdown": "부동소수점 덧셈이 일반적으로 결합법칙 `(a+b)+c = a+(b+c)`을 항상 만족하지 않는 이유를 반올림과 유효 정밀도로 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.floating-point"
@@ -326,7 +326,7 @@
     "contentKey": "computer-architecture.core.data-representation.floating-point.q3",
     "promptMarkdown": "결제 서비스가 `double`로 가격을 누적한 뒤 `total == expected`로 정합성을 검사한다. 어떤 두 문제가 생길 수 있고, 금액 도메인에서는 어떤 표현 방식과 반올림 규칙을 두는 편이 나은지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.floating-point"
@@ -339,7 +339,7 @@
     "contentKey": "computer-architecture.core.data-representation.endianness.q1",
     "promptMarkdown": "32비트 값 `0x12345678`을 리틀 엔디언(little-endian) 메모리에 낮은 주소부터 저장한 바이트 순서는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.endianness"
@@ -378,7 +378,7 @@
     "contentKey": "computer-architecture.core.data-representation.endianness.q2",
     "promptMarkdown": "전송 데이터에 `01 02 03 04` 네 바이트가 있고 프로토콜이 빅 엔디언 32비트 부호 없는 정수라고 정했다. 수치 값을 16진수로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.endianness"
@@ -395,7 +395,7 @@
     "contentKey": "computer-architecture.core.data-representation.endianness.q3",
     "promptMarkdown": "리틀 엔디언 호스트의 32비트 정수 메모리 바이트를 그대로 TCP 페이로드 필드로 복사했더니 빅 엔디언 프로토콜 상대가 다른 값을 읽었다. 호스트의 바이트 순서와 전송 바이트 순서를 구분해 원인과 수정 방법을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.endianness"
@@ -408,7 +408,7 @@
     "contentKey": "computer-architecture.core.data-representation.binary-hex.q5",
     "promptMarkdown": "시스템 프로그래밍과 네트워크 패킷·메모리 덤프 분석에서 10진수 대신 16진수(`0x...`)가 널리 쓰이는 가장 직접적인 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.binary-hex"
@@ -447,7 +447,7 @@
     "contentKey": "computer-architecture.core.data-representation.bit-byte-word.q5",
     "promptMarkdown": "64비트 CPU 아키텍처에서 구조체/객체 필드를 메모리 정렬(Alignment, 예: 8바이트 경계)에 맞춰 패딩(Padding)을 넣는 주된 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.bit-byte-word"
@@ -486,7 +486,7 @@
     "contentKey": "computer-architecture.core.data-representation.endianness.q5",
     "promptMarkdown": "리틀 엔디안(x86-64/ARM 기본) 머신에서 32비트 정수 `0x12345678`을 메모리에 저장할 때의 바이트 순서와, 네트워크 프로토콜(TCP/IP) 전송 시 바이트 순서(Network Byte Order) 규약으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.endianness"
@@ -525,7 +525,7 @@
     "contentKey": "computer-architecture.core.data-representation.fixed-width-overflow.q5",
     "promptMarkdown": "Java에서 32비트 부호 있는 정수 `int`의 최댓값 `Integer.MAX_VALUE`에 `1`을 더하거나 `Math.abs(Integer.MIN_VALUE)`를 호출할 때의 결과와 방어 방법은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.fixed-width-overflow"
@@ -564,7 +564,7 @@
     "contentKey": "computer-architecture.core.data-representation.floating-point.q5",
     "promptMarkdown": "IEEE 754 이진 부동소수점(`double`)에서 `0.1 + 0.2 == 0.3`이 `false`가 되는 근본 원인과 금융/결제 금액 계산의 올바른 대안은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.floating-point"
@@ -603,7 +603,7 @@
     "contentKey": "computer-architecture.core.data-representation.signed-twos-complement.q5",
     "promptMarkdown": "현대 CPU가 부호 있는 정수 표현으로 부호-크기(Sign-Magnitude)나 1의 보수 대신 **2의 보수(Two's Complement)**를 표준으로 채택한 핵심 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.data-representation.signed-twos-complement"

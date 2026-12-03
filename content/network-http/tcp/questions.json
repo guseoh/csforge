@@ -4,7 +4,7 @@
     "contentKey": "network-http.core.tcp.tcp-byte-stream.q1",
     "promptMarkdown": "애플리케이션이 `write(\"ABC\")`와 `write(\"DEF\")`를 연속 호출했을 때 TCP 수신 측의 `read()` 결과로 가능한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.tcp-byte-stream"
@@ -43,7 +43,7 @@
     "contentKey": "network-http.core.tcp.tcp-byte-stream.q2",
     "promptMarkdown": "TCP `read()`가 송신 측 `write()` 단위와 다른 크기로 반환될 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.tcp-byte-stream"
@@ -56,7 +56,7 @@
     "contentKey": "network-http.core.tcp.tcp-byte-stream.q3",
     "promptMarkdown": "각 JSON 문서 앞에 길이 정보를 붙이거나 구분자를 두지 않고 여러 문서를 하나의 TCP 연결로 연속 전송하면 어떤 파싱 문제가 생기는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.tcp-byte-stream"
@@ -69,7 +69,7 @@
     "contentKey": "network-http.core.tcp.three-way-handshake.q1",
     "promptMarkdown": "TCP 3방향 핸드셰이크의 주된 목적은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.three-way-handshake"
@@ -108,7 +108,7 @@
     "contentKey": "network-http.core.tcp.three-way-handshake.q2",
     "promptMarkdown": "SYN·SYN-ACK·ACK에서 시퀀스 확인이 필요한 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.three-way-handshake"
@@ -121,7 +121,7 @@
     "contentKey": "network-http.core.tcp.three-way-handshake.q3",
     "promptMarkdown": "왕복 지연이 큰 네트워크에서 같은 서버에 짧은 HTTP 요청 100개를 보내며 매번 새 TCP 연결을 만듭니다. 연결 수립과 소켓·혼잡 제어 비용을 설명하고 재사용할 때의 유휴 연결 한도도 제안하세요.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.three-way-handshake"
@@ -134,7 +134,7 @@
     "contentKey": "network-http.core.tcp.sequence-number.q1",
     "promptMarkdown": "TCP 시퀀스 번호가 추적하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.sequence-number"
@@ -173,7 +173,7 @@
     "contentKey": "network-http.core.tcp.sequence-number.q2",
     "promptMarkdown": "TCP 세그먼트가 순서와 다르게 도착(out-of-order)했을 때 순서 보장 계약과 수신 측 버퍼링을 구분해 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.sequence-number"
@@ -186,7 +186,7 @@
     "contentKey": "network-http.core.tcp.sequence-number.q3",
     "promptMarkdown": "SEQ=1000인 500B 세그먼트 다음에 800B 세그먼트를 보냅니다. 구현이 다음 SEQ를 1001로 계산합니다. 정상 다음 번호와 수신 ACK 경계가 무엇이며 이 오류가 누락·중복 판정에 어떤 영향을 미칠까요? SYN/FIN은 별도로 고려하세요.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.sequence-number"
@@ -199,7 +199,7 @@
     "contentKey": "network-http.core.tcp.acknowledgement.q1",
     "promptMarkdown": "TCP ACK의 기본 의미는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.acknowledgement"
@@ -238,7 +238,7 @@
     "contentKey": "network-http.core.tcp.acknowledgement.q2",
     "promptMarkdown": "누적 ACK와 애플리케이션 처리 완료를 구분해 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.acknowledgement"
@@ -251,7 +251,7 @@
     "contentKey": "network-http.core.tcp.acknowledgement.q3",
     "promptMarkdown": "ACK가 유실돼 송신 측이 같은 시퀀스 범위를 재전송했을 때 수신 측이 같은 데이터를 애플리케이션에 두 번 전달하면 안 되는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.acknowledgement"
@@ -264,7 +264,7 @@
     "contentKey": "network-http.core.tcp.retransmission.q1",
     "promptMarkdown": "TCP 재전송이 발생하는 대표 조건은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.retransmission"
@@ -303,7 +303,7 @@
     "contentKey": "network-http.core.tcp.retransmission.q2",
     "promptMarkdown": "TCP 재전송이 신뢰성을 만들지만 처리량과 지연에 비용을 주는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.retransmission"
@@ -316,7 +316,7 @@
     "contentKey": "network-http.core.tcp.retransmission.q3",
     "promptMarkdown": "패킷 캡처상 실제 링크 손실은 거의 없는데 한 지역에서 TCP 재전송이 급증한다. RTT는 평소보다 크게 흔들리고 중복 ACK·out-of-order 도착도 늘었다. ‘실제 손실’과 ‘너무 이른 손실 판단’을 어떻게 구분해 진단할지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.retransmission"
@@ -329,7 +329,7 @@
     "contentKey": "network-http.core.tcp.rto.q1",
     "promptMarkdown": "TCP RTO가 정하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.rto"
@@ -368,7 +368,7 @@
     "contentKey": "network-http.core.tcp.rto.q2",
     "promptMarkdown": "RTO를 고정값보다 RTT 관측값에서 추정하는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.rto"
@@ -381,7 +381,7 @@
     "contentKey": "network-http.core.tcp.rto.q3",
     "promptMarkdown": "리전 A의 RTT는 약 20ms, B는 약 180ms인데 모든 연결에 50ms RTO를 강제합니다. B의 정상 응답에도 재전송이 증가합니다. 왜 이런 현상이 발생하며 TCP 타이머와 애플리케이션 요청 시간 제한을 어떻게 구분할까요?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.rto"
@@ -394,7 +394,7 @@
     "contentKey": "network-http.core.tcp.sliding-window.q1",
     "promptMarkdown": "TCP 슬라이딩 윈도(sliding window)의 목적은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.sliding-window"
@@ -433,7 +433,7 @@
     "contentKey": "network-http.core.tcp.sliding-window.q2",
     "promptMarkdown": "슬라이딩 윈도가 앞으로 이동하는 조건을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.sliding-window"
@@ -446,7 +446,7 @@
     "contentKey": "network-http.core.tcp.sliding-window.q3",
     "promptMarkdown": "수신 애플리케이션은 충분히 빠르지만 네트워크 혼잡 때문에 송신 측에서 확인을 기다리는 데이터가 제한된다. `rwnd`와 `cwnd` 중 어떤 상태가 제한을 주도하며 둘을 하나의 윈도로 보면 왜 부정확한가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.sliding-window"
@@ -459,7 +459,7 @@
     "contentKey": "network-http.core.tcp.flow-control.q1",
     "promptMarkdown": "TCP 흐름 제어(flow control)가 주로 보호하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.flow-control"
@@ -498,7 +498,7 @@
     "contentKey": "network-http.core.tcp.flow-control.q2",
     "promptMarkdown": "수신 윈도(receive window)가 작아질 때 송신 측 동작이 어떻게 바뀌는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.flow-control"
@@ -511,7 +511,7 @@
     "contentKey": "network-http.core.tcp.flow-control.q3",
     "promptMarkdown": "수신 애플리케이션의 처리 스레드가 멈춘 뒤 TCP 캡처에 점차 작은 advertised window와 zero window가 나타납니다. 송신 대역폭을 늘려도 해결되지 않는 이유와 먼저 확인할 수신 측 지표를 설명하세요.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.flow-control"
@@ -524,7 +524,7 @@
     "contentKey": "network-http.core.tcp.congestion-control.q1",
     "promptMarkdown": "TCP 혼잡 제어(congestion control)가 주로 추정하고 조절하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.congestion-control"
@@ -563,7 +563,7 @@
     "contentKey": "network-http.core.tcp.congestion-control.q2",
     "promptMarkdown": "흐름 제어(flow control)와 혼잡 제어(congestion control)의 차이를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.congestion-control"
@@ -576,7 +576,7 @@
     "contentKey": "network-http.core.tcp.congestion-control.q3",
     "promptMarkdown": "여러 클라이언트가 동시에 대용량 파일을 내려받기 시작한 뒤 링크 큐가 길어지고 패킷 손실과 재전송이 늘며 연결별 처리량이 변한다. TCP 혼잡 제어와 애플리케이션 동시성 관점에서 분석하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.congestion-control"
@@ -589,7 +589,7 @@
     "contentKey": "network-http.core.tcp.connection-teardown.q1",
     "promptMarkdown": "TCP 연결 종료에서 FIN이 의미하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.connection-teardown"
@@ -628,7 +628,7 @@
     "contentKey": "network-http.core.tcp.connection-teardown.q2",
     "promptMarkdown": "TCP에서 한쪽 방향 종료(half-close)를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.connection-teardown"
@@ -641,7 +641,7 @@
     "contentKey": "network-http.core.tcp.connection-teardown.q3",
     "promptMarkdown": "서버가 HTTP 응답 본문을 모두 보내기 전에 FIN을 보내 클라이언트가 잘린 응답을 성공으로 처리한다. 무엇을 잘못 판단한 것인가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.connection-teardown"
@@ -654,7 +654,7 @@
     "contentKey": "network-http.core.tcp.time-wait.q1",
     "promptMarkdown": "TCP TIME_WAIT 상태의 목적은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.time-wait"
@@ -693,7 +693,7 @@
     "contentKey": "network-http.core.tcp.time-wait.q2",
     "promptMarkdown": "TCP 능동 종료(active close)를 수행한 쪽에 TIME_WAIT가 생기는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.time-wait"
@@ -706,7 +706,7 @@
     "contentKey": "network-http.core.tcp.time-wait.q3",
     "promptMarkdown": "외부로 나가는 연결(outbound connection)을 짧은 시간에 대량 생성하는 프록시에서 임시 포트(ephemeral port)가 부족해진다. TIME_WAIT과 연결 재사용 관점에서 완화 방법을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.time-wait"
@@ -719,7 +719,7 @@
     "contentKey": "network-http.core.tcp.tcp-head-of-line.q1",
     "promptMarkdown": "TCP의 선두 차단(Head-of-Line blocking, HOL)을 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.tcp-head-of-line"
@@ -758,7 +758,7 @@
     "contentKey": "network-http.core.tcp.tcp-head-of-line.q2",
     "promptMarkdown": "TCP가 out-of-order 바이트를 즉시 애플리케이션에 주지 않는 이유와 수신 버퍼링의 요구 수준을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.tcp-head-of-line"
@@ -771,7 +771,7 @@
     "contentKey": "network-http.core.tcp.tcp-head-of-line.q3",
     "promptMarkdown": "하나의 TCP 연결에서 대용량 파일 바이트와 지연에 민감한 제어 메시지를 애플리케이션 채널로 나눠 섞어 보낸다. 파일 구간의 한 세그먼트가 손실되자 뒤에 도착한 제어 메시지도 늦게 전달되었다. 원인과 설계 선택지를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.tcp-head-of-line"
@@ -784,7 +784,7 @@
     "contentKey": "network-http.core.tcp.acknowledgement.q5",
     "promptMarkdown": "TCP 연결 종료 과정에서 먼저 `FIN`을 보낸 쪽(Active Close)이 마지막 `ACK`를 보낸 뒤 바로 소켓을 닫지 않고 `TIME_WAIT`(`2 × MSL`) 상태에 머무는 두 가지 핵심 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.acknowledgement"
@@ -823,7 +823,7 @@
     "contentKey": "network-http.core.tcp.acknowledgement.q6",
     "promptMarkdown": "운영 리눅스 서버에서 `ss -ant`를 조회했더니 백엔드 프로세스의 소켓 수천 개가 `CLOSE_WAIT` 상태로 계속 누적되고 있다. 가장 먼저 의심해야 할 원인은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.tcp.acknowledgement"

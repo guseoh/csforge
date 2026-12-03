@@ -4,7 +4,7 @@
     "contentKey": "system-design.core.reliability.failure-budget.q1",
     "promptMarkdown": "장애 중에도 지켜야 할 흐름과 생략하거나 늦춰도 되는 기능을 각각 무엇이라 부르는가? 순서대로 두 범주를 쉼표로 구분해 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.reliability.failure-budget"
@@ -31,7 +31,7 @@
     "contentKey": "system-design.core.reliability.failure-budget.q2",
     "promptMarkdown": "추천 기능이 의존하는 시스템에 장애가 났지만, 추천을 제외해도 핵심 상품 조회는 계속할 수 있다.\n\n이 대체 처리가 안전하려면 다음 경계를 어떻게 확인해야 하는가?\n\n- 핵심 상품 데이터와 권한 불변 조건\n- 원본 서비스가 감당할 수 있는 부하\n- 일부 결과만 반환하는 계약\n- 기능 축소를 시작하고 해제하는 조건",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.reliability.failure-budget"
@@ -44,7 +44,7 @@
     "contentKey": "system-design.core.reliability.failure-budget.q3",
     "promptMarkdown": "서비스 수준 목표(SLO)와 오류 예산을 다음 아키텍처 정책에 반영하는 방법을 설명하라.\n\n- 기능 축소의 시작과 해제\n- 핵심 사용자 흐름 보호\n- 배포 중단과 재개\n- 파생 뷰와 의존 서비스 복구",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.reliability.failure-budget"
@@ -57,7 +57,7 @@
     "contentKey": "system-design.core.reliability.failure-isolation.q1",
     "promptMarkdown": "격벽(bulkhead)의 주된 목적은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.reliability.failure-isolation"
@@ -96,7 +96,7 @@
     "contentKey": "system-design.core.reliability.failure-isolation.q2",
     "promptMarkdown": "선택 기능인 보고서 API가 느린 외부 API를 호출하면서 핵심 웹 요청과 같은 연결 풀(connection pool)을 사용한다.\n\n예상되는 장애 전파 경로와 각 경계에 둘 보호장치를 설명하라.\n\n- 보고서 요청 처리\n- 공유 연결 풀\n- 외부 API\n- 핵심 요청",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.reliability.failure-isolation"
@@ -109,7 +109,7 @@
     "contentKey": "system-design.core.reliability.failure-isolation.q3",
     "promptMarkdown": "한 시스템에 다음 보호 기법을 배치하려 한다.\n\n- 시간 제한(timeout)\n- 요청 제한(rate limit)\n- 역압(backpressure)\n- 부하 차단(load shedding)\n\n각 기법의 역할과 전체 요청 경로를 보호하는 계약을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.reliability.failure-isolation"
@@ -122,7 +122,7 @@
     "contentKey": "system-design.core.reliability.rollout-observability.q1",
     "promptMarkdown": "점진적 배포에서 새 버전을 일부에 먼저 적용하는 카나리(canary)를 사용하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.reliability.rollout-observability"
@@ -161,7 +161,7 @@
     "contentKey": "system-design.core.reliability.rollout-observability.q2",
     "promptMarkdown": "새 버전을 일부에 먼저 배포한 결과 다음 신호가 관측됐다.\n\n| 신호 | 결과 |\n| --- | --- |\n| 프로세스 상태 확인 | 통과 |\n| 특정 테넌트의 p99 지연 시간 | 증가 |\n| 업무 오류 | 증가 |\n\n배포 판단을 위해 어떤 관측값과 판정 기준을 보완해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.reliability.rollout-observability"
@@ -174,7 +174,7 @@
     "contentKey": "system-design.core.reliability.rollout-observability.q3",
     "promptMarkdown": "다음 데이터 계약이 함께 바뀌는 아키텍처 변경을 점진적으로 배포하고 되돌릴 계획을 설명하라.\n\n- 스키마\n- 이벤트 계약\n- 캐시 키\n\n적용 순서, 관측 기준, 코드를 되돌린 뒤 남아 있는 상태의 복구 방법을 포함해야 한다.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.reliability.rollout-observability"
@@ -187,7 +187,7 @@
     "contentKey": "system-design.core.reliability.failure-budget.q4",
     "promptMarkdown": "이커머스 상품 상세 페이지가 ① 상품 기본 정보/가격(필수), ② 개인화 추천 목록(선택, 외부 추천 서비스 의존)을 함께 렌더링한다. 추천 서비스에 장애가 났을 때 가장 이상적인 Graceful Degradation 동작은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.reliability.failure-budget"
@@ -226,7 +226,7 @@
     "contentKey": "system-design.core.reliability.failure-budget.q5",
     "promptMarkdown": "기능 축소(Graceful Degradation)를 운영에 도입할 때, 장애 시 실제로 작동하는지 확신하기 위해 함께 준비해야 할 항목으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.reliability.failure-budget"
@@ -265,7 +265,7 @@
     "contentKey": "system-design.core.reliability.failure-isolation.q4",
     "promptMarkdown": "주문 API와 느린 외부 리포트 다운로드 API가 하나의 공통 HTTP 클라이언트 커넥션 풀(최대 50개)을 공유하고 있다. 외부 리포트 서버가 느려지자 주문 API까지 전면 마비되었다. 이를 구조적으로 막는 패턴은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.reliability.failure-isolation"
@@ -304,7 +304,7 @@
     "contentKey": "system-design.core.reliability.failure-isolation.q5",
     "promptMarkdown": "서킷 브레이커(Circuit Breaker)의 세 상태(`CLOSED` → `OPEN` → `HALF_OPEN`) 전이에서 `HALF_OPEN` 상태의 정확한 역할은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.reliability.failure-isolation"
@@ -343,7 +343,7 @@
     "contentKey": "system-design.core.reliability.rollout-observability.q4",
     "promptMarkdown": "카나리(Canary) 배포에서 전체 트래픽의 5%를 신규 버전으로 보냈다. 신규 Pod의 `/actuator/health/readiness`는 `200 UP`이지만, 결제 완료 API의 p99 지연이 `180ms → 950ms`로 뛰고 오류율이 `0.1% → 1.8%`로 올랐다. 올바른 자동/운영 판단은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.reliability.rollout-observability"
@@ -382,7 +382,7 @@
     "contentKey": "system-design.core.reliability.rollout-observability.q5",
     "promptMarkdown": "Blue-Green 또는 Canary 배포에서 신규 버전과 구 버전이 **동시에 공존**하는 구간 동안 반드시 지켜야 하는 하위 호환성 계약으로 옳지 **않은** 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "system-design.core.reliability.rollout-observability"

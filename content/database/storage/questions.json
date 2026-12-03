@@ -4,7 +4,7 @@
     "contentKey": "database.core.storage.pages-buffer.q1",
     "promptMarkdown": "PostgreSQL 테이블·인덱스와 공유 버퍼(shared buffer)의 기본 저장·관리 단위를 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.storage.pages-buffer"
@@ -27,7 +27,7 @@
     "contentKey": "database.core.storage.pages-buffer.q2",
     "promptMarkdown": "한 행을 UPDATE한 직후 공유 버퍼의 페이지가 dirty 상태가 되었다. 이것만으로 해당 변경이 저장 장치에 영구 기록되었다고 말할 수 없는 이유는?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.storage.pages-buffer"
@@ -40,7 +40,7 @@
     "contentKey": "database.core.storage.wal.q1",
     "promptMarkdown": "커밋 시 변경된 모든 데이터 페이지를 먼저 저장 장치에 쓰지 않아도 장애 후 복구와 내구성을 제공할 수 있게 하는 WAL의 핵심 순서는?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.storage.wal"
@@ -53,7 +53,7 @@
     "contentKey": "database.core.storage.wal.q2",
     "promptMarkdown": "내구성을 보장하는 설정에서 다음 순서가 일어났다.\n\n1. 변경 WAL과 해당 트랜잭션의 커밋 레코드까지 영구 기록\n2. 커밋 성공 응답\n3. dirty 데이터 페이지가 아직 데이터 파일에 기록되기 전 장애 발생\n\n질문: 재시작 복구가 해야 할 일은?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.storage.wal"
@@ -66,7 +66,7 @@
     "contentKey": "database.core.storage.checkpoint-recovery.q1",
     "promptMarkdown": "체크포인트 간격을 매우 짧게 만들면 장애 복구가 빨라질 수 있으니 항상 좋은가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.storage.checkpoint-recovery"
@@ -105,7 +105,7 @@
     "contentKey": "database.core.storage.checkpoint-recovery.q2",
     "promptMarkdown": "DB 체크포인트가 방금 성공했다. 이것만으로 저장 장치 전체가 유실되어도 데이터를 복원할 백업이 확보되었다고 볼 수 있는가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.storage.checkpoint-recovery"
@@ -123,7 +123,7 @@
     "contentKey": "database.core.storage.pages-buffer.q3",
     "promptMarkdown": "PostgreSQL의 `EXPLAIN (ANALYZE, BUFFERS)` 결과에서 `Buffers: shared hit=420 read=15`가 출력되었다. 이 수치가 의미하는 바로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.storage.pages-buffer",
@@ -163,7 +163,7 @@
     "contentKey": "database.core.storage.pages-buffer.q4",
     "promptMarkdown": "PostgreSQL이 행 1건(100바이트)만 수정할 때도 디스크와 `shared_buffers` 사이에서 8KB 페이지 단위로 읽고 쓰는 이유와 관련된 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.storage.pages-buffer"
@@ -202,7 +202,7 @@
     "contentKey": "database.core.storage.wal.q3",
     "promptMarkdown": "PostgreSQL에서 `COMMIT` 응답이 클라이언트에 반환된 직후 갑작스러운 정전으로 메모리(`shared_buffers`)의 dirty 데이터 페이지가 모두 사라졌다. 재기동 시 해당 트랜잭션 데이터가 살아남는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.storage.wal"
@@ -241,7 +241,7 @@
     "contentKey": "database.core.storage.wal.q4",
     "promptMarkdown": "쓰기 처리량을 높이기 위해 PostgreSQL에서 `synchronous_commit = off`를 설정했을 때의 정확한 트레이드오프는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.storage.wal"
@@ -280,7 +280,7 @@
     "contentKey": "database.core.storage.checkpoint-recovery.q3",
     "promptMarkdown": "PostgreSQL에서 `max_wal_size = 4GB`로 설정했는데도 `pg_wal` 디렉터리가 30GB 넘게 커져 디스크 부족 경보가 울렸다. 가장 먼저 점검해야 할 원인은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.storage.checkpoint-recovery"
@@ -319,7 +319,7 @@
     "contentKey": "database.core.storage.checkpoint-recovery.q4",
     "promptMarkdown": "체크포인트 직후 장애 복구와 Point-in-Time Recovery(PITR) 백업의 역할을 가장 정확하게 구분한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.storage.checkpoint-recovery"

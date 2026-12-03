@@ -187,13 +187,13 @@ describe('QuizSetupPage concept practice count', () => {
     mocks.search = {
       ...mocks.search,
       areas: '', concepts: '506', levels: '2',
-      difficulties: 'HARD', questionTypes: 'SCENARIO',
+      difficulties: 'LEVEL_5', questionTypes: 'SCENARIO',
       state: 'WRONG', count: 5, timeLimitSeconds: 600,
     }
     mocks.location.searchStr = '?concepts=506&levels=2&state=WRONG'
     const html = renderToStaticMarkup(<QuizSetupPage />)
     expect(html).toContain('현재 적용된 문제 조건')
-    expect(html).toContain('개념 506 제목 · 오답 · L2 · 난이도 어려움 · 유형 시나리오 · 5문항 요청 · 10분 제한')
+    expect(html).toContain('개념 506 제목 · 오답 · L2 · 난이도 Lv.5 실전 · 유형 시나리오 · 5문항 요청 · 10분 제한')
     expect(html).toContain('빠른 시작')
     expect(html).toContain('직접 설정')
   })

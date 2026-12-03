@@ -113,7 +113,7 @@ public class ContentImportValidator {
             errors.add(new ImportValidationError("questionType", "지원하지 않는 questionType입니다"));
         }
         try {
-            QuestionDifficulty.valueOf(item.difficulty());
+            QuestionDifficulty.parse(item.difficulty());
         } catch (Exception e) {
             errors.add(new ImportValidationError("difficulty", "지원하지 않는 difficulty입니다"));
         }

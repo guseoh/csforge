@@ -4,7 +4,7 @@
     "contentKey": "dsa.core.hashing.hash-function.q1",
     "promptMarkdown": "해시 테이블에서 해시 함수의 역할로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.hash-function"
@@ -43,7 +43,7 @@
     "contentKey": "dsa.core.hashing.hash-function.q2",
     "promptMarkdown": "두 키가 동등성 기준으로 같다면 해시 기반 자료구조에서 어떤 관계가 필요하며, 반대로 해시 값이 같다고 해서 무엇까지 보장되지는 않는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.hash-function"
@@ -56,7 +56,7 @@
     "contentKey": "dsa.core.hashing.hash-function.q3",
     "promptMarkdown": "객체의 `email` 필드가 해시와 동등성 비교에 참여하고 그 객체를 해시 테이블의 키로 넣은 뒤 `email`을 변경했다. 이후 새 값으로 조회했을 때 객체가 테이블 안에 있어도 찾지 못할 수 있는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.hash-function"
@@ -69,7 +69,7 @@
     "contentKey": "dsa.core.hashing.bucket-mapping.q1",
     "promptMarkdown": "해시 값 `27`, 용량 `8`이고 단순히 `h mod capacity`를 사용한다면 버킷 인덱스는?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.bucket-mapping"
@@ -84,7 +84,7 @@
     "contentKey": "dsa.core.hashing.bucket-mapping.q2",
     "promptMarkdown": "용량이 8에서 16으로 바뀌면 동일한 해시 값의 버킷 인덱스가 달라질 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.bucket-mapping"
@@ -97,7 +97,7 @@
     "contentKey": "dsa.core.hashing.bucket-mapping.q3",
     "promptMarkdown": "용량이 16인 테이블이 해시 값의 하위 4비트만 인덱스로 사용한다. 입력 해시 값들이 모두 하위 4비트가 `0011`로 같고 상위 비트만 다르다면 어떤 분포 문제가 생기며 원인이 무엇인지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.bucket-mapping"
@@ -110,7 +110,7 @@
     "contentKey": "dsa.core.hashing.collision.q1",
     "promptMarkdown": "서로 다른 두 키가 같은 버킷을 선택했다. 해시 테이블의 정확성을 위해 다음 단계에서 필요한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.collision"
@@ -149,7 +149,7 @@
     "contentKey": "dsa.core.hashing.collision.q2",
     "promptMarkdown": "서로 다른 키 1,001개를 1,000개 버킷에 저장한다. 반드시 성립하는 사실과, 이것이 키의 동등성을 뜻하지 않는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.collision"
@@ -162,7 +162,7 @@
     "contentKey": "dsa.core.hashing.collision.q3",
     "promptMarkdown": "서로 다른 canonical `contentKey` 두 개가 내부 해시 테이블에서는 같은 버킷에 들어갔지만 DB의 고유 제약 조건에는 문제가 없다. 이것을 도메인 중복으로 처리하면 왜 잘못인지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.collision"
@@ -175,7 +175,7 @@
     "contentKey": "dsa.core.hashing.separate-chaining.q1",
     "promptMarkdown": "버킷 2에 A→B→C 순서로 세 항목이 연결되어 있다. 순차적으로 키를 비교해 C를 찾을 때 몇 번 비교하는가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.separate-chaining"
@@ -192,7 +192,7 @@
     "contentKey": "dsa.core.hashing.separate-chaining.q2",
     "promptMarkdown": "분리 연결법에서 부하율이 1보다 커도 저장이 가능한 이유와, 그렇다고 조회 비용이 일정하다고 볼 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.separate-chaining"
@@ -205,7 +205,7 @@
     "contentKey": "dsa.core.hashing.separate-chaining.q3",
     "promptMarkdown": "100개 버킷 중 99개는 길이 1 이하인데 한 버킷만 길이 500이다. 전체 평균 부하율이 양호해 보여도 p99 조회 지연 시간이 나빠질 수 있는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.separate-chaining"
@@ -218,7 +218,7 @@
     "contentKey": "dsa.core.hashing.open-addressing.q1",
     "promptMarkdown": "개방 주소법에서 충돌이 발생했을 때 일반적인 동작은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.open-addressing"
@@ -257,7 +257,7 @@
     "contentKey": "dsa.core.hashing.open-addressing.q2",
     "promptMarkdown": "슬롯 3에 A, 슬롯 4에 B가 있고 B는 A와 충돌한 뒤 선형 탐사로 슬롯 4에 저장됐다. A를 삭제하면서 슬롯 3을 완전히 빈 상태인 `EMPTY`로 바꾸면 B 조회가 실패할 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.open-addressing"
@@ -270,7 +270,7 @@
     "contentKey": "dsa.core.hashing.open-addressing.q3",
     "promptMarkdown": "용량 8인 선형 탐사 테이블에서 슬롯 2,3,4,5가 연속으로 차 있고 새 키의 시작 인덱스가 2다. 슬롯 6이 비어 있다면 저장 전 확인하는 슬롯 순서와, 이런 연속 구간이 커질수록 비용이 증가하는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.open-addressing"
@@ -283,7 +283,7 @@
     "contentKey": "dsa.core.hashing.open-addressing.q4",
     "promptMarkdown": "실제 항목을 많이 삭제했는데도 조회 시 확인하는 슬롯 수가 거의 줄지 않았다. tombstone이 많이 남아 있다면 원인과 가능한 정리 방법을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.open-addressing"
@@ -296,7 +296,7 @@
     "contentKey": "dsa.core.hashing.load-factor.q1",
     "promptMarkdown": "저장된 항목 12개, 버킷 16개인 테이블의 부하율은?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.load-factor"
@@ -312,7 +312,7 @@
     "contentKey": "dsa.core.hashing.load-factor.q2",
     "promptMarkdown": "같은 부하율이라도 분리 연결법과 개방 주소법에서 성능상 의미가 다른 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.load-factor"
@@ -325,7 +325,7 @@
     "contentKey": "dsa.core.hashing.load-factor.q3",
     "promptMarkdown": "크기 조정 임계값을 0.5에서 0.9로 높였다. 메모리 사용과 조회·삽입 지연 시간에 어떤 변화가 가능하며 왜 실제 작업 부하 측정이 필요한지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.load-factor"
@@ -338,7 +338,7 @@
     "contentKey": "dsa.core.hashing.resize.q1",
     "promptMarkdown": "해시 테이블의 크기를 조정할 때 기존 항목을 새 테이블의 같은 버킷 번호로 단순 복사하면 안 되는 핵심 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.resize"
@@ -377,7 +377,7 @@
     "contentKey": "dsa.core.hashing.resize.q2",
     "promptMarkdown": "항목 `n`개를 새 해시 테이블에 재삽입하는 크기 조정을 생각하자. 새 용량은 Θ(n)이고 해시·동등성 비교는 상수 시간이며 각 재삽입은 균등한 분산 덕분에 평균적으로 상수 시간이라고 가정한다. 이 모델에서 한 번의 크기 조정 시간 복잡도는?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.resize"
@@ -395,7 +395,7 @@
     "contentKey": "dsa.core.hashing.resize.q3",
     "promptMarkdown": "기존 테이블이 1 GiB를 사용 중이고 크기 조정 중 비슷한 크기의 새 테이블을 동시에 만든다. 평상시 메모리 사용량만 기준으로 용량을 계획했다면 어떤 문제가 생길 수 있는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.resize"
@@ -408,7 +408,7 @@
     "contentKey": "dsa.core.hashing.resize.q4",
     "promptMarkdown": "한 번에 전체 테이블을 옮기는 방식과 각 연산에서 일부 버킷만 조금씩 옮기는 점진적 크기 조정을 긴 일시 정지와 조회 복잡도 관점에서 비교하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.resize"
@@ -421,7 +421,7 @@
     "contentKey": "dsa.core.hashing.average-worst-lookup.q1",
     "promptMarkdown": "해시 조회를 평균 O(1)이라고 설명할 때 숨어 있는 대표 가정으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.average-worst-lookup"
@@ -460,7 +460,7 @@
     "contentKey": "dsa.core.hashing.average-worst-lookup.q2",
     "promptMarkdown": "분리 연결법과 개방 주소법이 각각 O(n) 조회까지 악화될 수 있는 상태를 하나씩 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.average-worst-lookup"
@@ -473,7 +473,7 @@
     "contentKey": "dsa.core.hashing.average-worst-lookup.q3",
     "promptMarkdown": "평균 조회는 키 비교 2번인데 p99는 180번까지 올라간다. 평균 O(1)이라는 설명을 유지하면서도 어떤 내부 상태를 추가로 조사해야 하는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.average-worst-lookup"
@@ -486,7 +486,7 @@
     "contentKey": "dsa.core.hashing.average-worst-lookup.q4",
     "promptMarkdown": "외부 사용자가 키를 선택할 수 있는 API에서 해시 테이블의 기대 O(1)을 요청 지연 시간의 엄격한 상한으로 문서화하면 안 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.average-worst-lookup"
@@ -499,7 +499,7 @@
     "contentKey": "dsa.core.hashing.bucket-mapping.q5",
     "promptMarkdown": "Java `HashMap`이 버킷 배열 크기 `n`을 항상 2의 거듭제곱(`16, 32, 64...`)으로 유지하고 버킷 인덱스를 `(n - 1) & hash`로 계산할 때, `h ^ (h >>> 16)` 보조 해싱(perturbation)을 함께 적용하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.bucket-mapping"
@@ -538,7 +538,7 @@
     "contentKey": "dsa.core.hashing.collision.q5",
     "promptMarkdown": "해시 테이블에서 서로 다른 키들이 모두 같은 버킷으로 몰리는 해시 충돌(Hash Flooding)이 발생했을 때, Java 8+ `HashMap`이 최악 조회 시간을 `O(N)`에서 `O(log N)`으로 방어하는 내부 구조는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.collision"
@@ -577,7 +577,7 @@
     "contentKey": "dsa.core.hashing.hash-function.q5",
     "promptMarkdown": "Java에서 커스텀 객체를 `HashMap`의 키로 사용할 때, `equals()`만 오버라이드하고 `hashCode()`를 오버라이드하지 않으면 발생하는 현상은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.hash-function"
@@ -616,7 +616,7 @@
     "contentKey": "dsa.core.hashing.load-factor.q5",
     "promptMarkdown": "Java `HashMap`에 `100,000`개의 키-값 쌍을 저장할 것이 미리 알려져 있을 때, 기본 생성자 `new HashMap<>()` 대신 `HashMap.newHashMap(100_000)`(또는 초기 용량 계산)을 사용하는 실무적 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.load-factor"
@@ -655,7 +655,7 @@
     "contentKey": "dsa.core.hashing.separate-chaining.q5",
     "promptMarkdown": "분리 연결법(Separate Chaining)과 개방 주소법(Open Addressing, 예: 선형 탐사)을 비교할 때, 개방 주소법에서 원소를 삭제할 때 해당 슬롯을 단순히 `EMPTY`로 비우면 안 되고 `TOMBSTONE`(삭제 표시)을 남기는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.hashing.separate-chaining"
