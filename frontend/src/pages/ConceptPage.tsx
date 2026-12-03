@@ -5,6 +5,7 @@ import { EmptyState, ErrorState, PageSkeleton } from '../components/AsyncStates'
 import { ConceptArticleToc, CompactConceptArticleToc, useConceptArticleToc, type ArticleTocProps } from '../components/ConceptArticleToc'
 import { Drawer } from '../components/Drawer'
 import { TopicContentsDrawerList } from '../components/TopicContentsDrawerList'
+import { TopicSessionBar } from '../components/TopicSessionBar'
 import { BookmarkCategoryPicker } from '../components/BookmarkCategoryPicker'
 import { ConceptReferences } from '../components/ConceptReferences'
 import { InterviewRecallSection } from '../components/InterviewRecallSection'
@@ -347,6 +348,7 @@ function ConceptReaderLayout({ data, conceptId }: { data: ConceptDetailModel; co
           <span>/</span>
           <strong>{data.topic.title}</strong>
         </nav>
+        <TopicSessionBar key={conceptId} conceptId={conceptId} />
         <ConceptContent key={conceptId} data={data} conceptId={conceptId} tocProps={tocProps} />
       </section>
       <ConceptArticleToc {...tocProps} />

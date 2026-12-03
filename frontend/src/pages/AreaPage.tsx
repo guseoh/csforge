@@ -124,7 +124,7 @@ function TopicSection({ areaSlug, topic, index, concepts, open, current, onToggl
           {concepts.length > 0
             ? <Link className="text-button topic-quiz-link" to="/quiz" search={{ ...defaultQuizSearch, concepts: csvParam(concepts.map((concept) => concept.id)) }}>이 주제 문제 풀기</Link>
             : <span className="helper-text">이 주제에는 공개된 개념이 아직 없습니다.</span>}
-          <Link className="text-button" to="/learning/$areaSlug/topics/$topicId/focus" params={{ areaSlug, topicId: String(topic.id) }}>주제 집중 학습</Link>
+          <Link className="text-button" to="/learning/$areaSlug/topics/$topicId/focus" params={{ areaSlug, topicId: String(topic.id) }}>주제 학습 세션</Link>
           {reviewConcept && (
             <Link className="text-button topic-review-concept-link" to="/concepts/$conceptId" params={{ conceptId: String(reviewConcept.id) }}>
               복습 필요: {reviewConcept.title}

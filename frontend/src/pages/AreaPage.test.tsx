@@ -191,7 +191,7 @@ describe('AreaPage #211 next action and filter behavior', () => {
     expect(html).toContain('L2')
     expect(html).toContain('L3')
     expect(html).toContain('커리큘럼 순서')
-    expect(html).toContain('주제 집중 학습')
+    expect(html).toContain('주제 학습 세션')
     expect(html).toContain('문제 풀이 근거 확인하기')
   })
 

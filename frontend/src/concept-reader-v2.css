@@ -283,3 +283,38 @@
     display: none;
   }
 }
+
+/* Topic study session bar: where the learner is in the chosen reading order and what comes next. */
+.topic-session-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  margin: 8px 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--border-accent);
+  border-radius: 10px;
+  background: var(--surface-accent);
+  font-size: var(--type-meta);
+}
+
+.topic-session-title {
+  color: var(--text-strong);
+  font-weight: 650;
+}
+
+.topic-session-step {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.topic-session-next {
+  margin-left: auto;
+  color: var(--accent-strong);
+  font-weight: 650;
+}
+
+.topic-session-end {
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+}

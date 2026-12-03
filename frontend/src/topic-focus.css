@@ -12,3 +12,20 @@
 .topic-focus-list li[data-status='LEARNING'] {
   background: var(--surface-accent);
 }
+
+.topic-session-guide {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+}
+
+.topic-focus-overview .progress-line-wrap {
+  max-width: 320px;
+}
+
+.topic-focus-list li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+}
