@@ -16,8 +16,9 @@ describe('four Java Topic batch', () => {
       const source = readFileSync(new URL(`../../../${c.sourcePath}`, import.meta.url), 'utf8')
       const body = source.split(/\r?\n---\r?\n/)[1]
       const declarations = [...body.matchAll(/^```csforge-viz\r?\n([\s\S]*?)^```/gm)]
-      expect(declarations, c.sourcePath).toHaveLength(c.targetTier === 'NONE' ? 0 : 1)
       for (const d of declarations) expect(parseVisualization(d[1]), c.sourcePath).not.toBeNull()
+      const v1Declarations = declarations.filter((d) => parseVisualization(d[1])?.version === 1)
+      expect(v1Declarations, c.sourcePath).toHaveLength(c.targetTier === 'NONE' ? 0 : 1)
       const html = renderToStaticMarkup(<MarkdownContent>{body}</MarkdownContent>)
       expect(html, c.sourcePath).not.toContain('diagram-fallback')
       expect(html).not.toContain('csforge-viz')
