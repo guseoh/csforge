@@ -48,6 +48,16 @@ public final class QuestionSyncFingerprint {
                 });
         question.getConceptLinks().stream().map(link -> link.getConcept().getContentKey()).sorted()
                 .forEach(key -> { append(value, "concept"); append(value, key); });
+        question.getRubricItems().stream()
+                .sorted(Comparator.comparingInt((com.guseoh.csforge.question.domain.QuestionRubricItem item) -> item.getDisplayOrder())
+                        .thenComparing(com.guseoh.csforge.question.domain.QuestionRubricItem::getItemKey))
+                .forEach(item -> {
+                    append(value, "rubric");
+                    append(value, item.getItemKey());
+                    append(value, item.getPointMarkdown());
+                    append(value, item.isRequired());
+                    append(value, item.getDisplayOrder());
+                });
         return hash(value.toString());
     }
 

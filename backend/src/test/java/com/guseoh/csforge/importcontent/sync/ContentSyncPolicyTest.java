@@ -89,7 +89,7 @@ class ContentSyncPolicyTest {
         return new NormalizedImportItem(
                 contentKey + ".md", 0, ImportItemKind.CONCEPT, contentKey, null, "network-http.core.http-state-intermediary",
                 "slug", "title", null, "summary", "# body", (short) 1, "PUBLISHED", 10, true,
-                refs, true, null, null, null, null, List.of(), List.of(), null, List.of(), null, List.of(), null);
+                refs, true, null, null, null, null, List.of(), List.of(), null, List.of(), null, List.of(), List.of(), null);
     }
 
     private static ImportItemPreview conceptPreview(String contentKey) {

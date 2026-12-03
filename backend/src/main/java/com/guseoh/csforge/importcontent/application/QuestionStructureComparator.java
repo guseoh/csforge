@@ -21,6 +21,10 @@ final class QuestionStructureComparator {
                 && conceptKeys(question).equals(item.conceptKeys().stream().sorted().toList());
     }
 
+    static boolean rubricMatches(NormalizedImportItem item, Question question) {
+        return rubricStructure(question).equals(rubricStructure(item));
+    }
+
     static boolean preservesAttemptReferences(NormalizedImportItem item, Question question) {
         return Objects.equals(question.getQuestionType().name(), item.questionType())
                 && choiceKeys(question).equals(choiceKeys(item));
@@ -87,6 +91,20 @@ final class QuestionStructureComparator {
         return question.getConceptLinks().stream()
                 .map(link -> link.getConcept().getContentKey())
                 .sorted()
+                .toList();
+    }
+
+    private static List<String> rubricStructure(Question question) {
+        return question.getRubricItems().stream()
+                .map(item -> item.getItemKey() + "|" + item.getPointMarkdown() + "|"
+                        + item.isRequired() + "|" + item.getDisplayOrder())
+                .toList();
+    }
+
+    private static List<String> rubricStructure(NormalizedImportItem item) {
+        return item.rubric().stream()
+                .map(entry -> entry.key() + "|" + entry.point() + "|"
+                        + entry.required() + "|" + entry.displayOrder())
                 .toList();
     }
 }

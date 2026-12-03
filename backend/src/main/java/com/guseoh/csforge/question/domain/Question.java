@@ -73,6 +73,11 @@ public class Question extends AuditedEntity {
     @BatchSize(size = 100)
     private List<QuestionConcept> conceptLinks = new ArrayList<>();
 
+    @OneToMany(mappedBy = "question", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OrderBy("displayOrder ASC, id ASC")
+    @BatchSize(size = 100)
+    private List<QuestionRubricItem> rubricItems = new ArrayList<>();
+
     protected Question() {
     }
 
@@ -206,6 +211,58 @@ public class Question extends AuditedEntity {
     }
 
     public record ChoiceDraft(String choiceKey, String contentMarkdown, String rationaleMarkdown, int displayOrder) { }
+
+    public record RubricItemDraft(String itemKey, String pointMarkdown, boolean required, int displayOrder) { }
+
+    /** 서술형·시나리오 문제의 채점 기준 항목을 itemKey 기준으로 멱등하게 교체한다. */
+    public void replaceRubric(List<RubricItemDraft> newRubricItems) {
+        List<RubricItemDraft> safeItems = newRubricItems == null ? List.of() : newRubricItems;
+        validateRubric(this.questionType, safeItems);
+        Map<String, QuestionRubricItem> existingByKey = new HashMap<>();
+        rubricItems.forEach(item -> existingByKey.put(item.getItemKey(), item));
+        rubricItems.clear();
+        for (RubricItemDraft draft : safeItems) {
+            QuestionRubricItem existing = existingByKey.remove(draft.itemKey());
+            if (existing == null) {
+                rubricItems.add(new QuestionRubricItem(
+                        this,
+                        draft.itemKey(),
+                        draft.pointMarkdown(),
+                        draft.required(),
+                        draft.displayOrder()));
+            }
+            else {
+                existing.reviseCanonicalContent(draft.pointMarkdown(), draft.required(), draft.displayOrder());
+                rubricItems.add(existing);
+            }
+        }
+    }
+
+    /** Import preview와 도메인 갱신이 같은 채점 기준 규칙을 사용하도록 검증한다. */
+    public static void validateRubric(QuestionType type, List<RubricItemDraft> rubricItems) {
+        requireRequired(type, "questionType");
+        List<RubricItemDraft> safeItems = rubricItems == null ? List.of() : rubricItems;
+        if (safeItems.isEmpty()) {
+            return;
+        }
+        if (type != QuestionType.DESCRIPTIVE && type != QuestionType.SCENARIO) {
+            throw new IllegalArgumentException("rubric is only allowed for descriptive or scenario questions");
+        }
+        java.util.Set<String> keys = new java.util.HashSet<>();
+        for (RubricItemDraft item : safeItems) {
+            if (item == null) {
+                throw new IllegalArgumentException("rubric item is required");
+            }
+            requireText(item.itemKey(), "itemKey");
+            requireText(item.pointMarkdown(), "pointMarkdown");
+            if (item.displayOrder() < 0) {
+                throw new IllegalArgumentException("rubric displayOrder must be non-negative");
+            }
+            if (!keys.add(item.itemKey())) {
+                throw new IllegalArgumentException("rubric itemKey must be unique within a question");
+            }
+        }
+    }
 
     /** Import preview와 실제 구조 변경이 같은 질문 구조 규칙을 사용하도록 검증한다. */
     public static void validateImportedStructure(QuestionType type, List<ChoiceDraft> choices,
@@ -414,5 +471,9 @@ public class Question extends AuditedEntity {
 
     public List<QuestionConcept> getConceptLinks() {
         return Collections.unmodifiableList(conceptLinks);
+    }
+
+    public List<QuestionRubricItem> getRubricItems() {
+        return Collections.unmodifiableList(rubricItems);
     }
 }

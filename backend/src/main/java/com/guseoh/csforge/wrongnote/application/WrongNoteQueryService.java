@@ -20,6 +20,8 @@ import com.guseoh.csforge.question.domain.QuestionChoice;
 import com.guseoh.csforge.question.domain.QuestionChoiceRepository;
 import com.guseoh.csforge.question.domain.QuestionConceptSummary;
 import com.guseoh.csforge.question.domain.QuestionConceptRepository;
+import com.guseoh.csforge.question.domain.QuestionRubricItem;
+import com.guseoh.csforge.question.domain.QuestionRubricItemRepository;
 import com.guseoh.csforge.question.domain.QuestionType;
 import com.guseoh.csforge.ai.domain.WrongAnswerAnalysisRepository;
 import com.guseoh.csforge.ai.domain.WrongAnswerAnalysisStatus;
@@ -45,6 +47,7 @@ public class WrongNoteQueryService {
     private final QuestionConceptRepository conceptRepository;
     private final QuestionAnswerRepository answerRepository;
     private final QuestionChoiceRepository choiceRepository;
+    private final QuestionRubricItemRepository rubricRepository;
     private final AttemptRepository attemptRepository;
     private final WrongAnswerAnalysisRepository analysisRepository;
     private final Clock clock;
@@ -79,13 +82,17 @@ public class WrongNoteQueryService {
         List<WrongNoteChoiceView> choices = note.getQuestion().getQuestionType() == QuestionType.MULTIPLE_CHOICE
                 ? choiceRepository.findForQuestionIds(List.of(questionId)).stream().map(this::toChoice).toList()
                 : List.of();
+        List<WrongNoteRubricItemView> rubric = note.getQuestion().getQuestionType() == QuestionType.DESCRIPTIVE
+                || note.getQuestion().getQuestionType() == QuestionType.SCENARIO
+                ? rubricRepository.findForQuestionIds(List.of(questionId)).stream().map(this::toRubricItem).toList()
+                : List.of();
         ReviewSchedule schedule = scheduleRepository.findByQuestionId(questionId).orElse(null);
         return new WrongNoteDetailView(
                 new WrongNoteQuestionView(questionId, note.getQuestion().getPromptMarkdown(), note.getQuestion().getQuestionType(),
                         note.getQuestion().getDifficulty(), note.getQuestion().getExplanationMarkdown(), choices),
                 concepts.stream().map(this::toConcept).toList(),
                 toLatestAttempt(note.getLastWrongAttempt()),
-                toAnswer(answers),
+                toAnswer(answers, rubric),
                 toState(note, schedule));
     }
 
@@ -138,7 +145,7 @@ public class WrongNoteQueryService {
                 attempt.isReviewNeeded(), attempt.getAnsweredAt(), attempt.getGradedAt(), attempt.getUpdatedAt());
     }
 
-    private WrongNoteAnswerView toAnswer(List<QuestionAnswer> answers) {
+    private WrongNoteAnswerView toAnswer(List<QuestionAnswer> answers, List<WrongNoteRubricItemView> rubric) {
         var correctChoice = answers.stream()
                 .filter(item -> item.getAnswerKind() == QuestionAnswerKind.CORRECT_CHOICE)
                 .map(QuestionAnswer::getChoice)
@@ -158,7 +165,12 @@ public class WrongNoteQueryService {
                 correctChoice == null ? null : correctChoice.getChoiceKey(),
                 correctChoice == null ? null : correctChoice.getContentMarkdown(),
                 accepted,
-                model);
+                model,
+                rubric);
+    }
+
+    private WrongNoteRubricItemView toRubricItem(QuestionRubricItem item) {
+        return new WrongNoteRubricItemView(item.getItemKey(), item.getPointMarkdown(), item.isRequired());
     }
 
     private WrongNoteChoiceView toChoice(QuestionChoice choice) {

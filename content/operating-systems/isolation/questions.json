@@ -49,6 +49,23 @@
       "operating-systems.core.isolation.process-isolation"
     ],
     "modelAnswer": "별도 프로세스는 가상 주소 공간과 커널 접근 검사가 분리되어 한 프로세스의 잘못된 사용자 메모리 접근이 다른 프로세스의 메모리를 직접 덮기 어렵다. 반면 같은 프로세스의 스레드는 힙과 전역 상태를 공유하므로 잘못된 쓰기나 크래시의 영향이 같은 프로세스 안에서 퍼질 수 있다.",
+    "rubric": [
+      {
+        "key": "address-space",
+        "point": "별도 프로세스는 독립된 가상 주소 공간과 커널 접근 경계를 가진다",
+        "required": true
+      },
+      {
+        "key": "thread-shared",
+        "point": "같은 프로세스의 스레드는 힙과 전역 상태를 공유해 오류 영향이 퍼질 수 있다",
+        "required": true
+      },
+      {
+        "key": "ipc-tradeoff",
+        "point": "프로세스 간 협력에는 IPC와 생명주기 관리 비용이 따른다",
+        "required": false
+      }
+    ],
     "explanationMarkdown": "스레드는 같은 프로세스의 힙과 전역 상태를 공유하지만 프로세스는 주소 변환과 보호 경계를 분리한다. 그 대신 프로세스 사이에서 협력하려면 **IPC와 별도의 생명주기 관리 비용**이 필요하다."
   },
   {
@@ -244,6 +261,23 @@
       "operating-systems.core.isolation.cgroup"
     ],
     "modelAnswer": "네임스페이스는 프로세스가 보는 PID·마운트·네트워크 같은 자원의 이름과 관점을 분리한다. cgroup은 프로세스 집합의 자원 사용량을 계측하고 CPU·메모리·I/O 사용량의 상한이나 비중을 제어한다. cgroup을 설정했다고 자원 가시성이 자동으로 분리되는 것은 아니다.",
+    "rubric": [
+      {
+        "key": "namespace-view",
+        "point": "네임스페이스는 PID·마운트·네트워크 등 프로세스가 보는 자원 관점을 분리한다",
+        "required": true
+      },
+      {
+        "key": "cgroup-quota",
+        "point": "cgroup은 CPU·메모리·I/O 등 자원 사용량을 계측하고 상한·비중을 제어한다",
+        "required": true
+      },
+      {
+        "key": "orthogonality",
+        "point": "cgroup만으로 자원 가시성이 분리되지 않으므로 둘의 책임이 다르다",
+        "required": false
+      }
+    ],
     "explanationMarkdown": "핵심은 **보이는 자원 관점(namespace)**과 **사용할 수 있는 자원량(cgroup)**을 분리하는 것이다. 컨테이너 환경에서는 둘을 함께 쓰지만 서로 같은 기능은 아니다."
   },
   {
@@ -257,6 +291,23 @@
       "operating-systems.core.isolation.cgroup"
     ],
     "modelAnswer": "컨테이너 프로세스를 메모리 cgroup에 넣고 `memory.max` 같은 상한을 적용하며 메모리 사용량과 압박을 관찰한다. 상한을 맞추기 위해 메모리 회수가 시도되고 더 이상 한도를 만족할 수 없으면 해당 memory cgroup 안에서 OOM 처리가 일어날 수 있다. 그룹 전체를 하나의 단위로 종료해야 한다면 `memory.oom.group` 같은 별도 정책을 검토해야 한다.",
+    "rubric": [
+      {
+        "key": "memory-limit",
+        "point": "메모리 cgroup에 `memory.max` 같은 상한을 설정해 한도 도달 시 커널이 먼저 회수를 시도한다",
+        "required": true
+      },
+      {
+        "key": "memcg-oom",
+        "point": "회수로 한도를 만족할 수 없을 때 해당 memory cgroup 범위에서 OOM 처리가 일어난다",
+        "required": true
+      },
+      {
+        "key": "oom-group",
+        "point": "그룹 전체 종료가 필요하면 `memory.oom.group` 같은 별도 정책을 구분해 검토한다",
+        "required": false
+      }
+    ],
     "explanationMarkdown": "메모리 cgroup은 작업 부하별 사용량을 계측하고 **메모리 회수·상한·memcg OOM 경계**를 적용한다. 다만 `memory.max`를 넘었다고 cgroup 안의 모든 프로세스가 자동으로 함께 종료되는 것은 아니며, 그룹 단위 OOM 처리는 `memory.oom.group`과 구분해야 한다."
   },
   {

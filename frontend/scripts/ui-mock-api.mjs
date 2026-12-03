@@ -152,6 +152,7 @@ const resultQuestion = (question, position) => {
     gradingStatus: !answered ? 'UNANSWERED' : pending ? 'SELF_CHECK_REQUIRED' : 'GRADED',
     correct: !answered ? false : pending ? null : outcome === 'correct' || (outcome === 'pending' && mc),
     correctChoiceKey: question.correctChoiceKey ?? null, acceptedAnswers: question.acceptedAnswers ?? [], modelAnswer: question.modelAnswer ?? null,
+    rubric: (question.rubric ?? []).map((item) => ({ key: item.key, pointMarkdown: item.point, required: item.required !== false })),
     explanationMarkdown: question.explanationMarkdown ?? null, answeredAt: answered ? NOW : null, gradedAt: answered && !pending ? NOW : null }
 }
 const quizResult = () => {
@@ -266,7 +267,8 @@ on('GET', /^\/api\/wrong-notes\/(\d+)$/, ([, id]) => {
     concepts: item.concepts,
     latestWrongAttempt: { attemptId: 900 + index, quizId: 33, source: 'STANDARD', selectedChoiceKey: wrong?.key ?? null, selectedChoiceContentMarkdown: wrong?.content ?? null,
       answerText: question.choices ? null : '핵심 조건을 빠뜨린 답', gradingStatus: 'GRADED', correct: false, reviewNeeded: false, answeredAt: item.lastWrongAt, gradedAt: item.lastWrongAt },
-    answer: { correctChoiceKey: question.correctChoiceKey ?? null, correctChoiceContentMarkdown: correct?.content ?? null, acceptedAnswers: question.acceptedAnswers ?? [], modelAnswer: question.modelAnswer ?? null },
+    answer: { correctChoiceKey: question.correctChoiceKey ?? null, correctChoiceContentMarkdown: correct?.content ?? null, acceptedAnswers: question.acceptedAnswers ?? [], modelAnswer: question.modelAnswer ?? null,
+      rubric: (question.rubric ?? []).map((item) => ({ key: item.key, pointMarkdown: item.point, required: item.required !== false })) },
     state: { status: item.status, wrongCount: item.wrongCount, firstWrongAt: item.lastWrongAt, lastWrongAt: item.lastWrongAt, causeNote: null, reviewStatus: item.reviewStatus, reviewStage: item.reviewStage, dueAt: item.dueAt } }
 })
 on('GET', /^\/api\/wrong-notes\/(\d+)\/attempts$/, () => ({ items: [], nextCursor: null }))
