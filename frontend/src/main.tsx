@@ -53,6 +53,7 @@ import './concept-reader-v2.css'
 import './home-v2.css'
 import './quiz-result-v2.css'
 import './wrong-note-review-v2.css'
+import './explore-v2.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {

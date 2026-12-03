@@ -129,7 +129,7 @@ export function ImportPage() {
     <section className="page-section import-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">기본 학습 콘텐츠</p>
+          <p className="eyebrow">콘텐츠 관리</p>
           <h1>콘텐츠 가져오기</h1>
           <p className="lead">Markdown과 JSON을 검증한 뒤 개념과 문제를 안전하게 반영합니다.</p>
         </div>

@@ -89,4 +89,16 @@ describe('Concept comparison', () => {
     expect(html).toContain('두 번째 개념이 없거나 공개되지 않았습니다')
     expect(html).toContain('다른 개념 선택')
   })
+
+  it('shows a comparison axes table and single sticky bar when both concepts are loaded', () => {
+    mocks.search = { left: 17, right: 19 }
+    mocks.left.data = { ...concept, contentMarkdown: '## 개요\n첫 번째\n## 비용\n두 번째' }
+    mocks.right.data = { ...concept, id: 19, title: '참조 공유', summary: '참조를 공유' }
+    const html = renderToStaticMarkup(<AccessContext.Provider value={{ authenticated: true, requestLogin: vi.fn() }}><ConceptComparePage /></AccessContext.Provider>)
+    expect(html).toContain('compare-axes-table')
+    expect(html).toContain('compare-sticky-bar')
+    expect(html).toContain('compare-section-accordion')
+    expect(html).toContain('전달된 값을 복사')
+    expect(html).toContain('참조를 공유')
+  })
 })

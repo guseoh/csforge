@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { getBookmarkCategories, renameBookmarkCategory } from '../lib/bookmark-api'
 import { getConcepts } from '../lib/learning-api'
 import { EmptyState, ErrorState, PageSkeleton } from '../components/AsyncStates'
+import { StatusIcon } from '../components/StatusIcon'
 import { useToast } from '../components/toast/ToastProvider'
 import { defaultLearningSearch } from '../lib/learning-search'
 
@@ -81,14 +82,29 @@ export function BookmarksPage() {
     </div>
     {concepts.isPending ? <PageSkeleton rows={4} /> : concepts.isError || !concepts.data ?
       <ErrorState message="북마크 목록을 불러오지 못했습니다." onRetry={() => void concepts.refetch()} /> :
-      concepts.data.items.length === 0 ? <div className="state-card"><strong>{search.category === undefined ? '아직 저장한 개념이 없습니다.' : '이 분류에 저장한 개념이 없습니다.'}</strong><Link className="secondary-button" to="/learning" search={defaultLearningSearch}>개념 찾아보기</Link></div> :
+      concepts.data.items.length === 0 ? (
+        <EmptyState
+          message={search.category === undefined ? '아직 저장한 개념이 없습니다.' : '이 분류에 저장한 개념이 없습니다.'}
+          description="학습 중 다시 보고 싶은 개념을 북마크하면 이곳에 모입니다."
+        >
+          <Link className="primary-button" to="/learning" search={defaultLearningSearch}>학습 영역 보기</Link>
+        </EmptyState>
+      ) : (
         <div className="bookmark-concept-list">
           {concepts.data.items.map((concept) => <article key={concept.id} className="bookmark-concept">
-            <div><h3><Link to="/concepts/$conceptId" params={{ conceptId: String(concept.id) }}>{concept.title}</Link></h3>
-              <p>{concept.summary}</p><small>{concept.areaName} · {concept.topicTitle} · 레벨 {concept.level}</small></div>
+            <div>
+              <h3><Link to="/concepts/$conceptId" params={{ conceptId: String(concept.id) }}>{concept.title}</Link></h3>
+              {concept.summary && <p>{concept.summary}</p>}
+              <small className="bookmark-row-meta">
+                <StatusIcon status={concept.learningStatus} />
+                <span>{concept.areaName} · {concept.topicTitle} · 레벨 {concept.level}</span>
+                {concept.lastViewedAt && <span>· 최근 읽음 {new Date(concept.lastViewedAt).toLocaleDateString('ko-KR')}</span>}
+              </small>
+            </div>
             <Link className="text-button" to="/compare" search={{ left: concept.id }}>비교하기</Link>
           </article>)}
-        </div>}
+        </div>
+      )}
     {concepts.data && concepts.data.page.totalPages > 1 && <nav className="pagination" aria-label="북마크 페이지">
       <button type="button" className="secondary-button" disabled={!concepts.data.page.hasPrevious}
         onClick={() => void navigate({ search: { ...search, page: search.page - 1 } })}>이전</button>
