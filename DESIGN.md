@@ -55,7 +55,7 @@ A redesign must not silently break validated product behavior.
 Keep unless a newer approved decision changes them:
 
 - Area pages present the curriculum as a topic disclosure map (the Area Learning Rail was retired by the 2026-12 user decision D2);
-- Concept Learning Rail collapse and its collapse-state continuity within the same browser-tab session;
+- Concept pages keep one reading column; topic contents and the personal note open in drawers (Concept Learning Rail retired in 2026-12, T12);
 - Concept current-Topic priority and full-curriculum progressive disclosure;
 - page-level scrolling instead of a Learning Rail scroll jail;
 - Area URL-backed filter state preservation;

@@ -20,17 +20,7 @@ export function useConceptArticleToc(conceptId: number, contentMarkdown: string)
     const articleHeadings = Array.from(
       document.querySelectorAll<HTMLElement>('.concept-reading-content h2, .concept-reading-content h3'),
     )
-    const extraSectionCandidates: { element: HTMLElement | null; heading: TocHeading }[] = [
-      { element: document.getElementById('active-recall'), heading: { id: 'active-recall', label: '스스로 설명해 보기', level: 2 } },
-      { element: document.getElementById('interview'), heading: { id: 'interview', label: '면접에서 이렇게 나옵니다', level: 2 } },
-      { element: document.getElementById('learning-actions'), heading: { id: 'learning-actions', label: '학습 마무리', level: 2 } },
-      { element: document.getElementById('understanding'), heading: { id: 'understanding', label: '문제 풀이 근거', level: 2 } },
-      { element: document.getElementById('personal-note'), heading: { id: 'personal-note', label: '개인 노트', level: 2 } },
-      { element: document.getElementById('references'), heading: { id: 'references', label: '함께 볼 자료', level: 2 } },
-    ]
-    const extras = extraSectionCandidates.filter(
-      (item): item is { element: HTMLElement; heading: TocHeading } => item.element !== null,
-    ).sort((left, right) => left.element.compareDocumentPosition(right.element) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)
+    // The outline lists the article's own sections; learning tools sit in the finish panel and drawers.
     const mapped = articleHeadings.map((heading, index): TocHeading => {
       const id = 'concept-' + conceptId + '-section-' + (index + 1)
       heading.id = id
@@ -41,9 +31,8 @@ export function useConceptArticleToc(conceptId: number, contentMarkdown: string)
         level: heading.tagName === 'H3' ? 3 : 2,
       }
     })
-    const targets = [...articleHeadings, ...extras.map((item) => item.element)]
-    const items = [...mapped, ...extras.map((item) => item.heading)]
-    extras.forEach((item) => { item.element.tabIndex = -1 })
+    const targets = articleHeadings
+    const items = mapped
     setHeadings(items)
 
     let pendingFrame = 0
@@ -115,14 +104,14 @@ export function ConceptReadingProgress({ conceptId }: { conceptId: number }) {
 }
 
 export function ConceptArticleToc({ headings, activeId, onNavigate }: ArticleTocProps) {
-  if (headings.length === 0) return null
+  // A single section needs no outline column; the article then takes the centered reading width.
+  if (headings.length < 2) return null
   return (
     <aside className="concept-toc concept-toc-desktop" aria-label="이 글의 목차">
       <p className="concept-toc-title">이 글에서</p>
       <nav>
-        {headings.map((heading, index) => (
+        {headings.map((heading) => (
           <div key={heading.id}>
-          {!heading.id.startsWith('concept-') && headings[index - 1]?.id.startsWith('concept-') && <p className="concept-toc-tools">학습 도구</p>}
           <a
             className={(heading.level === 3 ? 'toc-level-3' : 'toc-level-2') + (activeId === heading.id ? ' active' : '')}
             href={'#' + heading.id}
