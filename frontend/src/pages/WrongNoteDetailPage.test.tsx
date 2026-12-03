@@ -34,6 +34,7 @@ vi.mock('@tanstack/react-query', () => ({
       : mocks.ai,
   useInfiniteQuery: () => mocks.attempts,
   useMutation: () => ({ isPending: false, isError: false, mutate: vi.fn() }),
+  useQueryClient: () => ({ invalidateQueries: vi.fn() }),
 }))
 
 vi.mock('../components/MarkdownContent', () => ({

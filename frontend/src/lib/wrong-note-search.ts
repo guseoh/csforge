@@ -1,6 +1,6 @@
 import { normalizeQuestionDifficulty } from './question-difficulty'
 
-export interface WrongNoteSearch { page: number; area: string; topic: string; level: string; difficulty: string; status: string; review: string; analysis: string; sort: string }
+export interface WrongNoteSearch { page: number; area: string; topic: string; level: string; difficulty: string; status: string; reason?: string; review: string; analysis: string; sort: string }
 
 export type WrongNoteFilterKey = Exclude<keyof WrongNoteSearch, 'page' | 'area'>
 
@@ -11,12 +11,14 @@ export const defaultWrongNoteSearch: WrongNoteSearch = {
   level: '',
   difficulty: '',
   status: '',
+  reason: '',
   review: 'ALL',
   analysis: 'ALL',
   sort: 'RECENT',
 }
 
 const statuses = new Set(['', 'ACTIVE', 'MASTERED'])
+const reasons = new Set(['', 'CONCEPT_GAP', 'TERM_CONFUSION', 'MISSED_CONDITION', 'MISTAKE'])
 const levels = new Set(['', '1', '2', '3'])
 const difficulties = new Set(['', 'LEVEL_1', 'LEVEL_2', 'LEVEL_3', 'LEVEL_4', 'LEVEL_5', 'EASY', 'MEDIUM', 'HARD'])
 const reviewFilters = new Set(['ALL', 'DUE', 'SCHEDULED', 'MASTERED', 'NONE'])
@@ -26,6 +28,7 @@ const sorts = new Set(['RECENT', 'WRONG_COUNT', 'REVIEW_DUE'])
 export function parseWrongNoteSearch(search: Record<string, unknown>): WrongNoteSearch {
   const number = Number(search.page)
   const status = typeof search.status === 'string' && statuses.has(search.status) ? search.status : ''
+  const reason = typeof search.reason === 'string' && reasons.has(search.reason) ? search.reason : ''
   const level = typeof search.level === 'string' && levels.has(search.level) ? search.level : ''
   const normalizedDifficulty = typeof search.difficulty === 'string' && difficulties.has(search.difficulty)
     ? (search.difficulty === '' ? '' : (normalizeQuestionDifficulty(search.difficulty) ?? ''))
@@ -41,6 +44,7 @@ export function parseWrongNoteSearch(search: Record<string, unknown>): WrongNote
     level,
     difficulty,
     status,
+    reason,
     review,
     analysis,
     sort,
@@ -61,7 +65,7 @@ export function withWrongNotePage(search: WrongNoteSearch, page: number): WrongN
 
 /** 닫힌 추가 필터에 적용된 URL 상태가 있는지 요약한다. */
 export function countAdvancedWrongNoteFilters(search: WrongNoteSearch) {
-  return [search.area, search.topic, search.level, search.difficulty, search.analysis === 'ALL' ? '' : search.analysis]
+  return [search.area, search.topic, search.level, search.difficulty, search.reason ?? '', search.analysis === 'ALL' ? '' : search.analysis]
     .filter(Boolean)
     .length
 }

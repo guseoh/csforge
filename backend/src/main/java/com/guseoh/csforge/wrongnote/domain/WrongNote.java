@@ -59,6 +59,10 @@ public class WrongNote extends AuditedEntity {
     @Column(name = "cause_note", columnDefinition = "TEXT")
     private String causeNote;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "reason_category", length = 32)
+    private WrongReasonCategory reasonCategory;
+
     private WrongNote(Question question, Attempt attempt, Instant occurredAt) {
         this.question = Objects.requireNonNull(question, "question is required");
         this.status = WrongNoteStatus.ACTIVE;
@@ -90,6 +94,10 @@ public class WrongNote extends AuditedEntity {
 
     public void replaceCauseNote(String causeNote) {
         this.causeNote = causeNote == null || causeNote.isBlank() ? null : causeNote;
+    }
+
+    public void categorizeReason(WrongReasonCategory reasonCategory) {
+        this.reasonCategory = reasonCategory;
     }
 
     private static boolean sameAttempt(Attempt left, Attempt right) {
