@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { javaApiExamples } from './java-api-models'
 import { networkCoreExamples } from './network-core-model'
 import { networkAreaExamples } from './network-area-model'
+import { simulationV2Schema, type SimulationV2 } from '../components/visualization/viz/contracts/v2'
 
 export const MAX_VISUALIZATION_LENGTH = 12_000
 export const MAX_HEAP_SIZE = 15
@@ -12,7 +13,7 @@ const integer = z.number().int().min(-99).max(99)
 const sequenceNumber = z.number().int().min(0).max(4_294_967_295)
 const memberName = z.string().regex(/^[가-힣A-Za-z0-9 _.-]{1,12}$/).refine((value) => value.trim().length > 0)
 
-export const visualizationSchema = z.discriminatedUnion('type', [
+const visualizationV1Schema = z.discriminatedUnion('type', [
   z.object({ ...common, type: z.literal('java-api-contract'), example: z.enum(javaApiExamples) }).strict(),
   z.object({ ...common, type: z.literal('static-flow'), labels: z.array(plainText(40)).min(2).max(6) }).strict(),
   z.object({ ...common, type: z.literal('java-pass-by-value'), initialName: memberName, replacementName: memberName }).strict(),
@@ -26,8 +27,12 @@ export const visualizationSchema = z.discriminatedUnion('type', [
   z.object({ ...common, type: z.literal('java-object-model'), example: z.enum(['static-members', 'initialization', 'inheritance', 'composition', 'dispatch', 'casting', 'defensive-copy']) }).strict(),
 ])
 
+export const visualizationSchema = z.union([visualizationV1Schema, simulationV2Schema])
+
+export type VisualizationV1 = z.infer<typeof visualizationV1Schema>
 export type Visualization = z.infer<typeof visualizationSchema>
-export type VisualizationOf<T extends Visualization['type']> = Extract<Visualization, { type: T }>
+export type VisualizationOf<T extends VisualizationV1['type']> = Extract<VisualizationV1, { type: T }>
+export type { SimulationV2 }
 
 export function parseVisualization(source: string): Visualization | null {
   if (source.length > MAX_VISUALIZATION_LENGTH) return null

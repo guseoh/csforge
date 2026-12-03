@@ -185,3 +185,18 @@ V1/V2 모두 기존 `DiagramPrimitives`와 흑백 토큰을 재사용한다. 범
 
 실제 본문/문항의 Java 컴파일·실행과 공유 계약·개인 이력 보존 검증은
 [J-object-model 완료 기록](content-corrections/issue-278/J-object-model/README.md)을 따른다.
+
+
+## 시뮬레이션 키트 v2 계약 (2026-12)
+
+`version: 2` 선언은 `family`, `preset`, `title`, `description`, `params`, 선택 `checkpoint`(`prompt`, `answer`)로 구성된다. 기존 `version: 1` 계약은 그대로 유지한다.
+
+| family | preset | 주요 파라미터 | 파일럿 대상 |
+| --- | --- | --- | --- |
+| `timeline` | `cpu-scheduling` | `policies`, `defaultPolicy?`, `quantum{default,min,max}`, `jobs[{id,burst,arrival?,priority?}]` | OS 라운드 로빈 |
+| `bits-memory` | `twos-complement` | `bits: 8`, `initialA(-128..127)`, `initialB?(-128..127)` | CA 2의 보수·오버플로 |
+| `structure` | `dp-table` | `capacity(1..12)`, `items[{name,weight,value}]` | DSA 대표 DP 패턴(0/1 배낭) |
+| `compare` | `isolation-levels` | `scenario`, `levels[2]` | DB READ COMMITTED vs REPEATABLE READ |
+
+- 서버(`SimulationV2Validator`)와 프런트엔드(`viz/contracts/v2.ts`)가 `contracts/learning-visualization-cases.json`의 v2 fixture를 동일하게 검증한다.
+- `checkpoint`는 도식 하단에서 학습자가 먼저 예측하고 답을 확인하는 비저장 마이크로 퀴즈이다.

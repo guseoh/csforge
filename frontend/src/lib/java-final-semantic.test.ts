@@ -88,7 +88,7 @@ describe('actual Java 25 results against fixed diagram snapshots', () => {
       for (const declaration of declarations) {
         const specification = parseVisualization(declaration[1])
         expect(specification, row.sourcePath).not.toBeNull()
-        if (specification?.type === 'java-api-contract') {
+        if (specification?.version === 1 && specification.type === 'java-api-contract') {
           expect(javaApiScenes[specification.example].length > 1, row.sourcePath).toBe(row.targetTier === 'V2')
         }
       }
