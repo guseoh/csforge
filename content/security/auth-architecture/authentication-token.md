@@ -30,19 +30,44 @@ Spring Security의 `Authentication`은 로그인 완료 후의 사용자 정보�
 
 ### 제공자가 자격 증명을 검증한 뒤 결과를 만든다
 
-```text
-AuthenticationProvider
-  ├─ 사용자 조회
-  ├─ 비밀번호 비교
-  ├─ 계정 상태 등 필수 검사
-  └─ 권한 목록 조회
-       │
-       ▼
-인증 완료된 Authentication
-인증 주체   = 검증된 UserDetails
-credentials = 검증 후 제거 가능
-authorities = ROLE_USER ...
-authenticated = true
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "AuthenticationProvider의 검증과 인증 완료 토큰 생성",
+  "description": "AuthenticationProvider가 사용자 조회, 비밀번호 검증, 계정 상태 확인, 권한 조회를 모두 통과시키면 인증 완료된 Authentication 객체를 생성합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "load",
+        "label": "사용자 조회",
+        "detail": "UserDetailsService 등으로 저장된 사용자 정보를 불러온다",
+        "tone": "neutral"
+      },
+      {
+        "id": "pwd",
+        "label": "비밀번호 비교 및 계정 상태 검사",
+        "detail": "PasswordEncoder로 자격 증명을 검증하고 잠금·만료 상태를 확인한다",
+        "tone": "primary"
+      },
+      {
+        "id": "auth",
+        "label": "권한 목록 조회",
+        "detail": "사용자에게 부여된 ROLE·권한(authorities)을 수집한다",
+        "tone": "primary"
+      },
+      {
+        "id": "result",
+        "label": "인증 완료 Authentication 생성",
+        "badge": "authenticated=true",
+        "detail": "principal=UserDetails, credentials=검증 후 제거 가능, authorities=ROLE_USER 등",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 성공 결과가 `SecurityContext`에 저장되면 이후 인가는 검증된 주체와 권한을 사용합니다.

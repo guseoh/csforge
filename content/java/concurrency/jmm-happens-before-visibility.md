@@ -120,12 +120,48 @@ data race
 
 `volatile int count`가 있어도 `count++`는 읽기-수정-쓰기(read-modify-write) 전체가 하나의 원자적 연산이 아닙니다.
 
-```text
-happens-before / visibility
-→ write와 read 사이의 관찰·순서 관계
-
-원자성(atomicity)
-→ 여러 단계를 하나의 분할 불가능한 상태 전이로 보호할지
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "가시성(happens-before)과 원자성(atomicity)의 구분",
+  "description": "volatile의 happens-before는 쓰기와 읽기 사이의 가시성·순서를 보장하지만, count++ 같은 복합 연산의 분할 불가능성(원자성)은 별도 메커니즘이 필요합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "happens-before / 가시성",
+        "badge": "관찰·순서",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "핵심 질문",
+            "value": "write와 read 사이의 관찰·순서 관계가 보장되는가"
+          },
+          {
+            "label": "한계",
+            "value": "읽기-수정-쓰기 복합 연산은 원자적으로 묶지 못함"
+          }
+        ]
+      },
+      {
+        "title": "원자성 (Atomicity)",
+        "badge": "불가분 전이",
+        "tone": "warning",
+        "items": [
+          {
+            "label": "핵심 질문",
+            "value": "여러 단계를 하나의 분할 불가능한 상태 전이로 보호할지"
+          },
+          {
+            "label": "수단",
+            "value": "Atomic 연산(CAS) 또는 락(synchronized/Lock)"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 JMM 문제를 풀 때는 중요한 쓰기와 읽기를 표시하고, 같은 스레드의 프로그램 순서를 그린 뒤, 모니터·volatile·start/join·concurrent API가 만드는 스레드 간 간선(edge)를 연결해 보세요. 최종적으로 쓰기에서 읽기까지 transitive happens-before 경로가 있는지를 확인하는 것이 가장 정확한 추론 방법입니다.

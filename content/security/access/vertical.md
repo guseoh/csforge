@@ -59,15 +59,64 @@ class MethodSecurityConfig {
 
 관리자가 모든 데이터에 접근할 수 있어야 하는지, 고객 지원 담당자는 환불 없이 조회만 할 수 있어야 하는지처럼 권한을 기능 단위로 나눌 필요가 있습니다.
 
-```text
-ROLE_SUPPORT
-  ├─ ORDER_READ
-  └─ MEMBER_READ
-
-ROLE_ADMIN
-  ├─ ORDER_READ
-  ├─ MEMBER_READ
-  └─ CATALOG_WRITE
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "역할별 기능 단위 권한 분리 예시",
+  "description": "단일 관리자 역할에 모든 권한을 몰아주기보다 고객 지원과 관리자처럼 기능 단위 권한을 나누어 최소 권한 원칙을 적용합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "ROLE_SUPPORT",
+        "badge": "고객 지원",
+        "tone": "primary",
+        "summary": "조회 중심 업무에 필요한 최소 권한만 부여",
+        "items": [
+          {
+            "label": "ORDER_READ",
+            "value": "주문 내역 조회 허용",
+            "tone": "success"
+          },
+          {
+            "label": "MEMBER_READ",
+            "value": "회원 정보 조회 허용",
+            "tone": "success"
+          },
+          {
+            "label": "CATALOG_WRITE",
+            "value": "미부여 (변경 불가)",
+            "tone": "neutral"
+          }
+        ]
+      },
+      {
+        "title": "ROLE_ADMIN",
+        "badge": "운영 관리자",
+        "tone": "warning",
+        "summary": "조회 권한과 더불어 카탈로그 변경 권한 포함",
+        "items": [
+          {
+            "label": "ORDER_READ",
+            "value": "주문 내역 조회 허용",
+            "tone": "success"
+          },
+          {
+            "label": "MEMBER_READ",
+            "value": "회원 정보 조회 허용",
+            "tone": "success"
+          },
+          {
+            "label": "CATALOG_WRITE",
+            "value": "상품·카탈로그 변경 허용",
+            "tone": "warning"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 수직 권한 상승 방어의 핵심은 역할 이름이 아닙니다. **서버가 고권한 작업에 명시적 권한을 요구하고, 허용 규칙이 없으면 거부하는가**입니다.

@@ -21,14 +21,44 @@ references:
 
 BST는 ordering 불변식으로 올바른 검색 방향을 정하지만, 높이가 작다는 보장은 하지 않는다. 예를 들어 오름차순 key를 차례로 insert하면 한쪽 자식만 이어지는 구조가 될 수 있다.
 
-```text
-1
- \
-  2
-   \
-    3
-     \
-      4
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "오름차순 삽입으로 한쪽으로 치우친 편향 BST",
+  "description": "균형 조정 없이 1, 2, 3, 4를 오름차순으로 삽입하면 오른쪽 자식만 이어지는 선형 구조가 되어 탐색 높이가 O(n)으로 악화됩니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "n1",
+        "label": "노드 1 (루트)",
+        "detail": "왼쪽 자식 없음 → 오른쪽 자식 2",
+        "tone": "warning"
+      },
+      {
+        "id": "n2",
+        "label": "노드 2",
+        "detail": "왼쪽 자식 없음 → 오른쪽 자식 3",
+        "tone": "warning"
+      },
+      {
+        "id": "n3",
+        "label": "노드 3",
+        "detail": "왼쪽 자식 없음 → 오른쪽 자식 4",
+        "tone": "danger"
+      },
+      {
+        "id": "n4",
+        "label": "노드 4 (리프)",
+        "badge": "높이 = n-1",
+        "detail": "연결 리스트와 동일한 O(n) 탐색 비용",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 이 경우 높이가 O(n)이므로 search와 insert도 O(n)까지 악화된다. Balancing의 목적은 **ordering을 유지하면서 search/update가 따라가는 경로의 길이를 제한하는 것**이다.

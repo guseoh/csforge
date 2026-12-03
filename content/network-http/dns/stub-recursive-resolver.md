@@ -27,14 +27,41 @@ references:
 
 재귀 리졸버는 요청에 대한 최종 응답이나 오류를 제공하기 위해 유효한 캐시를 확인하고 필요한 조회를 수행합니다. 직접 반복 조회를 수행하거나 설정에 따라 다른 리졸버로 포워딩할 수도 있습니다.
 
-```text
-애플리케이션
-   ↓
-스텁 리졸버 / OS·런타임 상태
-   ↓
-재귀 리졸버
-   ├─ 캐시 적중 → 저장된 응답 반환
-   └─ 캐시 미스 → 필요한 DNS 조회 → 응답 반환
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "스텁 리졸버에서 재귀 리졸버로의 DNS 조회 분기",
+  "description": "애플리케이션의 이름 해석 요청은 스텁 리졸버를 거쳐 재귀 리졸버로 전달되며 캐시 적중 여부에 따라 즉시 반환되거나 외부 DNS 조회를 수행합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      { "id": "app", "label": "애플리케이션", "detail": "도메인 이름 해석을 OS·런타임에 요청합니다.", "tone": "neutral" },
+      { "id": "stub", "label": "스텁 리졸버 / OS·런타임 상태", "detail": "로컬 캐시 확인 후 설정된 재귀 리졸버로 질의를 전달합니다.", "tone": "primary" },
+      {
+        "id": "recursive",
+        "label": "재귀 리졸버",
+        "detail": "유효한 캐시 존재 여부를 확인해 응답 경로를 결정합니다.",
+        "tone": "primary",
+        "branches": [
+          {
+            "label": "저장된 응답 반환",
+            "condition": "캐시 적중",
+            "detail": "TTL 내 유효한 캐시 결과를 즉시 반환합니다.",
+            "tone": "success"
+          },
+          {
+            "label": "필요한 DNS 조회 → 응답 반환",
+            "condition": "캐시 미스",
+            "detail": "반복 조회 또는 포워딩으로 권한 서버 응답을 받아 반환합니다.",
+            "tone": "warning"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### 장애 분석

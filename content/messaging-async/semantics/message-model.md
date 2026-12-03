@@ -64,12 +64,27 @@ OrderPlaced
 
 HTTP 요청 안에서 직접 실행하던 작업을 이벤트 컨슈머로 옮기면 사용자 응답 시점과 실제 후처리 완료 시점이 분리됩니다.
 
-```text
-HTTP 요청
-  ├─ 주문 기준 상태 저장
-  └─ 성공 응답
-           │
-           └─ 이후 이벤트 컨슈머가 검색/통계 갱신
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "동기 응답과 비동기 후처리 시점 분리",
+  "description": "HTTP 요청은 주문 기준 상태만 저장하고 먼저 성공 응답을 반환하며 검색·통계 갱신은 이후 이벤트 컨슈머가 비동기로 처리합니다.",
+  "params": {
+    "participants": [
+      { "id": "client", "label": "클라이언트", "tone": "neutral" },
+      { "id": "api", "label": "주문 API", "role": "동기 처리", "tone": "primary" },
+      { "id": "consumer", "label": "이벤트 컨슈머", "role": "비동기 후처리", "tone": "success" }
+    ],
+    "steps": [
+      { "from": "client", "to": "api", "label": "HTTP 주문 요청", "kind": "request", "tone": "primary" },
+      { "from": "api", "to": "api", "label": "주문 기준 상태 저장", "detail": "핵심 트랜잭션만 동기 경로에서 확정합니다.", "kind": "self", "tone": "primary" },
+      { "from": "api", "to": "client", "label": "성공 응답 반환", "detail": "후처리 완료를 기다리지 않고 사용자 응답을 마칩니다.", "kind": "response", "tone": "success" },
+      { "from": "api", "to": "consumer", "label": "주문 이벤트 전달", "detail": "이후 컨슈머가 검색 색인과 통계를 비동기로 갱신합니다.", "kind": "async", "tone": "warning" }
+    ]
+  }
+}
 ```
 
 검색 색인처럼 잠시 늦어도 되는 작업에는 자연스럽지만, 요청이 성공하기 전에 반드시 확인해야 하는 재고 규칙이나 기준 데이터 쓰기를 무조건 비동기로 미루면 제품 의미가 달라질 수 있습니다.

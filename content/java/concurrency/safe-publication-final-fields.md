@@ -120,15 +120,51 @@ class Listener {
 
 ### 세 개념을 분리하면 혼동이 줄어든다
 
-```text
-불변성(immutability)
-→ 생성 후 상태가 변하는가?
-
-안전한 공개(safe publication)
-→ 객체 참조와 일반 상태를 스레드 사이에 어떤 메모리 관계로 전달하는가?
-
-final 필드 의미(final-field semantics)
-→ 올바르게 생성된 `final` 필드에 JMM이 주는 특별한 생성 시점 보장은 무엇인가?
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "불변성·안전한 공개·final 필드 의미의 분리",
+  "description": "멀티스레드 객체 공유에서 불변성, 안전한 공개, JMM의 final 필드 생성 시점 보장은 서로 다른 질문을 다루므로 구분해 이해해야 합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "불변성 (Immutability)",
+        "badge": "상태 변경 여부",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "핵심 질문",
+            "value": "객체 생성 후 상태가 변하는가?"
+          }
+        ]
+      },
+      {
+        "title": "안전한 공개 (Safe Pub)",
+        "badge": "메모리 관계",
+        "tone": "success",
+        "items": [
+          {
+            "label": "핵심 질문",
+            "value": "객체 참조와 일반 상태를 스레드 간 어떤 메모리 관계로 전달하는가?"
+          }
+        ]
+      },
+      {
+        "title": "final 필드 의미",
+        "badge": "JMM 특수 보장",
+        "tone": "warning",
+        "items": [
+          {
+            "label": "핵심 질문",
+            "value": "올바르게 생성된 final 필드에 JMM이 주는 생성 시점 보장은 무엇인가?"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 불변 객체는 공유 후 동기화 부담을 크게 줄여 주지만, `final` 하나가 객체의 모든 변경 가능한 동작을 스레드 안전하게 만드는 것은 아닙니다. 안전한 공개를 판단할 때는 생성자에서 참조가 빠져나갔는지, 참조가 전달된 경로, `final`·비`final` 상태, 공개 이후의 변경을 차례로 확인해야 합니다.

@@ -49,11 +49,68 @@ WHERE id = :id;
 
 사용자가 주문 정보를 편집하는 것처럼 여러 값을 읽고 변경해야 한다면 version을 비교해 stale write를 감지하는 optimistic 방식이 잘 맞을 수 있습니다.
 
-```text
-T1 reads version 7
-T2 reads version 7
-T1 writes with expected version 7 → success, version 8
-T2 writes with expected version 7 → conflict
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "Optimistic Version 비교를 통한 Stale Write 감지",
+  "description": "두 트랜잭션이 같은 버전(7)을 읽은 뒤 먼저 커밋한 T1이 버전을 8로 올리면, 뒤이어 구버전 조건으로 쓰려는 T2는 충돌로 감지됩니다.",
+  "params": {
+    "participants": [
+      { "id": "t1", "label": "트랜잭션 T1", "role": "First Writer", "tone": "primary" },
+      { "id": "db", "label": "데이터베이스", "role": "Row Version", "tone": "neutral" },
+      { "id": "t2", "label": "트랜잭션 T2", "role": "Second Writer", "tone": "warning" }
+    ],
+    "steps": [
+      {
+        "from": "t1",
+        "to": "db",
+        "label": "SELECT (version = 7 조회)",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "t2",
+        "to": "db",
+        "label": "SELECT (version = 7 조회)",
+        "kind": "request",
+        "tone": "warning"
+      },
+      {
+        "from": "t1",
+        "to": "db",
+        "label": "UPDATE WHERE version = 7",
+        "detail": "기대 버전 일치 → 수정 성공 및 version 8로 증가",
+        "kind": "request",
+        "tone": "success"
+      },
+      {
+        "from": "db",
+        "to": "t1",
+        "label": "성공 (version = 8)",
+        "kind": "response",
+        "tone": "success"
+      },
+      {
+        "from": "t2",
+        "to": "db",
+        "label": "UPDATE WHERE version = 7",
+        "detail": "현재 버전이 이미 8이므로 조건 불일치",
+        "kind": "request",
+        "tone": "danger"
+      },
+      {
+        "from": "db",
+        "to": "t2",
+        "label": "충돌 감지 (0 rows affected)",
+        "detail": "Lost Update를 막고 충돌 해결 흐름으로 전환",
+        "kind": "response",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 반대로 충돌이 매우 잦고 작업을 다시 수행하는 비용이 크며, 읽은 상태를 사용하는 동안 다른 writer를 기다리게 해야 한다면 pessimistic lock을 검토할 수 있습니다.

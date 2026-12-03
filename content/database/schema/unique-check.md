@@ -20,12 +20,29 @@ references:
 
 “가입 전에 같은 이메일이 있는지 SELECT하고, 없으면 INSERT”하는 코드만으로 중복 가입을 막을 수 있을까요? 두 요청이 동시에 같은 이메일을 확인하면 둘 다 “없다”를 볼 수 있습니다.
 
-```text
-Request A                Request B
-   │ SELECT email           │ SELECT email
-   │ → 없음                 │ → 없음
-   │                        │
-   ├─ INSERT                ├─ INSERT
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "사전 SELECT만으로는 막을 수 없는 동시 중복 INSERT 경쟁",
+  "description": "두 요청이 동시에 같은 이메일 존재 여부를 조회하면 둘 다 없음을 확인한 뒤 INSERT를 시도하므로, DB의 UNIQUE 제약 조건이 없으면 중복 행이 저장된다.",
+  "params": {
+    "participants": [
+      { "id": "reqa", "label": "Request A", "role": "가입 요청 1", "tone": "primary" },
+      { "id": "db", "label": "DB (member)", "role": "테이블", "tone": "neutral" },
+      { "id": "reqb", "label": "Request B", "role": "가입 요청 2", "tone": "warning" }
+    ],
+    "steps": [
+      { "from": "reqa", "to": "db", "label": "SELECT email (중복 확인)", "kind": "request", "tone": "primary" },
+      { "from": "reqb", "to": "db", "label": "SELECT email (동시 중복 확인)", "kind": "request", "tone": "warning" },
+      { "from": "db", "to": "reqa", "label": "결과: 없음", "kind": "response", "tone": "primary" },
+      { "from": "db", "to": "reqb", "label": "결과: 없음", "kind": "response", "tone": "warning" },
+      { "from": "reqa", "to": "db", "label": "INSERT (같은 email)", "kind": "request", "tone": "primary" },
+      { "from": "reqb", "to": "db", "label": "INSERT (같은 email)", "detail": "UNIQUE 제약이 없으면 중복 저장, 있으면 한쪽 거부", "kind": "request", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 DB에 UNIQUE 제약 조건이 없다면 둘 다 성공할 수 있습니다. `UNIQUE(email)`은 중복 검사를 **실제 쓰기와 경쟁하는 최종 DB 경계**에서 처리합니다.

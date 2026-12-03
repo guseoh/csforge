@@ -48,11 +48,55 @@ Spring MVC는 `@Valid`·`@Validated`와 Bean Validation provider를 연결해 �
 order.cancel(now); // Order가 자신의 현재 상태를 보고 허용/거부
 ```
 
-```text
-JSON·타입·형식 제약       -> API / Bean Validation
-현재 도메인 상태 불변식   -> Domain
-현재 사용자 권한          -> Security / Application
-동시성까지 보장할 유일성  -> Database UNIQUE 제약
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "검증 규칙의 성격에 따른 계층별 책임 배치",
+  "description": "형식 제약은 Bean Validation에, 권한은 Security·애플리케이션에, 상태 불변식은 도메인에, 동시성 유일성은 DB UNIQUE 제약에 배치한다.",
+  "params": {
+    "layers": [
+      {
+        "id": "api_layer",
+        "title": "API / Bean Validation",
+        "tone": "primary",
+        "nodes": [
+          { "id": "fmt_rule", "label": "JSON · 타입 · 형식 제약", "detail": "@NotBlank, @Email, @Size 등 외부 입력 형태 사전 차단", "badge": "@Valid" }
+        ]
+      },
+      {
+        "id": "sec_layer",
+        "title": "Security / Application",
+        "tone": "warning",
+        "nodes": [
+          { "id": "auth_rule", "label": "현재 사용자 권한 검증", "detail": "요청 주체의 인증 상태와 리소스 접근 권한 확인", "badge": "Auth" }
+        ]
+      },
+      {
+        "id": "dom_layer",
+        "title": "Domain 계층",
+        "tone": "success",
+        "nodes": [
+          { "id": "state_rule", "label": "도메인 상태 불변식", "detail": "배송 시작된 주문 취소 불가 등 채널 무관 업무 규칙 보호", "badge": "Entity" }
+        ]
+      },
+      {
+        "id": "db_layer",
+        "title": "Database 스키마",
+        "tone": "neutral",
+        "nodes": [
+          { "id": "uniq_rule", "label": "동시성 보장 유일성 제약", "detail": "동시 INSERT 경쟁에서도 이메일 중복을 막는 UNIQUE 제약", "badge": "UNIQUE" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "fmt_rule", "to": "auth_rule", "label": "형식 통과" },
+      { "from": "auth_rule", "to": "state_rule", "label": "권한 통과" },
+      { "from": "state_rule", "to": "uniq_rule", "label": "최종 저장 검증" }
+    ]
+  }
+}
 ```
 
 ### 검증을 여러 층에서 하는 것은 모두 중복 낭비가 아니다

@@ -53,12 +53,40 @@ order.cancel(reason);             // 현재 상태에서 취소 가능한지 검
 
 DB가 `unique violation`, `foreign key violation`을 반환했다고 해서 SQLSTATE나 내부 constraint 이름을 그대로 클라이언트에 보여 줄 필요는 없습니다. persistence/application 경계에서 제품 의미로 번역하고 API에서는 안정적인 HTTP 상태와 오류 코드로 제공할 수 있습니다.
 
-```text
-DB unique violation
-       ↓
-이메일 중복이라는 application 의미로 번역
-       ↓
-409 + EMAIL_ALREADY_USED
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "DB 제약 오류의 계층별 의미 번역 흐름",
+  "description": "저수준 DB 예외를 그대로 노출하지 않고, 애플리케이션 경계에서 제품 의미로 번역해 안정적인 API 오류 계약으로 반환합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "db_err",
+        "label": "DB Unique Violation",
+        "detail": "SQLSTATE·내부 constraint 이름이 포함된 저수준 영속성 오류",
+        "badge": "Persistence",
+        "tone": "danger"
+      },
+      {
+        "id": "app_meaning",
+        "label": "이메일 중복 의미로 번역",
+        "detail": "영속성/애플리케이션 경계에서 도메인 예외로 변환",
+        "badge": "Application",
+        "tone": "primary"
+      },
+      {
+        "id": "api_err",
+        "label": "409 + EMAIL_ALREADY_USED",
+        "detail": "클라이언트에 안정적인 HTTP 상태와 제품 오류 코드로 응답",
+        "badge": "API Contract",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 이 과정에서 원본 DB 오류는 로그·진단 정보로 보존할 수 있지만 외부 계약은 내부 구현 세부와 분리합니다.

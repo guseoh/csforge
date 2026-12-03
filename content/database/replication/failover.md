@@ -26,18 +26,28 @@ references:
 
 프라이머리가 완전히 중단됐을 때 스탠바이를 새 프라이머리로 승격하면 서비스를 복구할 수 있습니다. 하지만 PostgreSQL 스트리밍 복제는 기본적으로 비동기이므로 프라이머리가 사용자에게 커밋 성공을 반환한 뒤 **그 트랜잭션의 WAL이 장애 조치 대상 스탠바이에 안전하게 도착하기 전에 장애**가 날 수 있습니다.
 
-```text
-Client              Primary              Standby
-  │                    │                    │
-  │ UPDATE             │                    │
-  ├───────────────────►│                    │
-  │                    │ COMMIT             │
-  │ success ◄──────────┤                    │
-  │                    X crash              │
-  │                                         │
-  │                   WAL not safely present│
-                                            │
-                                 promote ────┘
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "비동기 복제에서 프라이머리 장애와 승격 시 커밋 유실",
+  "description": "프라이머리가 커밋 성공을 응답한 직후 해당 WAL이 스탠바이에 안전하게 도착하기 전에 장애가 나면, 스탠바이 승격 후 최신 커밋이 새 프라이머리 이력에 없을 수 있다.",
+  "params": {
+    "participants": [
+      { "id": "client", "label": "Client", "role": "애플리케이션", "tone": "primary" },
+      { "id": "primary", "label": "Primary", "role": "쓰기 원본", "tone": "warning" },
+      { "id": "standby", "label": "Standby", "role": "비동기 복제본", "tone": "neutral" }
+    ],
+    "steps": [
+      { "from": "client", "to": "primary", "label": "UPDATE 요청", "kind": "request", "tone": "primary" },
+      { "from": "primary", "to": "primary", "label": "로컬 COMMIT 완료", "kind": "self", "tone": "success" },
+      { "from": "primary", "to": "client", "label": "success 응답 반환", "detail": "클라이언트는 저장 완료로 인지", "kind": "response", "tone": "success" },
+      { "from": "primary", "to": "primary", "label": "Primary crash 발생", "detail": "WAL이 스탠바이에 안전하게 도달하기 전 중단", "kind": "self", "tone": "danger" },
+      { "from": "standby", "to": "standby", "label": "WAL 미도착 상태로 promote", "detail": "새 프라이머리에 직전 커밋 이력이 누락됨", "kind": "self", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 이 스탠바이를 승격하면 사용자는 성공했다고 들었던 최신 트랜잭션이 새 프라이머리 이력에 없을 수 있습니다. 여기서 중요한 경계는 “재실행이 아직 끝나지 않았다” 자체가 아닙니다. 스탠바이가 이미 WAL을 안전하게 받아 두었다면 승격 과정에서 사용 가능한 WAL을 복구·재실행하며 따라갈 수 있습니다. **실제 데이터 유실 구간은 장애 조치 대상이 해당 커밋을 복구할 수 있을 만큼 WAL을 확보했는가**와 연결됩니다.
@@ -46,14 +56,52 @@ Client              Primary              Standby
 
 “동기 스탠바이가 응답한다”만으로는 보장이 충분히 구체적이지 않습니다. PostgreSQL은 `synchronous_standby_names`로 동기 대상 후보를 정하고, 트랜잭션의 `synchronous_commit` 값에 따라 프라이머리가 원격의 어느 단계까지 기다릴지를 바꿀 수 있습니다.
 
-```text
-Primary COMMIT
-   │
-   ├─ local WAL durability
-   │
-   ├─ remote_write  → standby OS에 WAL write 확인
-   ├─ on            → standby의 WAL durable flush 확인
-   └─ remote_apply  → standby가 WAL을 replay/apply한 것까지 확인
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "synchronous_commit 설정별 원격 스탠바이 대기 단계",
+  "description": "Primary COMMIT은 로컬 WAL 내구성을 확보한 뒤 synchronous_commit 설정에 따라 스탠바이의 OS write, durable flush, 또는 replay/apply 단계까지 기다릴지 결정한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "local",
+        "label": "Primary COMMIT (로컬 WAL 내구성)",
+        "detail": "프라이머리 로컬 디스크에 WAL 기록을 먼저 보장",
+        "badge": "Local WAL",
+        "tone": "primary"
+      },
+      {
+        "id": "remote",
+        "label": "원격 스탠바이 응답 확인 단계",
+        "detail": "synchronous_commit 값에 따라 대기 경계와 지연·일관성 trade-off가 달라짐",
+        "tone": "warning",
+        "branches": [
+          {
+            "label": "remote_write",
+            "condition": "OS write 확인",
+            "detail": "스탠바이 OS 페이지 캐시에 WAL 기록 완료 확인",
+            "tone": "neutral"
+          },
+          {
+            "label": "on (기본 동기)",
+            "condition": "durable flush 확인",
+            "detail": "스탠바이 디스크에 WAL fsync 완료 확인",
+            "tone": "primary"
+          },
+          {
+            "label": "remote_apply",
+            "condition": "replay/apply 확인",
+            "detail": "스탠바이가 WAL을 재생해 쿼리 가시 상태까지 확인",
+            "tone": "success"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 따라서 동기 복제를 “리플리카에 보냈으니 RPO 0”이라고 한 문장으로 일반화하지 않습니다. 어떤 스탠바이 집합을 동기로 요구하는지, 커밋이 원격 write/flush/apply 중 어디까지 기다리는지, 실제 장애 조치 대상이 그 응답 확인 계약에 포함되는지를 함께 봐야 합니다.

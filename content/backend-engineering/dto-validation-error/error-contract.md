@@ -37,14 +37,40 @@ references:
 
 ### HTTP 상태와 제품 오류 코드는 서로 다른 층위의 정보를 준다
 
-```text
-409 Conflict
-    │ HTTP 차원의 넓은 실패 범주
-    ▼
-ORDER_VERSION_CONFLICT
-    │ 제품 차원의 구체적인 원인
-    ▼
-사용자에게 재조회/재시도 안내
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "HTTP 상태 코드에서 제품 오류 코드·클라이언트 동작까지의 계층",
+  "description": "HTTP 상태 코드는 넓은 실패 범주를, 제품 오류 코드는 구체적 원인을 전달해 클라이언트가 안정적으로 분기할 수 있게 합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "http",
+        "label": "409 Conflict",
+        "detail": "HTTP 프로토콜 차원의 넓은 실패 범주(상태 충돌)",
+        "badge": "HTTP Status",
+        "tone": "warning"
+      },
+      {
+        "id": "code",
+        "label": "ORDER_VERSION_CONFLICT",
+        "detail": "문구 변경에 흔들리지 않는 제품 차원의 안정적인 오류 코드",
+        "badge": "Product Code",
+        "tone": "primary"
+      },
+      {
+        "id": "ux",
+        "label": "사용자에게 재조회·재시도 안내",
+        "detail": "프론트엔드가 오류 코드를 기준으로 일관된 복구 UI를 표시",
+        "badge": "Client Action",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 `409`만으로는 이미 취소된 주문인지, optimistic version 충돌인지 알기 어렵습니다. 반대로 제품 오류 코드만 있고 HTTP 상태를 항상 `200`으로 반환하면 프록시나 일반 HTTP client가 실패 의미를 활용하기 어려워집니다.

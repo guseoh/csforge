@@ -37,14 +37,38 @@ Money price = Money.of(
 );
 ```
 
-```text
-외부 입력
-   │
-   ▼
-Money 생성 경계
-   │ 검증 + 필요한 정규화
-   ▼
-유효한 Money만 도메인 안으로 이동
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Value Object 생성 경계에서의 검증과 정규화",
+  "description": "외부 원시 입력을 Money 생성 경계에서 검증하고 정규화해, 도메인 내부에는 항상 유효한 값 객체만 전달되도록 합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "input",
+        "label": "외부 원시 입력",
+        "detail": "음수, null, 잘못된 통화 코드 등이 섞일 수 있는 입력값",
+        "tone": "warning"
+      },
+      {
+        "id": "boundary",
+        "label": "Money 생성 경계",
+        "detail": "금액 범위 검증·통화 검증 및 필요한 정규화 수행",
+        "badge": "Validate & Normalize",
+        "tone": "primary"
+      },
+      {
+        "id": "domain",
+        "label": "유효한 Money만 도메인 이동",
+        "detail": "도메인 내부 로직은 매번 원시 타입 검증을 반복하지 않아도 됨",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 `Money`가 생성될 때 금액과 통화 규칙을 보장한다면 이후 코드는 두 원시 값을 따로 조합해 해석할 필요가 줄어듭니다.

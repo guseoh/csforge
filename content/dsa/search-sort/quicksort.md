@@ -31,8 +31,44 @@ Partition이 끝났다고 양쪽 내부가 정렬된 것은 아니다. 다만 �
 
 반대로 pivot이 계속 최솟값이나 최댓값이 되어 `0`과 `n-1`로 나뉘면 점화식이 다음처럼 된다.
 
-```text
-n → n-1 → n-2 → ... → 1
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "최악 피벗 선택 시 퀵 정렬의 불균형 분할",
+  "description": "피벗이 매번 최솟값이나 최댓값으로 선택되면 구간이 0과 n-1로 나뉘어 재귀 깊이가 n까지 깊어지고 시간 복잡도가 O(n²)로 악화됩니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "s0",
+        "label": "크기 n",
+        "detail": "0과 n-1로 분할",
+        "tone": "warning"
+      },
+      {
+        "id": "s1",
+        "label": "크기 n-1",
+        "detail": "0과 n-2로 분할",
+        "tone": "warning"
+      },
+      {
+        "id": "s2",
+        "label": "크기 n-2",
+        "detail": "선형 깊이 누적",
+        "tone": "danger"
+      },
+      {
+        "id": "sn",
+        "label": "... → 크기 1",
+        "badge": "O(n²)",
+        "detail": "총 비교 횟수 약 n(n-1)/2",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 이 경우 시간은 O(n²), 재귀 깊이도 O(n)까지 커진다. 따라서 quicksort의 성능은 partition 품질에 크게 의존한다.

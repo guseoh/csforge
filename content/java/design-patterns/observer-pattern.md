@@ -52,12 +52,44 @@ void publish(OrderCompleted event) {
 }
 ```
 
-```text
-publish()
-  → 리스너 A
-  → 리스너 B
-  → 리스너 C
-  → return
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "동기식 Observer 발행(publish) 실행 순서",
+  "description": "기본 동기식 옵저버 패턴에서는 publish() 호출 스레드 안에서 등록된 리스너 A, B, C가 차례로 모두 실행된 뒤에야 메서드가 반환됩니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "pub",
+        "label": "publish() 호출",
+        "tone": "primary"
+      },
+      {
+        "id": "la",
+        "label": "리스너 A 실행",
+        "tone": "neutral"
+      },
+      {
+        "id": "lb",
+        "label": "리스너 B 실행",
+        "tone": "neutral"
+      },
+      {
+        "id": "lc",
+        "label": "리스너 C 실행",
+        "tone": "neutral"
+      },
+      {
+        "id": "ret",
+        "label": "호출자에게 return",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 A가 오래 걸리면 B와 발행자도 기다립니다. 위 코드에서 A가 예외를 던지면 뒤 구독자는 실행되지 않고 publish도 예외로 끝납니다. 앞서 A가 남긴 외부 효과까지 되돌아가는 것은 아닙니다. 비동기 executor나 메시지 브로커는 Observer와 별개의 실행 모델 결정입니다.
@@ -68,12 +100,48 @@ A가 오래 걸리면 B와 발행자도 기다립니다. 위 코드에서 A가 �
 
 구독자 하나의 실패를 전체 실패로 볼지, 기록하고 다음 구독자를 계속 실행할지는 계약에 따라 다릅니다. 이메일 실패처럼 핵심 상태 변화를 되돌릴 필요가 없는 반응도 있고, 반드시 선행 작업이 성공해야 하는 업무 단계도 있습니다.
 
-```text
-독립적인 후속 반응
-→ Observer로 분리하기 자연스러움
-
-A 성공 후 B, B 성공 후 C가 반드시 필요한 흐름
-→ 명시적인 orchestration이 더 잘 보일 수 있음
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "Observer 분리 vs 명시적 Orchestration 선택 기준",
+  "description": "핵심 상태와 독립적인 후속 반응은 Observer로 분리하기 좋고, 엄격한 순서와 실패 전파가 중요한 업무 단계는 명시적 오케스트레이션이 더 명확합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Observer 분리",
+        "badge": "독립 후속 반응",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "적합한 흐름",
+            "value": "이메일 발송·감사 로그 등 독립적인 부가 반응"
+          },
+          {
+            "label": "장점",
+            "value": "발행자와 구독자 간 결합도 완화"
+          }
+        ]
+      },
+      {
+        "title": "명시적 Orchestration",
+        "badge": "순서·실패 의존",
+        "tone": "warning",
+        "items": [
+          {
+            "label": "적합한 흐름",
+            "value": "A 성공 후 B, B 성공 후 C가 반드시 필요한 업무"
+          },
+          {
+            "label": "장점",
+            "value": "실행 순서와 실패 보상 흐름이 코드에 드러남"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 Observer는 직접 결합을 줄이는 대신 실행 흐름이 덜 눈에 보일 수 있다는 비용이 있습니다.

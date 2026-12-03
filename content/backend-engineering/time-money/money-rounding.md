@@ -50,12 +50,37 @@ new BigDecimal("0.1")
 
 10,000원을 3개 항목에 나누면 모든 항목에 같은 값을 주는 것만으로 원래 합계를 보존할 수 없습니다.
 
-```text
-10,000
- ├─ 3,334
- ├─ 3,333
- └─ 3,333
- = 10,000
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "10,000원 3등분 분배에서의 합계 보존 정책",
+  "description": "정수로 나누어 떨어지지 않는 금액을 분배할 때 잔여 1원을 정책에 따라 배분해 분배 합계가 원래 총액(10,000원)과 일치하도록 보존합니다.",
+  "params": {
+    "rows": [
+      {
+        "label": "분배 전 총액",
+        "annotation": "원래 합계",
+        "cells": [
+          { "value": "10,000원", "sublabel": "전체 금액", "span": 3, "tone": "primary" }
+        ]
+      },
+      {
+        "label": "3개 항목 분배",
+        "annotation": "합계 = 10,000원 보존",
+        "cells": [
+          { "value": "3,334원", "sublabel": "잔여 +1원 배분", "span": 1, "tone": "warning" },
+          { "value": "3,333원", "sublabel": "기본 몫", "span": 1, "tone": "success" },
+          { "value": "3,333원", "sublabel": "기본 몫", "span": 1, "tone": "success" }
+        ],
+        "groups": [
+          { "label": "총합 10,000원 일치", "start": 0, "span": 3, "tone": "primary" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 어느 항목이 remainder를 가져가는지까지 계약해야 재계산과 환불에서도 같은 결과를 만들 수 있습니다.

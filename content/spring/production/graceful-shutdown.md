@@ -34,18 +34,63 @@ Spring Boot의 정상 종료는 서버·수명주기 설정에 따라 신규 요
 
 주문 요청이 DB commit 직후 응답을 보내기 전에 프로세스가 종료되었다고 해 봅시다.
 
-```text
-Client        Server             DB
-  │             │                 │
-  │ POST order  │                 │
-  ├────────────►│                 │
-  │             │ INSERT/COMMIT   │
-  │             ├────────────────►│
-  │             │      OK         │
-  │             │◄────────────────┤
-  │             X process stops   │
-  │ timeout     │                 │
-  │◄────────────┘                 │
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "DB 커밋 직후 프로세스 종료로 인한 불확실한 실패",
+  "description": "DB 커밋이 완료된 직후 응답 전송 전에 서버 프로세스가 종료되면 클라이언트는 타임아웃을 받고 재시도할 수 있어 멱등성이 별도로 필요하다.",
+  "params": {
+    "participants": [
+      { "id": "client", "label": "Client", "role": "호출자", "tone": "neutral" },
+      { "id": "server", "label": "Server", "role": "애플리케이션", "tone": "primary" },
+      { "id": "db", "label": "Database", "role": "영속성 저장소", "tone": "success" }
+    ],
+    "steps": [
+      {
+        "from": "client",
+        "to": "server",
+        "label": "POST /orders",
+        "detail": "클라이언트가 주문 생성 요청 전송",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "server",
+        "to": "db",
+        "label": "INSERT / COMMIT",
+        "detail": "서버가 DB 트랜잭션 커밋 수행",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "db",
+        "to": "server",
+        "label": "OK (커밋 완료)",
+        "detail": "주문 레코드가 DB에 영구 반영됨",
+        "kind": "response",
+        "tone": "success"
+      },
+      {
+        "from": "server",
+        "to": "server",
+        "label": "응답 직전 프로세스 종료",
+        "detail": "HTTP 응답을 내려보내기 전에 서버 프로세스가 중단됨",
+        "kind": "self",
+        "tone": "danger"
+      },
+      {
+        "from": "server",
+        "to": "client",
+        "label": "연결 끊김 / Timeout",
+        "detail": "클라이언트는 성공 여부를 몰라 재시도할 수 있음 (중복 주문 위험)",
+        "kind": "response",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 클라이언트는 결과를 모르기 때문에 재시도할 수 있습니다. 이미 DB에는 주문이 존재하므로 **graceful shutdown과 멱등성은 다른 문제**입니다. 종료를 부드럽게 해도 네트워크 단절과 “결과를 모르는 실패”는 완전히 제거할 수 없습니다.

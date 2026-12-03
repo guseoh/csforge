@@ -30,10 +30,39 @@ references:
 
 하위 node가 데이터를 만들고 상위 node가 소비합니다.
 
-```text
-        Nested Loop
-        /         \
-Member Scan     Orders Scan
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "EXPLAIN 실행 계획 트리 (Nested Loop 조인 구조)",
+  "description": "하위 스캔 노드가 생성한 행을 상위 Nested Loop 노드가 소비하며, outer(Member Scan) 행마다 inner(Orders Scan)가 반복 실행(loops)될 수 있다.",
+  "params": {
+    "layers": [
+      {
+        "id": "parent",
+        "title": "상위 소비 노드",
+        "tone": "primary",
+        "nodes": [
+          { "id": "nl", "label": "Nested Loop", "detail": "outer 행마다 inner 결과를 결합해 상위 반환", "badge": "Join", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "children",
+        "title": "하위 입력 스캔 노드",
+        "tone": "neutral",
+        "nodes": [
+          { "id": "mscan", "label": "Member Scan", "detail": "outer 입력 행 생성", "badge": "Outer", "tone": "success" },
+          { "id": "oscan", "label": "Orders Scan", "detail": "outer 행마다 반복 실행 (예: loops=20)", "badge": "Inner", "tone": "warning" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "mscan", "to": "nl", "label": "outer 행 전달", "tone": "success" },
+      { "from": "oscan", "to": "nl", "label": "loop당 평균 actual rows 반환", "tone": "warning" }
+    ]
+  }
+}
 ```
 
 `Orders Scan loops=20`이라면 member 쪽에서 나온 outer row마다 inner scan이 반복되었다는 뜻일 수 있습니다. PostgreSQL `EXPLAIN ANALYZE`에서 node가 여러 번 실행되면 **표시되는 `actual rows`와 `actual time`은 실행 1회당 평균값**입니다. 따라서 위 출력의 `actual rows=1000 loops=20`은 전체가 1,000 row였다는 뜻이 아니라, 평균적으로 한 실행에 1,000 row를 반환했고 node가 20회 실행됐다는 뜻입니다. 전체 row 흐름을 대략 볼 때는 `rows × loops`를 함께 생각해야 합니다.

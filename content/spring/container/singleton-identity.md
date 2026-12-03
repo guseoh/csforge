@@ -58,10 +58,55 @@ class BadOrderService {
 }
 ```
 
-```text
-Thread A: currentOrderId = 10
-Thread B: currentOrderId = 20
-Thread A: currentOrderId 읽기 -> 20 가능
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "singleton Bean의 가변 필드 공유로 인한 경쟁 상태",
+  "description": "여러 스레드가 동일한 singleton Bean의 인스턴스 필드를 동시에 읽고 쓰면 다른 요청의 값으로 덮어쓰이는 버그가 발생한다.",
+  "params": {
+    "participants": [
+      { "id": "threadA", "label": "Thread A", "role": "요청 A", "tone": "primary" },
+      { "id": "bean", "label": "BadOrderService", "role": "singleton Bean", "tone": "warning" },
+      { "id": "threadB", "label": "Thread B", "role": "요청 B", "tone": "neutral" }
+    ],
+    "steps": [
+      {
+        "from": "threadA",
+        "to": "bean",
+        "label": "currentOrderId = 10 저장",
+        "detail": "Thread A가 공유 필드에 자신의 주문 ID(10)를 기록",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "threadB",
+        "to": "bean",
+        "label": "currentOrderId = 20 덮어쓰기",
+        "detail": "동기화 없이 Thread B가 같은 필드를 20으로 변경",
+        "kind": "request",
+        "tone": "warning"
+      },
+      {
+        "from": "threadA",
+        "to": "bean",
+        "label": "currentOrderId 읽기 요청",
+        "detail": "Thread A가 자신이 저장했다고 가정한 값을 조회",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "bean",
+        "to": "threadA",
+        "label": "20 반환 (데이터 오염)",
+        "detail": "요청 A가 요청 B의 주문 ID(20)를 읽어 오동작 발생",
+        "kind": "response",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 Spring이 singleton Bean의 필드 접근을 자동으로 동기화해 주지는 않습니다. 따라서 일반적인 Service·Repository Bean은 요청별 변경 가능 상태를 필드에 보관하지 않는 설계가 기본입니다.

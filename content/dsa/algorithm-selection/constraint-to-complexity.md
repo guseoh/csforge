@@ -29,10 +29,37 @@ references:
 
 따라서 선택 순서는 보통 다음과 같다.
 
-```text
-입력 상한 확인
-→ 감당하기 어려운 복잡도 제거
-→ 남은 후보의 메모리·data shape·operation 비교
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "제약 조건에서 알고리즘 후보를 좁히는 순서",
+  "description": "입력 크기 상한을 먼저 확인해 시간 내에 불가능한 복잡도를 제외한 뒤, 남은 후보들의 메모리·자료 형태·연산 비용을 비교해 선택합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "bound",
+        "label": "입력 상한 확인",
+        "detail": "N, M, Q 등 최대 입력 크기와 시간 제한을 파악한다",
+        "tone": "primary"
+      },
+      {
+        "id": "prune",
+        "label": "감당하기 어려운 복잡도 제거",
+        "detail": "시간 제한을 초과할 O(N²), O(2^N) 등의 후보를 배제한다",
+        "tone": "warning"
+      },
+      {
+        "id": "compare",
+        "label": "남은 후보 비교·선택",
+        "detail": "메모리 제한, data shape, 주요 operation 빈도를 기준으로 최종 결정한다",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 핵심은 복잡도 표기를 알고리즘의 등급표가 아니라 **입력 제약을 실행 비용 증가율로 번역하는 도구**로 사용하는 것이다.

@@ -30,14 +30,38 @@ Kubernetes에서 CPU와 메모리 값을 선언하는 것은 단순한 문서화
 
 CPU 제한은 throttling으로 적용되어 지연 시간과 처리량에 영향을 줄 수 있습니다. 메모리 제한은 CPU처럼 초과 사용을 즉시 늦추지 않습니다. Linux 커널이 메모리 압박을 감지하면 OOM 종료가 일어날 수 있지만, 제한을 잠깐 넘었다고 즉시 종료되는 것은 아닙니다. 노드 전체에 메모리 압박이 생기면 요청량보다 더 사용 중인 Pod가 축출(eviction) 대상이 될 수도 있습니다.
 
-```text
-CPU 압박
-→ throttling
-→ 응답 지연 증가 가능
-
-메모리 압박
-→ OOM / 축출 가능
-→ 재시작 정책에 따른 컨테이너 재시작 또는 Pod 축출
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "CPU 압박 vs 메모리 압박 실패 양상 비교",
+  "description": "CPU 제한 초과는 throttling으로 지연이 늘어나지만, 메모리 압박은 OOM 종료나 Pod 축출로 이어질 수 있습니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "CPU 압박",
+        "badge": "속도 제한",
+        "tone": "warning",
+        "summary": "할당된 CPU 시간 한도에 도달하면 커널 스케줄러가 실행을 지연시킵니다.",
+        "items": [
+          { "label": "1차 메커니즘", "value": "CPU throttling 적용", "tone": "warning" },
+          { "label": "서비스 영향", "value": "프로세스는 유지되나 응답 지연 증가 및 처리량 저하 가능", "tone": "warning" }
+        ]
+      },
+      {
+        "title": "메모리 압박",
+        "badge": "종료·축출 위험",
+        "tone": "danger",
+        "summary": "메모리 한계나 노드 압박이 커지면 프로세스 종료 또는 Pod 축출이 발생합니다.",
+        "items": [
+          { "label": "1차 메커니즘", "value": "커널 OOM 종료 또는 노드 메모리 압박 시 축출(eviction)", "tone": "danger" },
+          { "label": "서비스 영향", "value": "재시작 정책에 따른 컨테이너 재시작 또는 Pod 축출", "tone": "danger" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 JVM 애플리케이션에서는 힙(heap)만 계산해서는 부족합니다. Metaspace, 스레드 스택, direct/native memory 같은 프로세스 메모리도 컨테이너의 메모리 예산 안에 들어갑니다.

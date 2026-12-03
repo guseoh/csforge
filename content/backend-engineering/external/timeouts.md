@@ -36,16 +36,49 @@ references:
 
 HTTP 호출에는 여러 단계가 있습니다.
 
-```text
-endpoint resolution
-      ↓
-connection establishment
-      ↓
-request 전송
-      ↓
-remote 처리
-      ↓
-response 수신
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "HTTP 원격 호출의 단계별 시간 구간",
+  "description": "HTTP 클라이언트의 timeout 설정 이름은 라이브러리마다 적용 구간이 다르므로, 호출의 5단계를 구분해 이해해야 합니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "dns",
+        "label": "Endpoint Resolution",
+        "detail": "DNS 조회 및 대상 주소 확인",
+        "tone": "neutral"
+      },
+      {
+        "id": "conn",
+        "label": "Connection 수립",
+        "detail": "TCP/TLS 핸드셰이크(connect timeout)",
+        "tone": "primary"
+      },
+      {
+        "id": "send",
+        "label": "Request 전송",
+        "detail": "요청 헤더와 본문 송신",
+        "tone": "primary"
+      },
+      {
+        "id": "proc",
+        "label": "Remote 처리",
+        "detail": "원격 서버의 비즈니스 로직 수행",
+        "tone": "warning"
+      },
+      {
+        "id": "recv",
+        "label": "Response 수신",
+        "detail": "응답 헤더·본문 읽기(read/response timeout)",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 `connect timeout`, `read timeout`, `response timeout`, `request timeout` 같은 이름은 라이브러리마다 정확한 측정 범위가 다를 수 있습니다. Java `HttpClient`도 client 수준의 connect timeout과 `HttpRequest`의 timeout을 별도로 제공합니다.
@@ -56,14 +89,53 @@ response 수신
 
 결제 요청을 remote에 전달한 뒤 응답만 늦었다고 해 보겠습니다.
 
-```text
-client ── request ──▶ payment service
-                         │
-                         └─ 결제 승인/commit
-
-client ◀──── 응답 지연 또는 유실
-   │
-   └─ timeout
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "요청 전송 후 Timeout이 원격 실패를 의미하지 않는 상황",
+  "description": "결제 서비스가 실제로 승인과 커밋을 완료했더라도 응답이 지연되거나 유실되면 클라이언트는 timeout을 겪게 됩니다.",
+  "params": {
+    "participants": [
+      { "id": "client", "label": "클라이언트", "role": "Caller", "tone": "primary" },
+      { "id": "pay", "label": "Payment Service", "role": "Remote", "tone": "neutral" }
+    ],
+    "steps": [
+      {
+        "from": "client",
+        "to": "pay",
+        "label": "결제 승인 요청 전송",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "pay",
+        "to": "pay",
+        "label": "결제 승인 및 Commit 완료",
+        "detail": "원격 시스템에는 이미 정상 결제로 확정됨",
+        "kind": "self",
+        "tone": "success"
+      },
+      {
+        "from": "pay",
+        "to": "client",
+        "label": "응답 지연 또는 네트워크 유실",
+        "detail": "클라이언트가 제한 시간 안에 결과를 받지 못함",
+        "kind": "response",
+        "tone": "warning"
+      },
+      {
+        "from": "client",
+        "to": "client",
+        "label": "Timeout 발생 (결과 미확정)",
+        "detail": "원격 실패가 아닌 outcome unknown 상태로 취급해야 함",
+        "kind": "self",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 클라이언트는 timeout을 보지만 결제사는 이미 성공했을 수 있습니다. 따라서 요청 전송 이후 timeout을 "상대가 아무 일도 하지 않았다"는 증거로 사용하면 안 됩니다.
@@ -82,11 +154,46 @@ client ◀──── 응답 지연 또는 유실
 
 상대가 느린 상황에서 timeout이 발생할 때마다 즉시 재시도하면 하나의 사용자 요청이 remote 호출 여러 개로 증폭됩니다.
 
-```text
-logical request
-  ├─ attempt 1 ─ timeout
-  ├─ attempt 2 ─ timeout
-  └─ attempt 3 ─ timeout
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "느린 원격 대상에 대한 Timeout + 즉시 Retry 증폭",
+  "description": "상대가 느린 상태에서 timeout마다 즉시 재시도하면 하나의 논리 요청이 여러 원격 호출로 증폭되어 부하를 키웁니다.",
+  "params": {
+    "participants": [
+      { "id": "caller", "label": "Logical Request", "role": "Retry Caller", "tone": "primary" },
+      { "id": "remote", "label": "느린 Remote Service", "role": "Overloaded", "tone": "danger" }
+    ],
+    "steps": [
+      {
+        "from": "caller",
+        "to": "remote",
+        "label": "Attempt 1 전송",
+        "detail": "응답 지연으로 timeout 발생",
+        "kind": "request",
+        "tone": "warning"
+      },
+      {
+        "from": "caller",
+        "to": "remote",
+        "label": "Attempt 2 즉시 재시도",
+        "detail": "이전 시도가 끝나지 않은 상태에서 부하 추가 → timeout",
+        "kind": "request",
+        "tone": "danger"
+      },
+      {
+        "from": "caller",
+        "to": "remote",
+        "label": "Attempt 3 즉시 재시도",
+        "detail": "하나의 사용자 요청이 3배의 원격 호출과 자원 점유로 증폭",
+        "kind": "request",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 원래 느려진 dependency에 추가 부하를 보내고, 우리 쪽에서도 thread·connection을 더 오래 점유할 수 있습니다. 따라서 retry는 transient한 실패인지, 작업이 중복 안전한지, 남은 deadline이 있는지를 확인한 뒤 제한된 횟수와 backoff를 적용해야 합니다.

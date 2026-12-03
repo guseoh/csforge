@@ -40,19 +40,81 @@ references:
 
 ### 인가 코드와 PKCE의 검증 흐름
 
-```text
-클라이언트: 무작위 code_verifier 생성
-     │
-     ├─ code_challenge = BASE64URL(SHA256(code_verifier))
-     │
-     └─ 인증 요청(code_challenge, S256) ──► 인가 서버
-                                              │
-               인가 코드 ◄─────────────────────┘
-     │
-     └─ 토큰 요청(인가 코드, code_verifier) ──► 토큰 엔드포인트
-                                              │
-                 challenge 재계산·비교 ────────┤
-               액세스 토큰(+ ID 토큰) ◄────────┘
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "OAuth 2.0 인가 코드 + PKCE 검증 흐름",
+  "description": "클라이언트가 무작위 code_verifier의 해시(code_challenge)를 인증 요청에 먼저 보내고, 토큰 교환 시 원본 code_verifier를 제출해 인가 코드 가로채기를 방어합니다.",
+  "params": {
+    "participants": [
+      {
+        "id": "client",
+        "label": "클라이언트",
+        "tone": "primary"
+      },
+      {
+        "id": "auth",
+        "label": "인가 서버",
+        "role": "Authorization",
+        "tone": "neutral"
+      },
+      {
+        "id": "token",
+        "label": "토큰 엔드포인트",
+        "role": "Token Endpoint",
+        "tone": "success"
+      }
+    ],
+    "steps": [
+      {
+        "from": "client",
+        "to": "client",
+        "label": "code_verifier 및 code_challenge 생성",
+        "detail": "code_challenge = BASE64URL(SHA256(code_verifier))",
+        "kind": "self",
+        "tone": "primary"
+      },
+      {
+        "from": "client",
+        "to": "auth",
+        "label": "인증 요청 (code_challenge, S256)",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "auth",
+        "to": "client",
+        "label": "인가 코드 발급",
+        "kind": "response",
+        "tone": "neutral"
+      },
+      {
+        "from": "client",
+        "to": "token",
+        "label": "토큰 요청 (인가 코드, code_verifier)",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "token",
+        "to": "token",
+        "label": "code_challenge 재계산 및 일치 비교",
+        "detail": "저장된 challenge와 제출된 verifier의 SHA256 결과를 대조",
+        "kind": "self",
+        "tone": "warning"
+      },
+      {
+        "from": "token",
+        "to": "client",
+        "label": "액세스 토큰 (+ ID 토큰) 반환",
+        "kind": "response",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 클라이언트는 인가 요청 전에 예측하기 어려운 `code_verifier`를 만들고 그 값에서 `code_challenge`를 계산합니다. 인가 서버는 인가 코드와 챌린지를 연결해 보관합니다. 토큰 요청이 오면 서버가 제출된 검증자로 챌린지를 다시 계산해 비교하므로, 코드를 가로챈 공격자는 검증자 없이 토큰으로 교환할 수 없습니다. OAuth 보안 모범 사례(RFC 9700)는 공개 클라이언트에 PKCE를 요구하고 기밀 클라이언트에도 권고하며, 검증자를 직접 노출하지 않는 `S256` 방식을 권고합니다.
@@ -71,14 +133,48 @@ RFC 9700은 클라이언트의 callback CSRF 방어를 요구하되, **항상 `s
 
 ### 액세스 토큰과 ID 토큰은 사용 대상이 다르다
 
-```text
-액세스 토큰
-클라이언트 ─────────► 리소스 서버(API)
-목적: API 접근 권한 위임
-
-ID 토큰
-인가 서버 ─────────► 클라이언트
-목적: 사용자 인증 결과 전달
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "액세스 토큰과 ID 토큰의 전달 대상 및 목적 비교",
+  "description": "액세스 토큰은 클라이언트가 리소스 서버(API) 접근 권한을 증명하기 위해 사용하고, ID 토큰은 인가 서버가 클라이언트에게 사용자 인증 결과를 전달하는 용도입니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "액세스 토큰 (Access Token)",
+        "badge": "OAuth 2.0",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "전달 흐름",
+            "value": "클라이언트 → 리소스 서버(API)"
+          },
+          {
+            "label": "목적",
+            "value": "API 접근 권한 위임"
+          }
+        ]
+      },
+      {
+        "title": "ID 토큰 (ID Token)",
+        "badge": "OIDC",
+        "tone": "success",
+        "items": [
+          {
+            "label": "전달 흐름",
+            "value": "인가 서버 → 클라이언트"
+          },
+          {
+            "label": "목적",
+            "value": "사용자 인증 결과 전달"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 클라이언트가 ID 토큰을 API 호출용 자격 증명으로 보내거나, API가 액세스 토큰의 내용을 사용자 프로필로 해석하면 두 토큰의 목적을 혼동한 것입니다.

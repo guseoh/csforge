@@ -36,11 +36,47 @@ Backoff는 시도가 반복될수록 다음 시도까지 기다리는 시간을 
 
 ### Exponential backoff는 재시도 간격을 점점 늘린다
 
-```text
-attempt 1 → 약 100ms
-attempt 2 → 약 200ms
-attempt 3 → 약 400ms
-attempt 4 → 약 800ms
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Exponential Backoff 재시도 대기 시간 증가 예시",
+  "description": "재시도가 거듭될수록 다음 시도까지의 대기 시간을 지수적으로 늘리고, 여기에 jitter를 더해 요청 집중을 분산합니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "a1",
+        "label": "Attempt 1 실패 후",
+        "detail": "초기 짧은 대기 후 재시도",
+        "badge": "약 100ms",
+        "tone": "primary"
+      },
+      {
+        "id": "a2",
+        "label": "Attempt 2 실패 후",
+        "detail": "대기 시간 2배 증가",
+        "badge": "약 200ms",
+        "tone": "primary"
+      },
+      {
+        "id": "a3",
+        "label": "Attempt 3 실패 후",
+        "detail": "대기 시간 4배 증가",
+        "badge": "약 400ms",
+        "tone": "warning"
+      },
+      {
+        "id": "a4",
+        "label": "Attempt 4 실패 후",
+        "detail": "대기 시간 8배 증가 (상한·deadline 확인)",
+        "badge": "약 800ms",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 실제 정책에는 최대 지연과 최대 시도 횟수가 필요합니다. 지수 증가만 있고 종료 조건이 없다면 사용자의 deadline을 넘긴 뒤에도 계속 요청하거나 recovery가 어려운 dependency에 불필요한 부하를 보낼 수 있습니다.
@@ -57,12 +93,64 @@ attempt 4 → 약 800ms
 
 ### 여러 계층에서 retry하면 호출 수가 곱셈으로 늘 수 있다
 
-```text
-API layer: 최대 3회
-   └─ client library: 최대 3회
-         └─ downstream SDK: 최대 2회
-
-하나의 논리 요청이 여러 실제 호출로 증폭될 수 있음
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "다중 계층 Retry 중첩으로 인한 호출 수 곱셈 증폭",
+  "description": "각 계층이 독립적으로 재시도를 수행하면 하나의 논리 요청이 하위 계층으로 갈수록 곱셈(3 × 3 × 2 = 최대 18회)으로 증폭됩니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "api_layer",
+        "title": "API Layer",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "api",
+            "label": "API 계층 재시도",
+            "detail": "논리 요청 1건당 최대 3회 시도",
+            "badge": "최대 3회",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "id": "client_layer",
+        "title": "Client Library",
+        "tone": "warning",
+        "nodes": [
+          {
+            "id": "client",
+            "label": "HTTP 클라이언트 재시도",
+            "detail": "상위 시도마다 최대 3회 재시도 (누적 최대 9회)",
+            "badge": "최대 3회",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "id": "sdk_layer",
+        "title": "Downstream SDK",
+        "tone": "danger",
+        "nodes": [
+          {
+            "id": "sdk",
+            "label": "하위 SDK 재시도",
+            "detail": "호출마다 최대 2회 재시도 (누적 최대 18회 증폭)",
+            "badge": "최대 2회",
+            "tone": "danger"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "api", "to": "client", "label": "3 × 3 = 최대 9회", "tone": "warning" },
+      { "from": "client", "to": "sdk", "label": "9 × 2 = 최대 18회 증폭", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 따라서 어느 계층이 retry ownership을 가질지 정하고, 전체 attempt 수와 시간 budget을 제한해야 합니다. 이미 다른 계층이 재시도하는지 모른 채 retry를 한 겹 더 추가하면 장애 때 가장 위험합니다.

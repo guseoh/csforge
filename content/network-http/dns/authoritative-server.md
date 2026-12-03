@@ -23,12 +23,38 @@ references:
 
 상위 zone은 NS 레코드로 하위 zone의 권한 서버를 안내합니다. 재귀 리졸버는 이 위임을 따라 필요한 레코드를 조회합니다.
 
-```text
-상위 zone
-   ↓ NS 위임
-하위 zone의 권한 서버
-   ↓
-해당 zone의 DNS 레코드
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "NS 위임을 따라 권한 서버를 찾는 흐름",
+  "description": "상위 zone이 NS 레코드로 하위 zone의 권한 서버를 안내하면 재귀 리졸버가 이를 따라 최종 DNS 레코드를 조회합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "parent",
+        "label": "상위 zone",
+        "badge": "NS 위임",
+        "detail": "하위 도메인을 담당하는 권한 서버 목록(NS 레코드)을 안내합니다.",
+        "tone": "primary"
+      },
+      {
+        "id": "auth",
+        "label": "하위 zone의 권한 서버",
+        "detail": "해당 zone의 공식 레코드를 직접 보유하고 응답하는 서버입니다.",
+        "tone": "primary"
+      },
+      {
+        "id": "record",
+        "label": "해당 zone의 DNS 레코드",
+        "detail": "최종 질의 대상의 A, AAAA, CNAME, MX 등의 레코드를 반환합니다.",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 권한 서버는 반드시 한 대의 원본 서버를 의미하지 않습니다. 한 zone은 여러 권한 서버에서 제공할 수 있으며 각 서버의 데이터 반영 시점이 일시적으로 다를 수도 있습니다. 모든 권한 서버의 응답이 정상인지 별도로 확인해야 합니다.

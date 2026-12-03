@@ -53,11 +53,42 @@ ZoneId paris = ZoneId.of("Europe/Paris");
 
 시계를 앞으로 이동하는 전환에서는 어떤 지역 시간이 실제 시간축에 존재하지 않을 수 있습니다.
 
-```text
-01:58
-01:59
-03:00  <- 시계가 앞으로 이동
-03:01
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "서머타임(DST) 시작 시 존재하지 않는 시각 구간(Gap)",
+  "description": "시계를 앞으로 1시간 이동하는 DST 전환에서는 01:59 직후 바로 03:00으로 건너뛰므로 02:00~02:59 사이의 지역 시각이 실제 시간축에 존재하지 않습니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "t1",
+        "label": "01:58",
+        "tone": "neutral"
+      },
+      {
+        "id": "t2",
+        "label": "01:59",
+        "detail": "전환 직전 시각",
+        "tone": "warning"
+      },
+      {
+        "id": "t3",
+        "label": "03:00",
+        "badge": "1시간 점프",
+        "detail": "시계가 앞으로 이동 (02시대 미존재)",
+        "tone": "danger"
+      },
+      {
+        "id": "t4",
+        "label": "03:01",
+        "tone": "primary"
+      }
+    ]
+  }
+}
 ```
 
 이때 `02:30`은 지역 날짜·시각으로 적을 수 있지만 대응하는 실제 순간이 없습니다. 이런 구간을 **gap**이라고 합니다.
@@ -83,12 +114,48 @@ ZoneId paris = ZoneId.of("Europe/Paris");
 
 사용자가 "매일 현지 오전 9시"를 원한다면 보통 달력상의 다음 날 오전 9시를 의미합니다. DST 전환이 있는 지역에서는 정확히 24시간을 더한 결과가 다음 날 현지 오전 9시가 아닐 수 있습니다.
 
-```text
-달력 기준 +1 day
-→ 다음 날 같은 local time을 목표
-
-정확히 +24 hours
-→ timeline에서 24시간 이동
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "DST 전환일에서의 +1 day(달력) vs +24 hours(시간축)",
+  "description": "서머타임 전환이 포함된 날은 하루가 23시간 또는 25시간이 되므로, 달력 기준 +1 day(Period)와 물리적 +24 hours(Duration)의 결과가 달라집니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "달력 기준 +1 day",
+        "badge": "Period.ofDays(1)",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "목표",
+            "value": "다음 날 같은 현지 시각(예: 오전 9시) 유지"
+          },
+          {
+            "label": "실제 경과",
+            "value": "DST 전환일에는 23시간 또는 25시간 가능"
+          }
+        ]
+      },
+      {
+        "title": "정확히 +24 hours",
+        "badge": "Duration.ofHours(24)",
+        "tone": "warning",
+        "items": [
+          {
+            "label": "목표",
+            "value": "물리적 시간축(timeline)에서 정확히 24시간 이동"
+          },
+          {
+            "label": "결과 시각",
+            "value": "DST 전환일에는 오전 8시 또는 10시가 될 수 있음"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 그래서 반복 일정은 경과 시간과 지역 달력 규칙 중 무엇이 요구사항인지 먼저 정해야 합니다.

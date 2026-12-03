@@ -41,11 +41,42 @@ references:
 
 프론트엔드에서 `/login` 화면으로 이동하는 것만으로 세션이 끝나지는 않습니다. 서버 세션을 무효화하고 브라우저의 세션 쿠키를 만료해야 합니다.
 
-```text
-로그아웃
-  ├─ 서버 세션 무효화
-  ├─ SecurityContext 제거
-  └─ 브라우저 세션 쿠키 만료
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "완전한 로그아웃을 위한 3단계 정리",
+  "description": "화면만 /login으로 이동해서는 세션이 종료되지 않습니다. 서버 세션 무효화, SecurityContext 제거, 브라우저 쿠키 만료를 함께 수행해야 합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "req",
+        "label": "로그아웃 요청 수신",
+        "tone": "primary"
+      },
+      {
+        "id": "session",
+        "label": "서버 세션 무효화",
+        "detail": "세션 저장소에서 기존 세션 ID와 상태를 즉시 폐기한다",
+        "tone": "success"
+      },
+      {
+        "id": "ctx",
+        "label": "SecurityContext 제거",
+        "detail": "현재 요청 스레드의 인증 컨텍스트를 비운다",
+        "tone": "success"
+      },
+      {
+        "id": "cookie",
+        "label": "브라우저 세션 쿠키 만료",
+        "detail": "Set-Cookie Max-Age=0 등으로 클라이언트 쿠키를 삭제한다",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 ### 비밀번호 변경이나 계정 차단 시 기존 세션을 어떻게 할지도 정책이다

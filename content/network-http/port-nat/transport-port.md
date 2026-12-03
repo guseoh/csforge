@@ -21,9 +21,38 @@ references:
 
 IP가 네트워크 계층의 주소를 제공한다면 전송 계층 포트는 TCP 또는 UDP의 통신 종단점을 구분하는 데 사용됩니다. 포트는 16비트 번호이며 프로토콜별로 해석합니다.
 
-```text
-198.51.100.20 TCP 443 → HTTPS 서비스 예시
-198.51.100.20 UDP 53  → DNS 서비스 예시
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "동일 IP 주소에서 프로토콜·포트로 구분되는 서비스",
+  "description": "같은 IP 주소(198.51.100.20)라도 전송 프로토콜(TCP/UDP)과 16비트 포트 번호 조합에 따라 서로 다른 서비스 종단점으로 해석됩니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "TCP 443",
+        "badge": "HTTPS 서비스 예시",
+        "tone": "primary",
+        "summary": "연결 지향 TCP 포트 443은 암호화된 웹 트래픽 종단점으로 사용됩니다.",
+        "items": [
+          { "label": "호스트 IP", "value": "198.51.100.20", "tone": "neutral" },
+          { "label": "전송 프로토콜 · 포트", "value": "TCP / 443", "tone": "primary" }
+        ]
+      },
+      {
+        "title": "UDP 53",
+        "badge": "DNS 서비스 예시",
+        "tone": "success",
+        "summary": "데이터그램 기반 UDP 포트 53은 도메인 이름 질의 종단점으로 사용됩니다.",
+        "items": [
+          { "label": "호스트 IP", "value": "198.51.100.20", "tone": "neutral" },
+          { "label": "전송 프로토콜 · 포트", "value": "UDP / 53", "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 TCP 53과 UDP 53은 서로 다른 전송 프로토콜의 포트입니다. 포트 등록과 관례는 프로토콜을 추정하는 데 도움이 되지만 443이라는 번호만으로 HTTPS 사용 여부를 확정할 수는 없습니다.

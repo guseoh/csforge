@@ -23,8 +23,33 @@ references:
 
 ### 명시적 목적지 매핑
 
-```text
-203.0.113.9:8443 → 10.0.0.20:443
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "인바운드 목적지 포트 포워딩 매핑",
+  "description": "외부에서 새로 들어오는 연결은 명시적 목적지 매핑 규칙을 통해 외부 IP·포트에서 내부 호스트 IP·포트로 변환됩니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "external",
+        "label": "외부 진입 종단점",
+        "badge": "203.0.113.9:8443",
+        "detail": "외부 클라이언트가 접속하는 공인 IP와 포트입니다.",
+        "tone": "primary"
+      },
+      {
+        "id": "internal",
+        "label": "내부 목적지 호스트",
+        "badge": "10.0.0.20:443",
+        "detail": "명시적 목적지 매핑 규칙에 따라 전달되는 사설 IP와 서비스 포트입니다.",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 정적 DNAT 또는 포트 포워딩은 외부 목적지에 대응하는 내부 주소·포트를 지정할 수 있습니다. 기존 동적 매핑을 사용할 수 있는지는 NAT의 매핑 및 필터링 정책에 따라 달라집니다.

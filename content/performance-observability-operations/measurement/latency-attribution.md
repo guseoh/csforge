@@ -42,10 +42,35 @@ API p99가 느려졌다는 사실만으로 SQL에 인덱스를 추가하거나 D
 
 HikariCP 같은 연결 풀에서 사용할 수 있는 연결이 없으면 애플리케이션은 연결을 빌릴 때 기다릴 수 있습니다. SQL이 빨리 실행되더라도 **연결 획득에 170ms를 기다리고 쿼리는 12ms만 실행**했다면 SQL 구문 최적화만으로 170ms 대기를 해결하기 어렵습니다.
 
-```text
-App 요청 ─┬─ pool 대기: 170 ms ─┬─ connection 확보 ─ SQL: 12 ms ─▶ 응답
-          │                     │
-          └─ Hikari active/pending/timeout 경향과 같은 시각에 대조
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "DB 연결 풀 대기와 실제 SQL 실행 시간의 지연 귀속",
+  "description": "전체 지연 중 연결 풀 대기가 170ms이고 SQL 실행은 12ms라면 SQL 튜닝보다 연결 풀 포화(Hikari active·pending·timeout)를 먼저 확인해야 합니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "req", "label": "App 요청 진입", "detail": "DB 작업이 필요한 요청이 연결 풀에서 커넥션을 요청합니다.", "tone": "primary" },
+      {
+        "id": "pool-wait",
+        "label": "연결 풀 대기",
+        "badge": "170 ms (병목)",
+        "detail": "Hikari active / pending / timeout 경향과 같은 시각에 대조합니다.",
+        "tone": "danger"
+      },
+      {
+        "id": "sql-exec",
+        "label": "connection 확보 · SQL 실행",
+        "badge": "12 ms",
+        "detail": "실제 쿼리 실행 자체는 12ms로 전체 지연에서 차지하는 비중이 작습니다.",
+        "tone": "success"
+      },
+      { "id": "resp", "label": "응답 반환", "detail": "대기 시간과 실행 시간을 분리 측정해야 병목 원인을 정확히 짚을 수 있습니다.", "tone": "neutral" }
+    ]
+  }
+}
 ```
 
 이 상황에서는 활성·대기 연결 수, 연결 획득 시간과 제한 시간 초과, 트랜잭션이 연결을 오래 보유하는 구간, 느린 외부 호출을 트랜잭션 안에 넣지 않았는지 등을 확인해야 합니다. 풀 최대 크기를 늘리면 대기가 줄어들 수 있지만 DB 서버의 동시 쿼리·락·CPU 부담과 다른 인스턴스의 연결 예산이 증가하므로 측정 없이 정답처럼 적용하지 않습니다. 반대로 실제 SQL 실행이 오래 걸린다면 DB 실행 계획·락·I/O를 근거로 Database 영역의 쿼리 개선 작업을 연결합니다.

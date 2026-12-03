@@ -57,15 +57,45 @@ LEFT JOIN coupon c
 
 `coupon_id`가 NULL이면 equality가 TRUE가 되지 않기 때문에 coupon row와 매칭되지 않습니다. LEFT JOIN이므로 주문 row 자체는 남고 오른쪽 column이 NULL로 채워집니다.
 
-```text
-orders.coupon_id = NULL
-        │
-        ├─ ON equality는 TRUE가 아님
-        ▼
-coupon 매칭 없음
-        │
-        ▼
-LEFT JOIN이므로 orders는 유지, coupon columns는 NULL
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "NULL 외래 키가 LEFT JOIN에서 평가되는 흐름",
+  "description": "orders.coupon_id가 NULL이면 ON 절의 동등 비교가 UNKNOWN이 되어 coupon과 매칭되지 않으며, LEFT JOIN 규칙에 따라 주문 행은 유지되고 오른쪽 컬럼이 NULL로 채워진다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "null-fk",
+        "label": "orders.coupon_id = NULL",
+        "detail": "쿠폰을 사용하지 않은 주문 행이 조인 입력으로 들어옴",
+        "tone": "neutral"
+      },
+      {
+        "id": "on-eval",
+        "label": "ON o.coupon_id = c.id 평가",
+        "detail": "NULL과의 동등 비교는 TRUE가 아닌 UNKNOWN 반환",
+        "badge": "3값 논리",
+        "tone": "warning"
+      },
+      {
+        "id": "no-match",
+        "label": "coupon 행 매칭 없음",
+        "detail": "ON 조건이 TRUE인 coupon 행을 찾지 못함",
+        "tone": "neutral"
+      },
+      {
+        "id": "left-result",
+        "label": "주문 행 유지, coupon 컬럼 NULL",
+        "detail": "LEFT JOIN이므로 왼쪽 orders 행을 보존하고 오른쪽을 NULL로 채움",
+        "badge": "LEFT JOIN",
+        "tone": "primary"
+      }
+    ]
+  }
+}
 ```
 
 ### `NOT IN`에서 UNKNOWN은 더 위험하다

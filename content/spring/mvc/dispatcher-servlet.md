@@ -43,23 +43,68 @@ OrderResponse getOrder(@PathVariable long id) { ... }
 
 `@PathVariable`, `@RequestHeader`, 현재 사용자 정보 같은 값이 그냥 Java 메서드에 들어오는 것이 아닙니다. `HandlerMethodArgumentResolver`가 매개변수에 맞는 값을 만들고, `@RequestBody`는 `HttpMessageConverter`를 통해 HTTP 본문을 Java 객체로 읽을 수 있습니다.
 
-```text
-POST /orders
-Content-Type: application/json
-        │
-        ▼
-DispatcherServlet
-        │
-        ▼
-HandlerMapping -> OrderController#create
-        │
-        ▼
-HandlerAdapter
-  ├─ ArgumentResolver: header/path/session 등
-  └─ MessageConverter: JSON body -> CreateOrderRequest
-        │
-        ▼
-Controller 메서드 호출
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "POST /orders 요청의 Controller 호출 전 처리 단계",
+  "description": "DispatcherServlet은 HandlerMapping으로 대상 메서드를 찾고, HandlerAdapter가 ArgumentResolver와 MessageConverter로 인자를 완성한 뒤 Controller를 호출한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "req",
+        "label": "POST /orders (JSON)",
+        "detail": "Content-Type: application/json 헤더와 본문을 포함한 HTTP 요청 수신",
+        "badge": "HTTP",
+        "tone": "neutral"
+      },
+      {
+        "id": "dispatcher",
+        "label": "DispatcherServlet",
+        "detail": "Spring MVC front controller로서 전체 요청 처리 조율",
+        "badge": "Front",
+        "tone": "primary"
+      },
+      {
+        "id": "mapping",
+        "label": "HandlerMapping",
+        "detail": "요청 경로·메서드 조건으로 OrderController#create 탐색",
+        "badge": "매핑",
+        "tone": "neutral"
+      },
+      {
+        "id": "adapter",
+        "label": "HandlerAdapter (인자 준비)",
+        "detail": "메서드 호출 전 매개변수 타입과 annotation에 따라 값 생성",
+        "badge": "실행 준비",
+        "tone": "warning",
+        "branches": [
+          {
+            "label": "ArgumentResolver",
+            "condition": "header·path·session",
+            "detail": "경로 변수, 헤더, 인증 주체 등 컨텍스트 값 해석",
+            "tone": "primary"
+          },
+          {
+            "label": "MessageConverter",
+            "condition": "@RequestBody",
+            "detail": "JSON 본문을 CreateOrderRequest 객체로 역직렬화",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "id": "controller",
+        "label": "Controller 메서드 호출",
+        "detail": "준비된 인자를 전달해 실제 핸들러 메서드 본문 실행",
+        "badge": "Handler",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 그래서 바인딩이나 JSON 파싱 오류는 Controller 메서드 본문이 실행되기 전에 발생할 수 있습니다.
@@ -68,17 +113,47 @@ Controller 메서드 호출
 
 Spring Security filter chain 같은 Servlet Filter는 보통 `DispatcherServlet`보다 앞쪽에서 요청을 감쌉니다.
 
-```text
-Servlet 컨테이너
-  │
-  ▼
-Servlet Filter / Spring Security
-  │
-  ▼
-DispatcherServlet
-  │
-  ▼
-Controller
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Servlet Filter와 DispatcherServlet의 실행 위치",
+  "description": "Servlet Filter와 Spring Security filter chain은 DispatcherServlet 앞단에 위치하므로 인증·차단 실패 시 Controller에 도달하지 않는다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "container",
+        "label": "Servlet 컨테이너",
+        "detail": "Tomcat 등 웹 서버가 HTTP 요청을 수신해 Servlet 파이프라인 시작",
+        "badge": "Server",
+        "tone": "neutral"
+      },
+      {
+        "id": "filter",
+        "label": "Servlet Filter / Spring Security",
+        "detail": "DispatcherServlet 이전 단계에서 인증·인가·인코딩·CORS 필터 실행",
+        "badge": "Filter Chain",
+        "tone": "warning"
+      },
+      {
+        "id": "dispatcher",
+        "label": "DispatcherServlet",
+        "detail": "필터를 통과한 요청을 MVC HandlerMapping·HandlerAdapter로 위임",
+        "badge": "Spring MVC",
+        "tone": "primary"
+      },
+      {
+        "id": "controller",
+        "label": "Controller",
+        "detail": "매핑과 인자 해석까지 통과한 요청만 최종 핸들러에 도달",
+        "badge": "Endpoint",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 인증이 Filter 단계에서 실패하면 Controller breakpoint에 도달하지 않는 것이 정상일 수 있습니다. 반대로 Controller mapping 문제라면 Security를 통과한 뒤 DispatcherServlet 단계에서 404·405 같은 결과가 날 수 있습니다.

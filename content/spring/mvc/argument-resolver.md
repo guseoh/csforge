@@ -64,16 +64,40 @@ resolver는 `SecurityContext`의 인증 표현을 애플리케이션에서 사�
 
 resolver는 인자를 생성·변환하는 책임에 적합하지만 주문 가능 여부를 조회하거나 트랜잭션을 열어 도메인 상태를 바꾸는 곳은 아닙니다.
 
-```text
-좋은 후보
-- header/path/query 파싱
-- 현재 인증 사용자 -> 애플리케이션 식별자
-- 페이지 요청 정규화
-
-주의할 후보
-- 주문 생성
-- DB 트랜잭션 조정
-- 도메인 정책 결정
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "Custom ArgumentResolver에 적합한 책임과 피해야 할 책임",
+  "description": "ArgumentResolver는 반복되는 요청·인증 컨텍스트 변환에 적합하며, 트랜잭션이나 도메인 상태 변경 같은 업무 로직을 두어서는 안 된다.",
+  "params": {
+    "columns": [
+      {
+        "title": "좋은 후보 (API·컨텍스트 경계)",
+        "badge": "권장",
+        "tone": "success",
+        "summary": "여러 Controller에서 반복되는 요청 해석과 컨텍스트 추출을 한곳에 모은다.",
+        "items": [
+          { "label": "요청 메타 파싱", "value": "header, path, query 값 추출 및 기본 변환", "tone": "success" },
+          { "label": "인증 사용자 변환", "value": "SecurityContext 인증 정보 → 애플리케이션 회원 식별자", "tone": "success" },
+          { "label": "페이지 요청 정규화", "value": "page/size 기본값과 상한을 일관된 요청 객체로 정리", "tone": "success" }
+        ]
+      },
+      {
+        "title": "주의할 후보 (업무·트랜잭션 경계)",
+        "badge": "지양",
+        "tone": "danger",
+        "summary": "비즈니스 실행과 영속성 조정을 resolver에 숨기면 책임 경계가 흐려진다.",
+        "items": [
+          { "label": "주문 생성 등 쓰기 작업", "value": "인자 준비 단계에서 도메인 상태를 변경하는 부수효과", "tone": "danger" },
+          { "label": "DB 트랜잭션 조정", "value": "애플리케이션 서비스가 맡아야 할 트랜잭션 경계 침범", "tone": "danger" },
+          { "label": "도메인 정책 결정", "value": "주문 가능 여부 판정 같은 핵심 업무 규칙 배치", "tone": "danger" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### 인자 해석 실패는 Controller 본문 이전에 발생한다

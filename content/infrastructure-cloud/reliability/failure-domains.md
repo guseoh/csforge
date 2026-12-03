@@ -26,19 +26,55 @@ references:
 
 인스턴스를 세 대 실행한다고 서비스 장애를 세 대로 분리할 수 있는 것은 아닙니다. 세 대가 모두 하나의 가용 영역(Availability Zone, AZ)에 있다면 같은 전원·네트워크 장애로 동시에 멈출 수 있고, 서로 다른 AZ에 있더라도 모두 같은 단일 DB 인스턴스에 의존한다면 **DB 하나의 장애가 전체 API의 장애**가 될 수 있습니다. 중요한 것은 복제본 수보다 **어떤 자원을 함께 잃는지(failure domain)**를 실제 요청 경로로 추적하는 일입니다.
 
-```text
-                   외부 클라이언트
-                          │
-                  다중 AZ 진입점/LB
-                   ┌──────┴──────┐
-              AZ A │             │ AZ B
-             App A1, A2          App B1, B2
-                   └──────┬──────┘
-                          │
-                    기준 데이터베이스
-               ┌──────────┴──────────┐
-          기본 인스턴스(AZ A)    대기 인스턴스(AZ B)
-               └── 복제·전환 계약 ────┘
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "다중 AZ 장애 도메인 분리와 요청 경로",
+  "description": "다중 AZ 진입점과 애플리케이션 인스턴스, 기본·대기 DB를 서로 다른 가용 영역(AZ A·B)에 배치해 단일 장애 도메인을 줄입니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "client-layer",
+        "title": "외부 진입",
+        "tone": "neutral",
+        "nodes": [
+          { "id": "client", "label": "외부 클라이언트", "tone": "neutral" },
+          { "id": "lb", "label": "다중 AZ 진입점 / LB", "badge": "Multi-AZ", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "app-layer",
+        "title": "애플리케이션 계층 (AZ 분리)",
+        "subtitle": "한 AZ 장애 시 다른 AZ 인스턴스가 요청 처리",
+        "tone": "primary",
+        "nodes": [
+          { "id": "app-a", "label": "App A1, A2", "badge": "AZ A", "tone": "primary" },
+          { "id": "app-b", "label": "App B1, B2", "badge": "AZ B", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "db-layer",
+        "title": "기준 데이터베이스 (복제·전환 계약)",
+        "subtitle": "기본 인스턴스와 대기 인스턴스를 서로 다른 AZ에 배치",
+        "tone": "success",
+        "nodes": [
+          { "id": "db-primary", "label": "기본 인스턴스", "badge": "AZ A", "detail": "주 쓰기·읽기 처리", "tone": "success" },
+          { "id": "db-standby", "label": "대기 인스턴스", "badge": "AZ B", "detail": "복제 유지 및 장애 시 승격", "tone": "warning" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "client", "to": "lb", "label": "요청 진입", "tone": "neutral" },
+      { "from": "lb", "to": "app-a", "label": "AZ A 분산", "tone": "primary" },
+      { "from": "lb", "to": "app-b", "label": "AZ B 분산", "tone": "primary" },
+      { "from": "app-a", "to": "db-primary", "label": "DB 접근", "tone": "success" },
+      { "from": "app-b", "to": "db-primary", "label": "DB 접근", "tone": "success" },
+      { "from": "db-primary", "to": "db-standby", "label": "복제·전환 계약", "tone": "warning" }
+    ]
+  }
+}
 ```
 
 이 그림은 **장애 분석을 위한 예시**입니다. 모든 관리형 DB가 기본적으로 다중 AZ 복제·자동 승격을 제공한다는 뜻이 아닙니다. 실제 데이터베이스 엔진·서비스 유형·옵션에 따라 복제 방식과 전환 시간이 다르며, LB도 현재 구성에서 서로 다른 영역에 배치되었는지 확인해야 합니다.

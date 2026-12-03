@@ -61,9 +61,40 @@ OrderResponse get(...) { ... }
 
 객체 생성은 가능하지만 `@Min(1)` 검증에서 실패할 수 있습니다.
 
-```text
-잘못된 JSON·타입 -> 메시지 변환 실패
-변환은 성공했지만 규칙 위반 -> Bean Validation 실패
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "메시지 변환 실패와 Bean Validation 실패의 구분",
+  "description": "둘 다 400 Bad Request로 응답할 수 있지만, 객체 생성 자체가 실패하는 메시지 변환 오류와 객체 생성 후 제약 위반은 서로 다른 단계에서 발생한다.",
+  "params": {
+    "columns": [
+      {
+        "title": "메시지 변환 실패",
+        "badge": "HttpMessageConverter",
+        "tone": "danger",
+        "summary": "JSON 문법 오류나 타입 불일치로 Java DTO 객체 자체를 만들지 못한다.",
+        "items": [
+          { "label": "입력 예시", "value": "{\"quantity\":\"abc\"} (int 필드에 문자열)", "tone": "danger" },
+          { "label": "발생 시점", "value": "HttpMessageConverter 역직렬화·타입 변환 단계", "tone": "neutral" },
+          { "label": "객체 생성 여부", "value": "DTO 인스턴스 생성 실패", "tone": "warning" }
+        ]
+      },
+      {
+        "title": "Bean Validation 실패",
+        "badge": "@Valid",
+        "tone": "warning",
+        "summary": "DTO 객체 생성은 성공했지만 @Min 등 도메인·요청 제약 조건을 위반한다.",
+        "items": [
+          { "label": "입력 예시", "value": "{\"quantity\":0} (@Min(1) 제약 위반)", "tone": "warning" },
+          { "label": "발생 시점", "value": "역직렬화 완료 직후 Validator 검증 단계", "tone": "neutral" },
+          { "label": "객체 생성 여부", "value": "DTO 인스턴스 생성 성공 후 필드 오류 수집", "tone": "primary" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 두 오류를 모두 400으로 응답하더라도 로그와 필드 오류 계약에서 원인을 구분하면 문제를 찾기 쉽습니다.
@@ -72,14 +103,47 @@ OrderResponse get(...) { ... }
 
 메시지 converter는 getter와 property를 따라 직렬화할 수 있습니다. JPA Entity를 그대로 반환하면 LAZY 연관관계 접근이 직렬화 중 발생해 추가 쿼리나 `LazyInitializationException`을 만들 수 있고 내부 필드가 API에 노출될 수도 있습니다.
 
-```text
-Controller가 JPA Entity 반환
-       │
-       ▼
-JSON 직렬화
-       │ getter 접근
-       ├─ LAZY 연관관계 쿼리 발생 가능
-       └─ 의도하지 않은 필드 노출 가능
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Controller가 JPA Entity를 직접 반환할 때의 직렬화 위험",
+  "description": "HttpMessageConverter가 응답 직렬화 중 Entity의 getter를 순회하면서 의도치 않은 LAZY 쿼리나 내부 필드 노출을 유발할 수 있다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "return_entity",
+        "label": "Controller가 JPA Entity 반환",
+        "detail": "응답 DTO로 변환하지 않고 영속 엔티티 객체를 그대로 반환",
+        "badge": "Anti-Pattern",
+        "tone": "warning"
+      },
+      {
+        "id": "serialize",
+        "label": "JSON 직렬화 (getter 순회)",
+        "detail": "HttpMessageConverter가 프로퍼티와 연관관계 getter를 모두 탐색",
+        "badge": "Jackson",
+        "tone": "danger",
+        "branches": [
+          {
+            "label": "LAZY 연관관계 쿼리 유발",
+            "condition": "프록시 초기화",
+            "detail": "추가 SQL 폭증 또는 LazyInitializationException 발생 가능",
+            "tone": "danger"
+          },
+          {
+            "label": "의도하지 않은 필드 노출",
+            "condition": "내부 스키마 노출",
+            "detail": "민감 정보 유출 및 DB 구조와 API 계약의 강한 결합",
+            "tone": "warning"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 그래서 API 응답 DTO를 분리하는 이유가 Spring MVC 메시지 변환과 JPA 조회 동작에서 함께 드러납니다.

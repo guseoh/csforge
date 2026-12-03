@@ -77,10 +77,40 @@ class PaymentConfig {
 
 `URI`, `Duration`, enum 같은 타입을 사용하면 잘못된 값이 바인딩 시점에 드러날 수 있습니다.
 
-```text
-"2s" -> Duration
-"https://..." -> URI
-"STRICT" -> enum
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "외부 설정 문자열의 타입 안전 변환",
+  "description": "@ConfigurationProperties는 외부 설정의 원시 문자열을 Duration, URI, enum 같은 의미 있는 Java 타입으로 바인딩 시점에 변환한다.",
+  "params": {
+    "columns": [
+      {
+        "title": "원시 설정 문자열",
+        "badge": "YAML / Env",
+        "tone": "neutral",
+        "summary": "단위나 형식이 문자열로만 표현되어 오타나 잘못된 단위를 컴파일·바인딩 시점에 놓치기 쉽다.",
+        "items": [
+          { "label": "connect-timeout", "value": "\"2s\" (문자열)", "tone": "neutral" },
+          { "label": "base-url", "value": "\"https://sandbox.example\" (문자열)", "tone": "neutral" },
+          { "label": "mode", "value": "\"STRICT\" (문자열)", "tone": "neutral" }
+        ]
+      },
+      {
+        "title": "바인딩된 강타입 객체",
+        "badge": "Type-Safe",
+        "tone": "primary",
+        "summary": "의미 있는 Java 타입으로 변환되어 잘못된 형식은 시작 시점에 즉시 드러난다.",
+        "items": [
+          { "label": "Duration", "value": "Duration.ofSeconds(2) — 단위 명확화", "tone": "success" },
+          { "label": "URI", "value": "URI.create(...) — 형식 검증 포함", "tone": "success" },
+          { "label": "Enum", "value": "Mode.STRICT — 허용 값 집합 제한", "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 이것은 단순 편의가 아니라 이후 코드가 매번 문자열 해석과 단위 확인을 반복하지 않게 만듭니다.
@@ -98,14 +128,40 @@ public record WorkerProperties(
 
 운영 환경에서 `concurrency=0`이 들어왔다면 요청 처리 중에 이상하게 실패하기보다 애플리케이션 시작에서 설정 오류로 멈추는 편이 보통 더 안전합니다.
 
-```text
-잘못된 환경 값
-    │
-    ▼
-바인딩 / 검증 실패
-    │
-    ▼
-시작 실패 -> 배포 단계에서 발견
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "시작 시점 설정 검증과 Fail-Fast 흐름",
+  "description": "잘못된 환경 값이 들어오면 @Validated 바인딩 단계에서 애플리케이션 기동을 중단해 배포 단계에서 오류를 조기 발견한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "invalid_env",
+        "label": "잘못된 환경 값 유입",
+        "detail": "예: 운영 환경에서 concurrency=0 또는 null timeout 설정",
+        "badge": "Input",
+        "tone": "warning"
+      },
+      {
+        "id": "bind_validate",
+        "label": "바인딩 및 Bean Validation 실패",
+        "detail": "@ConfigurationProperties 바인딩과 @Validated 제약(@Min, @NotNull) 위반 감지",
+        "badge": "Fail-Fast",
+        "tone": "danger"
+      },
+      {
+        "id": "startup_abort",
+        "label": "애플리케이션 시작 실패",
+        "detail": "잘못된 상태로 요청을 처리하지 않고 배포·기동 단계에서 즉시 문제를 드러냄",
+        "badge": "조기 발견",
+        "tone": "primary"
+      }
+    ]
+  }
+}
 ```
 
 ### 설정 검증이 업무 규칙을 대신하지 않는다
@@ -124,8 +180,47 @@ record PaymentProperties(String apiKey, URI baseUrl) { }
 
 애플리케이션 전체에 `PaymentProperties`를 주입해 모든 클래스가 설정 구조를 알게 하기보다, 설정 경계에서 필요한 값을 사용해 `PaymentClient`를 만들고 서비스에는 완성된 클라이언트를 주입하면 설정 세부가 퍼지는 것을 줄일 수 있습니다.
 
-```text
-Environment -> PaymentProperties -> PaymentClient -> 애플리케이션 서비스
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "설정 경계에서 협력 객체로 이어지는 의존 흐름",
+  "description": "설정 객체(PaymentProperties)를 서비스 전반에 퍼뜨리지 않고 설정 경계에서 클라이언트 생성에만 사용해 결합도를 낮춘다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "env",
+        "label": "Environment",
+        "detail": "외부 프로퍼티·환경 변수 원천",
+        "badge": "Source",
+        "tone": "neutral"
+      },
+      {
+        "id": "props",
+        "label": "PaymentProperties",
+        "detail": "prefix 기반 타입 안전 바인딩 및 검증",
+        "badge": "Config",
+        "tone": "primary"
+      },
+      {
+        "id": "client",
+        "label": "PaymentClient",
+        "detail": "설정 경계에서 필요한 값만 받아 완성된 협력 객체 생성",
+        "badge": "Adapter",
+        "tone": "success"
+      },
+      {
+        "id": "service",
+        "label": "애플리케이션 서비스",
+        "detail": "설정 구조 대신 완성된 클라이언트에 의존",
+        "badge": "Domain",
+        "tone": "neutral"
+      }
+    ]
+  }
+}
 ```
 
 설정 바인딩은 파일을 record로 바꾸는 기능을 넘어 **실행 환경의 입력을 명시적인 타입과 시작 불변식으로 변환하는 경계**입니다.

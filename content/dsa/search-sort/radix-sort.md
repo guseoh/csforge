@@ -29,11 +29,43 @@ references:
 
 기수 정렬은 key 전체를 서로 비교하지 않고, integer나 fixed-format string처럼 여러 digit으로 분해 가능한 key를 자리별로 처리한다. LSD 방식은 가장 낮은 자리부터 높은 자리 순으로 여러 번 정렬한다.
 
-```text
-170, 045, 075, 090, 002, 024
-→ 일의 자리
-→ 십의 자리
-→ 백의 자리
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "LSD 기수 정렬의 자릿수별 안정 정렬 단계",
+  "description": "키 전체를 비교하지 않고 가장 낮은 일의 자리부터 십의 자리, 백의 자리 순으로 안정 정렬을 반복해 최종 정렬을 완성합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "init",
+        "label": "초기 입력",
+        "detail": "170, 045, 075, 090, 002, 024",
+        "tone": "neutral"
+      },
+      {
+        "id": "d1",
+        "label": "1단계: 일의 자리 기준 안정 정렬",
+        "detail": "170, 090, 002, 024, 045, 075",
+        "tone": "primary"
+      },
+      {
+        "id": "d10",
+        "label": "2단계: 십의 자리 기준 안정 정렬",
+        "detail": "002, 024, 045, 170, 075, 090",
+        "tone": "primary"
+      },
+      {
+        "id": "d100",
+        "label": "3단계: 백의 자리 기준 안정 정렬",
+        "detail": "002, 024, 045, 075, 090, 170 (정렬 완료)",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 LSD 기수 정렬에서 중요한 불변식은 **k번째 pass가 끝나면 낮은 k자리까지의 순서가 올바르다**는 것이다. 다음 자리로 넘어갈 때 같은 digit을 가진 원소들의 기존 순서를 보존해야 이전 pass의 결과가 유지되므로, 각 pass는 stable해야 한다.

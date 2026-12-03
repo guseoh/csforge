@@ -36,12 +36,22 @@ references:
 
 한 요청에서 PostgreSQL을 커밋하고 Kafka에도 이벤트를 발행해야 한다고 해 봅시다. 두 작업을 순서대로 실행하면 어느 쪽이 먼저든 **하나만 성공하는 틈**이 생깁니다.
 
-```text
-DB commit 성공
-   │
-   X 프로세스 종료
-   │
-Kafka publish 없음
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "이중 쓰기에서 DB 커밋 후 발행 누락",
+  "description": "DB 커밋과 Kafka 발행을 별도로 실행하면 커밋 직후 프로세스 종료 시 이벤트가 영구 누락될 수 있습니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      { "id": "db-ok", "label": "DB commit 성공", "detail": "원본 PostgreSQL에 업무 상태 변경이 확정됩니다.", "tone": "success" },
+      { "id": "crash", "label": "프로세스 종료", "badge": "실패 지점", "detail": "브로커 발행 요청을 보내기 전에 애플리케이션이 중단됩니다.", "tone": "danger" },
+      { "id": "no-pub", "label": "Kafka publish 없음", "detail": "DB와 이벤트 스트림 간 상태 불일치가 남습니다.", "tone": "warning" }
+    ]
+  }
+}
 ```
 
 반대로 브로커 발행을 먼저 성공시키고 DB 트랜잭션이 롤백되면 존재하지 않는 업무 상태를 하위 시스템이 처리할 수 있습니다.
@@ -60,11 +70,23 @@ DB 커밋이 성공했다면 업무 상태와 아웃박스 레코드가 함께 �
 
 릴레이가 브로커 발행에는 성공했지만 아웃박스 처리 완료 상태를 기록하기 전에 종료될 수 있습니다. CDC도 재시작·재생 과정에서 같은 논리 이벤트를 다시 내보낼 수 있습니다.
 
-```text
-outbox e42
-  ├─ Kafka publish 성공
-  X relay 종료
-  └─ e42 재시도 → 중복 가능
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "아웃박스 릴레이 장애로 인한 중복 발행 가능성",
+  "description": "릴레이가 Kafka 발행에 성공한 뒤 완료 표시 전에 종료되면 재시작 시 같은 아웃박스 레코드를 다시 발행할 수 있습니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      { "id": "e42", "label": "outbox e42 읽기", "detail": "릴레이가 미발행 아웃박스 레코드 e42를 조회합니다.", "tone": "primary" },
+      { "id": "pub", "label": "Kafka publish 성공", "detail": "브로커에 이벤트가 정상 기록됩니다.", "tone": "success" },
+      { "id": "crash", "label": "relay 종료", "badge": "완료 기록 전 장애", "detail": "아웃박스 테이블에 발행 완료 상태를 기록하지 못합니다.", "tone": "danger" },
+      { "id": "retry", "label": "e42 재시도 → 중복 가능", "detail": "재시작된 릴레이가 e42를 다시 발행하므로 멱등 컨슈머가 필요합니다.", "tone": "warning" }
+    ]
+  }
+}
 ```
 
 그래서 안정적인 `eventId`와 멱등 컨슈머가 여전히 필요합니다. 아웃박스가 exactly-once 업무 효과를 자동으로 만드는 것은 아닙니다.

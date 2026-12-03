@@ -30,11 +30,31 @@ references:
 
 PostgreSQL이 원본 데이터를 소유하는 구조라면 쓰기 성공 여부는 원본 저장소를 기준으로 판단하는 편이 자연스럽습니다.
 
-```text
-원본 DB UPDATE + COMMIT
-          │
-          ▼
-관련 캐시 키 삭제
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Cache-Aside 쓰기 순서: 원본 우선 변경 후 캐시 삭제",
+  "description": "원본 PostgreSQL에 먼저 커밋해 쓰기 성공을 확정한 뒤 관련 캐시 키를 삭제합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "db-update",
+        "label": "원본 DB UPDATE + COMMIT",
+        "detail": "원본 저장소를 기준으로 데이터 변경과 성공 여부를 먼저 확정합니다.",
+        "tone": "primary"
+      },
+      {
+        "id": "cache-del",
+        "label": "관련 캐시 키 삭제",
+        "detail": "다음 조회 시 캐시 미스를 통해 최신 값으로 다시 채워지도록 유도합니다.",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 캐시 삭제에 성공하면 다음 조회는 캐시 미스가 되고 최신 원본 값을 다시 채울 수 있습니다. 삭제가 실패하면 TTL이 끝날 때까지 이전 값이 남을 수 있으므로, 원본 커밋과 캐시 무효화가 하나의 원자적 트랜잭션이라고 생각하면 안 됩니다.
@@ -45,13 +65,22 @@ PostgreSQL이 원본 데이터를 소유하는 구조라면 쓰기 성공 여부
 
 Cache-Aside에서 캐시 항목은 퇴출(eviction)이나 Redis 재시작으로 사라질 수 있습니다. 그래도 원본 저장소가 살아 있다면 다시 만들 수 있어야 합니다.
 
-```text
-Redis 데이터 유실
-   │
-   └─ 캐시 미스 증가
-          │
-          ▼
-      PostgreSQL에서 재생성
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "캐시 유실 시 원본 저장소 기반 복원 흐름",
+  "description": "Redis 재시작이나 퇴출로 캐시가 사라져도 PostgreSQL 원본이 유지되면 미스를 통해 값을 다시 채울 수 있습니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      { "id": "loss", "label": "Redis 데이터 유실", "detail": "퇴출(eviction)이나 Redis 재시작으로 캐시 항목이 사라집니다.", "tone": "danger" },
+      { "id": "miss", "label": "캐시 미스 증가", "detail": "요청이 캐시에서 값을 찾지 못하고 원본 조회 경로로 넘어갑니다.", "tone": "warning" },
+      { "id": "rebuild", "label": "PostgreSQL에서 재생성", "detail": "원본 데이터로 응답을 제공하고 캐시를 다시 채웁니다.", "tone": "success" }
+    ]
+  }
+}
 ```
 
 그래서 주문의 원본 상태나 학습 이력처럼 잃으면 안 되는 데이터를 캐시에만 두는 것은 Cache-Aside의 역할과 맞지 않습니다. 캐시는 읽기 비용을 줄이는 장치이고, 데이터 정합성의 최종 책임은 원본 저장소에 남아 있습니다.

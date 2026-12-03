@@ -20,14 +20,48 @@ references:
 
 요청 스레드에서 현재 사용자를 읽던 코드가 `@Async`나 사용자 정의 실행기로 넘어간 뒤 익명 사용자나 `null`을 볼 수 있습니다. `SecurityContextHolder`의 기본 저장 방식은 스레드 로컬이므로 **다른 스레드에 인증 정보가 자동으로 전달되지 않기 때문**입니다.
 
-```text
-HTTP 요청 스레드-12
-SecurityContext(member 42)
-      │
-      │ executor.submit(task)
-      ▼
-작업 스레드-3
-SecurityContext(?)  ← 별도 스레드
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "비동기 스레드 전환 시 SecurityContext 유실",
+  "description": "SecurityContextHolder의 기본 전략은 ThreadLocal이므로 HTTP 요청 스레드에서 별도 작업 스레드로 작업을 넘기면 인증 정보가 자동 전파되지 않습니다.",
+  "params": {
+    "participants": [
+      {
+        "id": "http",
+        "label": "HTTP 요청 스레드-12",
+        "role": "SecurityContext(42)",
+        "tone": "primary"
+      },
+      {
+        "id": "worker",
+        "label": "작업 스레드-3",
+        "role": "별도 스레드",
+        "tone": "warning"
+      }
+    ],
+    "steps": [
+      {
+        "from": "http",
+        "to": "worker",
+        "label": "executor.submit(task)",
+        "detail": "비동기 실행기로 작업 위임 (ThreadLocal 컨텍스트는 복사되지 않음)",
+        "kind": "async",
+        "tone": "warning"
+      },
+      {
+        "from": "worker",
+        "to": "worker",
+        "label": "SecurityContext 조회 결과 없음(?)",
+        "detail": "별도 스레드에는 인증 정보가 없어 익명 또는 null로 관찰됨",
+        "kind": "self",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 ### 인증 정보를 전달하고 사용 후 정리한다

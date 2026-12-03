@@ -41,12 +41,40 @@ Map<String, SortField> allowed = Map.of(
 );
 ```
 
-```text
-API: sort=recent
-        ↓
-서버의 허용된 의미로 해석
-        ↓
-ORDER BY created_at DESC, id DESC
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "허용 목록 기반 정렬 파라미터 해석 흐름",
+  "description": "외부 정렬 문자열을 DB 컬럼명으로 직접 붙이지 않고, 서버가 허용한 의미(sort=recent)를 안전한 ORDER BY 절로 매핑합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "api",
+        "label": "API: sort=recent",
+        "detail": "클라이언트가 제품 차원의 정렬 키 전달",
+        "badge": "External Param",
+        "tone": "neutral"
+      },
+      {
+        "id": "map",
+        "label": "서버의 허용된 의미로 해석",
+        "detail": "화이트리스트 enum/매핑 테이블로 검증 및 변환",
+        "badge": "Allowlist",
+        "tone": "primary"
+      },
+      {
+        "id": "sql",
+        "label": "ORDER BY created_at DESC, id DESC",
+        "detail": "안전한 컬럼과 unique tie-breaker가 포함된 정렬 절 적용",
+        "badge": "Safe Query",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 이렇게 하면 DB 컬럼명이 바뀌어도 외부 API 의미를 유지하기 쉽습니다.
@@ -63,14 +91,44 @@ GET /api/orders?status=PAID,CANCELLED&createdFrom=2026-09-01
 
 ### 정렬의 마지막 tie-breaker가 페이지 경계를 안정시킨다
 
-```text
-필터 적용
-   ↓
-후보 row 집합
-   ↓
-허용된 정렬 + unique tie-breaker
-   ↓
-offset 또는 cursor 경계
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "목록 조회에서 필터·정렬·페이지 경계가 적용되는 순서",
+  "description": "필터링된 후보 집합에 허용된 정렬과 unique tie-breaker를 적용해야 offset이나 cursor 페이지 경계가 안정적으로 유지됩니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "filter",
+        "label": "필터 적용",
+        "detail": "검증된 조건으로 조회 대상 범위를 제한",
+        "tone": "neutral"
+      },
+      {
+        "id": "rows",
+        "label": "후보 Row 집합 형성",
+        "detail": "조건에 일치하는 레코드 집합",
+        "tone": "neutral"
+      },
+      {
+        "id": "sort",
+        "label": "허용된 정렬 + Unique Tie-Breaker",
+        "detail": "동률 값에서도 결정적인 전체 순서를 보장",
+        "badge": "Deterministic",
+        "tone": "primary"
+      },
+      {
+        "id": "page",
+        "label": "Offset 또는 Cursor 경계 절단",
+        "detail": "안정적인 순서 위에서 중복·누락 없이 페이지 추출",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 `createdAt DESC`만 사용했는데 같은 시각의 row가 많으면 페이지 사이의 상대 순서가 흔들릴 수 있습니다. `id DESC` 같은 안정적인 보조 키를 두면 다음 페이지의 기준을 명확하게 만들 수 있습니다.

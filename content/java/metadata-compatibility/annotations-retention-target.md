@@ -56,11 +56,48 @@ class OrderService {
 
 모든 enum 값을 암기하기보다 annotation의 의미가 어떤 프로그램 요소를 설명하는지 먼저 정합니다.
 
-```text
-method 실행 특성 -> METHOD
-parameter 의미    -> PARAMETER
-필드 메타데이터   -> FIELD
-타입 사용 자체    -> TYPE_USE
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "애너테이션 의미에 따른 @Target ElementType 선택",
+  "description": "ElementType 값을 기계적으로 외우기보다 애너테이션이 설명하려는 프로그램 요소의 의미(실행, 매개변수, 필드, 타입 사용)에 맞춰 선택합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "실행·매개변수 대상",
+        "badge": "Method / Param",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "METHOD",
+            "value": "메서드 실행 특성 설명"
+          },
+          {
+            "label": "PARAMETER",
+            "value": "매개변수의 의미·제약 설명"
+          }
+        ]
+      },
+      {
+        "title": "상태·타입 사용 대상",
+        "badge": "Field / Type",
+        "tone": "success",
+        "items": [
+          {
+            "label": "FIELD",
+            "value": "필드 메타데이터·매핑 설명"
+          },
+          {
+            "label": "TYPE_USE",
+            "value": "타입이 사용되는 위치 자체를 설명"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### `@Retention`은 메타데이터를 어느 단계까지 보존할지 정한다
@@ -110,12 +147,51 @@ parameter 의미    -> PARAMETER
 
 Java 리플렉션의 기본 애너테이션 조회 규칙 위에 Spring 같은 프레임워크가 메타 애너테이션 탐색이나 합성 규칙을 더할 수 있습니다.
 
-```text
-Java
-  -> annotation metadata와 reflection 기본 계약
-
-Spring
-  -> 그 metadata를 탐색·합성하고 기능 적용
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "Java 기본 애너테이션 계약과 Spring 합성 계층의 역할 분리",
+  "description": "Java 언어·리플렉션이 애너테이션 메타데이터와 기본 조회 계약을 제공하고, Spring 같은 프레임워크가 그 위에서 메타 애너테이션 탐색과 합성을 수행합니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "spring",
+        "title": "프레임워크 계층 (Spring)",
+        "tone": "success",
+        "nodes": [
+          {
+            "id": "sp",
+            "label": "Spring 메타 애너테이션 처리",
+            "detail": "메타데이터 탐색·합성(@AliasFor 등) 후 기능 적용",
+            "tone": "success"
+          }
+        ]
+      },
+      {
+        "id": "java",
+        "title": "언어·런타임 기반 (Java)",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "jv",
+            "label": "Java 애너테이션 · 리플렉션",
+            "detail": "클래스 파일 메타데이터 보존과 기본 조회 계약 제공",
+            "tone": "primary"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "jv",
+        "to": "sp",
+        "label": "기본 메타데이터 제공"
+      }
+    ]
+  }
+}
 ```
 
 따라서 `@Transactional`이 트랜잭션을 "직접 연다"고 설명하기보다 Spring 인프라가 애너테이션 메타데이터를 해석해 프록시·인터셉터 동작을 적용한다고 이해하는 편이 정확합니다.

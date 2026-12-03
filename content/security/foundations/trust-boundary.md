@@ -20,13 +20,53 @@ references:
 
 프론트엔드가 이미 검증을 했으니 백엔드는 같은 값을 다시 확인하지 않아도 된다고 생각하면 신뢰 경계를 잘못 잡은 것입니다. 공격자는 브라우저 UI를 거치지 않고 HTTP 요청을 직접 만들 수 있습니다.
 
-```text
-사용자 브라우저
-     │  JSON / 헤더 / 쿠키
-     ▼
-──────────── 신뢰 경계 ────────────
-     ▼
-백엔드 API
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "브라우저와 백엔드 API 사이의 신뢰 경계",
+  "description": "프론트엔드 검증은 우회될 수 있으므로 JSON, 헤더, 쿠키 등 브라우저에서 넘어오는 모든 입력은 신뢰 경계 너머의 비신뢰 데이터로 간주하고 백엔드에서 다시 검증해야 합니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "untrusted",
+        "title": "비신뢰 영역 (클라이언트)",
+        "tone": "warning",
+        "nodes": [
+          {
+            "id": "browser",
+            "label": "사용자 브라우저",
+            "detail": "UI 없이도 HTTP 요청을 직접 변조·생성 가능",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "id": "trusted",
+        "title": "신뢰 영역 (서버)",
+        "subtitle": "신뢰 경계 통과 시 입력·인증·인가 재검증 필수",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "api",
+            "label": "백엔드 API",
+            "detail": "요청 형식, 권한, 비즈니스 불변식을 최종 강제",
+            "tone": "primary"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "browser",
+        "to": "api",
+        "label": "JSON / 헤더 / 쿠키 (신뢰 경계 통과)",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 신뢰 경계를 넘은 값은 서버가 기대한 형식과 의미에 맞는지 다시 확인해야 합니다.
@@ -35,11 +75,54 @@ references:
 
 외부 결제 API 응답도 우리가 통제하지 않는 데이터입니다.
 
-```text
-백엔드 ── 요청 ──► 결제 서비스
-백엔드 ◄─ 응답 ── 결제 서비스
-              │
-              └─ 상태 / 금액 / 서명 / 스키마 검증 필요
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "외부 결제 서비스 응답에 대한 신뢰 경계 검증",
+  "description": "외부 API 응답 역시 통제 밖 데이터이므로 백엔드는 응답 수신 후 상태, 금액, 서명, 스키마를 검증한 뒤 내부 상태를 갱신해야 합니다.",
+  "params": {
+    "participants": [
+      {
+        "id": "backend",
+        "label": "백엔드",
+        "role": "신뢰 영역",
+        "tone": "primary"
+      },
+      {
+        "id": "pg",
+        "label": "외부 결제 서비스",
+        "role": "외부 경계",
+        "tone": "warning"
+      }
+    ],
+    "steps": [
+      {
+        "from": "backend",
+        "to": "pg",
+        "label": "결제 승인 요청",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "pg",
+        "to": "backend",
+        "label": "결제 결과 응답 반환",
+        "kind": "response",
+        "tone": "warning"
+      },
+      {
+        "from": "backend",
+        "to": "backend",
+        "label": "응답 무결성·스키마 검증",
+        "detail": "결제 상태, 금액 일치, 서명 유효성, 응답 스키마 확인",
+        "kind": "self",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 외부 시스템의 장애·계약 변경·침해 가능성까지 고려하면 서버끼리 통신한다는 이유만으로 응답을 신뢰할 수 없습니다.

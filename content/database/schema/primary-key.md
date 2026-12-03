@@ -32,14 +32,53 @@ CREATE TABLE member (
 
 이메일이 현재 유일하다고 해서 반드시 기본 키여야 하는 것은 아닙니다. 이메일은 변경될 수 있고 대소문자·정규화 정책이 달라질 수 있습니다. 반면 `member.id`는 회원의 다른 속성이 바뀌어도 같은 회원을 가리키는 내부 식별자로 유지할 수 있습니다.
 
-```text
-member id = 42
-   │
-   ├─ email: old@example.com → new@example.com
-   ├─ nickname 변경
-   └─ profile 변경
-
-identity는 유지
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "대체 키(member.id)가 속성 변경에도 행 정체성을 유지하는 구조",
+  "description": "이메일, 닉네임, 프로필 같은 업무 속성이 바뀌더라도 대체 키인 member.id = 42는 변하지 않으므로 같은 회원을 안정적으로 식별할 수 있다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "pk",
+        "label": "대체 키 member.id = 42",
+        "detail": "DB 내부에서 행을 안정적으로 가리키는 불변 기본 키",
+        "badge": "Surrogate Key",
+        "tone": "primary",
+        "branches": [
+          {
+            "label": "email 변경",
+            "condition": "속성 수정",
+            "detail": "old@example.com → new@example.com",
+            "tone": "neutral"
+          },
+          {
+            "label": "nickname 변경",
+            "condition": "속성 수정",
+            "detail": "표시 이름 변경에도 참조 키 영향 없음",
+            "tone": "neutral"
+          },
+          {
+            "label": "profile 변경",
+            "condition": "속성 수정",
+            "detail": "부가 정보 갱신과 식별자 분리",
+            "tone": "neutral"
+          }
+        ]
+      },
+      {
+        "id": "identity",
+        "label": "행의 정체성(identity) 유지",
+        "detail": "외래 키 참조와 갱신 대상 식별이 깨지지 않고 일관되게 유지됨",
+        "badge": "안정적 식별",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 이런 별도 식별자를 대체 키(surrogate key)라고 부릅니다. 반대로 국가 코드처럼 도메인에서 이미 안정적이고 의미 있는 키가 있다면 자연 키(natural key)를 사용할 수도 있습니다. 중요한 것은 “항상 숫자 ID가 정답”이 아니라 **그 값이 생명주기 동안 식별자로 안정적인가**입니다.

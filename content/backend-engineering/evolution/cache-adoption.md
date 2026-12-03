@@ -22,15 +22,46 @@ references:
 
 ### 먼저 병목을 확인한다
 
-```text
-요청
-  │
-  ▼
-DB query 8 ms
-  │
-JSON 직렬화 2 ms
-  │
-외부 네트워크 120 ms
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "요청 구간별 지연 시간 측정과 실제 병목 확인",
+  "description": "캐시 도입 전에 구간별 지연을 측정해 보면 DB(8ms)가 아니라 외부 네트워크(120ms)가 실제 병목인 경우가 많습니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "req",
+        "label": "요청 수신",
+        "detail": "API 진입 시점",
+        "tone": "neutral"
+      },
+      {
+        "id": "db",
+        "label": "DB Query",
+        "detail": "로컬 쿼리 소요 시간",
+        "badge": "8 ms",
+        "tone": "success"
+      },
+      {
+        "id": "json",
+        "label": "JSON 직렬화",
+        "detail": "응답 본문 생성",
+        "badge": "2 ms",
+        "tone": "success"
+      },
+      {
+        "id": "ext",
+        "label": "외부 네트워크 호출",
+        "detail": "전체 지연의 대부분을 차지하는 핵심 병목 구간",
+        "badge": "120 ms",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 이 상황에서 DB 캐시를 추가해 8ms를 1ms로 줄여도 전체 사용자 지연 시간은 거의 변하지 않습니다. 캐시를 넣기 전에 반복 조회 빈도, 원본 조회 비용, 데이터 변경 빈도, p95/p99 지연 시간을 봅니다.
@@ -41,11 +72,45 @@ JSON 직렬화 2 ms
 
 ### 무효화가 핵심 비용이다
 
-```text
-DB update
-   │
-   ├─ cache delete 성공 → 다음 read에서 재적재
-   └─ cache delete 실패 → 이전 값이 남을 수 있음
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "DB 갱신 후 캐시 무효화 성패에 따른 상태 분기",
+  "description": "DB 업데이트 이후 캐시 삭제가 실패하면 캐시에 이전 값이 남아 데이터 불일치가 발생할 수 있습니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "db_upd",
+        "label": "DB Update 커밋",
+        "detail": "원본(canonical) 데이터 저장소에 새 값 반영",
+        "tone": "primary"
+      },
+      {
+        "id": "evict",
+        "label": "Cache Delete 시도",
+        "detail": "이전 복사본을 제거해 다음 조회 시 최신 값을 적재하도록 유도",
+        "tone": "neutral",
+        "branches": [
+          {
+            "label": "다음 Read에서 재적재",
+            "condition": "cache delete 성공",
+            "detail": "캐시 미스 후 DB의 최신 값을 읽어 캐시 갱신",
+            "tone": "success"
+          },
+          {
+            "label": "이전 값 잔존 (Stale)",
+            "condition": "cache delete 실패",
+            "detail": "TTL 만료나 복구 전까지 오래된 데이터가 노출될 수 있음",
+            "tone": "danger"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 cache-aside에서도 DB와 캐시 변경이 하나의 트랜잭션으로 묶이지 않는다면 실패 순서를 고려해야 합니다. 그래서 핵심 상태를 캐시만의 source of truth로 만들지 않는 원칙이 중요합니다.

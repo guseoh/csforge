@@ -52,13 +52,46 @@ LIMIT 20;
 
 클라이언트에게 `lastCreatedAt`, `lastId` 조합을 직접 만들게 하면 내부 정렬 정책을 바꾸기 어려워집니다. 서버가 continuation state를 token으로 발급하고 클라이언트는 해석하지 않은 채 다음 요청에 돌려주는 형태가 API 진화에 유리합니다.
 
-```text
-server
-  └─ 다음 위치 + 필요한 요청 문맥
-          ↓ encode/sign/store
-       cursor token
-          ↓
-client는 그대로 반환
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "불투명 Cursor Token 발급 및 재전달 흐름",
+  "description": "서버가 내부 정렬 위치와 요청 문맥을 인코딩·서명해 token으로 발급하면, 클라이언트는 내부 구조를 해석하지 않고 그대로 다음 요청에 돌려줍니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "state",
+        "label": "서버: 다음 위치 + 요청 문맥 구성",
+        "detail": "마지막 항목의 정렬 키와 필요한 필터·정렬 문맥을 수집",
+        "badge": "Server",
+        "tone": "primary"
+      },
+      {
+        "id": "encode",
+        "label": "Encode / Sign / Store",
+        "detail": "내부 컬럼 구조를 감추고 변조를 방지하는 형태로 변환",
+        "tone": "neutral"
+      },
+      {
+        "id": "token",
+        "label": "불투명 Cursor Token 발급",
+        "detail": "클라이언트에게는 의미 없는 문자열 토큰으로 응답",
+        "badge": "Opaque Token",
+        "tone": "success"
+      },
+      {
+        "id": "client",
+        "label": "클라이언트: 해석 없이 그대로 반환",
+        "detail": "다음 페이지 요청 시 발급받은 token을 그대로 전달해 API 진화 용이",
+        "badge": "Client",
+        "tone": "primary"
+      }
+    ]
+  }
+}
 ```
 
 단순히 내부 필드를 base64로 인코딩했다고 보안이 생기는 것은 아닙니다. token 변조가 결과 정확성이나 권한 문제를 만들 수 있다면 서명·검증 또는 server-side state 같은 보호를 threat model에 맞게 둡니다. Cursor는 인증·인가 token을 대신하지 않습니다.

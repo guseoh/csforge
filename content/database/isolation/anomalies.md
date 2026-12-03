@@ -30,51 +30,91 @@ T2가 T1의 커밋되지 않은 값을 읽었다면 dirty read입니다. T1이 �
 
 ### Non-repeatable read: 같은 행을 다시 읽었는데 값이 달라진다
 
-```text
-T1                               T2
-──────────────────────────────   ─────────────────────
-BEGIN
-SELECT balance → 100
-                                 BEGIN
-                                 UPDATE balance=200
-                                 COMMIT
-SELECT balance → 200
-COMMIT
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "Non-repeatable read 발생 순서",
+  "description": "READ COMMITTED에서 T1이 같은 행을 두 번 SELECT하는 사이에 T2가 값을 수정하고 커밋하면, 두 번째 SELECT에서 다른 값을 읽게 된다.",
+  "params": {
+    "participants": [
+      { "id": "t1", "label": "T1", "role": "읽기 트랜잭션", "tone": "primary" },
+      { "id": "db", "label": "DB (balance)", "role": "행 데이터", "tone": "neutral" },
+      { "id": "t2", "label": "T2", "role": "쓰기 트랜잭션", "tone": "warning" }
+    ],
+    "steps": [
+      { "from": "t1", "to": "db", "label": "BEGIN / SELECT balance", "detail": "첫 번째 문장 스냅샷으로 조회", "kind": "request", "tone": "primary" },
+      { "from": "db", "to": "t1", "label": "100 반환", "kind": "response", "tone": "primary" },
+      { "from": "t2", "to": "db", "label": "BEGIN / UPDATE balance=200", "detail": "같은 행의 balance를 200으로 변경", "kind": "request", "tone": "warning" },
+      { "from": "t2", "to": "db", "label": "COMMIT", "detail": "변경된 행 버전이 커밋됨", "kind": "request", "tone": "warning" },
+      { "from": "t1", "to": "db", "label": "SELECT balance (재조회)", "detail": "새 문장 스냅샷을 얻어 조회", "kind": "request", "tone": "danger" },
+      { "from": "db", "to": "t1", "label": "200 반환 (값 변경 관측)", "detail": "같은 트랜잭션 안에서 100 → 200으로 달라짐", "kind": "response", "tone": "danger" },
+      { "from": "t1", "to": "db", "label": "COMMIT", "kind": "request", "tone": "neutral" }
+    ]
+  }
+}
 ```
 
 READ COMMITTED에서는 T1의 두 SELECT가 서로 다른 SQL 문 스냅샷을 사용할 수 있어 이런 변화가 보일 수 있습니다.
 
 ### Phantom read: 같은 조건의 행 집합이 달라진다
 
-```text
-T1                               T2
-──────────────────────────────   ─────────────────────
-BEGIN
-SELECT count(*)
-WHERE status='PENDING' → 10
-                                 BEGIN
-                                 INSERT PENDING row
-                                 COMMIT
-SELECT count(*)
-WHERE status='PENDING' → 11
-COMMIT
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "Phantom read 발생 순서",
+  "description": "T1이 조건을 만족하는 행 집합을 두 번 조회하는 사이에 T2가 새 행을 삽입하고 커밋하면, 두 번째 조회에서 이전에는 없던 행이 포함된다.",
+  "params": {
+    "participants": [
+      { "id": "t1", "label": "T1", "role": "집계 트랜잭션", "tone": "primary" },
+      { "id": "db", "label": "DB (orders)", "role": "PENDING 행 집합", "tone": "neutral" },
+      { "id": "t2", "label": "T2", "role": "삽입 트랜잭션", "tone": "warning" }
+    ],
+    "steps": [
+      { "from": "t1", "to": "db", "label": "BEGIN / SELECT count(*) WHERE PENDING", "detail": "조건에 맞는 행 수를 첫 스냅샷으로 조회", "kind": "request", "tone": "primary" },
+      { "from": "db", "to": "t1", "label": "10건 반환", "kind": "response", "tone": "primary" },
+      { "from": "t2", "to": "db", "label": "BEGIN / INSERT PENDING row", "detail": "조건을 만족하는 새 행 추가", "kind": "request", "tone": "warning" },
+      { "from": "t2", "to": "db", "label": "COMMIT", "kind": "request", "tone": "warning" },
+      { "from": "t1", "to": "db", "label": "SELECT count(*) WHERE PENDING", "detail": "같은 조건으로 재조회", "kind": "request", "tone": "danger" },
+      { "from": "db", "to": "t1", "label": "11건 반환 (행 집합 변화)", "detail": "새 행이 끼어들어 유령 행(phantom) 관측", "kind": "response", "tone": "danger" },
+      { "from": "t1", "to": "db", "label": "COMMIT", "kind": "request", "tone": "neutral" }
+    ]
+  }
+}
 ```
 
 같은 특정 행의 값이 바뀐 것이 아니라 **조건을 만족하는 행 집합 자체가 달라진 것**이 핵심입니다.
 
 ### Lost update: 먼저 읽은 값을 기준으로 한 쓰기가 다른 변경을 덮어버린다
 
-```text
-T1                               T2
-──────────────────────────────   ─────────────────────
-BEGIN                            BEGIN
-SELECT quantity → 10             SELECT quantity → 10
-Java에서 9 계산                   Java에서 9 계산
-UPDATE quantity=9
-                                 UPDATE quantity=9 → T1 COMMIT 대기
-COMMIT
-                                 wait 종료, UPDATE 수행
-                                 COMMIT
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "Lost update 발생 순서",
+  "description": "두 트랜잭션이 같은 초기값 10을 읽고 애플리케이션에서 각각 9를 계산해 절대값으로 UPDATE하면, 먼저 커밋된 변경이 뒤따른 UPDATE에 덮어씌워진다.",
+  "params": {
+    "participants": [
+      { "id": "t1", "label": "T1", "role": "트랜잭션 1", "tone": "primary" },
+      { "id": "db", "label": "DB (quantity)", "role": "재고 행", "tone": "neutral" },
+      { "id": "t2", "label": "T2", "role": "트랜잭션 2", "tone": "warning" }
+    ],
+    "steps": [
+      { "from": "t1", "to": "db", "label": "BEGIN / SELECT quantity", "detail": "초기값 10 조회", "kind": "request", "tone": "primary" },
+      { "from": "t2", "to": "db", "label": "BEGIN / SELECT quantity", "detail": "같은 초기값 10 조회", "kind": "request", "tone": "warning" },
+      { "from": "t1", "to": "t1", "label": "애플리케이션에서 10 - 1 = 9 계산", "kind": "self", "tone": "primary" },
+      { "from": "t2", "to": "t2", "label": "애플리케이션에서 10 - 1 = 9 계산", "kind": "self", "tone": "warning" },
+      { "from": "t1", "to": "db", "label": "UPDATE quantity = 9", "detail": "행 잠금 획득 후 9 기록", "kind": "request", "tone": "primary" },
+      { "from": "t2", "to": "db", "label": "UPDATE quantity = 9 (대기)", "detail": "T1 행 잠금 해제를 기다림", "kind": "request", "tone": "warning" },
+      { "from": "t1", "to": "db", "label": "COMMIT", "detail": "T1 변경 확정 및 잠금 해제", "kind": "request", "tone": "success" },
+      { "from": "t2", "to": "db", "label": "대기 종료 후 UPDATE quantity = 9", "detail": "T1의 감소를 덮어쓰고 9로 커밋(갱신 손실)", "kind": "request", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 두 요청 모두 감소시켰다고 생각하지만 최종 값은 9라서 한 번의 변경이 사라졌습니다. 이것은 `SELECT → 애플리케이션 계산 → 절대값 UPDATE` 같은 읽기-수정-쓰기에서 특히 주의해야 합니다. 반대로 `UPDATE ... SET quantity = quantity - 1`처럼 DB가 현재 행 버전을 기준으로 직접 계산하는 SQL 문은 PostgreSQL의 동시 UPDATE 처리 방식이 다르므로 같은 예와 동일시하면 안 됩니다.

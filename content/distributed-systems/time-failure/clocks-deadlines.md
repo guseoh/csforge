@@ -28,9 +28,38 @@ references:
 
 Wall clock은 사용자에게 보여 줄 시각이나 만료 날짜처럼 달력상의 시간을 표현하는 데 적합합니다. 반면 한 프로세스 안에서 시간 초과나 작업 소요 시간을 재려면 시각 조정의 영향을 받지 않는 monotonic time이 더 적합합니다.
 
-```text
-wall clock      → 실제 시각, 기록 시각, 달력 기반 만료
-monotonic time  → 경과 시간, 로컬 시간 초과, 재시도 대기 시간
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "Wall Clock vs Monotonic Time 용도 구분",
+  "description": "시각 동기화 조정의 영향을 받는 Wall clock은 달력 시각 표시에 쓰고, 단조 증가하는 Monotonic time은 경과 시간과 타임아웃 측정에 사용합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Wall Clock",
+        "badge": "달력 시각",
+        "tone": "warning",
+        "summary": "NTP 조정으로 앞뒤로 뛸 수 있지만 사람과 시스템 간 기준 시각을 표현합니다.",
+        "items": [
+          { "label": "적합한 용도", "value": "실제 시각, 로그 기록 시각, 달력 기반 만료 시각", "tone": "primary" },
+          { "label": "주의점", "value": "시각 조정(jump)으로 인해 소요 시간 계산이 음수·왜곡될 수 있음", "tone": "warning" }
+        ]
+      },
+      {
+        "title": "Monotonic Time",
+        "badge": "단조 증가",
+        "tone": "success",
+        "summary": "한 프로세스 안에서 시각 조정의 영향 없이 일정하게 앞으로만 흐릅니다.",
+        "items": [
+          { "label": "적합한 용도", "value": "경과 시간 측정, 로컬 시간 초과(timeout), 재시도 대기 시간", "tone": "success" },
+          { "label": "주의점", "value": "서로 다른 노드 간 절대 시각 비교에는 사용할 수 없음", "tone": "neutral" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 서로 다른 호스트가 남긴 wall-clock timestamp만 비교해 두 이벤트의 인과 순서를 단정하면 안 됩니다. 순서가 중요한 프로토콜에서는 리비전(revision), 순번(sequence), 로그 인덱스나 논리 시계처럼 해당 시스템이 정의한 순서 정보를 사용합니다.

@@ -28,15 +28,44 @@ GROUP BY member_id;
 
 입력이 주문 1,000건이어도 회원이 80명이면 출력은 최대 80개의 그룹 행이 됩니다.
 
-```text
-orders rows
-  101(member 7, 1000)
-  102(member 7, 2000)
-  103(member 8, 5000)
-        │
-        ▼ GROUP BY member_id
-member 7 group ─► SUM = 3000
-member 8 group ─► SUM = 5000
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "GROUP BY member_id가 여러 주문 행을 그룹 결과로 축소하는 과정",
+  "description": "같은 member_id를 가진 여러 주문 행이 하나의 그룹으로 묶이고, SUM(amount) 집계 함수가 각 그룹을 단일 출력 행으로 줄인다.",
+  "params": {
+    "layers": [
+      {
+        "id": "input",
+        "title": "입력 행 (orders)",
+        "subtitle": "3건의 개별 주문 행",
+        "tone": "neutral",
+        "nodes": [
+          { "id": "o101", "label": "order 101", "detail": "member 7, amount 1000", "tone": "primary" },
+          { "id": "o102", "label": "order 102", "detail": "member 7, amount 2000", "tone": "primary" },
+          { "id": "o103", "label": "order 103", "detail": "member 8, amount 5000", "tone": "success" }
+        ]
+      },
+      {
+        "id": "output",
+        "title": "GROUP BY member_id 출력",
+        "subtitle": "회원별 1개 그룹 행으로 축소",
+        "tone": "primary",
+        "nodes": [
+          { "id": "g7", "label": "member 7 group", "detail": "SUM(amount) = 3000", "badge": "2행 → 1행", "tone": "primary" },
+          { "id": "g8", "label": "member 8 group", "detail": "SUM(amount) = 5000", "badge": "1행 → 1행", "tone": "success" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "o101", "to": "g7", "label": "member 7 묶음", "tone": "primary" },
+      { "from": "o102", "to": "g7", "label": "member 7 묶음", "tone": "primary" },
+      { "from": "o103", "to": "g8", "label": "member 8 묶음", "tone": "success" }
+    ]
+  }
+}
 ```
 
 ### `COUNT(*)`와 `COUNT(column)`은 NULL에서 다르다

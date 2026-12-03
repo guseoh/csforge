@@ -21,12 +21,44 @@ references:
 
 우선순위 큐는 삽입 순서가 아니라 **priority가 가장 높은 또는 낮은 원소를 다음 대상으로 선택하는 ADT**다. FIFO 큐와는 ordering contract 자체가 다르다.
 
-```text
-insert(A, 5)
-insert(B, 1)
-insert(C, 3)
-
-min-priority queue → B가 먼저 선택됨
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "최소 우선순위 큐의 삽입 순서와 추출 우선순위",
+  "description": "A(5), B(1), C(3) 순서로 삽입하더라도 최소 우선순위 큐는 삽입 순서가 아닌 우선순위 값이 가장 작은 B(1)를 먼저 꺼냅니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "i1",
+        "label": "insert(A, 5)",
+        "detail": "우선순위 5 삽입",
+        "tone": "neutral"
+      },
+      {
+        "id": "i2",
+        "label": "insert(B, 1)",
+        "detail": "우선순위 1 삽입 (최솟값)",
+        "tone": "primary"
+      },
+      {
+        "id": "i3",
+        "label": "insert(C, 3)",
+        "detail": "우선순위 3 삽입",
+        "tone": "neutral"
+      },
+      {
+        "id": "out",
+        "label": "poll() → B(1) 선택",
+        "badge": "min 우선",
+        "detail": "삽입 순서와 무관하게 최솟값 B 추출",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 일반적인 연산은 `insert`, `peek-min/max`, `extract-min/max`다. Binary heap은 이를 구현하는 대표적인 자료구조로, 루트에 최우선 원소를 두기 때문에 peek를 O(1), insert와 extract를 O(log n)에 제공할 수 있다.

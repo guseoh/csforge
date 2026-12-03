@@ -20,21 +20,59 @@ references:
 
 컨트롤러가 세션 저장소를 매번 직접 조회하지 않아도 현재 사용자를 알 수 있는 이유는 Spring Security가 앞선 필터에서 인증 상태를 복원해 `SecurityContext`에 넣기 때문입니다.
 
-```text
-HTTP 요청
-    │
-    ▼
-보안 필터
-    │ 세션/토큰에서 Authentication 복원
-    ▼
-SecurityContext
-    │
-    ▼
-SecurityContextHolder
-    │
-    ├─ 인가 필터
-    ├─ 컨트롤러 인자
-    └─ 애플리케이션의 현재 사용자 조회
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "SecurityContext 복원과 요청 처리 중 참조 흐름",
+  "description": "앞선 보안 필터가 세션·토큰에서 Authentication을 복원해 SecurityContextHolder에 저장하면, 이후 인가 필터·컨트롤러·애플리케이션이 현재 사용자를 조회할 수 있습니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "req",
+        "label": "HTTP 요청 도착",
+        "tone": "neutral"
+      },
+      {
+        "id": "filter",
+        "label": "보안 필터",
+        "detail": "세션 또는 토큰에서 Authentication을 복원한다",
+        "tone": "primary"
+      },
+      {
+        "id": "ctx",
+        "label": "SecurityContext 저장",
+        "detail": "복원된 Authentication을 SecurityContext에 담는다",
+        "tone": "primary"
+      },
+      {
+        "id": "holder",
+        "label": "SecurityContextHolder 제공",
+        "detail": "현재 스레드 실행 흐름 전반에서 인증 주체를 조회한다",
+        "tone": "success",
+        "branches": [
+          {
+            "label": "인가 필터",
+            "detail": "접근 제어 규칙 평가",
+            "tone": "neutral"
+          },
+          {
+            "label": "컨트롤러 인자",
+            "detail": "@AuthenticationPrincipal 등 주입",
+            "tone": "neutral"
+          },
+          {
+            "label": "애플리케이션 조회",
+            "detail": "현재 사용자 식별자 확인",
+            "tone": "neutral"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### 기본 스레드 로컬 모델은 요청 처리 흐름에 잘 맞는다

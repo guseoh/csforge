@@ -30,14 +30,27 @@ references:
 
 기본 스트리밍 복제는 비동기입니다. 프라이머리에서 커밋이 성공한 직후 WAL이 스탠바이에 도착하고 재실행되기까지 시간이 필요할 수 있습니다. 따라서 사용자가 방금 저장한 값을 곧바로 Hot Standby에서 읽으면 이전 값을 볼 수 있습니다.
 
-```text
-Primary: order status = PAID commit
-   │
-   ├─ Client success response
-   │
-   └─ WAL 전송/적용 중...
-              │
-Hot Standby: 아직 CREATED
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "비동기 복제에서 프라이머리 커밋과 Hot Standby 시점 차이",
+  "description": "프라이머리가 PAID 커밋 성공을 클라이언트에 응답한 직후에도 WAL 전송과 재생이 진행 중이므로, Hot Standby는 아직 이전 상태(CREATED)를 볼 수 있다.",
+  "params": {
+    "participants": [
+      { "id": "client", "label": "Client", "role": "애플리케이션", "tone": "primary" },
+      { "id": "primary", "label": "Primary", "role": "쓰기 원본", "tone": "success" },
+      { "id": "standby", "label": "Hot Standby", "role": "읽기 가능 복제본", "tone": "warning" }
+    ],
+    "steps": [
+      { "from": "client", "to": "primary", "label": "order status = PAID 커밋", "kind": "request", "tone": "primary" },
+      { "from": "primary", "to": "client", "label": "success 응답 반환", "detail": "프라이머리 로컬 커밋 완료 즉시 응답", "kind": "response", "tone": "success" },
+      { "from": "primary", "to": "standby", "label": "WAL 비동기 전송 · 적용 진행 중", "detail": "네트워크 전송 및 replay 완료까지 지연 발생", "kind": "async", "tone": "warning" },
+      { "from": "standby", "to": "standby", "label": "현재 조회 상태: 아직 CREATED", "detail": "복제 지연 구간에서는 이전 상태가 관측됨", "kind": "self", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 이 차이를 복제 지연(replication lag)의 한 형태로 관측할 수 있습니다.

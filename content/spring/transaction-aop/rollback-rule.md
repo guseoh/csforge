@@ -82,12 +82,47 @@ public void place() {
 
 DB 트랜잭션이 rollback되어도 이미 외부 PG에서 승인된 결제는 자동으로 취소되지 않습니다.
 
-```text
-DB INSERT --------┐
-                  ├─ 예외 -> DB rollback 가능
-외부 결제 승인 ----┘                ▲
-     │                              │
-     └ 이미 외부 시스템에서 성공 ---- 자동 rollback 대상 아님
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "로컬 DB Rollback과 외부 API 부수 효과의 불일치",
+  "description": "트랜잭션 내 예외로 로컬 DB 변경은 롤백할 수 있지만, 이미 외부 PG에서 승인된 결제는 자동 취소되지 않아 별도 보상 설계가 필요하다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "work",
+        "label": "DB INSERT + 외부 결제 승인 실행",
+        "detail": "orderRepository.save()와 paymentClient.charge()가 차례로 성공",
+        "badge": "실행 중",
+        "tone": "primary"
+      },
+      {
+        "id": "ex",
+        "label": "RuntimeException 발생",
+        "detail": "트랜잭션 경계 밖으로 예외가 전파되어 rollback 규칙이 작동",
+        "badge": "예외",
+        "tone": "danger",
+        "branches": [
+          {
+            "label": "로컬 DB Rollback 수행",
+            "condition": "DB 트랜잭션 범위",
+            "detail": "DB INSERT 변경은 트랜잭션 매니저가 정상적으로 되돌림",
+            "tone": "success"
+          },
+          {
+            "label": "외부 결제 승인 상태 유지",
+            "condition": "자동 rollback 대상 아님",
+            "detail": "외부 PG에 이미 반영됨 → 멱등성·보상·환불·대사 설계 필요",
+            "tone": "danger"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 이런 분산 부수 효과에는 멱등성, 보상·환불, 상태 대사(reconciliation) 같은 별도 설계가 필요합니다.

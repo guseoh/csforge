@@ -75,12 +75,64 @@ final class VendorPaymentAdapter implements PaymentGateway {
 
 실제 경계에서는 타입뿐 아니라 단위, 식별자, 시간 표현, 실패 방식이 다를 수 있습니다.
 
-```text
-내부 의미          외부 표현
-Money              cents 정수
-PaymentId          vendor 문자열 ID
-PaymentDeclined    공급자 오류 코드
-Instant            epoch milliseconds
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "어댑터 경계에서의 내부 도메인 의미와 외부 표현 매핑",
+  "description": "어댑터는 단순 메서드 이름 변환을 넘어 금액 단위, 식별자, 실패 표현, 시간 타입을 내부 도메인 모델과 외부 공급자 표현 사이에서 변환합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "내부 도메인 의미",
+        "badge": "Domain Model",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "금액",
+            "value": "Money"
+          },
+          {
+            "label": "식별자",
+            "value": "PaymentId"
+          },
+          {
+            "label": "실패 모델",
+            "value": "PaymentDeclined"
+          },
+          {
+            "label": "시각",
+            "value": "Instant"
+          }
+        ]
+      },
+      {
+        "title": "외부 공급자 표현",
+        "badge": "External API",
+        "tone": "neutral",
+        "items": [
+          {
+            "label": "금액",
+            "value": "cents 정수"
+          },
+          {
+            "label": "식별자",
+            "value": "vendor 문자열 ID"
+          },
+          {
+            "label": "실패 모델",
+            "value": "공급자 오류 코드"
+          },
+          {
+            "label": "시각",
+            "value": "epoch milliseconds"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 Adapter의 역할은 이런 차이를 변환하면서 **내부 계약의 의미를 보존하는 것**입니다. 예를 들어 금액을 작은 정수 타입으로 바꾸다가 오버플로가 발생할 수 있다면 값을 조용히 잘라 내기보다 안전하게 거부해야 합니다.

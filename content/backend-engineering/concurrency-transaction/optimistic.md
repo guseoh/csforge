@@ -63,12 +63,71 @@ class Order {
 
 Optimistic version은 stale write를 알아내지만 이후 무엇을 해야 하는지는 결정하지 않습니다.
 
-```text
-version conflict
-   ├─ 최신 데이터를 다시 보여 주고 사용자가 재편집
-   ├─ 안전한 operation이면 제한적으로 retry
-   ├─ 두 변경을 merge할 수 있다면 병합 정책 적용
-   └─ 현재 상태에서는 작업 불가라면 conflict 반환
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "Version Conflict 감지와 해결 전략 분리",
+  "description": "Optimistic version 검사는 stale write를 감지하는 역할까지 담당하며, 이후 대응 정책은 유스케이스 성격에 따라 선택해야 합니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "detect",
+        "title": "충돌 감지 계층",
+        "subtitle": "Stale write 여부만 판별",
+        "tone": "warning",
+        "nodes": [
+          {
+            "id": "conflict",
+            "label": "Version Conflict 감지",
+            "detail": "기대 버전과 현재 저장된 버전 불일치",
+            "badge": "Optimistic Lock",
+            "tone": "danger"
+          }
+        ]
+      },
+      {
+        "id": "resolve",
+        "title": "충돌 해결 정책 (유스케이스별 선택)",
+        "subtitle": "비즈니스 의미에 따라 후속 동작을 결정",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "reedit",
+            "label": "최신 데이터 재조회·재편집",
+            "detail": "사용자에게 최신 상태를 보여 주고 다시 수정 유도",
+            "tone": "primary"
+          },
+          {
+            "id": "retry",
+            "label": "제한적 Retry",
+            "detail": "재실행이 안전한 연산일 때 횟수 제한을 두고 재시도",
+            "tone": "success"
+          },
+          {
+            "id": "merge",
+            "label": "변경 병합 (Merge)",
+            "detail": "서로 충돌하지 않는 필드라면 병합 정책 적용",
+            "tone": "neutral"
+          },
+          {
+            "id": "reject",
+            "label": "409 Conflict 반환",
+            "detail": "현재 상태에서는 작업을 계속할 수 없음을 명시적으로 응답",
+            "tone": "warning"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "conflict", "to": "reedit", "label": "사용자 편집 화면", "tone": "primary" },
+      { "from": "conflict", "to": "retry", "label": "안전한 자동 연산", "tone": "success" },
+      { "from": "conflict", "to": "merge", "label": "병합 가능 도메인", "tone": "neutral" },
+      { "from": "conflict", "to": "reject", "label": "상태 전이 불가", "tone": "warning" }
+    ]
+  }
+}
 ```
 
 사용자가 입력한 값을 자동으로 다시 적용한다고 business 의미가 항상 보존되는 것은 아닙니다. 예를 들어 재고 구매를 무조건 자동 retry하면 사용자가 보았던 가격·재고 상태와 다른 시점에 구매가 성공할 수 있습니다.

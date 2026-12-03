@@ -36,12 +36,38 @@ references:
 
 Dynamo는 높은 가용성을 위해 객체 버전 관리와 충돌 조정을 사용합니다. 읽기 복구(read repair)나 힌트 기반 인계(hinted handoff) 같은 메커니즘도 이 모델의 운영 방식에 속합니다. 반면 Raft 계열은 리더가 복제 로그를 관리하고 다수 노드의 동의를 통해 로그 엔트리의 커밋을 결정합니다.
 
-```text
-Dynamo 방식
-복제본 읽기/쓰기 → 버전 비교 → 충돌 조정/복구
-
-Raft 방식
-리더 로그 → 복제본 동의 → 다수결 커밋
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "Dynamo 정족수·충돌 조정 vs Raft 리더 로그 합의",
+  "description": "Dynamo 방식은 높은 가용성을 위해 버전 비교와 사후 충돌 조정을 사용하고, Raft 방식은 리더 로그와 다수결 동의로 커밋 순서를 확정합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Dynamo 방식",
+        "badge": "가용성·버전 조정",
+        "tone": "warning",
+        "summary": "리더 없이 복제본 읽기·쓰기를 수행하고 버전 비교로 충돌을 조정합니다.",
+        "items": [
+          { "label": "처리 흐름", "value": "복제본 읽기/쓰기 → 버전 비교 → 충돌 조정/복구", "tone": "warning" },
+          { "label": "보조 메커니즘", "value": "읽기 복구(read repair), 힌트 기반 인계(hinted handoff)", "tone": "neutral" }
+        ]
+      },
+      {
+        "title": "Raft 방식",
+        "badge": "리더·다수결 합의",
+        "tone": "primary",
+        "summary": "리더가 복제 로그 순서를 관리하고 다수 노드의 동의로 커밋을 확정합니다.",
+        "items": [
+          { "label": "처리 흐름", "value": "리더 로그 기록 → 복제본 동의 → 다수결 커밋", "tone": "primary" },
+          { "label": "핵심 특성", "value": "로그 엔트리 순서와 일관된 상태 머신 복제 보장", "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 따라서 두 시스템이 모두 과반수나 정족수라는 말을 사용한다고 해서 `R/W` 공식과 합의 프로토콜의 커밋 규칙을 서로 바꿔 쓸 수는 없습니다.

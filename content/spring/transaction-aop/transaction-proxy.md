@@ -47,12 +47,38 @@ class OrderService {
 
 기본 propagation인 `REQUIRED`에서는 현재 실행 흐름에 참여 가능한 트랜잭션이 이미 있으면 그 트랜잭션에 참여하고, 없으면 새 트랜잭션을 시작합니다.
 
-```text
-기존 트랜잭션 없음
-호출자 -> proxy -> 새 트랜잭션 T1 -> 메서드
-
-기존 트랜잭션 T0 존재
-호출자 -> proxy -> T0에 참여 -> 메서드
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "REQUIRED 전파 속성에서 기존 트랜잭션 유무에 따른 동작",
+  "description": "기본 propagation인 REQUIRED는 기존 트랜잭션이 없을 때만 새 트랜잭션을 시작하고, 이미 존재하면 해당 트랜잭션에 참여한다.",
+  "params": {
+    "columns": [
+      {
+        "title": "기존 트랜잭션 없음",
+        "badge": "신규 시작",
+        "tone": "primary",
+        "summary": "프록시가 새 물리 트랜잭션 T1을 열어 대상 메서드를 실행한다.",
+        "items": [
+          { "label": "호출 경로", "value": "호출자 → Proxy → 새 트랜잭션 T1 → 메서드", "tone": "primary" },
+          { "label": "완료 책임", "value": "현재 프록시 경계에서 직접 commit/rollback 결정", "tone": "success" }
+        ]
+      },
+      {
+        "title": "기존 트랜잭션 T0 존재",
+        "badge": "기존 참여",
+        "tone": "warning",
+        "summary": "새 트랜잭션을 만들지 않고 진행 중인 T0에 그대로 합류한다.",
+        "items": [
+          { "label": "호출 경로", "value": "호출자 → Proxy → T0에 참여 → 메서드", "tone": "warning" },
+          { "label": "완료 책임", "value": "물리 commit은 바깥 T0 경계 종료 시점에 결정", "tone": "neutral" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 그래서 “메서드마다 트랜잭션 하나”라고 세면 틀릴 수 있습니다. `REQUIRES_NEW`, `NESTED`처럼 propagation이 바뀌면 기존 트랜잭션 일시 중단이나 savepoint 지원 여부 등 의미가 달라질 수 있고, 사용 중인 transaction manager와 자원이 무엇인지에 따라 지원 범위도 확인해야 합니다.
@@ -61,12 +87,40 @@ class OrderService {
 
 Spring의 transaction interceptor는 트랜잭션 경계를 만들고 `PlatformTransactionManager` 같은 추상화에 실제 자원 트랜잭션 관리를 위임합니다. 행 가시성, 잠금, MVCC 같은 동시성 동작은 데이터베이스가 수행합니다.
 
-```text
-Spring @Transactional
-   -> 트랜잭션 경계 / propagation / rollback 정책
-
-Database
-   -> isolation / lock / MVCC / commit 내구성
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "Spring @Transactional과 Database의 책임 분담",
+  "description": "Spring 프록시는 트랜잭션 경계와 전파·롤백 정책을 조율하고, 실제 격리 수준·잠금·MVCC·내구성은 데이터베이스 엔진이 구현한다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Spring @Transactional",
+        "badge": "애플리케이션 경계",
+        "tone": "primary",
+        "summary": "프록시와 TransactionManager가 선언적 트랜잭션 생명주기를 관리한다.",
+        "items": [
+          { "label": "트랜잭션 경계", "value": "메서드 진입·종료 시 시작·commit·rollback 조율", "tone": "primary" },
+          { "label": "propagation 정책", "value": "REQUIRED, REQUIRES_NEW 등 참여·분리 규칙 결정", "tone": "primary" },
+          { "label": "rollback 정책", "value": "예외 타입 기반 rollback·rollback-only 판정", "tone": "warning" }
+        ]
+      },
+      {
+        "title": "Database 엔진",
+        "badge": "자원·동시성 보장",
+        "tone": "success",
+        "summary": "요청받은 격리 수준과 커밋 명령을 실제 스토리지 레벨에서 보장한다.",
+        "items": [
+          { "label": "isolation / MVCC", "value": "트랜잭션 간 행 가시성과 스냅샷 읽기 제어", "tone": "success" },
+          { "label": "잠금(Lock)", "value": "동시 갱신 충돌 방지 및 대기·교착 상태 처리", "tone": "success" },
+          { "label": "commit 내구성", "value": "WAL 기록을 통한 영구 반영과 장애 복구 보장", "tone": "neutral" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 `@Transactional(isolation = ...)`이 DB에 격리 수준을 요청할 수는 있지만 실제 보장은 사용하는 DB 엔진의 계약입니다.

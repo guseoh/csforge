@@ -28,12 +28,48 @@ references:
 
 주문 row마다 회원 이메일을 그대로 저장한다고 해 봅시다.
 
-```text
-order_id │ member_id │ member_email       │ total
-─────────┼───────────┼────────────────────┼──────
-101      │ 7         │ old@example.com    │ 12000
-102      │ 7         │ old@example.com    │ 18000
-103      │ 7         │ old@example.com    │  9000
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "주문 테이블에 중복 저장된 회원 이메일",
+  "description": "회원 7의 이메일이 여러 주문 행에 반복 저장되어 있어 이메일 변경 시 모든 행을 갱신해야 하며, 누락 시 갱신 이상(update anomaly)이 발생한다.",
+  "params": {
+    "rows": [
+      {
+        "label": "order_id = 101",
+        "annotation": "회원 7 주문 1",
+        "cells": [
+          { "value": "101", "sublabel": "order_id", "tone": "neutral" },
+          { "value": "7", "sublabel": "member_id", "tone": "primary" },
+          { "value": "old@example.com", "sublabel": "member_email", "span": 2, "tone": "danger" },
+          { "value": "12000", "sublabel": "total", "tone": "neutral" }
+        ]
+      },
+      {
+        "label": "order_id = 102",
+        "annotation": "회원 7 주문 2",
+        "cells": [
+          { "value": "102", "sublabel": "order_id", "tone": "neutral" },
+          { "value": "7", "sublabel": "member_id", "tone": "primary" },
+          { "value": "old@example.com", "sublabel": "member_email", "span": 2, "tone": "danger" },
+          { "value": "18000", "sublabel": "total", "tone": "neutral" }
+        ]
+      },
+      {
+        "label": "order_id = 103",
+        "annotation": "회원 7 주문 3",
+        "cells": [
+          { "value": "103", "sublabel": "order_id", "tone": "neutral" },
+          { "value": "7", "sublabel": "member_id", "tone": "primary" },
+          { "value": "old@example.com", "sublabel": "member_email", "span": 2, "tone": "danger" },
+          { "value": "9000", "sublabel": "total", "tone": "neutral" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 회원 7의 이메일이 변경되면 세 row를 모두 바꿔야 합니다. 한 row를 놓치면 같은 회원이 서로 다른 이메일을 갖는 모순이 생깁니다. 이것이 update anomaly의 전형적인 모습입니다.
@@ -44,24 +80,77 @@ order_id │ member_id │ member_email       │ total
 
 반대로 회원 7의 주문이 위의 101·102·103 세 건뿐이고 이를 모두 삭제하면, 해당 테이블에서 회원 7의 이메일이라는 사실까지 사라집니다. 주문 삭제와 회원 삭제는 서로 다른 업무 사건인데 하나의 row에 묶여 발생한 삭제 이상(delete anomaly)입니다.
 
-```text
-회원 8 가입 (주문 0건)       → orders만으로 회원 이메일 저장 불가
-회원 7의 마지막 주문 삭제   → orders만 있으면 회원 이메일 사실도 소실
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "단일 테이블 결합으로 생기는 삽입·삭제 이상",
+  "description": "주문 테이블에 회원 정보를 종속시키면 서로 다른 업무 사건인 회원 가입·주문 삭제가 충돌한다.",
+  "params": {
+    "columns": [
+      {
+        "title": "삽입 이상 (Insert Anomaly)",
+        "badge": "주문 없는 회원",
+        "tone": "warning",
+        "summary": "주문이 아직 없는 신규 회원의 정보를 독립적으로 저장할 수 없다.",
+        "items": [
+          { "label": "발생 상황", "value": "회원 8 가입 (주문 0건)", "tone": "neutral" },
+          { "label": "문제점", "value": "orders 테이블만으로는 회원 이메일 저장 불가", "tone": "danger" }
+        ]
+      },
+      {
+        "title": "삭제 이상 (Delete Anomaly)",
+        "badge": "마지막 주문 삭제",
+        "tone": "danger",
+        "summary": "주문 이력을 지우는 작업이 회원 정보 소실로 이어진다.",
+        "items": [
+          { "label": "발생 상황", "value": "회원 7의 마지막 주문 삭제", "tone": "neutral" },
+          { "label": "문제점", "value": "orders만 있으면 회원 이메일 사실까지 함께 소실", "tone": "danger" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### 사실의 소유 위치를 분리한다
 
-```text
-member
-member_id │ email
-──────────┼─────────────────
-7         │ new@example.com
-
-orders
-order_id │ member_id │ total
-─────────┼───────────┼──────
-101      │ 7         │ 12000
-102      │ 7         │ 18000
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "사실의 소유 위치 분리 (member / orders)",
+  "description": "회원 이메일의 원본 소유권은 member 테이블이 갖고, orders는 member_id 외래 키로 참조하여 갱신·삽입·삭제 이상을 제거한다.",
+  "params": {
+    "layers": [
+      {
+        "id": "member-tbl",
+        "title": "member 테이블 (회원 사실 소유)",
+        "subtitle": "이메일 변경이 단일 행에서 완료됨",
+        "tone": "success",
+        "nodes": [
+          { "id": "m7", "label": "member_id = 7", "detail": "email = new@example.com", "badge": "PK", "tone": "success" }
+        ]
+      },
+      {
+        "id": "orders-tbl",
+        "title": "orders 테이블 (주문 사실 소유)",
+        "subtitle": "member_id로 회원을 참조",
+        "tone": "primary",
+        "nodes": [
+          { "id": "o101", "label": "order_id = 101", "detail": "member_id = 7, total = 12000", "badge": "FK", "tone": "primary" },
+          { "id": "o102", "label": "order_id = 102", "detail": "member_id = 7, total = 18000", "badge": "FK", "tone": "primary" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "o101", "to": "m7", "label": "FK member_id 참조", "tone": "primary" },
+      { "from": "o102", "to": "m7", "label": "FK member_id 참조", "tone": "primary" }
+    ]
+  }
+}
 ```
 
 회원의 현재 이메일이라는 사실은 `member`가 소유하고 주문은 `member_id`로 참조합니다. 그러면 이메일 변경은 한 곳에서 일어납니다. 주문이 없는 회원 8도 `member`에 독립적으로 등록할 수 있고, 회원 7의 마지막 주문을 지워도 `member` row는 남습니다. 이때 `orders.member_id`가 `member.member_id`를 참조하는 외래 키에 `ON DELETE CASCADE`가 설정되어 있다면 **회원(참조 대상 부모)을 삭제할 때 그 회원의 주문(참조하는 자식)이 함께 삭제**되는 것이지, 마지막 주문을 삭제할 때 회원이 삭제되는 것은 아닙니다. **데이터 소유권 분리**와 **부모→자식 삭제 전파 정책**은 구별해야 합니다.

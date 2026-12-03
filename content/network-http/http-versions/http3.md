@@ -19,11 +19,55 @@ references:
 
 HTTP/3는 메서드, 상태 코드, 필드, 표현이라는 HTTP 의미를 QUIC에 매핑하는 버전입니다. HTTP/1.1의 텍스트 메시지를 UDP에 직접 담는 방식이 아닙니다.
 
-```text
-HTTP 의미
-→ HTTP/3 프레임 · QPACK
-→ QUIC 스트림 및 패킷 보호
-→ UDP / IP
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "HTTP/3와 QUIC 프로토콜 매핑 계층",
+  "description": "HTTP/3는 HTTP 의미를 프레임과 QPACK으로 부호화한 뒤 QUIC 스트림과 패킷 보호 계층을 거쳐 UDP/IP로 전송합니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "http-sem",
+        "title": "HTTP 의미 계층",
+        "tone": "primary",
+        "nodes": [
+          { "id": "semantics", "label": "HTTP 의미", "detail": "메서드, 상태 코드, 필드, 표현", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "http3-wire",
+        "title": "HTTP/3 매핑 계층",
+        "tone": "primary",
+        "nodes": [
+          { "id": "h3-frame", "label": "HTTP/3 프레임 · QPACK", "detail": "헤더 압축과 HTTP/3 바이너리 프레이밍", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "quic-layer",
+        "title": "QUIC 전송·보안 계층",
+        "tone": "success",
+        "nodes": [
+          { "id": "quic", "label": "QUIC 스트림 및 패킷 보호", "detail": "독립 스트림 다중화, TLS 1.3 기반 암호화, 손실 복구", "tone": "success" }
+        ]
+      },
+      {
+        "id": "udp-ip",
+        "title": "네트워크·데이터그램 계층",
+        "tone": "neutral",
+        "nodes": [
+          { "id": "udpip", "label": "UDP / IP", "detail": "비연결성 데이터그램 전달 기반", "tone": "neutral" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "semantics", "to": "h3-frame", "tone": "primary" },
+      { "from": "h3-frame", "to": "quic", "tone": "success" },
+      { "from": "quic", "to": "udpip", "tone": "neutral" }
+    ]
+  }
+}
 ```
 
 요청과 응답에는 일반적으로 클라이언트가 시작한 양방향 QUIC 스트림을 사용합니다. 연결 제어와 QPACK의 인코더·디코더에는 별도의 단방향 스트림이 사용됩니다. QUIC에 통합된 TLS 1.3은 키와 인증 상태를 준비하며 HTTP/3의 데이터는 QUIC 패킷 보호를 사용합니다.

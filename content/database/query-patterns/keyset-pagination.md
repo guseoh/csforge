@@ -46,12 +46,33 @@ LIMIT 20;
 
 `created_at`이 유일하지 않다면 시각 하나만 커서로 쓰면 같은 시각의 일부 행을 건너뛸 수 있습니다.
 
-```text
-10:00 / id 803
-10:00 / id 802
-10:00 / id 801
-10:00 / id 800  ← 그림의 첫 페이지 끝
-10:00 / id 799
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "동일 시각 행에서의 복합 커서(created_at, id) 경계",
+  "description": "created_at이 모두 10:00으로 같을 때 시각만 커서로 쓰면 id 799를 정확히 이어 읽을 수 없으므로, (created_at, id) 복합 커서로 첫 페이지 끝(800)과 다음 시작(799)을 구분한다.",
+  "params": {
+    "rows": [
+      {
+        "label": "정렬 순서 (DESC)",
+        "annotation": "created_at = 10:00 동률",
+        "cells": [
+          { "value": "id 803", "sublabel": "10:00", "tone": "primary" },
+          { "value": "id 802", "sublabel": "10:00", "tone": "primary" },
+          { "value": "id 801", "sublabel": "10:00", "tone": "primary" },
+          { "value": "id 800", "sublabel": "10:00 · 커서 끝", "tone": "warning" },
+          { "value": "id 799", "sublabel": "10:00 · 다음 시작", "tone": "success" }
+        ],
+        "groups": [
+          { "label": "첫 페이지 (LIMIT 4)", "start": 0, "span": 4, "tone": "primary" },
+          { "label": "다음 페이지", "start": 4, "span": 1, "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 커서가 `10:00` 하나뿐이면 다음 페이지에서 id 799의 위치를 정확히 표현할 수 없습니다. 그래서 `(created_at, id)`처럼 정렬의 동률 해소 기준까지 커서에 포함합니다.
