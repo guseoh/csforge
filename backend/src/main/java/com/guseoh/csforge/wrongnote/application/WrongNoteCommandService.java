@@ -12,6 +12,7 @@ import com.guseoh.csforge.quiz.application.QuizSessionCreator;
 import com.guseoh.csforge.quiz.domain.QuizSessionSource;
 import com.guseoh.csforge.wrongnote.domain.WrongNote;
 import com.guseoh.csforge.wrongnote.domain.WrongNoteRepository;
+import com.guseoh.csforge.wrongnote.domain.WrongReasonCategory;
 import com.guseoh.csforge.wrongnote.infrastructure.WrongNoteSearchRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -35,6 +36,14 @@ public class WrongNoteCommandService {
         note.replaceCauseNote(content);
         WrongNote saved = wrongNoteRepository.saveAndFlush(note);
         return new WrongNoteNoteView(saved.getCauseNote(), saved.getUpdatedAt());
+    }
+
+    @Transactional
+    public WrongNoteReasonView categorizeReason(long questionId, WrongReasonCategory reasonCategory) {
+        WrongNote note = wrongNoteRepository.findByQuestionId(questionId).orElseThrow(WrongNoteNotFoundException::new);
+        note.categorizeReason(reasonCategory);
+        WrongNote saved = wrongNoteRepository.saveAndFlush(note);
+        return new WrongNoteReasonView(saved.getReasonCategory(), saved.getUpdatedAt());
     }
 
     @Transactional
@@ -76,6 +85,7 @@ public class WrongNoteCommandService {
                 command.level(),
                 command.difficulty(),
                 command.status(),
+                null,
                 WrongNoteReviewFilter.ALL,
                 WrongNoteAnalysisFilter.ALL,
                 WrongNoteSort.RECENT,

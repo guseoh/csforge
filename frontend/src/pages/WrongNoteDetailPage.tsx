@@ -1,5 +1,5 @@
 import { Link, useNavigate, useParams } from '@tanstack/react-router'
-import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { ErrorState, PageSkeleton } from '../components/AsyncStates'
 import { ChoiceRationale, OtherChoiceRationales } from '../components/ChoiceRationaleReview'
 import { MarkdownContent } from '../components/MarkdownContent'
@@ -9,12 +9,15 @@ import { RelatedConceptPracticeActions } from '../components/RelatedConceptPract
 import { useToast } from '../components/toast/ToastProvider'
 import { getAuthSession } from '../lib/auth-api'
 import {
+  WRONG_REASON_OPTIONS,
   getWrongNote,
   getWrongNoteAiAnalysis,
   getWrongNoteAttempts,
   requestWrongNoteAiAnalysis,
   retryWrongNote,
   retryWrongNoteAiAnalysis,
+  saveWrongNoteReason,
+  type WrongReasonCategory,
 } from '../lib/wrong-note-api'
 import { wrongAnswerAnalysisPollingInterval } from '../lib/wrong-answer-analysis'
 import { defaultWrongNoteSearch } from '../lib/wrong-note-search'
@@ -49,6 +52,7 @@ export function WrongNoteDetailPage() {
   const { questionId } = useParams({ from: '/wrong-notes/$questionId' })
   const id = Number(questionId)
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
   const { showToast } = useToast()
   const sessionQuery = useQuery({
     queryKey: ['auth-session'],
@@ -91,6 +95,14 @@ export function WrongNoteDetailPage() {
   const aiRetryMutation = useMutation({
     mutationFn: () => retryWrongNoteAiAnalysis(id),
     onSuccess: () => void aiAnalysis.refetch(),
+  })
+  const reasonMutation = useMutation({
+    mutationFn: (nextReason: WrongReasonCategory | null) => saveWrongNoteReason(id, nextReason),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['wrong-note', id] })
+      void queryClient.invalidateQueries({ queryKey: ['wrong-notes'] })
+    },
+    onError: () => showToast('error', '오답 원인 태그를 저장하지 못했습니다.'),
   })
 
   if (detail.isPending) return <PageSkeleton rows={5} />
@@ -137,6 +149,27 @@ export function WrongNoteDetailPage() {
         <div><span>복습 단계</span><strong>{item.state.reviewStage ?? '—'}</strong></div>
         <div><span>복습 일정</span><strong>{wrongNoteReviewLabel(item.state.reviewStatus, item.state.dueAt)}</strong></div>
       </div>
+
+      {item.state.wrongCount >= 2 && item.concepts.length > 0 && (
+        <aside className="wrong-note-restudy-banner" aria-label="반복 오답 개념 재학습 권유">
+          <div>
+            <strong>이 문제를 {item.state.wrongCount}회 틀렸습니다. 관련 개념부터 다시 확인해 보세요.</strong>
+            <p className="helper-text">문제만 반복 풀이하기보다 핵심 개념 본문과 도식을 먼저 복습하면 재오답을 줄일 수 있습니다.</p>
+          </div>
+          <div className="wrong-note-restudy-links">
+            {item.concepts.map((concept) => (
+              <Link
+                key={concept.id}
+                className="secondary-button"
+                to="/concepts/$conceptId"
+                params={{ conceptId: String(concept.id) }}
+              >
+                개념 다시 읽기 · {concept.title}
+              </Link>
+            ))}
+          </div>
+        </aside>
+      )}
 
       {unansweredOnly ? (
         <section className="detail-section wrong-note-unanswered-card">
@@ -225,6 +258,24 @@ export function WrongNoteDetailPage() {
           <section className="detail-section wrong-note-reflection-section">
             <p className="eyebrow">개인 메모</p>
             <h2>왜 틀렸을까요?</h2>
+            <div className="wrong-reason-picker" role="group" aria-label="오답 원인 태그">
+              {WRONG_REASON_OPTIONS.map((option) => {
+                const selected = item.state.reasonCategory === option.value
+                return (
+                  <button
+                    key={option.value}
+                    type="button"
+                    className={`wrong-reason-chip${selected ? ' selected' : ''}`}
+                    aria-pressed={selected}
+                    disabled={reasonMutation.isPending}
+                    title={option.hint}
+                    onClick={() => reasonMutation.mutate(selected ? null : option.value)}
+                  >
+                    {option.label}
+                  </button>
+                )
+              })}
+            </div>
             <p className="helper-text">실수 원인과 다음 풀이에서 확인할 기준을 짧게 남겨두세요.</p>
             <textarea rows={5} aria-label="내 오답 원인 메모" value={note} onChange={(event) => updateNote(event.target.value)} placeholder="실수 원인과 다음에 확인할 점을 적어보세요." />
             <p className={`save-state ${noteMutation.isError ? 'error' : noteMutation.isPending ? 'saving' : dirty ? 'saving' : 'saved'}`} role="status">{noteMutation.isError ? '메모 저장 실패 — 입력한 내용은 임시 보관됩니다.' : noteMutation.isPending ? '저장 중' : dirty ? '변경 사항 저장 대기 중' : '저장됨'} · Ctrl/Cmd+S</p>
