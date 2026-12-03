@@ -27,6 +27,14 @@ describe('ThemeControl', () => {
     expect(markup.match(/<button /g)).toHaveLength(3)
   })
 
+  it('cycles the desktop control and describes the next theme', () => {
+    const markup = renderToStaticMarkup(<ThemeControl cycle />)
+    expect(markup.match(/<button /g)).toHaveLength(1)
+    expect(markup).toContain('현재 시스템 테마 · 라이트 테마로 전환')
+    ThemeControl({ cycle: true }).props.children.props.onClick()
+    expect(setPreference).toHaveBeenCalledWith('light')
+  })
+
   it('changes the preference directly from each theme button', () => {
     const control = ThemeControl()
     const buttons = control.props.children

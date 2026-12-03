@@ -90,7 +90,8 @@ describe('guest canonical pages', () => {
     mocks.data = [{ id: 1, slug: 'java', name: 'Java', description: '언어', topicCount: 2, publishedConceptCount: 12 }]
     const html = renderToStaticMarkup(<PublicLearningPage home />)
     await Promise.all(mocks.requests)
-    expect(html).toContain('학습 영역 둘러보기')
+    expect(html).toContain('public-home-area-grid')
+    expect(html).not.toContain('학습 영역 둘러보기')
     expect(html).not.toContain('정확도')
     expect(html).not.toContain('최근 본')
     expect(vi.mocked(fetch).mock.calls.map(([url]) => url)).toEqual(['/api/public/learning-areas'])

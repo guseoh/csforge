@@ -829,6 +829,49 @@ class ContentImportIntegrationTest {
         assertEquals(CanonicalInventory.QUESTIONS, jdbc.queryForObject("select count(*) from question", Integer.class));
     }
 
+    @Test
+    void previewApplyAndReimportDescriptiveRubricIdempotently() throws Exception {
+        List<Part> base = sampleParts();
+        String descriptiveQuestion = """
+                {
+                  "kind": "question",
+                  "contentKey": "test.q-rubric",
+                  "promptMarkdown": "Explain cgroup memory limit.",
+                  "questionType": "DESCRIPTIVE",
+                  "difficulty": "MEDIUM",
+                  "status": "PUBLISHED",
+                  "conceptKeys": ["test.concept"],
+                  "modelAnswer": "Kernel reclaims memory first, then triggers OOM if limit cannot be met.",
+                  "rubric": [
+                    {"key": "reclaim", "point": "한도 도달 시 먼저 회수를 시도한다", "required": true},
+                    {"key": "oom", "point": "회수 불가 시 OOM 처리된다", "required": true},
+                    {"key": "cpu", "point": "CPU는 스로틀링된다", "required": false}
+                  ]
+                }
+                """;
+        List<Part> initial = List.of(base.get(0), base.get(1), new Part("question.json", "application/json", descriptiveQuestion));
+        JsonNode preview = json(post("/api/imports/preview", initial, null)).get("body");
+        assertTrue(preview.get("canApply").asBoolean());
+        assertEquals(3, preview.get("totals").get("created").asInt());
+
+        JsonNode applied = json(post("/api/imports/apply", initial, preview.get("previewDigest").asText()));
+        assertEquals(200, applied.get("status").asInt());
+        assertEquals(3, jdbc.queryForObject("select count(*) from question_rubric_item", Integer.class));
+        long reclaimId = jdbc.queryForObject("select id from question_rubric_item where item_key = 'reclaim'", Long.class);
+
+        JsonNode reimportPreview = json(post("/api/imports/preview", initial, null)).get("body");
+        assertEquals(3, reimportPreview.get("totals").get("unchanged").asInt());
+        assertTrue(reimportPreview.get("canApply").asBoolean());
+
+        String updatedQuestion = descriptiveQuestion.replace("한도 도달 시 먼저 회수를 시도한다", "메모리 한도 도달 시 커널이 먼저 회수를 시도한다");
+        List<Part> updated = List.of(base.get(0), base.get(1), new Part("question.json", "application/json", updatedQuestion));
+        JsonNode updatePreview = json(post("/api/imports/preview", updated, null)).get("body");
+        assertEquals(1, updatePreview.get("totals").get("updated").asInt());
+        assertTrue(updatePreview.get("canApply").asBoolean());
+        assertEquals(200, post("/api/imports/apply", updated, updatePreview.get("previewDigest").asText()).statusCode());
+        assertEquals(reclaimId, jdbc.queryForObject("select id from question_rubric_item where item_key = 'reclaim'", Long.class));
+    }
+
     private static int conceptCount(List<Part> pack) {
         return (int) pack.stream().filter(part -> part.type().equals("text/markdown")).count();
     }

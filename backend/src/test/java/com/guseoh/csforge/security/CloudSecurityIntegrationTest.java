@@ -153,14 +153,17 @@ class CloudSecurityIntegrationTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.authenticated").value(false))
                 .andExpect(jsonPath("$.mode").value("CLOUD"))
-                .andExpect(jsonPath("$.email").isEmpty());
+                .andExpect(jsonPath("$.email").isEmpty())
+                .andExpect(jsonPath("$.deniedAccount").isEmpty());
         for (boolean verified : new boolean[] { true, false }) {
+            // The denied identity is shown back only masked, so the person can tell which account to switch from.
             mockMvc.perform(get("/api/auth/session").with(oidcLogin().idToken(token -> token
                             .claim("email", verified ? "other@example.com" : "owner@example.com")
                             .claim("email_verified", verified))))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.authenticated").value(false))
-                    .andExpect(jsonPath("$.email").isEmpty());
+                    .andExpect(jsonPath("$.email").isEmpty())
+                    .andExpect(jsonPath("$.deniedAccount").value("o••••@example.com"));
         }
         mockMvc.perform(get("/api/auth/session").with(allowedLogin()))
                 .andExpect(jsonPath("$.authenticated").value(true));

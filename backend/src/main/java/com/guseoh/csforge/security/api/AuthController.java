@@ -26,18 +26,14 @@ public class AuthController {
     @GetMapping("/session")
     public AuthSessionResponse session(Authentication authentication) {
         if ("local".equalsIgnoreCase(mode)) {
-            return new AuthSessionResponse(true, "LOCAL", null);
+            return AuthSessionResponse.local();
         }
-        boolean owner = authentication != null && authentication.isAuthenticated()
-                && authentication.getPrincipal() instanceof OAuth2User user
-                && allowedEmailPolicy.getObject().isAllowed(user.getAttribute("email"), user.getAttribute("email_verified"));
-        return new AuthSessionResponse(owner, "CLOUD", owner ? emailOf(authentication) : null);
-    }
-
-    private String emailOf(Authentication authentication) {
-        if (authentication == null || !(authentication.getPrincipal() instanceof OAuth2User user)) {
-            return null;
+        if (authentication == null || !authentication.isAuthenticated()
+                || !(authentication.getPrincipal() instanceof OAuth2User user)) {
+            return AuthSessionResponse.anonymous();
         }
-        return user.getAttribute("email");
+        String email = user.getAttribute("email");
+        boolean owner = allowedEmailPolicy.getObject().isAllowed(email, user.getAttribute("email_verified"));
+        return owner ? AuthSessionResponse.owner(email) : AuthSessionResponse.denied(email);
     }
 }

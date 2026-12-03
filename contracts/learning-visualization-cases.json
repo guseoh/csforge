@@ -933,5 +933,45 @@
     "name": "network-area-no-example",
     "valid": false,
     "source": "{\"version\":1,\"type\":\"network-area\",\"title\":\"도식\",\"description\":\"설명\"}"
+  },
+  {
+    "name": "v2-timeline-cpu-scheduling-valid",
+    "valid": true,
+    "source": "{\"version\":2,\"family\":\"timeline\",\"preset\":\"cpu-scheduling\",\"title\":\"CPU 스케줄링 비교\",\"description\":\"FCFS, SJF, RR의 대기·응답 시간을 비교합니다.\",\"params\":{\"policies\":[\"FCFS\",\"SJF\",\"RR\"],\"defaultPolicy\":\"RR\",\"quantum\":{\"default\":4,\"min\":1,\"max\":20},\"jobs\":[{\"id\":\"A\",\"burst\":10,\"arrival\":0},{\"id\":\"B\",\"burst\":4,\"arrival\":0},{\"id\":\"C\",\"burst\":2,\"arrival\":0}]},\"checkpoint\":{\"prompt\":\"퀀텀을 2로 줄이면 B의 첫 응답 시간은?\",\"answer\":\"2 ms\"}}"
+  },
+  {
+    "name": "v2-bits-twos-complement-valid",
+    "valid": true,
+    "source": "{\"version\":2,\"family\":\"bits-memory\",\"preset\":\"twos-complement\",\"title\":\"8비트 2의 보수\",\"description\":\"비트를 눌러 값과 오버플로를 확인합니다.\",\"params\":{\"bits\":8,\"initialA\":127,\"initialB\":1}}"
+  },
+  {
+    "name": "v2-structure-dp-table-valid",
+    "valid": true,
+    "source": "{\"version\":2,\"family\":\"structure\",\"preset\":\"dp-table\",\"title\":\"0/1 배낭 DP 테이블\",\"description\":\"순방향과 역방향 갱신 차이를 비교합니다.\",\"params\":{\"capacity\":7,\"items\":[{\"name\":\"A\",\"weight\":3,\"value\":4},{\"name\":\"B\",\"weight\":4,\"value\":5},{\"name\":\"C\",\"weight\":2,\"value\":3}]}}"
+  },
+  {
+    "name": "v2-compare-isolation-levels-valid",
+    "valid": true,
+    "source": "{\"version\":2,\"family\":\"compare\",\"preset\":\"isolation-levels\",\"title\":\"격리 수준 비교\",\"description\":\"READ COMMITTED와 REPEATABLE READ의 스냅샷 시점을 비교합니다.\",\"params\":{\"scenario\":\"non-repeatable-read\",\"levels\":[\"READ_COMMITTED\",\"REPEATABLE_READ\"]}}"
+  },
+  {
+    "name": "v2-unknown-preset-invalid",
+    "valid": false,
+    "source": "{\"version\":2,\"family\":\"timeline\",\"preset\":\"eval-script\",\"title\":\"도식\",\"description\":\"설명\",\"params\":{}}"
+  },
+  {
+    "name": "v2-extra-field-invalid",
+    "valid": false,
+    "source": "{\"version\":2,\"family\":\"bits-memory\",\"preset\":\"twos-complement\",\"title\":\"도식\",\"description\":\"설명\",\"params\":{\"bits\":8,\"initialA\":0},\"script\":\"alert(1)\"}"
+  },
+  {
+    "name": "v2-quantum-bounds-invalid",
+    "valid": false,
+    "source": "{\"version\":2,\"family\":\"timeline\",\"preset\":\"cpu-scheduling\",\"title\":\"도식\",\"description\":\"설명\",\"params\":{\"policies\":[\"RR\"],\"quantum\":{\"default\":25,\"min\":1,\"max\":20},\"jobs\":[{\"id\":\"A\",\"burst\":5},{\"id\":\"B\",\"burst\":5}]}}"
+  },
+  {
+    "name": "v2-twos-complement-out-of-range-invalid",
+    "valid": false,
+    "source": "{\"version\":2,\"family\":\"bits-memory\",\"preset\":\"twos-complement\",\"title\":\"도식\",\"description\":\"설명\",\"params\":{\"bits\":8,\"initialA\":128}}"
   }
 ]

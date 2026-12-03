@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react'
+import type { LoginAction } from './login-action'
 
-type AccessState = { authenticated: boolean; requestLogin: (destination?: string) => void }
+type AccessState = { authenticated: boolean; requestLogin: (destination?: string, action?: LoginAction) => void }
 
 export const AccessContext = createContext<AccessState | null>(null)
 

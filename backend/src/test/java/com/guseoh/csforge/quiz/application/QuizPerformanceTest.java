@@ -9,19 +9,20 @@ import org.junit.jupiter.api.Test;
 class QuizPerformanceTest {
 
     @Test
-    void accuracyIncludesUnansweredAndExcludesOnlyPendingSelfChecks() {
+    void accuracyExcludesUnansweredAndPendingSelfChecks() {
         QuizPerformance answeredOnly = new QuizPerformance(2, 1, 1, 0, 0);
-        assertEquals(2, answeredOnly.finalizedCount());
+        assertEquals(2, answeredOnly.gradedCount());
         assertEquals(0.5, answeredOnly.accuracy());
 
         QuizPerformance withUnanswered = new QuizPerformance(4, 1, 1, 2, 0);
         assertEquals(4, withUnanswered.finalizedCount());
-        assertEquals(0.25, withUnanswered.accuracy());
+        assertEquals(2, withUnanswered.gradedCount());
+        assertEquals(0.5, withUnanswered.accuracy());
 
         QuizPerformance withPending = new QuizPerformance(4, 1, 1, 1, 1);
         assertEquals(3, withPending.finalizedCount());
-        assertEquals(1.0 / 3.0, withPending.accuracy());
-        assertEquals(100.0 / 3.0, withPending.accuracyPercent(), 0.0001);
+        assertEquals(0.5, withPending.accuracy());
+        assertEquals(50.0, withPending.accuracyPercent(), 0.0001);
     }
 
     @Test
@@ -34,11 +35,12 @@ class QuizPerformanceTest {
     }
 
     @Test
-    void allUnansweredQuestionsProduceZeroAccuracy() {
+    void allUnansweredQuestionsHaveNoAccuracy() {
         QuizPerformance performance = new QuizPerformance(3, 0, 0, 3, 0);
 
         assertEquals(3, performance.finalizedCount());
-        assertEquals(0.0, performance.accuracy());
+        assertEquals(0, performance.gradedCount());
+        assertNull(performance.accuracy());
     }
 
     @Test

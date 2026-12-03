@@ -42,8 +42,9 @@ export function MarkdownImage({ alt = '', src, ...props }: MarkdownImageProps) {
         onClick={() => setOpen(true)}
       >
         <img {...props} src={src} alt={alt} loading="lazy" decoding="async" />
+        <span className="markdown-image-zoom-hint" aria-hidden="true">클릭하여 확대</span>
       </button>
-{mounted ? createPortal(
+      {mounted ? createPortal(
         <dialog
           ref={dialogRef}
           className="markdown-image-dialog"

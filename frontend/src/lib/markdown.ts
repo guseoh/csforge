@@ -1,4 +1,13 @@
-const FENCED_CODE_PATTERN = /```[\s\S]*?```/g
+const FENCED_CODE_PATTERN = /```[^\n]*\n?([\s\S]*?)```/g
+const CODE_PREVIEW_LENGTH = 60
+
+/** A preview keeps the first code line so rows that differ only in their code stay distinguishable. */
+function codeBlockPreview(code: string) {
+  const firstLine = code.split(/\r?\n/).map((line) => line.trim()).find((line) => line.length > 0)
+  if (!firstLine) return ' 코드 '
+  const line = firstLine.length > CODE_PREVIEW_LENGTH ? `${firstLine.slice(0, CODE_PREVIEW_LENGTH - 1)}…` : firstLine
+  return ` 코드: ${line} `
+}
 const HTML_COMMENT_PATTERN = /<!--[\s\S]*?-->/g
 const ATX_HEADING_PATTERN = /^ {0,3}#{1,6}(?:[ \t]+|$)(.*?)[ \t]*#*[ \t]*$/
 
@@ -25,14 +34,16 @@ export function removeDuplicateLeadingHeading(markdown: string, title: string) {
 export function compactMarkdownPreview(markdown: string, maxLength = 180) {
   const normalized = markdown
     .replace(HTML_COMMENT_PATTERN, ' ')
-    .replace(FENCED_CODE_PATTERN, ' 코드 블록 ')
+    .replace(FENCED_CODE_PATTERN, (_block, code: string) => codeBlockPreview(code))
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/^\s*\|?(?:\s*:?-+:?\s*\|)+\s*$/gm, ' ')
     .replace(/^\s{0,3}#{1,6}\s+/gm, '')
     .replace(/^\s*>\s?/gm, '')
     .replace(/^\s*(?:[-*+]\s+|\d+[.)]\s+)/gm, '')
-    .replace(/[`*_~]/g, '')
+    .replace(/[`*~]/g, '')
+    // Underscores inside identifiers (processed_message) are content, not emphasis.
+    .replace(/(?<![\p{L}\p{N}])_{1,2}(?=\S)|(?<=\S)_{1,2}(?![\p{L}\p{N}])/gu, '')
     .replace(/\|/g, ' · ')
     .replace(/(?:\s*·\s*){2,}/g, ' · ')
     .replace(/\s+/g, ' ')

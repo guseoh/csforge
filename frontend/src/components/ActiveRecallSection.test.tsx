@@ -38,8 +38,8 @@ describe('ActiveRecallSection', () => {
 
   it('does not introduce quiz grading, review schedule, or personal note APIs in recall UI', () => {
     const html = renderToStaticMarkup(<ActiveRecallSection contentKey="java.core.pass-by-value" bodyMarkdown={body} />)
-    expect(html).toContain('Quiz 점수나 복습 일정에 반영되지 않습니다')
-    expect(html).toContain('개인 노트와 별개')
+    expect(html).toContain('선택 학습 · 채점 없음')
+    expect(html).toContain('브라우저 임시 저장')
     expect(html).not.toContain('자동 채점')
   })
 })

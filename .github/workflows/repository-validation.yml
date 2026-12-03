@@ -37,6 +37,13 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew test --no-daemon --stacktrace
+      - name: Upload content quality report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: content-quality-report
+          path: backend/build/reports/content-quality.*
+          if-no-files-found: warn
       - name: Backend build
         working-directory: backend
         run: ./gradlew build --no-daemon --stacktrace

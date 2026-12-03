@@ -310,7 +310,7 @@
       },
       {
         "key": "B",
-        "content": "Linux CFS quota 주기(기본 100ms) 안에 할당된 20ms CPU 예산을 멀티스레드(GC/JIT/요청)가 순식간에 소진하고 남은 80ms 동안 강제 대기하는 **CPU Throttling**이 발생했다.",
+        "content": "Linux CFS quota 주기(기본 100ms) 안에 할당된 20ms CPU 예산을 멀티스레드(GC/JIT/요청)가 순식간에 소진하고 남은 80ms 동안 강제 대기하는 CPU Throttling이 발생했다.",
         "displayOrder": 1,
         "rationaleMarkdown": "멀티스레드 JVM이 100ms 주기 중 4개 스레드로 5ms씩만 써도 20ms 쿼터를 다 써 버려 남은 80ms 동안 전체 스레드가 멈춘다. `container_cpu_cfs_throttled_periods_total` 지표로 확인하고 적절한 CPU request/limit을 조정해야 한다."
       },

@@ -550,7 +550,7 @@
       },
       {
         "key": "D",
-        "content": "TLS 완료(`45ms`)부터 첫 응답 바이트 도착(`620ms`)까지 **575ms**가 걸렸으므로 DNS·TCP·TLS가 아니라 **백엔드 서버 애플리케이션 처리/DB 쿼리 지연(TTFB)**이 주병목이다.",
+        "content": "TLS 완료(`45ms`)부터 첫 응답 바이트 도착(`620ms`)까지 575ms가 걸렸으므로 DNS·TCP·TLS가 아니라 백엔드 서버 애플리케이션 처리/DB 쿼리 지연(TTFB)이 주병목이다.",
         "displayOrder": 3,
         "rationaleMarkdown": "구간별 누적 시각을 빼면 DNS `2ms`, TCP `13ms`, TLS `30ms`, 서버 처리(TTFB-appconnect) `575ms`, 본문 다운로드 `10ms`이므로 서버 내부 처리(DB/외부 API)를 프로파일링해야 한다."
       }

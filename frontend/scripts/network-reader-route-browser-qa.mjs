@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { chromium } from 'playwright'
+import { chooseTheme } from './qa-theme.mjs'
 
 const root = resolve(process.cwd(), '..')
 const out = resolve(root, 'artifacts/network-reader-route-audit')
@@ -99,7 +100,7 @@ try {
     const item = concepts[i]
     const figure = await openConcept(guest, item)
     for (const theme of ['light', 'dark']) {
-      await guest.getByRole('button', { name: theme === 'light' ? '라이트 테마' : '다크 테마' }).click()
+      await chooseTheme(guest, theme)
       for (const width of [1280, 1440]) {
         await guest.setViewportSize({ width, height: 940 })
         const measure = await figure.evaluate(element => {
@@ -160,7 +161,7 @@ try {
   await sequenceTrigger.waitFor({timeout:15000})
   for (const theme of ['light','dark']) {
     await guest.emulateMedia({colorScheme:theme==='light'?'dark':'light'})
-    await guest.getByRole('button',{name:theme==='light'?'라이트 테마':'다크 테마'}).click()
+    await chooseTheme(guest, theme)
     for (const width of [1280,1440]) {
       await guest.setViewportSize({width,height:940})
       await sequenceTrigger.scrollIntoViewIfNeeded()
@@ -189,8 +190,12 @@ try {
   const owner = await makePage(true)
   for (const item of [concepts[0], concepts[14], concepts[25], concepts[48]]) {
     await openConcept(owner, item)
+    const noteButton = owner.getByRole('button', { name: /노트/ }).first()
+    await noteButton.waitFor()
+    await noteButton.click()
     const note = owner.getByRole('textbox', { name: '개인 노트' })
     await note.waitFor()
+    await owner.keyboard.press('Escape')
     checks.push({ contentKey: item.contentKey, mode: 'owner', result: 'PASS' })
   }
   assert.deepEqual(errors, [], 'Browser JavaScript errors')

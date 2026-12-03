@@ -79,13 +79,15 @@ export function MarkdownCodeBlock({ children }: MarkdownCodeBlockProps) {
           <button type="button" aria-pressed={wrapped} onClick={() => setWrapped(!wrapped)}>
             {wrapped ? '줄바꿈 해제' : '줄바꿈'}
           </button>
-          <button type="button" onClick={() => void copyCode()}>코드 복사</button>
+          <button className="markdown-code-copy" type="button" onClick={() => void copyCode()}>
+            {copyState === 'copied' ? '복사됨 ✓' : copyState === 'error' ? '복사 재시도' : '코드 복사'}
+          </button>
+          <span className="markdown-code-feedback" role="status">
+            {copyState === 'copied' ? '코드를 복사했어요.' : copyState === 'error' ? '코드를 직접 선택해 복사할 수 있습니다.' : ''}
+          </span>
         </div>
       </div>
       <pre tabIndex={0} aria-label={label + ' 코드 블록, 가로 스크롤 가능'}>{children}</pre>
-      <span className="markdown-code-feedback" role="status" aria-live="polite">
-        {copyState === 'copied' ? '코드를 복사했어요.' : copyState === 'error' ? '복사에 실패했어요. 코드를 직접 선택해 복사해 주세요.' : ''}
-      </span>
     </div>
   )
 }

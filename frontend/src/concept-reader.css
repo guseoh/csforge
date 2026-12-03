@@ -1,9 +1,12 @@
 /* Step 4 — Concept reading experience.
  * The article stays visually dominant; learning actions become a post-reading decision.
  */
+.concept-reading-progress { display: none; }
+
 .concept-reading-workspace {
-  grid-template-columns: 280px minmax(0, 720px) 180px;
-  column-gap: 32px;
+  grid-template-columns: 280px minmax(0, 760px) 200px;
+  column-gap: 24px;
+  justify-content: center;
   width: min(1360px, 100%);
 }
 
@@ -27,11 +30,36 @@
   margin: 0 0 38px;
 }
 
-.concept-page .concept-reader-header .concept-kicker {
-  margin: 0 0 9px;
+.concept-reader-location {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 14px;
+  margin-bottom: 16px;
+}
+
+.concept-page .concept-reader-location .breadcrumb {
+  margin: 0;
+}
+
+.topic-focus-back-link {
+  color: var(--accent-strong);
+  font-size: var(--type-meta);
+}
+
+.concept-toc-tools {
+  margin: 12px 0 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--type-meta);
   font-weight: 650;
+}
+
+.concept-reading-content .markdown-content strong {
+  color: var(--text-strong);
+  font-weight: 700;
 }
 
 .concept-page .concept-reader-header h1 {
@@ -76,7 +104,7 @@
 
 .concept-reading-content .markdown-content {
   color: var(--text-default);
-  font-size: 1rem;
+  font-size: var(--type-body);
   line-height: 1.78;
   overflow-wrap: anywhere;
   word-break: keep-all;
@@ -110,7 +138,7 @@
   padding: 0;
   border: 0;
   color: var(--text-strong);
-  font-size: 1.45rem;
+  font-size: var(--type-title);
   letter-spacing: -0.025em;
   line-height: 1.38;
 }
@@ -119,7 +147,7 @@
   margin-top: 2em;
   margin-bottom: 0.65em;
   color: var(--text-strong);
-  font-size: 1.15rem;
+  font-size: var(--type-subtitle);
   letter-spacing: -0.015em;
   line-height: 1.46;
 }
@@ -132,7 +160,7 @@
   color: var(--text-strong);
   background: var(--surface-elevated);
   font-family: var(--font-mono);
-  font-size: 0.88em;
+  font-size: max(0.88em, var(--type-caption));
   font-weight: 500;
 }
 
@@ -159,7 +187,7 @@
   border-radius: 9px;
   color: var(--text-code);
   background: var(--surface-code);
-  font-size: 0.95rem;
+  font-size: var(--type-control);
   line-height: 1.68;
 }
 
@@ -171,7 +199,7 @@
 .concept-reading-content table {
   max-width: 760px;
   margin: 1.55em 0 2em;
-  font-size: 0.92rem;
+  font-size: var(--type-control);
   line-height: 1.6;
 }
 
@@ -223,14 +251,14 @@
 .concept-completion-copy h2 {
   margin: 0;
   color: var(--text-strong);
-  font-size: 1.22rem;
+  font-size: var(--type-subtitle);
   letter-spacing: -0.02em;
 }
 
 .concept-completion-copy > p:last-child {
   margin: 8px 0 0;
   color: var(--text-muted);
-  font-size: 0.86rem;
+  font-size: var(--type-meta);
   line-height: 1.65;
   word-break: keep-all;
 }
@@ -297,7 +325,7 @@
 
 .concept-page .detail-section .section-heading h2 {
   margin: 0;
-  font-size: 1.24rem;
+  font-size: var(--type-subtitle);
   letter-spacing: -0.02em;
 }
 
@@ -337,7 +365,7 @@
   padding: 16px 17px;
   border-color: var(--border-default);
   background: var(--surface-page);
-  font-size: 0.96rem;
+  font-size: var(--type-control);
   line-height: 1.72;
 }
 
@@ -364,13 +392,13 @@
 
 .reference-item strong {
   color: var(--text-strong);
-  font-size: 0.92rem;
+  font-size: var(--type-control);
 }
 
 .reference-item > div > span,
 .reference-item small {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--desktop-meta-min));
 }
 
 .navigation-section {
@@ -398,12 +426,12 @@
 
 .navigation-card span {
   color: var(--text-faint);
-  font-size: 0.78rem;
+  font-size: var(--type-caption);
 }
 
 .navigation-card strong {
   color: var(--text-default);
-  font-size: 0.92rem;
+  font-size: var(--type-control);
   line-height: 1.5;
 }
 
@@ -420,7 +448,7 @@
 
 .concept-toc-title {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
 }
 
 .concept-toc a {
@@ -476,7 +504,7 @@
 
 .concept-toc-compact summary span {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
   font-weight: 450;
 }
 
@@ -515,7 +543,7 @@
   background: var(--surface-interactive);
 }
 
-@media (max-width: 1280px) {
+@media (max-width: 1279px) {
   .concept-reading-workspace,
   .concept-reading-workspace:has(.concept-learning-rail[data-collapsed='true']) {
     grid-template-columns: max-content minmax(0, 760px);
@@ -536,10 +564,35 @@
   .concept-toc-compact { display: block; }
 }
 
-@media (min-width: 1281px) {
+@media (min-width: 1280px) {
   .concept-reading-workspace:has(.concept-learning-rail[data-collapsed='true']) {
-    grid-template-columns: 280px minmax(0, 720px) 180px;
-    column-gap: 32px;
+    grid-template-columns: 52px minmax(0, 760px) 200px;
+  }
+
+  .concept-reading-content {
+    padding: 24px clamp(16px, 1.4vw, 20px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    background: var(--surface-page);
+  }
+
+  .concept-reading-progress {
+    position: sticky;
+    top: 60px;
+    z-index: 5;
+    display: block;
+    grid-column: 1 / -1;
+    height: 2px;
+    margin-bottom: -2px;
+    pointer-events: none;
+  }
+
+  .concept-reading-progress span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
   }
 }
 
@@ -625,7 +678,7 @@
 
 .reference-list .reference-item-title {
   color: var(--text-strong);
-  font-size: 0.94rem;
+  font-size: var(--type-control);
   font-weight: 650;
   line-height: 1.55;
   overflow-wrap: anywhere;
@@ -633,7 +686,7 @@
 
 .reference-list .reference-item-metadata {
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--desktop-meta-min));
   line-height: 1.5;
 }
 
@@ -643,7 +696,7 @@
   gap: 12px;
   margin: 5px 0 0;
   color: var(--text-default);
-  font-size: 0.86rem;
+  font-size: max(0.86rem, var(--desktop-meta-min));
   line-height: 1.65;
   overflow-wrap: anywhere;
   word-break: keep-all;
@@ -651,7 +704,7 @@
 
 .reference-list .reference-item-guidance-label {
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--desktop-meta-min));
   font-weight: 600;
   white-space: nowrap;
 }
@@ -659,7 +712,7 @@
 /* Legacy .reference-item span styling must not reduce the actual reading guidance. */
 .reference-list .reference-item-guidance > span:last-child {
   color: var(--text-default);
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
   line-height: 1.65;
 }
 
@@ -667,7 +720,7 @@
   flex: 0 0 auto;
   padding-top: 3px;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: var(--type-caption);
   white-space: nowrap;
 }
 
@@ -687,7 +740,7 @@
   flex: 0 0 auto;
   max-width: 170px;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: var(--type-caption);
   line-height: 1.6;
 }
 
@@ -724,7 +777,7 @@
   gap: 8px;
   padding: 8px 0 12px;
   color: var(--state-error);
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--desktop-meta-min));
   line-height: 1.5;
 }
 
@@ -751,7 +804,7 @@
 }
 .concept-understanding-data > strong {
   color: var(--text-strong);
-  font-size: 0.95rem;
+  font-size: var(--type-control);
 }
 .concept-understanding-data p {
   margin: 0;
@@ -814,7 +867,7 @@
 
 .active-recall-input-label {
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--desktop-meta-min));
 }
 
 .active-recall-answer {
@@ -834,7 +887,7 @@
   align-items: center;
   min-height: 44px;
   gap: 8px;
-  font-size: 0.86rem;
+  font-size: var(--type-meta);
 }
 
 .active-recall-autosave input {

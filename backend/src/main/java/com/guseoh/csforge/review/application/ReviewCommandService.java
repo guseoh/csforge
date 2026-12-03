@@ -2,7 +2,9 @@ package com.guseoh.csforge.review.application;
 
 import java.time.Clock;
 import java.time.Instant;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import lombok.RequiredArgsConstructor;
@@ -11,6 +13,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.guseoh.csforge.question.domain.Question;
+import com.guseoh.csforge.question.domain.QuestionConceptRepository;
+import com.guseoh.csforge.question.domain.QuestionConceptSummary;
 import com.guseoh.csforge.importcontent.application.ContentImportGuard;
 import com.guseoh.csforge.question.domain.QuestionRepository;
 import com.guseoh.csforge.quiz.application.QuizCreatedResult;
@@ -30,10 +34,13 @@ import com.guseoh.csforge.review.infrastructure.ReviewScheduleSearchRepository;
 public class ReviewCommandService {
 
     private static final long UPCOMING_WINDOW_SECONDS = 604_800L;
+    private static final int DISTRIBUTION_POOL_MULTIPLIER = 4;
+    private static final int MAX_DISTRIBUTION_POOL = 200;
 
     private final ReviewScheduleRepository scheduleRepository;
     private final ReviewScheduleSearchRepository scheduleSearchRepository;
     private final QuestionRepository questionRepository;
+    private final QuestionConceptRepository questionConceptRepository;
     private final QuizSessionCreator sessionCreator;
     private final Clock clock;
     private final ContentImportGuard contentImportGuard;
@@ -69,12 +76,27 @@ public class ReviewCommandService {
             Instant cutoff = command.includeUpcoming() ? now.plusSeconds(UPCOMING_WINDOW_SECONDS) : now;
             questionIds = scheduleSearchRepository.findEligibleQuestionIds(command, cutoff);
         } else {
-            questionIds = scheduleRepository.findEligibleQuestionIds(
+            int poolSize = Math.min(Math.max(command.count() * DISTRIBUTION_POOL_MULTIPLIER, command.count()), MAX_DISTRIBUTION_POOL);
+            List<Long> candidates = scheduleRepository.findEligibleQuestionIds(
                     ReviewScheduleStatus.SCHEDULED,
                     now,
-                    PageRequest.of(0, command.count()));
+                    PageRequest.of(0, poolSize));
+            questionIds = distributeByTopic(candidates, command.count());
         }
         if (questionIds.isEmpty()) throw new NoDueReviewsException();
         return sessionCreator.create(questionIds, now, null, QuizSessionSource.REVIEW, creationIdentity);
+    }
+
+    private List<Long> distributeByTopic(List<Long> candidates, int limit) {
+        if (candidates.size() <= limit) {
+            return candidates;
+        }
+        Map<Long, String> primaryTopicByQuestionId = new LinkedHashMap<>();
+        for (QuestionConceptSummary summary : questionConceptRepository.findSummariesForQuestionIds(candidates)) {
+            primaryTopicByQuestionId.putIfAbsent(
+                    summary.questionId(),
+                    summary.areaSlug() + ":" + summary.topicSlug());
+        }
+        return ReviewTopicDistributor.selectOldestAcrossTopics(candidates, primaryTopicByQuestionId, limit);
     }
 }

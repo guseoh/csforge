@@ -16,6 +16,8 @@ import com.guseoh.csforge.question.domain.QuestionChoice;
 import com.guseoh.csforge.question.domain.QuestionChoiceRepository;
 import com.guseoh.csforge.question.domain.QuestionConceptSummary;
 import com.guseoh.csforge.question.domain.QuestionConceptRepository;
+import com.guseoh.csforge.question.domain.QuestionRubricItem;
+import com.guseoh.csforge.question.domain.QuestionRubricItemRepository;
 import com.guseoh.csforge.quiz.domain.Attempt;
 import com.guseoh.csforge.quiz.domain.AttemptRepository;
 import com.guseoh.csforge.quiz.domain.QuizQuestion;
@@ -36,6 +38,7 @@ public class QuizSessionDataLoader {
     private final QuestionChoiceRepository choiceRepository;
     private final QuestionAnswerRepository answerRepository;
     private final QuestionConceptRepository conceptRepository;
+    private final QuestionRubricItemRepository rubricRepository;
 
     public QuizSessionData loadForSession(long quizId) {
         CoreData core = loadCore(quizId);
@@ -45,7 +48,8 @@ public class QuizSessionDataLoader {
                 core.attempts(),
                 groupByQuestion(choiceRepository.findForQuestionIds(core.questionIds())),
                 Map.of(),
-                groupByQuestion(conceptRepository.findSummariesForQuestionIds(core.questionIds())));
+                groupByQuestion(conceptRepository.findSummariesForQuestionIds(core.questionIds())),
+                Map.of());
     }
 
     public QuizSessionData loadForGrading(long quizId) {
@@ -56,6 +60,7 @@ public class QuizSessionDataLoader {
                 core.attempts(),
                 Map.of(),
                 groupByQuestion(answerRepository.findForQuestionIds(core.questionIds())),
+                Map.of(),
                 Map.of());
     }
 
@@ -67,7 +72,8 @@ public class QuizSessionDataLoader {
                 core.attempts(),
                 groupByQuestion(choiceRepository.findForQuestionIds(core.questionIds())),
                 groupByQuestion(answerRepository.findForQuestionIds(core.questionIds())),
-                groupByQuestion(conceptRepository.findSummariesForQuestionIds(core.questionIds())));
+                groupByQuestion(conceptRepository.findSummariesForQuestionIds(core.questionIds())),
+                groupByQuestion(rubricRepository.findForQuestionIds(core.questionIds())));
     }
 
     public QuizSessionData loadForRetry(long quizId) {
@@ -76,6 +82,7 @@ public class QuizSessionDataLoader {
                 core.session(),
                 core.quizQuestions(),
                 core.attempts(),
+                Map.of(),
                 Map.of(),
                 Map.of(),
                 Map.of());
@@ -106,6 +113,7 @@ public class QuizSessionDataLoader {
                 case QuestionChoice choice -> choice.getQuestion().getId();
                 case QuestionAnswer answer -> answer.getQuestion().getId();
                 case QuestionConceptSummary concept -> concept.questionId();
+                case QuestionRubricItem rubricItem -> rubricItem.getQuestion().getId();
                 default -> throw new IllegalArgumentException("Unsupported question data");
             };
             grouped.computeIfAbsent(questionId, ignored -> new ArrayList<>()).add(value);

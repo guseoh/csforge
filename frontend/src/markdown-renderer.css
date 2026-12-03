@@ -25,7 +25,7 @@
   border-bottom: 1px solid var(--border-code);
   color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
 }
 
 .markdown-content .markdown-code-actions {
@@ -37,14 +37,14 @@
 
 .markdown-content .markdown-code-actions button,
 .markdown-image-close {
-  min-height: 30px;
+  min-height: var(--control-height-sm);
   padding: 5px 9px;
   border: 1px solid transparent;
   border-radius: 5px;
   color: var(--text-default);
   background: transparent;
-  font-family: inherit;
-  font-size: 0.8rem;
+  font-family: var(--font-sans);
+  font-size: var(--type-caption);
 }
 
 .markdown-content .markdown-code-actions button:hover,
@@ -68,7 +68,7 @@
   white-space: pre;
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  font-size: 0.92rem;
+  font-size: var(--type-control);
   line-height: 1.7;
   tab-size: 4;
 }
@@ -98,18 +98,20 @@
 .markdown-content .markdown-code-wrapped pre,
 .markdown-content .markdown-code-wrapped pre > code {
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+
+.markdown-content .markdown-code-copy {
+  min-inline-size: 7.5em;
 }
 
 .markdown-content .markdown-code-feedback {
-  display: block;
-  padding: 0 16px;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-}
-
-.markdown-content .markdown-code-feedback:not(:empty) {
-  padding: 5px 16px 10px;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 .markdown-content .markdown-code-block .code-keyword { color: var(--syntax-keyword); }
@@ -119,21 +121,41 @@
 .markdown-content .markdown-code-block .code-annotation { color: var(--syntax-annotation); }
 .markdown-content .markdown-code-block .code-comment { color: var(--syntax-comment); }
 
-.markdown-content .markdown-table-scroll {
+.markdown-content .markdown-table {
+  min-width: 0;
+  max-width: 100%;
   margin: 1.5em 0;
+}
+
+.markdown-content .markdown-table-scroll {
   overflow-x: auto;
   overscroll-behavior-x: contain;
+}
+
+.markdown-content .markdown-table-hint {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: var(--type-meta);
 }
 
 .markdown-content .markdown-table-scroll table,
 .concept-reading-content .markdown-content .markdown-table-scroll table,
 .quiz-result-question .markdown-content .markdown-table-scroll table {
   display: table;
-  width: max-content;
-  min-width: min(100%, 420px);
+  width: 100%;
+  table-layout: auto;
   max-width: none;
   margin: 0;
   border-collapse: collapse;
+}
+
+.markdown-content .markdown-table-scroll th {
+  background: var(--surface-interactive);
+}
+
+.markdown-content .markdown-table-scroll :is(th, td) {
+  min-inline-size: 4ch;
+  overflow-wrap: anywhere;
 }
 
 .markdown-content .markdown-image-trigger {
@@ -146,6 +168,23 @@
   border-radius: 4px;
   background: transparent;
   cursor: zoom-in;
+  position: relative;
+}
+
+.markdown-image-zoom-hint {
+  position: absolute;
+  inset: auto 8px 8px auto;
+  padding: 4px 8px;
+  border: 1px solid var(--border-default);
+  border-radius: 5px;
+  background: var(--surface-page);
+  color: var(--text-strong);
+  font-size: var(--type-meta);
+  opacity: 0;
+}
+
+.markdown-image-trigger:is(:hover, :focus-visible) .markdown-image-zoom-hint {
+  opacity: 1;
 }
 
 .markdown-content .markdown-image-trigger img,
@@ -173,7 +212,7 @@
 }
 
 .markdown-image-dialog::backdrop {
-  background: rgb(0 0 0 / 0.8);
+  background: var(--overlay-backdrop);
 }
 
 .markdown-image-dialog-content {
@@ -198,7 +237,7 @@
 .markdown-image-dialog p {
   max-width: 85ch;
   margin: 0;
-  font-size: 0.86rem;
+  font-size: var(--type-meta);
   line-height: 1.6;
   text-align: center;
   overflow-wrap: anywhere;
@@ -264,7 +303,7 @@
     max-width: 100%;
     margin: 0 0 4px;
     color: var(--text-muted);
-    font-size: 0.8rem;
+    font-size: var(--type-caption);
     text-align: left;
   }
 

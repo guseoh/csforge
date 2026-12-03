@@ -1,23 +1,17 @@
 /* Step 6 browser-QA corrections.
  *
  * Desktop only: make the learning workspace easier to scan at 100% browser zoom
- * while preserving mobile readability. Also keep the Concept TOC anchored near
- * its expanded-rail position so collapsing the learning rail does not pull the
- * article/TOC pair toward the center.
+ * while preserving the compact layout on narrower screens.
  */
 
 @media (min-width: 901px) {
-  html {
-    font-size: 14px;
-  }
-
   .main-content {
-    min-height: calc(100vh - 66px);
+    min-height: calc(100vh - 60px);
     padding: 30px 24px 88px;
   }
 
   .topbar {
-    height: 66px;
+    height: 60px;
     padding: 0 24px;
   }
 
@@ -27,7 +21,7 @@
 
   .brand {
     gap: 8px;
-    font-size: 1rem;
+    font-size: var(--type-body);
   }
 
   .brand-mark {
@@ -151,25 +145,24 @@
   .concept-reading-content h2 {
     margin-top: 2.2em;
     margin-bottom: 0.65em;
-    font-size: 1.32rem;
+    font-size: var(--type-title);
   }
 
   .concept-reading-content h3 {
     margin-top: 1.7em;
     margin-bottom: 0.58em;
-    font-size: 1.05rem;
+    font-size: var(--type-lead);
   }
 
-  /* Root density is smaller on desktop, but code must stay readable. */
   .markdown-content pre,
   .concept-reading-content pre,
   .result-answer pre,
   .answer-block pre {
-    font-size: 0.96rem;
+    font-size: var(--type-control);
     line-height: 1.58;
   }
 
   .concept-reading-workspace .concept-learning-rail[data-collapsed='true'] .rail-collapse-toggle {
-    font-size: 0.82rem;
+    font-size: var(--type-caption);
   }
 }

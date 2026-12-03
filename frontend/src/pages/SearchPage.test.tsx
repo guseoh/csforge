@@ -147,4 +147,13 @@ describe('SearchPage', () => {
     expect(html).toContain('<details class="search-filter-disclosure">')
     expect(html).toContain('적용 0개')
   })
+
+  it('groups unfiltered results by type and omits modification dates and repeated compare buttons', () => {
+    const html = renderToStaticMarkup(<AccessContext.Provider value={{ authenticated: true, requestLogin: vi.fn() }}><SearchPage /></AccessContext.Provider>)
+    expect(html).toContain('search-grouped-results')
+    expect(html).toContain('개념 검색 결과')
+    expect(html).toContain('문제 검색 결과')
+    expect(html).not.toContain('개념 비교하기')
+    expect(html).not.toContain('<time dateTime=')
+  })
 })

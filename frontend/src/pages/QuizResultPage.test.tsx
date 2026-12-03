@@ -58,7 +58,7 @@ function renderSubmittedResult(
   source: 'STANDARD' | 'WRONG_RETRY' | 'REVIEW' = 'STANDARD',
 ) {
   const selfCheckPending = counts.selfCheckPending ?? 0
-  const finalizedCount = counts.correct + counts.wrong + counts.unanswered
+  const gradedCount = counts.correct + counts.wrong
   mocks.result.data = {
     quizId: 41,
     status: selfCheckPending > 0 ? 'SUBMITTED' : 'COMPLETED',
@@ -68,7 +68,7 @@ function renderSubmittedResult(
     wrong: counts.wrong,
     unanswered: counts.unanswered,
     selfCheckPending,
-    accuracy: finalizedCount === 0 ? null : counts.correct / finalizedCount,
+    accuracy: gradedCount === 0 ? null : counts.correct / gradedCount,
     breakdown: [],
     questions,
   }
@@ -163,7 +163,8 @@ describe('QuizResultPage', () => {
     expect(markup).toContain('세 번째 선택지의 근거')
     expect(markup).toContain('<details class="choice-rationale-disclosure">')
     expect(markup).toContain('왜 이렇게 판단하나')
-    expect(markup).toContain('관련 개념 다시 보기')
+    expect(markup).toContain('Pass-by-value')
+    expect(markup).toContain('overflow-menu')
     expect(markup).toContain('이 문제 다시 풀기')
     expect(markup).toContain('<a href="/wrong-notes/9">오답 노트 열기</a>')
     expect(markup).toContain('복습 일정에 등록됨')
@@ -252,10 +253,10 @@ describe('QuizResultPage', () => {
 
     const markup = renderToStaticMarkup(<QuizResultPage />)
 
-    expect(markup).toContain('확정 0문항 중 0개 정답 · 자기채점 1개 대기')
+    expect(markup).toContain('판정된 답 없음 · 자기채점 1개 대기')
     expect(markup).toContain('내가 작성한 설명')
     expect(markup).toContain('모범 답안')
-    expect(markup).toContain('내 답과 모범 답안을 비교한 뒤 직접 판정하세요.')
+    expect(markup).toContain('내 답과 모범 답안을 비교해 직접 판정하세요.')
     expect(markup).toContain('자기채점 대기')
     expect(markup).toContain('맞았어요')
     expect(markup).toContain('틀렸어요')
@@ -264,7 +265,7 @@ describe('QuizResultPage', () => {
     expect(markup).not.toContain('복습 일정에 등록된 문항')
   })
 
-  it('labels partial accuracy with the finalized denominator', () => {
+  it('labels partial accuracy over graded answers and lists unanswered separately', () => {
     mocks.result.data = {
       quizId: 41,
       status: 'SUBMITTED',
@@ -274,15 +275,15 @@ describe('QuizResultPage', () => {
       wrong: 1,
       unanswered: 1,
       selfCheckPending: 1,
-      accuracy: 1 / 3,
+      accuracy: 1 / 2,
       breakdown: [],
       questions: [],
     }
 
     const markup = renderToStaticMarkup(<QuizResultPage />)
 
-    expect(markup).toContain('<strong>33%</strong>')
-    expect(markup).toContain('확정 3문항 중 1개 정답 · 자기채점 1개 대기')
+    expect(markup).toContain('>50%</strong>')
+    expect(markup).toContain('판정 2문항 중 1개 정답 · 미답변 1개(정확도 제외) · 자기채점 1개 대기')
     expect(markup).not.toContain('1/4개 정답')
   })
 
@@ -343,7 +344,7 @@ describe('QuizResultPage', () => {
     expect(markup).toContain('<div><span>오답</span><strong>0</strong></div>')
     expect(markup).toContain('<div><span>미답변</span><strong>1</strong></div>')
     expect(markup).toContain('1문항 모두 미답변')
-    expect(markup.indexOf('미답변 1문항 다시 풀기')).toBeLessThan(markup.indexOf('답안·해설 보기'))
+    expect(markup.indexOf('미답변 1문항 다시 풀기')).toBeLessThan(markup.indexOf('result-unanswered-row'))
     expect(markup).not.toContain('/wrong-notes/1')
     expect(markup).not.toContain('복습 일정에 등록됨')
   })
@@ -356,7 +357,7 @@ describe('QuizResultPage', () => {
     expect(markup).toContain('<span class="result-status result-status-unanswered">미답변</span>')
     expect(markup).not.toContain('<span class="result-status result-status-wrong">오답</span>')
     expect(markup).toContain('1문항 모두 미답변')
-    expect(markup.indexOf('미답변 1문항 다시 풀기')).toBeLessThan(markup.indexOf('답안·해설 보기'))
+    expect(markup.indexOf('미답변 1문항 다시 풀기')).toBeLessThan(markup.indexOf('result-unanswered-row'))
   })
 
   it('keeps answered wrong and unanswered questions separate while retrying both', () => {
@@ -367,7 +368,8 @@ describe('QuizResultPage', () => {
 
     expect(markup).toContain('<span class="result-status result-status-wrong">오답</span>')
     expect(markup).toContain('<span class="result-status result-status-unanswered">미답변</span>')
-    expect(markup.match(/class="quiz-result-question /g)).toHaveLength(2)
+    expect(markup.match(/class="quiz-result-question /g)).toHaveLength(1)
+    expect(markup.match(/class="result-unanswered-row"/g)).toHaveLength(1)
     expect(markup).toContain('<div><span>오답</span><strong>1</strong></div>')
     expect(markup).toContain('<div><span>미답변</span><strong>1</strong></div>')
     expect(markup).toContain('오답·미답변 다시 풀기')
@@ -450,7 +452,7 @@ describe('QuizResultPage #212 outcome feedback', () => {
         }),
       ], { correct: 0, wrong: 0, unanswered: 0, selfCheckPending: 1 })
       expect(markup).toContain('자기채점 대기')
-      expect(markup).toContain('확정 0문항 중 0개 정답')
+      expect(markup).toContain('판정된 답 없음')
       expect(markup).toContain('자기채점 결과를 저장하지 못했습니다.')
       expect(markup).not.toContain('result-status-wrong')
       expect(markup).not.toContain('result-status-unanswered')
@@ -469,5 +471,54 @@ describe('QuizResultPage #212 outcome feedback', () => {
     const markup = renderSubmittedResult([], { correct: 0, wrong: 0, unanswered: 0 })
     expect(markup).toContain('다시 확인할 오답이나 미답변이 없습니다.')
     expect(markup).not.toContain('새 Quiz를 만들어 다시 풀며')
+  })
+
+  it('keeps button count compact (<= 4) for 10 questions with 1 correct, 1 wrong, and 8 unanswered', () => {
+    const questions: QuizQuestionResult[] = [
+      resultQuestion({ questionId: 100, position: 0, selectedChoiceKey: 'B', correctChoiceKey: 'B', correct: true }),
+      resultQuestion({ questionId: 101, position: 1, selectedChoiceKey: 'A', correctChoiceKey: 'B', correct: false, wrongNoteAvailable: true }),
+      ...Array.from({ length: 8 }, (_, idx) =>
+        resultQuestion({ questionId: 102 + idx, position: 2 + idx, selectedChoiceKey: null, correct: false }),
+      ),
+    ]
+    const markup = renderSubmittedResult(questions, { correct: 1, wrong: 1, unanswered: 8 })
+    const buttonCount = (markup.match(/<button\b/g) ?? []).length
+    expect(buttonCount).toBeLessThanOrEqual(4)
+    expect(markup).toContain('8문항 이어서 풀기')
+    expect(markup.match(/class="result-unanswered-row"/g)).toHaveLength(8)
+  })
+
+  it('renders rubric checklist for pending self-check questions and collapses short-answer aliases', () => {
+    const markup = renderSubmittedResult([
+      resultQuestion({
+        questionId: 201,
+        position: 0,
+        questionType: 'SCENARIO',
+        selectedChoiceKey: null,
+        answerText: '내 서술 답안',
+        gradingStatus: 'SELF_CHECK_REQUIRED',
+        correct: null,
+        modelAnswer: '모범 답안',
+        rubric: [
+          { key: 'reclaim', pointMarkdown: '커널이 먼저 회수를 시도한다', required: true },
+          { key: 'cpu', pointMarkdown: 'CPU는 스로틀링된다', required: false },
+        ],
+      }),
+      resultQuestion({
+        questionId: 202,
+        position: 1,
+        questionType: 'SHORT_ANSWER',
+        selectedChoiceKey: null,
+        answerText: '틀린 답',
+        gradingStatus: 'GRADED',
+        correct: false,
+        acceptedAnswers: ['2 μs', '2μs', '2us'],
+      }),
+    ], { correct: 0, wrong: 1, unanswered: 0, selfCheckPending: 1 })
+
+    expect(markup).toContain('채점 기준 체크리스트')
+    expect(markup).toContain('커널이 먼저 회수를 시도한다')
+    expect(markup).toContain('필수 0/1')
+    expect(markup).toContain('허용 별칭 2개 더 보기')
   })
 })

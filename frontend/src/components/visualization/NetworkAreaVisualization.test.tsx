@@ -22,7 +22,7 @@ describe('Network & HTTP 49 authored diagram contracts', () => {
 
   it.each(networkAreaExamples)('%s renders as a Reader SVG with its authored meaning',example=>{
     const parsed=parseVisualization(payload(example))
-    expect(parsed?.type).toBe('network-area')
+    expect(parsed?.version === 1 ? parsed.type : null).toBe('network-area')
     const html=renderToStaticMarkup(<LearningVisualization source={payload(example)}/>)
     const spec=networkAreaSpecs[example]
     expect(html).toContain('data-network-area="'+example+'"')

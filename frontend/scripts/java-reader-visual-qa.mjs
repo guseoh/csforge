@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { chromium } from 'playwright'
+import { chooseTheme } from './qa-theme.mjs'
 
 const root = resolve(process.cwd(), '..')
 const out = resolve(root, 'artifacts/java-g3-reader')
@@ -84,7 +85,7 @@ async function inspect(page, item, mode) {
     const figure = page.locator('.learning-visualization').first()
     await figure.waitFor({timeout:15000})
     for (const theme of themes) {
-      await page.getByRole('button',{name:theme==='dark'?'다크 테마':'라이트 테마'}).click()
+      await chooseTheme(page, theme)
       for (const width of widths) {
         await page.setViewportSize({width,height:940})
         const data = await page.evaluate(itemResult)

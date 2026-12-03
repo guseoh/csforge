@@ -5,6 +5,7 @@ import type {
   QuestionType,
   QuizConcept,
   QuizCreated,
+  QuizRubricItem,
 } from './quiz-api'
 
 export type WrongNoteStatus = 'ACTIVE' | 'MASTERED'
@@ -58,6 +59,7 @@ export interface WrongNoteDetail {
     correctChoiceContentMarkdown: string | null
     acceptedAnswers: string[]
     modelAnswer: string | null
+    rubric?: QuizRubricItem[]
   }
   state: {
     status: WrongNoteStatus

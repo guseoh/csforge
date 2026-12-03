@@ -1,81 +1,160 @@
+/* Login page and login dialog share AuthPanel: brand, title, one sentence, optional alert, one action, an exit. */
+.auth-layout {
+  display: grid;
+  min-height: 100dvh;
+  grid-template-rows: auto 1fr;
+}
+
+.auth-brand-bar {
+  display: flex;
+  align-items: center;
+  height: 60px;
+  padding-inline: 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
 .auth-page {
   display: grid;
-  min-height: 70vh;
   place-items: center;
-  padding: 2rem;
+  padding: 48px 24px;
 }
 
 .auth-card {
-  display: grid;
-  gap: 1rem;
-  width: min(100%, 28rem);
-  padding: 2rem;
+  width: min(100%, 26rem);
+  padding: 32px;
   border: 1px solid var(--border-subtle);
-  border-radius: 1rem;
+  border-radius: 12px;
   background: var(--surface-elevated);
-  box-shadow: 0 1rem 3rem rgb(var(--shadow-rgb) / 10%);
+  box-sizing: border-box;
 }
 
-.auth-card h1,
-.auth-card p {
-  margin: 0;
+.auth-panel {
+  display: grid;
+  gap: 16px;
 }
 
-.auth-learning-flow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+.auth-title {
   margin: 0;
-  padding: 0;
+  color: var(--text-strong);
+  font-size: var(--type-title);
+  line-height: 1.35;
+}
+
+.auth-description {
+  margin: 0;
   color: var(--text-muted);
-  font-size: 0.84rem;
-  list-style: none;
+  font-size: var(--type-body);
+  line-height: 1.6;
 }
 
-.auth-learning-flow li + li::before {
-  content: '→';
-  margin-right: 0.4rem;
-  color: var(--text-faint);
+.auth-account {
+  color: var(--text-strong);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.auth-alert {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--state-error-border);
+  border-radius: 8px;
+  color: var(--state-error);
+  background: var(--state-error-surface);
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+
+.auth-alert > span {
+  display: inline-grid;
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--surface-page);
+  background: var(--state-error);
+  font-size: var(--type-caption);
+  font-weight: 700;
+}
+
+/* Follows the Google sign-in button shape: white surface, neutral border, the four-color mark. */
+.auth-google-button {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--control-height-lg);
+  padding: 0 16px;
+  border: 1px solid #747775;
+  border-radius: 8px;
+  color: #1f1f1f;
+  background: #ffffff;
+  font: inherit;
+  font-size: var(--type-control);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-google-button:hover:not(:disabled) {
+  background: #f2f2f2;
+}
+
+.auth-google-button:disabled {
+  cursor: progress;
+  opacity: 0.72;
+}
+
+.auth-google-mark {
+  width: 18px;
+  height: 18px;
+}
+
+.auth-primary {
+  width: 100%;
 }
 
 .auth-helper {
+  margin: 0;
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: var(--type-meta);
   line-height: 1.55;
 }
 
-.auth-actions {
-  display: grid;
-  justify-items: start;
-  gap: 0.75rem;
+.auth-continue {
+  justify-self: start;
 }
 
-.auth-email {
-  max-width: 16rem;
-  overflow: hidden;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.auth-skeleton-line,
+.auth-skeleton-button {
+  display: block;
+  border-radius: 8px;
+  background: var(--surface-interactive);
 }
 
-.auth-error {
-  color: var(--state-error);
-  font-size: 0.75rem;
+.auth-skeleton-line {
+  height: 1.2em;
+  width: 80%;
+}
+
+.auth-skeleton-button {
+  height: var(--control-height-lg);
 }
 
 .login-modal {
-  width: min(30rem, calc(100vw - 2rem));
+  width: min(28rem, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
   padding: 0;
   border: 0;
-  border-radius: 1rem;
+  border-radius: 12px;
   color: var(--text-strong);
   background: var(--surface-elevated);
   overflow-y: auto;
 }
 
-.login-modal::backdrop { background: rgb(0 0 0 / 48%); }
-.login-modal .auth-card { position: relative; width: 100%; box-sizing: border-box; padding-top: 3rem; }
-.login-modal h2 { margin: 0; font-size: 1.5rem; }
-.login-modal-close { position: absolute; top: 0.6rem; right: 0.6rem; min-width: 2.75rem; min-height: 2.75rem; }
+.login-modal::backdrop { background: var(--overlay-backdrop); }
+.login-modal .auth-card { position: relative; width: 100%; border: 0; padding-top: 40px; }
+.login-modal-close { position: absolute; top: 8px; right: 8px; min-width: 2.75rem; min-height: 2.75rem; font-size: var(--type-subtitle); }

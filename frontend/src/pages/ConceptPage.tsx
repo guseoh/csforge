@@ -1,9 +1,11 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from '@tanstack/react-router'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { EmptyState, ErrorState, PageSkeleton } from '../components/AsyncStates'
 import { ConceptArticleToc, CompactConceptArticleToc, useConceptArticleToc, type ArticleTocProps } from '../components/ConceptArticleToc'
-import { ConceptLearningRail } from '../components/ConceptLearningRail'
+import { Drawer } from '../components/Drawer'
+import { TopicContentsDrawerList } from '../components/TopicContentsDrawerList'
+import { TopicSessionBar } from '../components/TopicSessionBar'
 import { BookmarkCategoryPicker } from '../components/BookmarkCategoryPicker'
 import { ConceptReferences } from '../components/ConceptReferences'
 import { InterviewRecallSection } from '../components/InterviewRecallSection'
@@ -87,25 +89,38 @@ function ConceptContent({ data, conceptId, tocProps }: { data: ConceptDetailMode
   const { noteContent, noteState, updateNote, flushNote } = useConceptNotePersistence(conceptId, data.personalNote?.content ?? '')
   const { bodyMarkdown, interview } = extractInterviewSection(data.contentMarkdown)
   const isCompleted = data.progress.learningStatus === 'COMPLETED'
+  const [drawer, setDrawer] = useState<'topic' | 'note' | null>(null)
+
+  useEffect(() => {
+    const openNoteWithKey = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null
+      if (event.key !== 'n' && event.key !== 'N') return
+      if (event.ctrlKey || event.metaKey || event.altKey || target?.closest('input, textarea, select, [contenteditable="true"]')) return
+      event.preventDefault()
+      setDrawer('note')
+    }
+    window.addEventListener('keydown', openNoteWithKey)
+    return () => window.removeEventListener('keydown', openNoteWithKey)
+  }, [])
 
   const completionTitle = isCompleted ? '문제로 이해를 확인해보세요.' : '읽은 내용을 학습 기록에 남기세요.'
-  const completionDescription = isCompleted
-    ? '학습 완료 상태입니다. 관련 문제로 바로 확인하거나, 다시 볼 필요가 있으면 복습 필요로 표시할 수 있습니다.'
-    : data.progress.learningStatus === 'REVIEW_NEEDED'
-      ? '다시 읽은 뒤 이해가 정리되었다면 학습 완료로 바꾸고, 아직 헷갈리면 복습 필요 상태를 유지하세요.'
-      : '본문을 충분히 이해했다면 학습 완료로 표시하세요. 아직 불확실한 부분이 있다면 복습 필요로 남겨두면 됩니다.'
 
   return (
     <>
       <header className="concept-header concept-reader-header">
-        <p className="concept-kicker concept-reader-topic">{data.topic.title}</p>
+        <div className="concept-reader-tools" aria-label="학습 도구">
+          <button className="text-button" type="button" aria-haspopup="dialog" onClick={() => setDrawer('topic')}>≡ 주제 목차</button>
+          <button className="text-button" type="button" aria-haspopup="dialog" aria-keyshortcuts="N" onClick={() => setDrawer('note')}>
+            ✎ 노트{noteContent.trim() ? ' (작성됨)' : ''}
+          </button>
+          <BookmarkButton conceptId={conceptId} bookmarked={data.progress.bookmarked} />
+        </div>
         <h1>{data.title}</h1>
         {data.summary && <p className="lead">{data.summary}</p>}
         <div className="concept-reader-meta" aria-label="개념 정보">
-          <span>{data.area.name}</span>
+          <span>{data.area.name} · {data.topic.title}</span>
           <span>레벨 {data.level}</span>
           <span>{learningStatusLabels[data.progress.learningStatus]}</span>
-          <BookmarkButton conceptId={conceptId} bookmarked={data.progress.bookmarked} />
         </div>
       </header>
 
@@ -115,111 +130,89 @@ function ConceptContent({ data, conceptId, tocProps }: { data: ConceptDetailMode
         <MarkdownContent dedupeLeadingHeading={data.title}>{bodyMarkdown}</MarkdownContent>
       </article>
 
-      <ActiveRecallSection key={data.contentKey} contentKey={data.contentKey} bodyMarkdown={bodyMarkdown} />
-
-      {interview && <InterviewRecallSection
-        section={interview}
-        contentKey={data.contentKey}
-        conceptId={conceptId}
-        areaSlug={data.area.slug}
-        relatedConcepts={data.relatedConcepts}
-        noteState={noteState}
-        onCopyToNote={(question, answer) => {
-          const next = appendInterviewDraftToNote(noteContent, question, answer)
-          if (next !== noteContent) updateNote(next)
-        }}
-      />}
-
-      <section className="concept-completion-section" id="learning-actions" aria-labelledby="learning-actions-title">
-        <div className="concept-completion-copy">
+      <section className="concept-finish" id="learning-actions" aria-labelledby="learning-actions-title">
+        <div className="concept-finish-heading">
           <p className="eyebrow">학습 마무리</p>
           <h2 id="learning-actions-title">{completionTitle}</h2>
-          <p>{completionDescription}</p>
         </div>
-        <div className="concept-completion-actions" aria-label="개념 학습 동작">
-          <div className="concept-primary-actions">
-            <ProgressActionButton
-              conceptId={conceptId}
-              status="COMPLETED"
-              label="학습 완료"
-              active={isCompleted}
-              primary={!isCompleted}
-            />
-            <Link
-              className={`${isCompleted ? 'primary-button' : 'secondary-button'} concept-quiz-action`}
-              to="/quiz"
-              search={{ ...defaultQuizSearch, areas: data.area.slug, concepts: String(conceptId) }}
-            >
-              이 개념 문제 풀기
-            </Link>
-          </div>
-          <div className="concept-secondary-actions">
-            <ProgressActionButton
-              conceptId={conceptId}
-              status="REVIEW_NEEDED"
-              label="복습 필요"
-              active={data.progress.learningStatus === 'REVIEW_NEEDED'}
-            />
-          </div>
-          {data.progress.bookmarked && <BookmarkCategoryPicker conceptId={conceptId} />}
+        <div className="concept-finish-actions" aria-label="개념 학습 동작">
+          <ProgressActionButton conceptId={conceptId} status="COMPLETED" label="학습 완료" active={isCompleted} primary={!isCompleted} />
+          <ProgressActionButton conceptId={conceptId} status="REVIEW_NEEDED" label="복습 필요" active={data.progress.learningStatus === 'REVIEW_NEEDED'} />
+          <Link
+            className={`${isCompleted ? 'primary-button' : 'secondary-button'} concept-quiz-action`}
+            to="/quiz"
+            search={{ ...defaultQuizSearch, areas: data.area.slug, concepts: String(conceptId) }}
+          >
+            이 개념 문제 풀기
+          </Link>
         </div>
+        {data.progress.bookmarked && <BookmarkCategoryPicker conceptId={conceptId} />}
+        <details className="concept-finish-disclosure">
+          <summary>문제 풀이 근거 <span className="disclosure-chevron" aria-hidden="true" /></summary>
+          <ConceptUnderstandingSection conceptId={conceptId} />
+        </details>
+        <details className="concept-finish-disclosure">
+          <summary>스스로 설명해 보기 <span className="disclosure-chevron" aria-hidden="true" /></summary>
+          <ActiveRecallSection key={data.contentKey} contentKey={data.contentKey} bodyMarkdown={bodyMarkdown} />
+        </details>
+        {interview && (
+          <details className="concept-finish-disclosure">
+            <summary>{interview.title} <span className="disclosure-chevron" aria-hidden="true" /></summary>
+            <InterviewRecallSection
+              section={interview}
+              contentKey={data.contentKey}
+              conceptId={conceptId}
+              areaSlug={data.area.slug}
+              relatedConcepts={data.relatedConcepts}
+              noteState={noteState}
+              onCopyToNote={(question, answer) => {
+                const next = appendInterviewDraftToNote(noteContent, question, answer)
+                if (next !== noteContent) updateNote(next)
+              }}
+            />
+          </details>
+        )}
       </section>
 
-      <ConceptUnderstandingSection conceptId={conceptId} />
-
-      <section className="detail-section personal-note-section" id="personal-note">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">내 학습 기록</p>
-            <h2>개인 노트</h2>
-          </div>
-          <span className={`save-state ${noteState}`} role="status">
-            {noteState === 'saving' ? '저장 중' : noteState === 'error' ? '저장 실패' : '저장됨'}
-          </span>
-        </div>
-        <textarea
-          className="note-editor"
-          value={noteContent}
-          aria-label="개인 노트"
-          placeholder="헷갈린 점, 다시 볼 이유, 내 말로 정리한 내용을 남겨보세요."
-          onChange={(event) => updateNote(event.target.value)}
-        />
-        {noteState === 'error' && <button className="text-button" type="button" onClick={flushNote}>다시 저장</button>}
-        <p className="helper-text">입력 후 0.8초 뒤 자동 저장 · Ctrl/Cmd+S 즉시 저장</p>
-      </section>
-
-      <section className="detail-section reference-section" id="references">
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">더 깊게 보기</p>
-            <h2>함께 볼 자료</h2>
-          </div>
-          <span className="result-count">{data.references.length}</span>
-        </div>
+      <details className="concept-references-disclosure" id="references">
+        <summary>함께 볼 자료 <span className="result-count">{data.references.length}</span> <span className="disclosure-chevron" aria-hidden="true" /></summary>
         {data.references.length === 0 ? <EmptyState message="등록된 참고 자료가 없습니다." /> : (
           <ConceptReferences references={data.references} />
         )}
-      </section>
+      </details>
 
-      <section className="detail-section navigation-section">
-        <p className="eyebrow">이어 학습하기</p>
-        <div className="concept-navigation">
-          {data.previous ? <Link className="navigation-card" to="/concepts/$conceptId" params={{ conceptId: String(data.previous.id) }}><span>← 이전 개념</span><strong>{data.previous.title}</strong></Link> : <span />}
-          {data.next ? <Link className="navigation-card next" to="/concepts/$conceptId" params={{ conceptId: String(data.next.id) }}><span>다음 개념 →</span><strong>{data.next.title}</strong></Link> : <span />}
-        </div>
-        <Link className="secondary-button" to="/compare" search={{ left: conceptId }}>이 개념 비교하기</Link>
-        {data.relatedConcepts.length > 0 && (
-          <div className="concept-related-list">
-            <p className="eyebrow">이 주제의 관련 개념</p>
-            {data.relatedConcepts.map((related) => (
-              <div className="compare-area-row" key={related.id}>
-                <Link to="/concepts/$conceptId" params={{ conceptId: String(related.id) }}>{related.title} <span>레벨 {related.level}</span></Link>
-                <Link className="compare-source-link" to="/compare" search={{ left: conceptId, right: related.id }}>나란히 읽기</Link>
-              </div>
-            ))}
+      <nav className="concept-sequence-nav" aria-label="이전 다음 개념">
+        {data.previous
+          ? <Link to="/concepts/$conceptId" params={{ conceptId: String(data.previous.id) }}><span>← 이전 개념</span><strong>{data.previous.title}</strong></Link>
+          : <span />}
+        <Link className="concept-sequence-compare" to="/compare" search={{ left: conceptId }}>다른 개념과 비교</Link>
+        {data.next
+          ? <Link className="next" to="/concepts/$conceptId" params={{ conceptId: String(data.next.id) }}><span>다음 개념 →</span><strong>{data.next.title}</strong></Link>
+          : <span />}
+      </nav>
+
+      <Drawer open={drawer === 'topic'} onClose={() => setDrawer(null)} title="주제 목차" titleId="topic-contents-title" side="left">
+        <TopicContentsDrawerList concept={data} />
+      </Drawer>
+      <Drawer open={drawer === 'note'} onClose={() => { flushNote(); setDrawer(null) }} title="개인 노트" titleId="personal-note-title">
+        <section className="personal-note-section" id="personal-note" aria-label="개인 노트">
+          <textarea
+            className="note-editor"
+            data-autofocus
+            value={noteContent}
+            aria-label="개인 노트"
+            placeholder="헷갈린 점, 다시 볼 이유, 내 말로 정리한 내용을 남겨보세요."
+            onChange={(event) => updateNote(event.target.value)}
+          />
+          <div className="note-footer">
+            <span className={`save-state ${noteState}`} role="status">
+              {noteState === 'saving' ? '저장 중' : noteState === 'error' ? '저장 실패' : '저장됨'}
+            </span>
+            {noteState === 'error' && <button className="text-button" type="button" onClick={flushNote}>다시 저장</button>}
+            <span className="helper-text">자동 저장 · Ctrl/Cmd+S 즉시 저장 · N으로 열기</span>
           </div>
-        )}
-      </section>
+        </section>
+      </Drawer>
     </>
   )
 }
@@ -339,8 +332,7 @@ function ConceptReaderLayout({ data, conceptId }: { data: ConceptDetailModel; co
   }, [conceptId])
 
   return (
-    <div className="concept-workspace concept-reading-workspace">
-      <ConceptLearningRail concept={data} />
+    <div className={`concept-reader-layout${headings.length >= 2 ? ' has-outline' : ''}`}>
       <section className="page-section concept-page">
         <nav className="breadcrumb" aria-label="현재 학습 위치">
           <Link to="/learning" search={defaultLearningSearch}>학습</Link>
@@ -356,9 +348,7 @@ function ConceptReaderLayout({ data, conceptId }: { data: ConceptDetailModel; co
           <span>/</span>
           <strong>{data.topic.title}</strong>
         </nav>
-        <Link className="topic-focus-back-link" to="/learning/$areaSlug/topics/$topicId/focus" params={{ areaSlug: data.area.slug, topicId: String(data.topic.id) }}>
-          주제 집중 학습으로 돌아가기
-        </Link>
+        <TopicSessionBar key={conceptId} conceptId={conceptId} />
         <ConceptContent key={conceptId} data={data} conceptId={conceptId} tocProps={tocProps} />
       </section>
       <ConceptArticleToc {...tocProps} />

@@ -577,7 +577,7 @@
       },
       {
         "key": "B",
-        "content": "백엔드 서버는 공인 IP 없는 Private Subnet에 두고 기본 아웃바운드 경로(`0.0.0.0/0`)를 Public Subnet의 **NAT Gateway**로 연결한다. NAT는 내부에서 시작한 아웃바운드 연결의 응답 패킷만 상태 테이블로 매핑해 되돌려 보내며 외부 시작 인바운드는 차단한다.",
+        "content": "백엔드 서버는 공인 IP 없는 Private Subnet에 두고 기본 아웃바운드 경로(`0.0.0.0/0`)를 Public Subnet의 NAT Gateway로 연결한다. NAT는 내부에서 시작한 아웃바운드 연결의 응답 패킷만 상태 테이블로 매핑해 되돌려 보내며 외부 시작 인바운드는 차단한다.",
         "displayOrder": 1,
         "rationaleMarkdown": "NAT Gateway는 아웃바운드 SNAT 변환 테이블에 등록된 응답만 역변환해 전달하므로, Private Subnet 서버의 외부 API 호출과 인바운드 격리를 동시에 달성한다."
       },

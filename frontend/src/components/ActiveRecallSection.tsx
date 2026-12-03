@@ -46,12 +46,15 @@ export function ActiveRecallSection({ contentKey, bodyMarkdown }: {
           <h2 id="active-recall-heading">핵심 내용을 스스로 설명해 보기</h2>
         </div>
       </div>
-      <p className="helper-text">본문을 잠시 가리고 떠올린 뒤 기존 설명과 비교해 보세요. 이 활동은 Quiz 점수나 복습 일정에 반영되지 않습니다.</p>
+      <p className="helper-text">본문을 잠시 가리고 떠올린 뒤 원문과 비교해 보세요.</p>
       <details className="active-recall-disclosure">
-        <summary>자기 설명 연습 열기 <span aria-hidden="true">↓</span></summary>
+        <summary>자기 설명 연습 열기 <span className="disclosure-chevron" aria-hidden="true" /></summary>
         <div className="active-recall-body">
           <p className="active-recall-prompt">{exercise.prompt}</p>
-          <label className="active-recall-input-label" htmlFor="active-recall-answer">내 설명 (선택 입력)</label>
+          <div className="draft-editor-heading">
+            <label className="active-recall-input-label" htmlFor="active-recall-answer">내 설명 (선택 입력)</label>
+            {autoSave && <span className="helper-text">브라우저 임시 저장</span>}
+          </div>
           <textarea
             id="active-recall-answer"
             className="note-editor active-recall-answer"
@@ -75,7 +78,7 @@ export function ActiveRecallSection({ contentKey, bodyMarkdown }: {
             </label>
             <button className="text-button" type="button" onClick={clearDraft}>회상 초안 지우기</button>
           </div>
-          <p className="helper-text">브라우저 초안은 개인 노트와 별개이며 다른 기기에 동기화되지 않습니다. 자동 보관을 끄면 이 브라우저의 저장된 회상 초안도 지웁니다.</p>
+          <p className="helper-text">자동 보관을 끄면 저장된 초안을 지웁니다.</p>
           {storageError && (
             <p className="helper-text error-text" role="alert">브라우저 저장이 제한되어 초안을 복원하지 못할 수 있습니다. 작성한 답을 직접 복사해 보관하세요.</p>
           )}
@@ -84,7 +87,7 @@ export function ActiveRecallSection({ contentKey, bodyMarkdown }: {
           </button>
           {revealed && (
             <div className="active-recall-guide">
-              <p className="eyebrow">검토된 Concept 원문 · AI 생성 답안 아님</p>
+              <p className="eyebrow">개념 원문</p>
               {exercise.sourceHeading && <h3>{exercise.sourceHeading}</h3>}
               <MarkdownContent>{exercise.guideMarkdown}</MarkdownContent>
               <div className="active-recall-assessment">
@@ -98,7 +101,6 @@ export function ActiveRecallSection({ contentKey, bodyMarkdown }: {
                 {assessment === 'UNCLEAR' && (
                   <p className="helper-text" role="status">헷갈린 부분은 본문을 다시 확인한 뒤 <a href="#learning-actions">기존 ‘복습 필요’ 상태</a>로 표시할 수 있습니다.</p>
                 )}
-                <p className="helper-text">이 판단은 현재 화면에서만 표시되며 채점·학습 상태를 자동 변경하지 않습니다.</p>
               </div>
             </div>
           )}

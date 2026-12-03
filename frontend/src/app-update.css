@@ -14,11 +14,20 @@
   min-width: 0;
   display: grid;
   gap: 3px;
-  font-size: 0.84rem;
+  font-size: max(0.84rem, var(--desktop-meta-min));
 }
 
 .app-update-copy > span {
   color: var(--text-muted);
+}
+
+.app-update-copy > strong {
+  color: var(--text-strong);
+}
+
+.app-update-copy > span.error-text {
+  color: var(--state-error);
+  font-weight: 600;
 }
 
 .app-update-actions {

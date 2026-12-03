@@ -36,7 +36,7 @@
 
 .concept-learning-rail .rail-topic {
   min-height: 44px;
-  font-size: 0.84rem;
+  font-size: max(0.84rem, var(--desktop-meta-min));
 }
 
 .concept-rail-current-heading {
@@ -49,7 +49,7 @@
   max-width: 180px;
   overflow: hidden;
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--desktop-meta-min));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -69,7 +69,7 @@
   padding: 9px 10px;
   border-radius: 8px;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--desktop-meta-min));
   line-height: 1.4;
   transition: background 120ms ease, color 120ms ease;
 }
@@ -98,7 +98,7 @@
 
 .concept-learning-rail .rail-concept-index {
   color: var(--text-faint);
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--desktop-label-min));
   font-variant-numeric: tabular-nums;
 }
 
@@ -112,7 +112,7 @@
 .concept-learning-rail .rail-status {
   justify-self: end;
   color: var(--text-faint);
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--desktop-label-min));
 }
 
 .concept-learning-rail .rail-status.status-completed {
@@ -129,7 +129,7 @@
 
 .concept-page .breadcrumb {
   margin-bottom: 26px;
-  font-size: 0.82rem;
+  font-size: var(--type-caption);
 }
 
 .concept-page .concept-header {
@@ -139,7 +139,7 @@
 .concept-page .concept-kicker {
   margin-bottom: 11px;
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
   letter-spacing: 0.01em;
 }
 
@@ -156,7 +156,7 @@
   max-width: 710px;
   margin-top: 14px;
   color: var(--text-muted);
-  font-size: 0.98rem;
+  font-size: var(--type-body);
   line-height: 1.7;
 }
 
@@ -186,7 +186,7 @@
 
 .concept-action-label {
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--desktop-meta-min));
   font-weight: 650;
 }
 
@@ -200,7 +200,7 @@
 .concept-actions .secondary-button {
   min-height: 38px;
   padding: 8px 13px;
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
 }
 
 .concept-status-button.active,
@@ -222,7 +222,7 @@
 
 .concept-reading-content .markdown-content {
   color: var(--text-default);
-  font-size: 1rem;
+  font-size: var(--type-body);
   line-height: 1.76;
   word-break: keep-all;
 }
@@ -238,7 +238,7 @@
   margin-top: 46px;
   margin-bottom: 18px;
   color: var(--text-strong);
-  font-size: 1.42rem;
+  font-size: var(--type-title);
   letter-spacing: -0.02em;
   line-height: 1.4;
 }
@@ -247,7 +247,7 @@
   margin-top: 34px;
   margin-bottom: 14px;
   color: var(--text-strong);
-  font-size: 1.1rem;
+  font-size: var(--type-lead);
   letter-spacing: -0.01em;
   line-height: 1.5;
 }
@@ -284,12 +284,12 @@
   border-color: var(--border-subtle);
   border-radius: 9px;
   background: var(--color-page);
-  font-size: 0.92rem;
+  font-size: var(--type-control);
   line-height: 1.64;
 }
 
 .concept-reading-content code {
-  font-size: 0.94em;
+  font-size: max(0.88em, var(--type-caption));
 }
 
 .concept-reading-content img {
@@ -302,7 +302,7 @@
 
 .concept-reading-content table {
   margin: 26px 0 34px;
-  font-size: 0.92rem;
+  font-size: var(--type-control);
   line-height: 1.55;
 }
 
@@ -317,13 +317,13 @@
 }
 
 .concept-page .detail-section .section-heading h2 {
-  font-size: 1.25rem;
+  font-size: var(--type-subtitle);
 }
 
 .personal-note-section .note-editor {
   min-height: 170px;
   padding: 16px 17px;
-  font-size: 0.96rem;
+  font-size: var(--type-control);
   line-height: 1.7;
 }
 
@@ -333,17 +333,17 @@
 }
 
 .reference-item strong {
-  font-size: 0.92rem;
+  font-size: var(--type-control);
 }
 
 .reference-item > div > span {
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
 }
 
 .reference-item small {
   margin-top: 5px;
   color: var(--text-faint);
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--desktop-meta-min));
   line-height: 1.5;
 }
 
@@ -361,7 +361,7 @@
 .concept-toc-title {
   margin: 0 0 13px;
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
   font-weight: 760;
   letter-spacing: 0.03em;
 }
@@ -377,7 +377,7 @@
   padding: 6px 8px;
   border-radius: 6px;
   color: var(--text-faint);
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
   line-height: 1.42;
   transition: background 120ms ease, color 120ms ease;
 }
@@ -404,7 +404,7 @@
 
 .concept-toc .toc-level-3 {
   padding-left: 17px;
-  font-size: 0.78rem;
+  font-size: var(--type-caption);
 }
 
 @media (max-width: 1280px) {
@@ -441,6 +441,6 @@
 
   .concept-learning-rail .rail-topic,
   .concept-learning-rail .rail-concept {
-    font-size: 0.8rem;
+    font-size: max(0.8rem, var(--desktop-meta-min));
   }
 }

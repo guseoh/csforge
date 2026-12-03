@@ -54,7 +54,7 @@ describe('WrongAnswerAnalysisCard', () => {
   })
 
   it('renders processing state', () => {
-    expect(render('PROCESSING')).toContain('Ollama가 오답을 분석하는 중입니다.')
+    expect(render('PROCESSING')).toContain('오답을 분석하는 중입니다.')
   })
 
   it('renders completed learning result', () => {

@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { quizScoreDescription } from '../lib/quiz-score'
+import { ProgressLine } from '../components/ProgressLine'
 import { Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { EmptyState, ErrorState, PageSkeleton } from '../components/AsyncStates'
@@ -24,6 +26,12 @@ function heatmapLevel(day: DashboardHeatmapDay) {
 function formatDate(value: string | null) {
   if (!value) return '—'
   return new Date(value).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })
+}
+
+const quizSources = {
+  STANDARD: '일반 문제',
+  REVIEW: '복습 퀴즈',
+  WRONG_RETRY: '오답 다시 풀기',
 }
 
 function quizStatus(status: string) {
@@ -53,10 +61,12 @@ export function deriveHeatmapMonths(heatmap: DashboardHeatmapDay[]): string[] {
 }
 
 function recentQuizPerformanceLabel(quiz: Dashboard['recentQuizzes'][number]) {
-  if (quiz.pendingSelfCheckCount > 0) {
-    return `확정 ${quiz.finalizedCount}문항 중 ${quiz.correctCount}개 정답 · 자기채점 ${quiz.pendingSelfCheckCount}개 대기`
-  }
-  return `${quiz.correctCount}/${quiz.totalCount}개 정답`
+  return quizScoreDescription({
+    correct: quiz.correctCount,
+    wrong: quiz.wrongCount,
+    unanswered: quiz.unansweredCount,
+    selfCheckPending: quiz.pendingSelfCheckCount,
+  })
 }
 
 export function DashboardPage() {
@@ -145,11 +155,7 @@ export function DashboardPage() {
   return (
     <section className="page-section dashboard-page home-page">
       <header className="home-heading">
-        <div>
-          <p className="eyebrow">홈</p>
-          <h1>오늘의 학습</h1>
-          <p className="lead">지금 이어갈 학습과 필요한 복습을 먼저 확인하세요.</p>
-        </div>
+        <h1>오늘의 학습</h1>
         <p className="dashboard-date">{formatDate(dashboard.asOf)} 기준</p>
       </header>
 
@@ -190,7 +196,7 @@ export function DashboardPage() {
       {(showConceptFollowUp || showNewLearningFollowUp) && (
         <section className="home-follow-up" aria-labelledby="home-follow-up-heading">
           <div className="dashboard-section-heading home-follow-up-heading">
-            <div><p className="eyebrow">그다음</p><h2 id="home-follow-up-heading">이어갈 학습</h2></div>
+            <h2 id="home-follow-up-heading">이어갈 학습</h2>
           </div>
           <div className="home-follow-up-list">
             {showConceptFollowUp && recentConcept && (
@@ -214,30 +220,33 @@ export function DashboardPage() {
       {dashboard.areaProgress.length > 0 && (
         <section className="dashboard-section dashboard-area-section">
           <div className="dashboard-section-heading">
-            <div><p className="eyebrow">커리큘럼</p><h2>{areaSectionTitle}</h2></div>
+            <h2>{areaSectionTitle}</h2>
             <Link className="text-link" to="/learning" search={defaultLearningSearch}>전체 {dashboard.areaProgress.length}개 영역 보기 →</Link>
           </div>
           <p className="dashboard-section-copy">{areaSectionDescription}</p>
-          <div className="dashboard-area-list">
+          <div className="dashboard-area-list home-area-grid">
             {featuredAreas.map((area, index) => {
               const started = area.startedConceptCount > 0 || area.completedConceptCount > 0
               const hasPublished = area.publishedConceptCount > 0
               return (
-                <Link className="dashboard-area-row" key={area.areaSlug} to="/learning/$areaSlug" params={{ areaSlug: area.areaSlug }} search={defaultLearningSearch}>
-                  <span className="dashboard-area-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                  <span className="dashboard-area-copy">
+                <Link className="home-area-card" key={area.areaSlug} to="/learning/$areaSlug" params={{ areaSlug: area.areaSlug }} search={defaultLearningSearch}>
+                  <span className="home-area-card-heading">
+                    <span className="dashboard-area-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                     <strong>{area.areaName}</strong>
-                    <span>{!hasPublished ? '공개된 개념 없음' : started ? `${area.completedConceptCount}/${area.publishedConceptCount}개 개념 완료` : `${area.publishedConceptCount}개 개념 · 미시작`}</span>
+                    <span className="home-area-arrow" aria-hidden="true">→</span>
                   </span>
-                  <span className="dashboard-area-progress">
-                    {started && hasPublished ? (
-                      <>
+                  {started && hasPublished ? (
+                    <>
+                      <span className="home-area-progress">
+                        <span>완료 {area.completedConceptCount} · 읽는 중 {Math.max(0, area.startedConceptCount - area.completedConceptCount)} · 전체 {area.publishedConceptCount}개 개념</span>
                         <b>{percent(area.completionPercent)}</b>
-                        <span className="dashboard-progress-track" aria-hidden="true"><span style={{ width: `${Math.min(100, area.completionPercent)}%` }} /></span>
-                      </>
-                    ) : <span className="helper-text">{hasPublished ? '미시작' : '콘텐츠 없음'}</span>}
-                  </span>
-                  <span className="dashboard-area-arrow" aria-hidden="true">→</span>
+                      </span>
+                      <ProgressLine total={area.publishedConceptCount} started={area.startedConceptCount} completed={area.completedConceptCount} label={`${area.areaName} 진행`} />
+                      <span className="home-area-levels">
+                        {area.levels.map((level) => <span key={level.level}>L{level.level} {level.completed}/{level.total}</span>)}
+                      </span>
+                    </>
+                  ) : <span>{hasPublished ? `${area.publishedConceptCount}개 개념 · 미시작` : '공개된 개념 없음'}</span>}
                 </Link>
               )
             })}
@@ -248,19 +257,19 @@ export function DashboardPage() {
       <div className="dashboard-lower-grid home-history-grid">
         <section className="dashboard-section">
           <div className="dashboard-section-heading"><div><p className="eyebrow">학습 이력</p><h2>최근 문제 풀이</h2></div><Link className="text-link" to="/quiz" search={defaultQuizSearch}>새 문제 →</Link></div>
-          {dashboard.recentQuizzes.length === 0 ? <EmptyState message="제출된 문제가 아직 없습니다." /> : <div className="dashboard-list">{dashboard.recentQuizzes.map((quiz) => <Link className="dashboard-list-item" key={quiz.quizId} to="/quiz/$quizId/result" params={{ quizId: String(quiz.quizId) }}><div><strong>#{quiz.quizId} · {quizSourceLabel(quiz.source)}</strong><span>{quizStatus(quiz.status)} · {formatDate(quiz.startedAt)}</span></div><div className="dashboard-list-metric"><strong>{percent(quiz.accuracyPercent)}</strong><span>{recentQuizPerformanceLabel(quiz)}</span></div></Link>)}</div>}
+          {dashboard.recentQuizzes.length === 0 ? <EmptyState message="제출된 문제가 아직 없습니다." /> : <div className="dashboard-list">{dashboard.recentQuizzes.map((quiz) => <Link className="dashboard-list-item" key={quiz.quizId} to="/quiz/$quizId/result" params={{ quizId: String(quiz.quizId) }}><div><strong>{quiz.scopeLabel ?? quizSourceLabel(quiz.source)}</strong><span>{quiz.scopeLabel ? `${quizSourceLabel(quiz.source)} · ` : ''}{quizStatus(quiz.status)} · {formatDate(quiz.startedAt)}</span></div><div className="dashboard-list-metric"><strong>{percent(quiz.accuracyPercent)}</strong><span>{recentQuizPerformanceLabel(quiz)}</span></div></Link>)}</div>}
         </section>
 
         <section className="dashboard-section">
           <div className="dashboard-section-heading"><div><p className="eyebrow">다시 보기</p><h2>약점 주제</h2></div><Link className="text-link" to="/wrong-notes" search={defaultWrongNoteSearch}>오답 노트 →</Link></div>
-          {dashboard.weakTopics.length === 0 ? <EmptyState message="최근 30일에 3회 이상 시도한 약점 주제가 없습니다." /> : <div className="dashboard-list">{dashboard.weakTopics.map((topic) => <Link className="dashboard-list-item" key={topic.topicId} to="/learning/$areaSlug" params={{ areaSlug: topic.areaSlug }} search={defaultLearningSearch}><div><strong>{topic.topicTitle}</strong><span>{topic.areaName}</span></div><div className="dashboard-list-metric"><strong>{percent(topic.accuracyPercent)}</strong><span>{topic.attemptCount}회 시도 · 오답 {topic.wrongCount}</span></div></Link>)}</div>}
+          {dashboard.weakTopics.length === 0 ? <p className="home-empty-line">최근 30일에 3회 이상 시도한 주제 중 약점으로 볼 주제가 없습니다.</p> : <div className="dashboard-list">{dashboard.weakTopics.map((topic) => <Link className="dashboard-list-item" key={topic.topicId} to="/learning/$areaSlug" params={{ areaSlug: topic.areaSlug }} search={defaultLearningSearch}><div><strong>{topic.topicTitle}</strong><span>{topic.areaName}</span></div><div className="dashboard-list-metric"><strong>{percent(topic.accuracyPercent)}</strong><span>{topic.attemptCount}회 시도 · 오답 {topic.wrongCount}</span></div></Link>)}</div>}
         </section>
       </div>
 
       <LearningInsightsSection areas={dashboard.areaProgress} />
 
       <details className="home-stats-disclosure">
-        <summary><span><span className="eyebrow">학습 통계</span><strong>오늘 기록과 장기 활동 보기</strong></span><span>펼치기 <span aria-hidden="true">⌄</span></span></summary>
+        <summary><span><span className="eyebrow">학습 통계</span><strong>오늘 기록과 장기 활동 보기</strong></span><span className="disclosure-chevron" aria-hidden="true" /></summary>
         <div className="home-stats-content">
           <section className="dashboard-status-strip" aria-label="오늘의 학습 통계">
             <div className="dashboard-status-item"><span>오늘 푼 문제</span><strong>{dashboard.today.solvedCount}</strong><small>정답 {dashboard.today.correctCount} · 오답 {dashboard.today.wrongCount}</small></div>

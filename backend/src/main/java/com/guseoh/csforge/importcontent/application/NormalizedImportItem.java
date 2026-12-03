@@ -10,12 +10,13 @@ public record NormalizedImportItem(
         List<NormalizedReference> references, boolean referencesDeclared, String promptMarkdown, String questionType,
         String difficulty, String explanationMarkdown, List<String> conceptKeys,
         List<NormalizedChoice> choices, String correctChoiceKey, List<String> acceptedAnswers,
-        String modelAnswer, List<ImportValidationError> errors, String skipReason) {
+        String modelAnswer, List<NormalizedRubricItem> rubric, List<ImportValidationError> errors, String skipReason) {
     public NormalizedImportItem {
         references = references == null ? List.of() : List.copyOf(references);
         conceptKeys = conceptKeys == null ? List.of() : List.copyOf(conceptKeys);
         choices = choices == null ? List.of() : List.copyOf(choices);
         acceptedAnswers = acceptedAnswers == null ? List.of() : List.copyOf(acceptedAnswers);
+        rubric = rubric == null ? List.of() : List.copyOf(rubric);
         errors = errors == null ? List.of() : List.copyOf(errors);
     }
     public boolean isError() { return !errors.isEmpty(); }
@@ -33,6 +34,7 @@ public record NormalizedImportItem(
                 && java.util.Objects.equals(difficulty, other.difficulty) && java.util.Objects.equals(explanationMarkdown, other.explanationMarkdown)
                 && java.util.Objects.equals(conceptKeys, other.conceptKeys) && java.util.Objects.equals(choices, other.choices)
                 && java.util.Objects.equals(correctChoiceKey, other.correctChoiceKey) && java.util.Objects.equals(acceptedAnswers, other.acceptedAnswers)
-                && java.util.Objects.equals(modelAnswer, other.modelAnswer);
+                && java.util.Objects.equals(modelAnswer, other.modelAnswer)
+                && java.util.Objects.equals(rubric, other.rubric);
     }
 }

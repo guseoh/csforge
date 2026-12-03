@@ -366,7 +366,7 @@
       },
       {
         "key": "B",
-        "content": "`half = pow(a, n / 2)`를 **한 번만** 재귀 호출해 변수에 저장한 뒤 `half * half`(홀수면 `* a`)로 결합해 매 단계 문제 크기를 절반으로 줄인다.",
+        "content": "`half = pow(a, n / 2)`를 한 번만 재귀 호출해 변수에 저장한 뒤 `half * half`(홀수면 `* a`)로 결합해 매 단계 문제 크기를 절반으로 줄인다.",
         "displayOrder": 1,
         "rationaleMarkdown": "`pow(a, n/2) * pow(a, n/2)`처럼 같은 재귀를 두 번 호출하면 `T(n) = 2T(n/2) = O(n)`으로 퇴화한다. 결과를 1번만 계산해 제곱해야 `T(n) = T(n/2) + O(1) = O(log n)`이 된다."
       },

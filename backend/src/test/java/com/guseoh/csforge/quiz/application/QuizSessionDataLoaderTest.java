@@ -18,6 +18,7 @@ import com.guseoh.csforge.question.domain.QuestionAnswerRepository;
 import com.guseoh.csforge.question.domain.QuestionChoice;
 import com.guseoh.csforge.question.domain.QuestionChoiceRepository;
 import com.guseoh.csforge.question.domain.QuestionConceptRepository;
+import com.guseoh.csforge.question.domain.QuestionRubricItemRepository;
 import com.guseoh.csforge.quiz.domain.AttemptRepository;
 import com.guseoh.csforge.quiz.domain.QuizQuestion;
 import com.guseoh.csforge.quiz.domain.QuizQuestionRepository;
@@ -44,6 +45,9 @@ class QuizSessionDataLoaderTest {
 
     @Mock
     QuestionConceptRepository conceptRepository;
+
+    @Mock
+    QuestionRubricItemRepository rubricRepository;
 
     @InjectMocks
     QuizSessionDataLoader dataLoader;
@@ -76,6 +80,7 @@ class QuizSessionDataLoaderTest {
         when(choice.getQuestion()).thenReturn(question);
         when(answerRepository.findForQuestionIds(questionIds)).thenReturn(List.of());
         when(conceptRepository.findSummariesForQuestionIds(questionIds)).thenReturn(List.of());
+        when(rubricRepository.findForQuestionIds(questionIds)).thenReturn(List.of());
 
         QuizSessionData data = dataLoader.loadForResult(quizId);
 

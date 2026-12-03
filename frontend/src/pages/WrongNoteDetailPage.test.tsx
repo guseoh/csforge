@@ -213,4 +213,33 @@ describe('WrongNoteDetailPage', () => {
     expect(html).toContain('복습 일정 없음')
     expect(html).not.toContain('복습 완료')
   })
+
+  it('renders a 3-column rubric comparison for descriptive questions with rubric items', () => {
+    const current = detail(null, false)
+    current.question.questionType = 'DESCRIPTIVE'
+    current.question.choices = []
+    current.latestWrongAttempt.selectedChoiceKey = null as never
+    current.latestWrongAttempt.answerText = '커널이 종료한다' as never
+    current.answer.correctChoiceKey = null as never
+    current.answer.modelAnswer = '회수 시도 후 OOM 처리된다' as never
+    ;(current.answer as Record<string, unknown>).rubric = [
+      { key: 'reclaim', pointMarkdown: '회수를 먼저 시도한다', required: true },
+    ]
+    mocks.detail.data = current
+    const html = renderToStaticMarkup(<WrongNoteDetailPage />)
+    expect(html).toContain('wrong-note-answer-comparison has-rubric')
+    expect(html).toContain('채점 기준 비교')
+    expect(html).toContain('회수를 먼저 시도한다')
+  })
+
+  it('shows an unanswered state with solve-now CTA when only an unanswered attempt exists', () => {
+    const current = detail('정답 선택지의 근거')
+    current.latestWrongAttempt.selectedChoiceKey = null as never
+    current.latestWrongAttempt.answerText = null as never
+    mocks.detail.data = current
+    const html = renderToStaticMarkup(<WrongNoteDetailPage />)
+    expect(html).toContain('아직 풀지 않은 문제')
+    expect(html).toContain('지금 풀기')
+    expect(html).not.toContain('왜 틀렸을까요?')
+  })
 })

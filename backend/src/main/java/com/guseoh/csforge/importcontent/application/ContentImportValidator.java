@@ -99,6 +99,9 @@ public class ContentImportValidator {
             errors.addAll(visualizationValidator.validate(item.choices().get(index).content(), "choices[" + index + "].content"));
             errors.addAll(visualizationValidator.validate(item.choices().get(index).rationaleMarkdown(), "choices[" + index + "].rationaleMarkdown"));
         }
+        for (int index = 0; index < item.rubric().size(); index++) {
+            errors.addAll(visualizationValidator.validate(item.rubric().get(index).point(), "rubric[" + index + "].point"));
+        }
     }
 
     private void validateQuestion(NormalizedImportItem item, Set<String> concepts, List<ImportValidationError> errors) {
@@ -139,6 +142,7 @@ public class ContentImportValidator {
         } catch (IllegalArgumentException exception) {
             errors.add(new ImportValidationError("questionStructure", exception.getMessage()));
         }
+        validateRubric(item, type, errors);
         if ("PUBLISHED".equals(item.status()) && type != null) {
             switch (type) {
                 case MULTIPLE_CHOICE -> validatePublishedMultipleChoice(item, choiceKeys, errors);
@@ -155,6 +159,36 @@ public class ContentImportValidator {
                         errors.add(new ImportValidationError("modelAnswer", "공개 서술형은 모범 답안이 필요합니다"));
                     }
                 }
+            }
+        }
+    }
+
+    private static void validateRubric(
+            NormalizedImportItem item,
+            QuestionType type,
+            List<ImportValidationError> errors) {
+        if (item.rubric().isEmpty()) {
+            return;
+        }
+        if (type != null && type != QuestionType.DESCRIPTIVE && type != QuestionType.SCENARIO) {
+            errors.add(new ImportValidationError("rubric", "rubric은 서술형 또는 시나리오 문항에만 사용할 수 있습니다"));
+            return;
+        }
+        Set<String> rubricKeys = new HashSet<>();
+        for (int index = 0; index < item.rubric().size(); index++) {
+            NormalizedRubricItem entry = item.rubric().get(index);
+            if (entry.key() != null && !rubricKeys.add(entry.key())) {
+                errors.add(new ImportValidationError("rubric[" + index + "].key", "rubric key가 중복되었습니다"));
+            }
+        }
+        if (type != null && errors.stream().noneMatch(error -> error.path().startsWith("rubric"))) {
+            try {
+                Question.validateRubric(type, item.rubric().stream()
+                        .map(entry -> new Question.RubricItemDraft(
+                                entry.key(), entry.point(), entry.required(), entry.displayOrder()))
+                        .toList());
+            } catch (IllegalArgumentException exception) {
+                errors.add(new ImportValidationError("rubric", exception.getMessage()));
             }
         }
     }
@@ -220,6 +254,7 @@ public class ContentImportValidator {
                 item.correctChoiceKey(),
                 item.acceptedAnswers(),
                 item.modelAnswer(),
+                item.rubric(),
                 errors,
                 item.skipReason());
     }

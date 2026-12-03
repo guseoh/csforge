@@ -53,7 +53,11 @@ public class WrongNoteApiMapper {
                         view.answer().correctChoiceKey(),
                         view.answer().correctChoiceContentMarkdown(),
                         view.answer().acceptedAnswers(),
-                        view.answer().modelAnswer()),
+                        view.answer().modelAnswer(),
+                        view.answer().rubric().stream()
+                                .map(item -> new WrongNoteRubricItemResponse(
+                                        item.key(), item.pointMarkdown(), item.required()))
+                                .toList()),
                 new WrongNoteStateResponse(view.state().status(), view.state().wrongCount(), view.state().firstWrongAt(), view.state().lastWrongAt(), view.state().causeNote(), view.state().reviewStatus(), view.state().reviewStage(), view.state().dueAt()));
     }
 

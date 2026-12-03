@@ -2,7 +2,7 @@
  * Keep this layer focused on the global shell. Home and Concept hierarchy are handled later.
  */
 .topbar {
-  height: 66px;
+  height: 60px;
   padding: 0 24px;
   border-bottom: 1px solid var(--border-subtle);
   background: var(--surface-page);
@@ -19,7 +19,7 @@
 .brand {
   gap: 8px;
   color: var(--text-strong);
-  font-size: 1rem;
+  font-size: var(--type-body);
   font-weight: 760;
   letter-spacing: -0.03em;
 }
@@ -31,7 +31,7 @@
   border-radius: 8px;
   color: var(--text-strong);
   background: var(--surface-page);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 
 .topbar-nav {
@@ -46,7 +46,7 @@
   border-radius: 0;
   color: var(--text-muted);
   background: transparent;
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
   font-weight: 620;
 }
 
@@ -173,7 +173,7 @@
   padding: 0 10px;
   border-radius: 6px;
   color: var(--text-default);
-  font-size: 0.82rem;
+  font-size: var(--type-caption);
   font-weight: 650;
   text-decoration: none;
 }
@@ -240,7 +240,7 @@
 .search-trigger-placeholder {
   overflow: hidden;
   color: var(--text-muted);
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -252,7 +252,7 @@
   color: var(--text-faint);
   background: var(--surface-elevated);
   font-family: var(--font-sans);
-  font-size: 0.7rem;
+  font-size: var(--type-caption);
   line-height: 1;
 }
 
@@ -272,7 +272,7 @@
   background: var(--surface-page);
   cursor: pointer;
   list-style: none;
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--desktop-meta-min));
   font-weight: 760;
   text-transform: uppercase;
 }
@@ -308,20 +308,20 @@
 .account-menu-copy strong {
   overflow: hidden;
   color: var(--text-strong);
-  font-size: 0.86rem;
+  font-size: max(0.86rem, var(--desktop-meta-min));
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .account-menu-copy span {
   color: var(--text-muted);
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--desktop-meta-min));
 }
 
 .account-menu-panel .text-button {
   justify-self: start;
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--desktop-meta-min));
 }
 
 .account-menu-panel .text-button:hover {
@@ -331,14 +331,14 @@
 .account-menu-panel .auth-error {
   display: inline;
   color: var(--state-error);
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--desktop-meta-min));
 }
 
 .environment-badge.environment-badge-subtle {
   border: 0;
   color: var(--text-faint);
   background: transparent;
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--desktop-label-min));
   letter-spacing: 0;
 }
 
@@ -373,16 +373,30 @@
 }
 
 .search-palette-form input {
-  min-height: 48px;
-  border-color: var(--border-default);
+  min-height: var(--control-height);
+  padding-block: 0;
+  border-color: var(--border-control);
   color: var(--text-strong);
   background: var(--surface-page);
-  font-size: 0.95rem;
+  font-size: var(--type-control);
 }
 
 .search-palette-form input:focus {
   border-color: var(--border-accent);
-  box-shadow: 0 0 0 3px var(--focus-glow);
+}
+
+.palette-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.palette-recent-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
 }
 
 .palette-section-title {
@@ -423,7 +437,7 @@
   .topbar-nav-link {
     padding-right: 8px;
     padding-left: 8px;
-    font-size: 0.84rem;
+    font-size: var(--type-meta);
   }
 
   .search-palette-trigger {
@@ -528,5 +542,27 @@
   .utility-menu-theme .theme-control button {
     width: 44px;
     height: 44px;
+  }
+}
+
+.theme-control.theme-cycle {
+  padding: 0;
+  background: transparent;
+}
+
+.theme-cycle button {
+  width: var(--control-height);
+  height: var(--control-height);
+}
+
+@media (min-width: 901px) {
+  .utility-menu-mobile {
+    display: none;
+  }
+}
+
+@media (min-width: 901px) {
+  .topbar .environment-badge-subtle {
+    display: none;
   }
 }

@@ -1,0 +1,147 @@
+/* Wrong notes & review (T18, 2026-12): single segment bar, 2-line prompt clamp, 3-col rubric compare, grouped review list. */
+.wrong-note-question-link {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.45;
+}
+
+.wrong-note-answer-comparison.has-rubric {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 1024px) {
+  .wrong-note-answer-comparison.has-rubric {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.wrong-note-answer-rubric .rubric-checklist {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.wrong-note-unanswered-card {
+  display: grid;
+  gap: 8px;
+}
+
+.review-grouped-list {
+  display: grid;
+  gap: 20px;
+}
+
+.review-area-group {
+  display: grid;
+  gap: 10px;
+}
+
+.review-area-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.review-area-group-head h2 {
+  margin: 0;
+  font-size: var(--type-heading, 1.125rem);
+}
+
+.review-list-copy > h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.45;
+}
+
+/* Absorbed from step8-wrong-note-alignment.css */
+.wrong-note-detail {
+  width: min(1040px, 100%);
+  margin-inline: auto;
+}
+
+.wrong-note-detail-copy {
+  max-width: none;
+}
+
+.wrong-note-detail .detail-section,
+.wrong-note-recovery-section,
+.wrong-note-reflection-section,
+.wrong-note-secondary-section,
+.wrong-note-history-disclosure {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+.wrong-note-answer-comparison {
+  gap: 10px;
+}
+
+.wrong-note-answer-panel {
+  padding: 14px 16px;
+  border-radius: 6px;
+}
+
+.wrong-note-answer-label {
+  margin-bottom: 7px;
+}
+
+.wrong-note-answer-value {
+  line-height: 1.55;
+}
+
+.wrong-note-answer-panel small {
+  margin-top: 7px;
+}
+
+.wrong-note-explanation {
+  width: 100%;
+  max-width: none;
+  margin: 20px 0 0;
+  padding-left: 14px;
+}
+
+.wrong-note-reflection-section textarea {
+  min-height: 120px;
+}
+
+.wrong-note-secondary-section {
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+
+.wrong-note-history-disclosure {
+  padding: 0;
+}
+
+.wrong-note-history-disclosure > summary {
+  padding: 18px 0;
+}
+
+.wrong-note-history-content {
+  padding-bottom: 20px;
+}
+
+@media (max-width: 720px) {
+  .wrong-note-detail {
+    width: 100%;
+  }
+
+  .wrong-note-answer-panel {
+    padding: 14px;
+  }
+
+  .wrong-note-explanation {
+    margin-top: 18px;
+    padding-left: 12px;
+  }
+}

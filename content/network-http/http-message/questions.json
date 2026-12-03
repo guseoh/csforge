@@ -648,7 +648,7 @@
       },
       {
         "key": "C",
-        "content": "`Content-Type`은 지금 내가 보내는 **요청 본문(Body)의 실제 미디어 타입**을 설명하고, `Accept`는 서버로부터 돌려받기를 **원하는 응답 본문의 미디어 타입**을 협상한다.",
+        "content": "`Content-Type`은 지금 내가 보내는 요청 본문(Body)의 실제 미디어 타입을 설명하고, `Accept`는 서버로부터 돌려받기를 원하는 응답 본문의 미디어 타입을 협상한다.",
         "displayOrder": 2,
         "rationaleMarkdown": "예를 들어 JSON을 보내고 CSV를 응답받고 싶으면 `Content-Type: application/json`과 `Accept: text/csv`를 함께 보낸다. 지원 불가 시 서버는 각각 `415 Unsupported Media Type`과 `406 Not Acceptable`을 반환한다."
       },

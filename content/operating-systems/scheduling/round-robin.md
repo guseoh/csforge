@@ -22,11 +22,10 @@ references:
 
 라운드 로빈(Round Robin, RR)은 실행 가능한 작업을 순서대로 배치하고 각 작업에 **시간 할당량(time quantum)**만큼 CPU를 준다. 할당 시간 안에 작업이 끝나지 않으면 선점한 뒤 큐 뒤로 보내므로 하나의 긴 작업이 CPU를 계속 독점하기 어렵다.
 
-세 작업이 모두 실행할 일이 남아 있고 시간 할당량이 10 ms라면 다음처럼 순환할 수 있다.
+세 작업이 모두 실행할 일이 남아 있고 시간 할당량이 10 ms라면 다음 시뮬레이션처럼 정책과 퀀텀에 따라 실행 순서와 대기·응답 시간이 달라진다.
 
-```text
-0   10  20  30  40 ...
-| A | B | C | A | ...
+```csforge-viz
+{"version":2,"family":"timeline","preset":"cpu-scheduling","title":"라운드 로빈과 퀀텀 크기 비교","description":"정책과 타임 퀀텀, 작업 실행 시간을 바꿔 평균 대기·응답 시간과 문맥 전환 횟수를 비교한다.","params":{"policies":["FCFS","SJF","RR","PRIORITY"],"defaultPolicy":"RR","quantum":{"default":10,"min":2,"max":30},"jobs":[{"id":"A","burst":30,"arrival":0,"priority":3},{"id":"B","burst":10,"arrival":0,"priority":1},{"id":"C","burst":10,"arrival":0,"priority":2}]},"checkpoint":{"prompt":"A(30ms), B(10ms), C(10ms)가 동시에 도착했을 때 RR 퀀텀을 5ms로 줄이면 B의 첫 응답 시간은?","answer":"5 ms (A가 0~5ms 실행된 직후 B가 5ms에 첫 CPU를 얻는다)"}}
 ```
 
 ![라운드 로빈이 시간 할당량마다 실행 가능한 작업을 순환시키는 흐름](/learning/operating-systems/round-robin-quantum.svg)

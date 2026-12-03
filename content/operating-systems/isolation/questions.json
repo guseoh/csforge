@@ -49,6 +49,23 @@
       "operating-systems.core.isolation.process-isolation"
     ],
     "modelAnswer": "별도 프로세스는 가상 주소 공간과 커널 접근 검사가 분리되어 한 프로세스의 잘못된 사용자 메모리 접근이 다른 프로세스의 메모리를 직접 덮기 어렵다. 반면 같은 프로세스의 스레드는 힙과 전역 상태를 공유하므로 잘못된 쓰기나 크래시의 영향이 같은 프로세스 안에서 퍼질 수 있다.",
+    "rubric": [
+      {
+        "key": "address-space",
+        "point": "별도 프로세스는 독립된 가상 주소 공간과 커널 접근 경계를 가진다",
+        "required": true
+      },
+      {
+        "key": "thread-shared",
+        "point": "같은 프로세스의 스레드는 힙과 전역 상태를 공유해 오류 영향이 퍼질 수 있다",
+        "required": true
+      },
+      {
+        "key": "ipc-tradeoff",
+        "point": "프로세스 간 협력에는 IPC와 생명주기 관리 비용이 따른다",
+        "required": false
+      }
+    ],
     "explanationMarkdown": "스레드는 같은 프로세스의 힙과 전역 상태를 공유하지만 프로세스는 주소 변환과 보호 경계를 분리한다. 그 대신 프로세스 사이에서 협력하려면 **IPC와 별도의 생명주기 관리 비용**이 필요하다."
   },
   {
@@ -244,6 +261,23 @@
       "operating-systems.core.isolation.cgroup"
     ],
     "modelAnswer": "네임스페이스는 프로세스가 보는 PID·마운트·네트워크 같은 자원의 이름과 관점을 분리한다. cgroup은 프로세스 집합의 자원 사용량을 계측하고 CPU·메모리·I/O 사용량의 상한이나 비중을 제어한다. cgroup을 설정했다고 자원 가시성이 자동으로 분리되는 것은 아니다.",
+    "rubric": [
+      {
+        "key": "namespace-view",
+        "point": "네임스페이스는 PID·마운트·네트워크 등 프로세스가 보는 자원 관점을 분리한다",
+        "required": true
+      },
+      {
+        "key": "cgroup-quota",
+        "point": "cgroup은 CPU·메모리·I/O 등 자원 사용량을 계측하고 상한·비중을 제어한다",
+        "required": true
+      },
+      {
+        "key": "orthogonality",
+        "point": "cgroup만으로 자원 가시성이 분리되지 않으므로 둘의 책임이 다르다",
+        "required": false
+      }
+    ],
     "explanationMarkdown": "핵심은 **보이는 자원 관점(namespace)**과 **사용할 수 있는 자원량(cgroup)**을 분리하는 것이다. 컨테이너 환경에서는 둘을 함께 쓰지만 서로 같은 기능은 아니다."
   },
   {
@@ -257,6 +291,23 @@
       "operating-systems.core.isolation.cgroup"
     ],
     "modelAnswer": "컨테이너 프로세스를 메모리 cgroup에 넣고 `memory.max` 같은 상한을 적용하며 메모리 사용량과 압박을 관찰한다. 상한을 맞추기 위해 메모리 회수가 시도되고 더 이상 한도를 만족할 수 없으면 해당 memory cgroup 안에서 OOM 처리가 일어날 수 있다. 그룹 전체를 하나의 단위로 종료해야 한다면 `memory.oom.group` 같은 별도 정책을 검토해야 한다.",
+    "rubric": [
+      {
+        "key": "memory-limit",
+        "point": "메모리 cgroup에 `memory.max` 같은 상한을 설정해 한도 도달 시 커널이 먼저 회수를 시도한다",
+        "required": true
+      },
+      {
+        "key": "memcg-oom",
+        "point": "회수로 한도를 만족할 수 없을 때 해당 memory cgroup 범위에서 OOM 처리가 일어난다",
+        "required": true
+      },
+      {
+        "key": "oom-group",
+        "point": "그룹 전체 종료가 필요하면 `memory.oom.group` 같은 별도 정책을 구분해 검토한다",
+        "required": false
+      }
+    ],
     "explanationMarkdown": "메모리 cgroup은 작업 부하별 사용량을 계측하고 **메모리 회수·상한·memcg OOM 경계**를 적용한다. 다만 `memory.max`를 넘었다고 cgroup 안의 모든 프로세스가 자동으로 함께 종료되는 것은 아니며, 그룹 단위 OOM 처리는 `memory.oom.group`과 구분해야 한다."
   },
   {
@@ -467,7 +518,7 @@
     "choices": [
       {
         "key": "A",
-        "content": "CPU는 압축 가능한(compressible) 자원이므로 할당 쿼터를 넘으면 다음 주기까지 **스로틀링(Throttling)**되어 느려질 뿐이지만, 메모리는 비압축 자원이므로 한도를 넘고 회수 불가하면 커널 **OOM Killer(`SIGKILL`, Exit 137)**가 프로세스를 강제 종료한다.",
+        "content": "CPU 한도를 넘으면 다음 주기까지 스로틀링되고, 메모리는 한도에서 회수에 실패할 때 OOM Killer가 종료한다.",
         "displayOrder": 0,
         "rationaleMarkdown": "JVM 컨테이너에서 `-XX:MaxRAMPercentage` 없이 힙을 크게 잡거나 네이티브 메모리가 넘치면 `OOMKilled (137)`이 나고, CPU limit을 너무 타이트하게 잡으면 CFS Throttling으로 p99 지연이 튄다."
       },
@@ -491,7 +542,7 @@
       }
     ],
     "correctChoiceKey": "A",
-    "explanationMarkdown": "`cgroup`은 자원 계량·제한을 담당하며, CPU 초과는 Throttling(지연 급증), 메모리 초과는 OOMKilled(137)로 나타난다."
+    "explanationMarkdown": "`cgroup`은 프로세스 묶음의 자원 사용을 계량하고 제한한다. CPU는 압축 가능한 자원이라 할당량(`cpu.max`)을 모두 쓰면 다음 주기까지 실행이 미뤄지는 스로틀링이 일어나고, 프로세스는 종료되지 않고 느려진다. 메모리는 압축할 수 없는 자원이라 한도(`memory.max`)에 도달하면 커널이 먼저 페이지 캐시 같은 회수 가능한 메모리를 회수하려 시도하고, 회수로도 사용량을 한도 아래로 줄이지 못할 때 OOM Killer가 그룹 안의 프로세스를 종료한다. 컨테이너에서는 이 종료가 보통 `OOMKilled`, 종료 코드 137로 보인다."
   },
   {
     "kind": "question",

@@ -34,7 +34,6 @@ vi.mock('@tanstack/react-query', () => ({
   },
 }))
 
-vi.mock('../components/AreaLearningRail', () => ({ AreaLearningRail: () => null }))
 
 import { AreaPage, TopicUnderstandingResults } from './AreaPage'
 import type { ConceptUnderstandingPage } from '../lib/learning-api'
@@ -94,10 +93,10 @@ describe('AreaPage outline loading', () => {
 
     expect(mocks.remainingOutlineQueries).toHaveLength(1)
     expect(mocks.remainingOutlineQueries[0].queryKey).toEqual(['learning-outline', 'java', 1])
-    expect(markup.match(/curriculum-concept-row/g)).toHaveLength(205)
+    expect(markup.match(/class="concept-row"/g)).toHaveLength(205)
     expect(markup).toContain('Outline 204')
     expect(markup).toContain('이 영역 문제 풀기')
-    expect(mocks.links.find((link) => link.className === 'guide-quiz-link')).toMatchObject({
+    expect(mocks.links.find((link) => link.className?.includes('guide-quiz-link'))).toMatchObject({
       to: '/quiz',
       search: { areas: 'java', concepts: '' },
     })
@@ -128,7 +127,7 @@ describe('AreaPage outline loading', () => {
     mocks.remainingOutlinePages = []
 
     const markup = renderToStaticMarkup(<AreaPage />)
-    const topicQuizLink = mocks.links.find((link) => link.className?.includes('topic-quiz-link'))
+    const topicQuizLink = mocks.links.find((link) => link.className?.includes('topic-quiz-link') && String((link.search as { concepts?: string } | undefined)?.concepts).includes('601'))
 
     expect(markup).toContain('JVM')
     expect(topicQuizLink).toMatchObject({
@@ -192,7 +191,7 @@ describe('AreaPage #211 next action and filter behavior', () => {
     expect(html).toContain('L2')
     expect(html).toContain('L3')
     expect(html).toContain('커리큘럼 순서')
-    expect(html).toContain('읽기 완료와 문제 풀이에 근거한 이해도는 다릅니다')
+    expect(html).toContain('주제 학습 세션')
     expect(html).toContain('문제 풀이 근거 확인하기')
   })
 
@@ -210,7 +209,7 @@ describe('AreaPage #211 next action and filter behavior', () => {
       isPending: false, isError: false, refetch: vi.fn(),
     }
     const html = renderToStaticMarkup(<AreaPage />)
-    expect(html).toContain('현재 주제</p><h2 id="topic-index-heading">새로 학습할 주제')
+    expect(html).toContain('<h2 id="topic-index-heading">새로 학습할 주제</h2><span class="topic-section-current">현재 주제</span>')
   })
 
   it('does not request the entire outline when showing filtered results', () => {
