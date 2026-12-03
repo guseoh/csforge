@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { quizScoreDescription } from '../lib/quiz-score'
 import { Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { EmptyState, ErrorState, PageSkeleton } from '../components/AsyncStates'
@@ -59,10 +60,12 @@ export function deriveHeatmapMonths(heatmap: DashboardHeatmapDay[]): string[] {
 }
 
 function recentQuizPerformanceLabel(quiz: Dashboard['recentQuizzes'][number]) {
-  if (quiz.pendingSelfCheckCount > 0) {
-    return `확정 ${quiz.finalizedCount}문항 중 ${quiz.correctCount}개 정답 · 자기채점 ${quiz.pendingSelfCheckCount}개 대기`
-  }
-  return `${quiz.correctCount}/${quiz.totalCount}개 정답`
+  return quizScoreDescription({
+    correct: quiz.correctCount,
+    wrong: quiz.wrongCount,
+    unanswered: quiz.unansweredCount,
+    selfCheckPending: quiz.pendingSelfCheckCount,
+  })
 }
 
 export function DashboardPage() {

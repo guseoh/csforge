@@ -139,7 +139,7 @@ describe('DashboardPage', () => {
     }))
 
     expect(markup).toContain('JPA 기초')
-    expect(markup).toContain('확정 3문항 중 2개 정답 · 자기채점 1개 대기')
+    expect(markup).toContain('판정 2문항 중 2개 정답 · 미답변 1개(정확도 제외) · 자기채점 1개 대기')
   })
 
   it('uses total questions as the finalized denominator after self-check completes', () => {
@@ -148,7 +148,7 @@ describe('DashboardPage', () => {
     }))
 
     expect(markup).toContain('25%')
-    expect(markup).toContain('1/4개 정답')
+    expect(markup).toContain('판정 2문항 중 1개 정답 · 미답변 2개(정확도 제외)')
   })
 
   it('shows no accuracy when every recent quiz question is pending self-check', () => {
@@ -157,7 +157,7 @@ describe('DashboardPage', () => {
     }))
 
     expect(markup).toContain('—')
-    expect(markup).toContain('확정 0문항 중 0개 정답 · 자기채점 2개 대기')
+    expect(markup).toContain('판정된 답 없음 · 자기채점 2개 대기')
   })
 
   it('keeps a curriculum start action when READY content has no activity', () => {

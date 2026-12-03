@@ -10,6 +10,7 @@ import { getQuizResult, retryWrongQuiz, retryWrongQuizQuestion, selfCheckQuizQue
 import { defaultQuizSearch } from '../lib/quiz-search'
 import { hasSubmittedAnswer, hasUnresolvedSelfCheck } from '../lib/quiz-result'
 import { compactMarkdownPreview } from '../lib/markdown'
+import { quizScoreDescription } from '../lib/quiz-score'
 import { useIdempotencyKey } from '../lib/use-idempotency-key'
 
 const questionTypes = { MULTIPLE_CHOICE: '객관식', SHORT_ANSWER: '단답형', DESCRIPTIVE: '서술형', SCENARIO: '시나리오' }
@@ -348,9 +349,7 @@ export function QuizResultPage() {
   const hasPendingSelfCheck = hasUnresolvedSelfCheck(result.selfCheckPending)
   const allUnanswered = result.total > 0 && result.unanswered === result.total
   const accuracyLabel = result.accuracy === null ? '—' : `${Math.round(result.accuracy * 100)}%`
-  const accuracyDescription = result.selfCheckPending > 0
-    ? `확정 ${result.total - result.selfCheckPending}문항 중 ${result.correct}개 정답 · 자기채점 ${result.selfCheckPending}개 대기`
-    : `${result.correct}/${result.total}개 정답`
+  const accuracyDescription = quizScoreDescription(result)
   const selfCheckQuestions = result.questions.filter((question) => question.gradingStatus === 'SELF_CHECK_REQUIRED')
   const finalizedQuestions = result.questions.filter((question) => question.gradingStatus !== 'SELF_CHECK_REQUIRED')
   const hasScheduledReview = finalizedQuestions.some((question) => question.reviewScheduleStatus === 'SCHEDULED')

@@ -222,13 +222,13 @@ class DashboardIntegrationTest {
         assertEquals(1, result.get("wrong").asInt());
         assertEquals(1, result.get("unanswered").asInt());
         assertEquals(1, result.get("selfCheckPending").asInt());
-        assertEquals(1.0 / 3.0, result.get("accuracy").asDouble(), 0.0001);
+        assertEquals(0.5, result.get("accuracy").asDouble(), 0.0001);
         assertEquals(3, recentQuiz.get("finalizedCount").asInt());
         assertEquals(1, recentQuiz.get("correctCount").asInt());
         assertEquals(1, recentQuiz.get("wrongCount").asInt());
         assertEquals(1, recentQuiz.get("unansweredCount").asInt());
         assertEquals(1, recentQuiz.get("pendingSelfCheckCount").asInt());
-        assertEquals(100.0 / 3.0, recentQuiz.get("accuracyPercent").asDouble(), 0.001);
+        assertEquals(50.0, recentQuiz.get("accuracyPercent").asDouble(), 0.001);
 
         assertEquals(200, request("PATCH",
                 "/api/quizzes/" + quizId + "/questions/" + pendingQuestionId + "/self-check",
@@ -237,8 +237,8 @@ class DashboardIntegrationTest {
         JsonNode updatedDashboard = objectMapper.readTree(request("GET", "/api/dashboard", null).body());
         JsonNode updatedRecentQuiz = findRecentQuiz(updatedDashboard.get("recentQuizzes"), quizId);
 
-        assertEquals(0.5, checkedResult.get("accuracy").asDouble(), 0.0001);
-        assertEquals(50.0, updatedRecentQuiz.get("accuracyPercent").asDouble(), 0.001);
+        assertEquals(2.0 / 3.0, checkedResult.get("accuracy").asDouble(), 0.0001);
+        assertEquals(200.0 / 3.0, updatedRecentQuiz.get("accuracyPercent").asDouble(), 0.001);
         assertEquals(4, updatedRecentQuiz.get("finalizedCount").asInt());
         assertEquals(0, updatedRecentQuiz.get("pendingSelfCheckCount").asInt());
     }

@@ -58,7 +58,7 @@ function renderSubmittedResult(
   source: 'STANDARD' | 'WRONG_RETRY' | 'REVIEW' = 'STANDARD',
 ) {
   const selfCheckPending = counts.selfCheckPending ?? 0
-  const finalizedCount = counts.correct + counts.wrong + counts.unanswered
+  const gradedCount = counts.correct + counts.wrong
   mocks.result.data = {
     quizId: 41,
     status: selfCheckPending > 0 ? 'SUBMITTED' : 'COMPLETED',
@@ -68,7 +68,7 @@ function renderSubmittedResult(
     wrong: counts.wrong,
     unanswered: counts.unanswered,
     selfCheckPending,
-    accuracy: finalizedCount === 0 ? null : counts.correct / finalizedCount,
+    accuracy: gradedCount === 0 ? null : counts.correct / gradedCount,
     breakdown: [],
     questions,
   }
@@ -252,7 +252,7 @@ describe('QuizResultPage', () => {
 
     const markup = renderToStaticMarkup(<QuizResultPage />)
 
-    expect(markup).toContain('확정 0문항 중 0개 정답 · 자기채점 1개 대기')
+    expect(markup).toContain('판정된 답 없음 · 자기채점 1개 대기')
     expect(markup).toContain('내가 작성한 설명')
     expect(markup).toContain('모범 답안')
     expect(markup).toContain('내 답과 모범 답안을 비교해 직접 판정하세요.')
@@ -264,7 +264,7 @@ describe('QuizResultPage', () => {
     expect(markup).not.toContain('복습 일정에 등록된 문항')
   })
 
-  it('labels partial accuracy with the finalized denominator', () => {
+  it('labels partial accuracy over graded answers and lists unanswered separately', () => {
     mocks.result.data = {
       quizId: 41,
       status: 'SUBMITTED',
@@ -274,15 +274,15 @@ describe('QuizResultPage', () => {
       wrong: 1,
       unanswered: 1,
       selfCheckPending: 1,
-      accuracy: 1 / 3,
+      accuracy: 1 / 2,
       breakdown: [],
       questions: [],
     }
 
     const markup = renderToStaticMarkup(<QuizResultPage />)
 
-    expect(markup).toContain('<strong>33%</strong>')
-    expect(markup).toContain('확정 3문항 중 1개 정답 · 자기채점 1개 대기')
+    expect(markup).toContain('<strong>50%</strong>')
+    expect(markup).toContain('판정 2문항 중 1개 정답 · 미답변 1개(정확도 제외) · 자기채점 1개 대기')
     expect(markup).not.toContain('1/4개 정답')
   })
 
@@ -450,7 +450,7 @@ describe('QuizResultPage #212 outcome feedback', () => {
         }),
       ], { correct: 0, wrong: 0, unanswered: 0, selfCheckPending: 1 })
       expect(markup).toContain('자기채점 대기')
-      expect(markup).toContain('확정 0문항 중 0개 정답')
+      expect(markup).toContain('판정된 답 없음')
       expect(markup).toContain('자기채점 결과를 저장하지 못했습니다.')
       expect(markup).not.toContain('result-status-wrong')
       expect(markup).not.toContain('result-status-unanswered')
