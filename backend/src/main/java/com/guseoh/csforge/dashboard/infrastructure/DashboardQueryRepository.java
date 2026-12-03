@@ -191,6 +191,31 @@ public class DashboardQueryRepository {
                 .toList();
     }
 
+    /** 최근 Quiz마다 문항이 연결된 영역·주제 쌍을 중복 없이 조회한다. 범위 이름 계산에 필요한 이름만 읽는다. */
+    public List<DashboardQuizTopicScopeProjection> findQuizTopicScopes(Collection<Long> quizIds) {
+        if (quizIds.isEmpty()) return List.of();
+        return entityManager.createQuery("""
+                        select distinct quizQuestion.quizSession.id as quizId,
+                               area.name as areaName, topic.title as topicTitle, area.displayOrder as areaOrder,
+                               topic.displayOrder as topicOrder
+                        from QuizQuestion quizQuestion
+                        join quizQuestion.question question
+                        join question.conceptLinks link
+                        join link.concept concept
+                        join concept.topic topic
+                        join topic.learningArea area
+                        where quizQuestion.quizSession.id in :quizIds
+                        order by quizQuestion.quizSession.id, area.displayOrder, topic.displayOrder
+                        """, Tuple.class)
+                .setParameter("quizIds", quizIds)
+                .getResultList().stream()
+                .map(row -> new DashboardQuizTopicScopeProjection(
+                        row.get("quizId", Long.class),
+                        row.get("areaName", String.class),
+                        row.get("topicTitle", String.class)))
+                .toList();
+    }
+
     private static long count(Tuple row, String alias) {
         return row.get(alias, Long.class);
     }

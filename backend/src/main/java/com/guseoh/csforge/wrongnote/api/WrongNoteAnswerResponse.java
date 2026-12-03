@@ -9,5 +9,6 @@ public record WrongNoteAnswerResponse(
         String correctChoiceKey,
         String correctChoiceContentMarkdown,
         List<String> acceptedAnswers,
-        String modelAnswer) {
+        String modelAnswer,
+        List<WrongNoteRubricItemResponse> rubric) {
 }

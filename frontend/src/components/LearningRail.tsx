@@ -69,7 +69,7 @@ export function LearningRail({ areaSlug, areaName, currentTopicId, currentConcep
           <p className="rail-section-title">이 주제의 개념</p>
           {currentTopic && <span className="rail-muted">{currentTopic.publishedConceptCount}개</span>}
         </div>
-        {conceptsQuery.isPending && <span className="rail-muted">Concept 순서 불러오는 중…</span>}
+        {conceptsQuery.isPending && <span className="rail-muted">개념 순서 불러오는 중…</span>}
         {concepts.map((concept, index) => (
           <Link
             key={concept.id}

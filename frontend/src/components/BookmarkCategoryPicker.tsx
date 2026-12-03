@@ -18,6 +18,7 @@ export function BookmarkCategoryPicker({ conceptId }: { conceptId: number }) {
     onSuccess: (data) => {
       client.setQueryData(['bookmark-assignment', conceptId], data)
       void client.invalidateQueries({ queryKey: ['concepts'] })
+      void client.invalidateQueries({ queryKey: ['bookmark-categories'] })
       showToast('success', '북마크 분류를 저장했습니다.')
     },
     onError: () => {

@@ -340,8 +340,7 @@
       "dsa.core.dynamic-programming.transition"
     ],
     "acceptedAnswers": [
-      "dp[i-1][w]",
-      "dp[i - 1][w]"
+      "dp[i-1][w]"
     ],
     "explanationMarkdown": "i번째 물건을 선택하지 않으면 용량은 그대로이고 고려 대상만 앞의 `i-1`개 물건으로 줄어드므로 `dp[i-1][w]`를 참조한다."
   },
@@ -357,7 +356,6 @@
     ],
     "acceptedAnswers": [
       "dp[i-1][4] + 5",
-      "dp[i - 1][4] + 5",
       "dp[i - 1][7 - 3] + 5"
     ],
     "explanationMarkdown": "i번째 물건을 선택하면 남은 용량은 `7-3=4`가 된다. 0/1 제약을 지키려면 이전 물건 단계의 `dp[i-1][4]`에 현재 물건의 가치 5를 더한다."

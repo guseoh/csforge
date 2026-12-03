@@ -196,6 +196,45 @@
   },
   {
     "kind": "question",
+    "contentKey": "network-http.core.http-methods.get-head.q4",
+    "promptMarkdown": "`HEAD` 메서드가 대용량 파일 다운로드 전이나 헬스체크에서 유용하게 쓰이는 이유는?",
+    "questionType": "MULTIPLE_CHOICE",
+    "difficulty": "EASY",
+    "status": "PUBLISHED",
+    "conceptKeys": [
+      "network-http.core.http-methods.get-head"
+    ],
+    "choices": [
+      {
+        "key": "A",
+        "content": "`HEAD` 응답은 `GET`과 같은 본문을 압축해 보내므로 전송량만 줄어든다.",
+        "displayOrder": 0,
+        "rationaleMarkdown": "`HEAD` 응답은 콘텐츠를 보내지 않는다. 압축 여부와 관계없이 본문이 없다는 점이 핵심이다."
+      },
+      {
+        "key": "B",
+        "content": "`HEAD`는 캐시 검증 전용이라 `ETag`·`Last-Modified` 외의 헤더는 보내지 않는다.",
+        "displayOrder": 1,
+        "rationaleMarkdown": "`HEAD`는 대응하는 `GET`과 같은 의미의 헤더를 보내는 것이 원칙이다. 검증자 헤더만 보내는 전용 메서드가 아니다."
+      },
+      {
+        "key": "C",
+        "content": "대응하는 `GET`과 같은 의미의 헤더를 본문 없이 받아 존재·크기·변경 여부를 확인한다.",
+        "displayOrder": 2,
+        "rationaleMarkdown": "`HEAD`는 안전하고 멱등하며, 콘텐츠 전송 없이 상태 코드와 메타데이터로 리소스를 점검할 수 있다."
+      },
+      {
+        "key": "D",
+        "content": "`HEAD`는 서버가 표현을 만들지 않아도 되므로 항상 `GET`보다 처리 비용이 작다.",
+        "displayOrder": 3,
+        "rationaleMarkdown": "서버가 `GET`과 같은 메타데이터를 계산하려고 표현을 생성할 수도 있다. `HEAD`가 항상 더 싸다는 보장은 없다."
+      }
+    ],
+    "correctChoiceKey": "C",
+    "explanationMarkdown": "`HEAD`는 대응하는 `GET`과 같은 의미의 상태 코드와 메타데이터를 응답 콘텐츠 없이 돌려준다(RFC 9110 §9.3.2). 그래서 대용량 파일을 내려받기 전에 존재 여부·`Content-Length`·`ETag`를 확인하거나 헬스체크에 쓸 수 있다. 서버는 일반적으로 `GET`과 같은 헤더를 보내야 하지만, 콘텐츠를 생성하는 과정에서만 결정되는 일부 필드는 생략할 수 있으므로 특정 헤더가 항상 있다고 가정하면 안 된다."
+  },
+  {
+    "kind": "question",
     "contentKey": "network-http.core.http-methods.post.q1",
     "promptMarkdown": "POST의 일반적인 의미는?",
     "questionType": "MULTIPLE_CHOICE",
@@ -391,6 +430,45 @@
   },
   {
     "kind": "question",
+    "contentKey": "network-http.core.http-methods.patch.q4",
+    "promptMarkdown": "RFC 9110과 RFC 5789 기준으로 `PUT`과 `PATCH`의 차이를 가장 정확하게 설명한 것은?",
+    "questionType": "MULTIPLE_CHOICE",
+    "difficulty": "EASY",
+    "status": "PUBLISHED",
+    "conceptKeys": [
+      "network-http.core.http-methods.patch"
+    ],
+    "choices": [
+      {
+        "key": "A",
+        "content": "`PATCH`는 요청 본문의 표현으로 대상 리소스의 상태 전체를 교체한다.",
+        "displayOrder": 0,
+        "rationaleMarkdown": "전체 교체는 `PUT`의 의미다. `PATCH`는 변경 지시 문서를 보낸다."
+      },
+      {
+        "key": "B",
+        "content": "`PUT`은 상태를 전체 교체하는 멱등 메서드이고, `PATCH`는 부분 변경 지시로 멱등이 보장되지 않는다.",
+        "displayOrder": 1,
+        "rationaleMarkdown": "`PATCH`가 멱등인지는 변경 지시 형식에 달려 있다. `set` 형태는 멱등일 수 있지만 `increment`는 아니다."
+      },
+      {
+        "key": "C",
+        "content": "`PUT`은 누락된 필드를 기존 값으로 유지하므로 부분 수정에 적합하다.",
+        "displayOrder": 2,
+        "rationaleMarkdown": "`PUT`은 보낸 표현이 대상의 새 상태가 되도록 요청한다. 누락 필드를 유지한다는 보장은 없다."
+      },
+      {
+        "key": "D",
+        "content": "`PATCH`는 안전한 메서드이므로 중개자가 자유롭게 재시도할 수 있다.",
+        "displayOrder": 3,
+        "rationaleMarkdown": "`PATCH`는 상태를 바꾸므로 안전한 메서드가 아니며, 자동 재시도에는 별도 멱등성 설계가 필요하다."
+      }
+    ],
+    "correctChoiceKey": "B",
+    "explanationMarkdown": "`PUT`은 요청 표현이 대상 리소스의 새 상태가 되도록 교체를 요청하며 멱등이다(RFC 9110 §9.3.4). `PATCH`는 변경 지시 문서를 적용하도록 요청하고(RFC 5789), 지시 형식에 따라 반복 적용 결과가 달라질 수 있어 멱등이 보장되지 않는다. 그래서 `PATCH` 재시도에는 조건부 요청이나 멱등 키 같은 별도 장치가 필요하다."
+  },
+  {
+    "kind": "question",
     "contentKey": "network-http.core.http-methods.delete.q1",
     "promptMarkdown": "RFC 9110에서 DELETE가 직접 요청하는 것은 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
@@ -522,9 +600,9 @@
   {
     "kind": "question",
     "contentKey": "network-http.core.http-methods.delete.q5",
-    "promptMarkdown": "RFC 9110 기준으로 `PUT`과 `PATCH`의 차이를 가장 정확하게 설명한 것은?",
+    "promptMarkdown": "`DELETE /orders/42`에 204를 응답한 서버가 DB 행을 지우지 않고 `deleted_at`만 기록했다. HTTP 관점에서 이 구현을 어떻게 평가해야 하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "MEDIUM",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.delete"
@@ -532,38 +610,38 @@
     "choices": [
       {
         "key": "A",
-        "content": "`DELETE`는 비멱등 메서드이므로 2번 호출하면 항상 오류가 나야 한다.",
+        "content": "HTTP `DELETE`는 저장소의 물리 삭제를 요구하므로 계약 위반이다.",
         "displayOrder": 0,
-        "rationaleMarkdown": "`DELETE`는 멱등 메서드이며 반복 호출해도 삭제된 최종 상태가 동일하게 유지된다."
+        "rationaleMarkdown": "HTTP는 대상 URI와 현재 기능의 연결 제거를 요청할 뿐, 저장 방식까지 정하지 않는다."
       },
       {
         "key": "B",
-        "content": "`PUT`은 대상 리소스의 전체 상태를 요청 표현으로 **완전 대체(Replace)**하는 멱등 메서드이고, `PATCH`는 리소스의 일부만 **부분 수정(Partial Modification)**하며 연산 방식에 따라 멱등할 수도(`set status=PAID`), 비멱등할 수도(`increment count +1`) 있다.",
+        "content": "이후 같은 URI에서 대상이 더 이상 제공되지 않는다면 `DELETE` 의미와 모순되지 않는다.",
         "displayOrder": 1,
-        "rationaleMarkdown": "`PUT`은 누락 필드를 기본값/제거로 대체하는 전체 교체 의미이며, `PATCH`는 JSON Merge Patch나 JSON Patch처럼 부분 변경 지시를 전달한다."
+        "rationaleMarkdown": "소프트 삭제·보관·tombstone은 자원 계약에 따른 구현 선택이다. 핵심은 URI가 더는 그 기능을 제공하지 않는 것이다."
       },
       {
         "key": "C",
-        "content": "`PATCH`는 항상 모든 HTTP 메서드 중 유일하게 Safe(읽기 전용) 메서드다.",
+        "content": "소프트 삭제라면 204 대신 반드시 202 Accepted를 반환해야 한다.",
         "displayOrder": 2,
-        "rationaleMarkdown": "`PATCH`는 리소스 상태를 부분 변경하는 메서드이므로 읽기 전용(Safe) 계약을 만족하지 않는다."
+        "rationaleMarkdown": "202는 처리가 아직 끝나지 않았을 때 쓴다. 소프트 삭제가 즉시 끝났다면 204나 200이 적절하다."
       },
       {
         "key": "D",
-        "content": "`PUT`은 리소스가 이미 존재할 때만 쓸 수 있고 신규 생성에는 절대 쓸 수 없다.",
+        "content": "행이 남아 있으므로 두 번째 `DELETE`도 반드시 204를 반환해야 멱등하다.",
         "displayOrder": 3,
-        "rationaleMarkdown": "클라이언트가 리소스 URI를 지정할 수 있다면 `PUT`은 신규 생성(`201 Created`)과 기존 대체(`200`/`204`) 모두 가능하다."
+        "rationaleMarkdown": "멱등성은 의도된 효과가 누적되지 않는다는 뜻이다. 반복 요청의 응답 코드는 404처럼 달라질 수 있다."
       }
     ],
     "correctChoiceKey": "B",
-    "explanationMarkdown": "`PUT`(전체 대체, 멱등)과 `PATCH`(부분 수정, 연산에 따라 멱등 여부 결정)의 차이를 지켜야 클라이언트와 프록시의 기대와 일치한다."
+    "explanationMarkdown": "`DELETE`는 대상 URI와 원본 서버가 현재 제공하는 기능 사이의 연결을 제거하도록 요청한다(RFC 9110 §9.3.5). DB 행을 물리 삭제할지, `deleted_at`으로 소프트 삭제할지는 자원 계약의 선택이다. 삭제 이후 같은 URI가 대상을 더 이상 제공하지 않으면 HTTP 의미와 맞고, 반복 `DELETE`가 404를 돌려도 멱등성과 모순되지 않는다."
   },
   {
     "kind": "question",
     "contentKey": "network-http.core.http-methods.delete.q6",
-    "promptMarkdown": "`HEAD` 메서드가 대용량 파일 다운로드 전이나 헬스체크에서 유용하게 쓰이는 이유는?",
+    "promptMarkdown": "`DELETE` 요청이 대용량 첨부 파일 정리 작업을 큐에 넣고 바로 응답한다. 클라이언트가 최종 완료 여부를 알 수 있게 하는 응답 설계로 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "MEDIUM",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-methods.delete"
@@ -571,30 +649,30 @@
     "choices": [
       {
         "key": "A",
-        "content": "`HEAD` 요청에는 항상 요청 본문(JSON)을 담아 보내야 한다.",
+        "content": "200 OK와 함께 \"삭제됨\"이라는 본문을 보내 완료를 알린다.",
         "displayOrder": 0,
-        "rationaleMarkdown": "`HEAD`는 요청 본문 없이 메타데이터 응답 헤더만 조회한다."
+        "rationaleMarkdown": "작업이 아직 끝나지 않았는데 200으로 완료를 알리면 클라이언트가 잘못된 상태를 믿게 된다."
       },
       {
         "key": "B",
-        "content": "`HEAD`는 HTTP/2부터 완전히 폐기된 메서드다.",
+        "content": "202 Accepted로 접수만 알리고, 작업 상태를 조회할 별도 계약을 제공한다.",
         "displayOrder": 1,
-        "rationaleMarkdown": "HTTP/1.1, HTTP/2, HTTP/3 모두에서 표준 핵심 메서드로 지원된다."
+        "rationaleMarkdown": "202는 요청을 접수했지만 처리가 끝나지 않았음을 뜻한다. 최종 상태는 작업 조회 같은 별도 계약으로 확인한다."
       },
       {
         "key": "C",
-        "content": "`GET`과 동일한 상태 코드와 메타데이터 헤더(`Content-Length`, `ETag`, `Last-Modified`, `Content-Type`)를 반환하되 **응답 본문(Body)을 전송하지 않아** 존재 여부·파일 크기·변경 여부를 최소 대역폭으로 확인할 수 있다.",
+        "content": "204 No Content를 보내 클라이언트가 즉시 완료로 간주하게 한다.",
         "displayOrder": 2,
-        "rationaleMarkdown": "`HEAD`는 Safe이자 Idempotent하며 본문 전송 없이 리소스 메타데이터만 빠르게 점검할 수 있다."
+        "rationaleMarkdown": "204는 처리를 마쳤고 보낼 본문이 없을 때 쓴다. 비동기로 남은 작업이 있으면 완료로 오해하게 만든다."
       },
       {
         "key": "D",
-        "content": "`HEAD`는 리소스를 삭제하기 전에 백업을 자동 생성하는 메서드다.",
+        "content": "삭제가 끝날 때까지 연결을 유지한 뒤 201 Created를 보낸다.",
         "displayOrder": 3,
-        "rationaleMarkdown": "`HEAD`는 상태를 전혀 바꾸지 않는 읽기 전용(Safe) 메타데이터 조회 메서드다."
+        "rationaleMarkdown": "201은 새 리소스가 생성됐을 때의 상태 코드다. 긴 작업 동안 연결을 붙잡는 것도 타임아웃 위험을 만든다."
       }
     ],
-    "correctChoiceKey": "C",
-    "explanationMarkdown": "`HEAD`는 `GET`과 동일한 응답 헤더만 본문 없이 반환해 리소스 존재·크기·캐시 유효성을 저비용으로 확인한다."
+    "correctChoiceKey": "B",
+    "explanationMarkdown": "처리를 접수했지만 아직 완료하지 않았다면 202 Accepted가 맞다(RFC 9110 §15.3.3). 202는 최종 결과를 약속하지 않으므로, 서버는 작업 상태를 조회할 URI 같은 별도 계약을 함께 제공해야 한다. 삭제가 이미 끝났다면 204나 결과 표현을 담은 200을 쓴다."
   }
 ]

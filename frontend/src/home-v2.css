@@ -1,0 +1,31 @@
+/* Home (2026-12): recent quiz rows name their scope, and an empty weak-topic list is one quiet line. */
+.home-history-grid {
+  align-items: start;
+}
+
+.home-history-grid .dashboard-section {
+  align-content: start;
+}
+
+.home-history-grid .dashboard-list-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 46%);
+  gap: 16px;
+  align-items: start;
+}
+
+.home-history-grid .dashboard-list-item > div:first-child strong {
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+.home-history-grid .dashboard-list-metric {
+  text-align: right;
+}
+
+.home-empty-line {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: var(--type-control);
+}

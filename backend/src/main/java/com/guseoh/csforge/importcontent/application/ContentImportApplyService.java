@@ -180,6 +180,12 @@ public class ContentImportApplyService {
                     item.modelAnswer(),
                     linkedConcepts);
         }
+        if (newQuestion || !QuestionStructureComparator.rubricMatches(item, question)) {
+            question.replaceRubric(item.rubric().stream()
+                    .map(entry -> new Question.RubricItemDraft(
+                            entry.key(), entry.point(), entry.required(), entry.displayOrder()))
+                    .toList());
+        }
         if (deferCorrectChoice) {
             Question saved = questionRepository.save(question);
             questions.put(item.contentKey(), saved);

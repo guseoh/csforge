@@ -37,7 +37,7 @@ export function OtherChoiceRationales({
 
   return (
     <details className="choice-rationale-disclosure">
-      <summary>나머지 선택지 이유 보기 · {otherChoices.length}개</summary>
+      <summary>나머지 선택지 이유 보기 · {otherChoices.length}개 <span className="disclosure-chevron" aria-hidden="true" /></summary>
       <div className="other-choice-rationale-list">
         {otherChoices.map((choice) => (
           <article className="other-choice-rationale" key={choice.choiceKey}>

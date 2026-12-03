@@ -83,7 +83,7 @@ class ContentSyncServiceTest {
         return new NormalizedImportItem(
                 path, 0, ImportItemKind.CONCEPT, key, null, "network-http.core.http-state-intermediary",
                 "slug", "title", null, "summary", "# body", (short) 1, "PUBLISHED", 10, true,
-                List.of(ref), true, null, null, null, null, List.of(), List.of(), null, List.of(), null,
+                List.of(ref), true, null, null, null, null, List.of(), List.of(), null, List.of(), null, List.of(),
                 List.of(), null);
     }
 

@@ -298,7 +298,7 @@
       },
       {
         "key": "B",
-        "content": "`스킴(protocol) + 호스트(domain) + 포트(port)` 세 가지가 모두 일치해야 동일 출처이며, SOP는 주로 교차 출처의 **응답 본문 읽기**와 DOM 접근을 제한한다(단순 요청 전송 자체를 항상 막지는 않는다).",
+        "content": "`스킴(protocol) + 호스트(domain) + 포트(port)` 세 가지가 모두 일치해야 동일 출처이며, SOP는 주로 교차 출처의 응답 본문 읽기와 DOM 접근을 제한한다(단순 요청 전송 자체를 항상 막지는 않는다).",
         "displayOrder": 1,
         "rationaleMarkdown": "`https://a.com:443`과 `http://a.com:80` 또는 `https://api.a.com`은 서로 다른 출처다. 또한 SOP가 단순 요청의 '전송' 자체를 막지 못하기 때문에 CSRF 공격이 성립할 수 있다."
       },

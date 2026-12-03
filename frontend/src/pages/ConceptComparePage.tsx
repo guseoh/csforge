@@ -13,10 +13,46 @@ import type { CompareSearch } from '../lib/compare-search'
 
 type Heading = { id: string; title: string; sub: boolean }
 
+type MarkdownSection = { title: string; body: string }
+
+function splitMarkdownSections(markdown: string, leadingTitle: string): MarkdownSection[] {
+  const lines = markdown.split(/\r?\n/)
+  const sections: MarkdownSection[] = []
+  let currentTitle: string | null = null
+  let buffer: string[] = []
+  let inFence = false
+
+  for (const line of lines) {
+    if (/^\s*```/.test(line)) {
+      inFence = !inFence
+      buffer.push(line)
+      continue
+    }
+    const headingMatch = !inFence ? line.match(/^(#{2,3})\s+(.+)$/) : null
+    if (headingMatch) {
+      if (currentTitle !== null || buffer.some((l) => l.trim().length > 0)) {
+        sections.push({ title: currentTitle ?? '개요', body: buffer.join('\n').trim() })
+      }
+      currentTitle = headingMatch[2].trim()
+      buffer = []
+      continue
+    }
+    if (!inFence && currentTitle === null && line.trim() === `# ${leadingTitle.trim()}`) {
+      continue
+    }
+    buffer.push(line)
+  }
+  if (currentTitle !== null || buffer.some((l) => l.trim().length > 0)) {
+    sections.push({ title: currentTitle ?? '본문', body: buffer.join('\n').trim() })
+  }
+  return sections.filter((section) => section.body.length > 0)
+}
+
 /** Natural document scrolling keeps both canonical articles readable without nested panes. Does not record learning activity. */
 export function CompareColumn({ concept, side }: { concept: PublicConcept; side: 'left' | 'right' }) {
   const scroll = useRef<HTMLDivElement>(null)
   const [headings, setHeadings] = useState<Heading[]>([])
+  const sections = splitMarkdownSections(concept.contentMarkdown, concept.title)
   useEffect(() => {
     const article = scroll.current?.querySelector('article')
     if (!article) return
@@ -26,7 +62,7 @@ export function CompareColumn({ concept, side }: { concept: PublicConcept; side:
     }))
   }, [side, concept.id, concept.contentMarkdown])
   return (
-    <section className="compare-column" aria-labelledby={`compare-${side}-title`}>
+    <section className="compare-column" data-compare-side={side} aria-labelledby={`compare-${side}-title`}>
       <header className="compare-column-header">
         <span className="eyebrow">{side === 'left' ? '첫 번째 개념' : '두 번째 개념'}</span>
         <h2 id={`compare-${side}-title`}>{concept.title}</h2>
@@ -37,7 +73,6 @@ export function CompareColumn({ concept, side }: { concept: PublicConcept; side:
         </nav>
       </header>
       <div className="compare-column-body" ref={scroll} role="region" aria-label={`${concept.title} 읽기 영역`}>
-        {concept.summary && <div className="compare-summary"><strong>핵심 요약</strong><p>{concept.summary}</p></div>}
         {headings.length > 0 && <details className="compare-toc">
           <summary>이 개념의 목차 ({headings.length})</summary>
           <nav aria-label={`${concept.title} 목차`}>
@@ -46,7 +81,20 @@ export function CompareColumn({ concept, side }: { concept: PublicConcept; side:
           </nav>
         </details>}
         <article className="compare-article" aria-label={`${concept.title} 본문`}>
-          <MarkdownContent dedupeLeadingHeading={concept.title}>{concept.contentMarkdown}</MarkdownContent>
+          {sections.length > 1 ? (
+            <div className="compare-section-accordions">
+              {sections.map((section, index) => (
+                <details className="compare-section-accordion" key={`${concept.id}-${index}`} open={index < 2}>
+                  <summary>{section.title} <span className="disclosure-chevron" aria-hidden="true" /></summary>
+                  <div className="compare-section-accordion-body">
+                    <MarkdownContent>{section.body}</MarkdownContent>
+                  </div>
+                </details>
+              ))}
+            </div>
+          ) : (
+            <MarkdownContent dedupeLeadingHeading={concept.title}>{concept.contentMarkdown}</MarkdownContent>
+          )}
         </article>
         <section className="compare-references">
           <h3>관련 자료 ({concept.references.length})</h3>
@@ -64,6 +112,9 @@ export function ConceptComparePage() {
   const loadConcepts = authenticated ? getConcepts : getPublicConcepts
   const { left, right } = useSearch({ from: '/compare' })
   const navigate = useNavigate({ from: '/compare' })
+  const [showPicker, setShowPicker] = useState(false)
+  const [readSide, setReadSide] = useState<'left' | 'right'>('left')
+  const positions = useRef({ left: 0, right: 0 })
   const [term, setTerm] = useState('')
   const [activeSide, setActiveSide] = useState<'left' | 'right'>(left === undefined ? 'left' : 'right')
   const pickerInput = useRef<HTMLInputElement>(null)
@@ -86,6 +137,9 @@ export function ConceptComparePage() {
       : left === undefined ? { left: id } : { left, right: id }
     if (id === (targetSide === 'left' ? right : left)) return
     void navigate({ search })
+    positions.current = { left: 0, right: 0 }
+    setReadSide('left')
+    setShowPicker(false)
     setActiveSide('right')
     setTerm('')
   }
@@ -108,9 +162,9 @@ export function ConceptComparePage() {
     <header className="compare-heading">
       <p className="eyebrow">개념 비교</p>
       <h1>두 개념 나란히 읽기</h1>
-      <p className="lead">내용과 실행 흐름을 직접 비교해 보세요. 원문을 수정하거나 자동으로 차이점을 판정하지 않습니다.</p>
     </header>
-    <section className="compare-selector" aria-label="비교 개념 선택">
+    {first.data && second.data && <button className="secondary-button" type="button" aria-expanded={showPicker} aria-controls="compare-selector" onClick={() => { setShowPicker(!showPicker); setTerm('') }}>비교 대상 {showPicker ? '접기' : '변경'}</button>}
+    <section id="compare-selector" hidden={Boolean(first.data && second.data && !showPicker)} className="compare-selector" aria-label="비교 개념 선택">
       <div className="compare-slots" role="group" aria-label="변경할 개념 선택">
         <button type="button" className={`compare-slot${targetSide === 'left' ? ' selected' : ''}`}
           aria-pressed={targetSide === 'left'} onClick={() => focusSide('left')}>
@@ -169,7 +223,57 @@ export function ConceptComparePage() {
     {left !== undefined && (first.isError || (!first.isPending && !first.data)) &&
       <ErrorState message="첫 번째 개념이 없거나 공개되지 않았습니다." onRetry={() => void first.refetch()} />}
     {duplicate && <div className="compare-notice" role="alert">같은 개념끼리는 비교할 수 없습니다. <button className="text-button" type="button" onClick={clearSecond}>다시 선택</button></div>}
-    {first.data && !duplicate && <div className="compare-grid">
+    {first.data && second.data && <>
+      <div className="compare-sticky-bar" aria-label="비교 중인 두 개념">
+        <strong>{first.data.title}</strong>
+        <span className="compare-sticky-vs" aria-hidden="true">vs</span>
+        <strong>{second.data.title}</strong>
+      </div>
+      <div className="compare-axes-wrapper">
+        <table className="compare-axes-table" aria-label="비교 축 요약">
+          <thead>
+            <tr>
+              <th scope="col">비교 축</th>
+              <th scope="col">{first.data.title}</th>
+              <th scope="col">{second.data.title}</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">영역 · 주제</th>
+              <td>{first.data.area.name} · {first.data.topic.title}</td>
+              <td>{second.data.area.name} · {second.data.topic.title}</td>
+            </tr>
+            <tr>
+              <th scope="row">레벨</th>
+              <td>레벨 {first.data.level}</td>
+              <td>레벨 {second.data.level}</td>
+            </tr>
+            <tr>
+              <th scope="row">핵심 요약</th>
+              <td>{first.data.summary ?? '—'}</td>
+              <td>{second.data.summary ?? '—'}</td>
+            </tr>
+            {(first.data.relatedConcepts.length > 0 || second.data.relatedConcepts.length > 0) && (
+              <tr>
+                <th scope="row">관련 개념</th>
+                <td>{first.data.relatedConcepts.map((c) => c.title).join(', ') || '—'}</td>
+                <td>{second.data.relatedConcepts.map((c) => c.title).join(', ') || '—'}</td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+      <div className="compare-read-switch" role="group" aria-label="읽을 개념">
+        {(['left', 'right'] as const).map((side) => <button className="secondary-button" key={side} type="button" aria-pressed={readSide === side} onClick={() => {
+          if (readSide === side) return
+          positions.current[readSide] = window.scrollY
+          setReadSide(side)
+          requestAnimationFrame(() => window.scrollTo(0, positions.current[side]))
+        }}>{side === 'left' ? '첫 번째 개념' : '두 번째 개념'}</button>)}
+      </div>
+    </>}
+    {first.data && !duplicate && <div className="compare-grid" data-read-side={second.data ? readSide : undefined}>
       <CompareColumn key={`left-${left}`} concept={first.data} side="left" />
       {right === undefined ? <div className="compare-placeholder" role="status">
         <strong>두 번째 개념을 선택하세요</strong>

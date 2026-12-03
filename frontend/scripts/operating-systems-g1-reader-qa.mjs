@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { chromium } from 'playwright'
+import { chooseTheme } from './qa-theme.mjs'
 
 // Public API response bodies are exported by the isolated Spring/PostgreSQL integration test.
 // The browser uses the real React Reader with replayed responses, not a live production DB.
@@ -38,7 +39,7 @@ try {
     for (const theme of ['light','dark']) {
       // Explicitly oppose OS and app theme for the embedded SVG color-scheme boundary.
       await page.emulateMedia({colorScheme: theme === 'light' ? 'dark' : 'light'})
-      await page.getByRole('button', {name: theme === 'light' ? '라이트 테마' : '다크 테마'}).click()
+      await chooseTheme(page, theme)
       for (const width of [900,1280]) {
         await page.setViewportSize({width, height: 940})
         await trigger.scrollIntoViewIfNeeded()

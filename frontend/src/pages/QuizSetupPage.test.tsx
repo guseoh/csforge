@@ -32,6 +32,8 @@ vi.mock('@tanstack/react-router', () => ({
 }))
 
 vi.mock('@tanstack/react-query', () => ({
+  useQueries: ({ queries }: { queries: { queryKey: readonly unknown[] }[] }) =>
+    queries.map(({ queryKey }) => ({ data: { title: `개념 ${String(queryKey[1])} 제목` } })),
   useQuery: ({ queryKey, queryFn }: { queryKey: readonly unknown[]; queryFn?: () => unknown }) => {
     if (queryKey[0] === 'learning-areas') return mocks.areas
     if (queryKey[0] === 'quiz-active') return mocks.active
@@ -176,7 +178,7 @@ describe('QuizSetupPage concept practice count', () => {
     const markup = renderSetup({ concepts: '', count: 10, availableCount: 3 })
 
     expect(markup).toContain('<strong>10문제</strong>')
-    expect(markup).toContain('<button class="primary-button" type="button" disabled="">선택 조건으로 시작</button>')
+    expect(markup).toContain('<button class="primary-button" type="button" disabled="">10문제 시작</button>')
     expect(mocks.createMutationFn).not.toBeNull()
   })
 
@@ -191,7 +193,7 @@ describe('QuizSetupPage concept practice count', () => {
     mocks.location.searchStr = '?concepts=506&levels=2&state=WRONG'
     const html = renderToStaticMarkup(<QuizSetupPage />)
     expect(html).toContain('현재 적용된 문제 조건')
-    expect(html).toContain('개념 1개 · 오답 · L2 · 난이도 어려움 · 유형 시나리오 · 5문항 요청 · 10분 제한')
+    expect(html).toContain('개념 506 제목 · 오답 · L2 · 난이도 어려움 · 유형 시나리오 · 5문항 요청 · 10분 제한')
     expect(html).toContain('빠른 시작')
     expect(html).toContain('직접 설정')
   })

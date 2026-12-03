@@ -46,7 +46,7 @@ describe('Java G3 per-Concept declaration and renderer inventory (#292)', () => 
       expect(declaration, item.sourcePath).toHaveLength(1)
       const parsed = parseVisualization(declaration[0][1])
       expect(parsed, item.sourcePath).not.toBeNull()
-      expect(parsed?.type, item.sourcePath).toBe(item.visualizationType)
+      expect(parsed?.version === 1 ? parsed.type : null, item.sourcePath).toBe(item.visualizationType)
       const example = 'example' in (parsed ?? {}) ? (parsed as { example?: string }).example ?? null : null
       expect(example, item.sourcePath).toBe(item.example)
       expect(item.browserVisualVerdict).toBe('NOT_YET_VERIFIED')

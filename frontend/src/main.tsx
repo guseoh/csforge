@@ -38,15 +38,21 @@ import './step5-corrections.css'
 import './step6-learning-area.css'
 import './step6-qa-corrections.css'
 import './step7-quiz.css'
-import './step7-result-width.css'
 import './step8-review.css'
-import './step8-wrong-note-alignment.css'
 // Route owners follow legacy density/correction layers so workspace geometry has one authority.
 import './learning-workspace.css'
 import './concept-reader.css'
 import './markdown-renderer.css'
 import './learning-visualization.css'
 import './public-learning.css'
+// Redesigned route owners (2026-12) load last; their rules replace the legacy correction layers above.
+import './area-map.css'
+import './concept-reader-v2.css'
+import './home-v2.css'
+import './quiz-result-v2.css'
+import './wrong-note-review-v2.css'
+import './explore-v2.css'
+import './simulation-v2.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {

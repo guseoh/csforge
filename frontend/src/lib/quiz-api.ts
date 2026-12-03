@@ -95,6 +95,12 @@ export interface QuizSubmission {
   selfCheckPendingCount: number
 }
 
+export interface QuizRubricItem {
+  key: string
+  pointMarkdown: string
+  required: boolean
+}
+
 export interface QuizQuestionResult {
   questionId: number
   position: number
@@ -113,6 +119,7 @@ export interface QuizQuestionResult {
   correctChoiceKey: string | null
   acceptedAnswers: string[]
   modelAnswer: string | null
+  rubric?: QuizRubricItem[]
   explanationMarkdown: string | null
   answeredAt: string | null
   gradedAt: string | null

@@ -43,6 +43,41 @@ class ShortAnswerGradingStrategyTest {
         assertFalse(grade(question, null));
     }
 
+    @Test
+    void keepsTheNumericSignWhileStillTreatingWordHyphensAsSeparators() {
+        Question question = shortAnswer("grading-signed", "10000000, -128", "1000 0000, -128");
+
+        assertTrue(grade(question, "10000000, -128"));
+        assertTrue(grade(question, "10000000,-128"));
+        assertTrue(grade(question, "10000000 , −128"));
+        assertFalse(grade(question, "10000000, 128"));
+        assertFalse(grade(question, "10000000 128"));
+
+        Question compound = shortAnswer("grading-compound", "write back");
+        assertTrue(grade(compound, "write-back"));
+        assertTrue(grade(compound, "Write - back"));
+    }
+
+    @Test
+    void treatsAUnitWrittenDirectlyAfterANumberLikeTheSpacedForm() {
+        Question question = shortAnswer("grading-unit", "2 μs", "2us", "2 us");
+
+        assertTrue(grade(question, "2μs"));
+        assertTrue(grade(question, "2µs"));
+        assertTrue(grade(question, "2 us"));
+        assertFalse(grade(question, "20 μs"));
+        assertFalse(grade(question, "-2 μs"));
+    }
+
+    private Question shortAnswer(String key, String... acceptedAnswers) {
+        Question question = Question.createDraft(key, "Prompt", QuestionType.SHORT_ANSWER,
+                QuestionDifficulty.EASY, "Explanation");
+        for (String acceptedAnswer : acceptedAnswers) {
+            question.addAcceptedAnswer(acceptedAnswer);
+        }
+        return question;
+    }
+
     private boolean grade(Question question, String answer) {
         Attempt attempt = mock(Attempt.class);
         when(attempt.getAnswerText()).thenReturn(answer);

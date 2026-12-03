@@ -217,6 +217,10 @@ public class QuizApiMapper {
                 correctChoiceKey,
                 acceptedAnswers,
                 modelAnswer,
+                data.rubricByQuestionId().getOrDefault(questionId, List.of()).stream()
+                        .map(rubricItem -> new QuizRubricItemResponse(
+                                rubricItem.getItemKey(), rubricItem.getPointMarkdown(), rubricItem.isRequired()))
+                        .toList(),
                 item.getQuestion().getExplanationMarkdown(),
                 attempt.getAnsweredAt(),
                 attempt.getGradedAt());

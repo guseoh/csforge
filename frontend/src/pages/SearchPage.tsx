@@ -51,6 +51,28 @@ function resultContext(item: SearchResultItem): string {
   return item.levels.length > 0 ? `레벨 ${item.levels.join(', ')}` : '검색 결과'
 }
 
+function groupSearchResults(items: SearchResultItem[]) {
+  const groups: {
+    key: string
+    label: string
+    filterType?: SearchDocumentType
+    limit?: number
+    items: SearchResultItem[]
+  }[] = [
+    { key: 'concepts', label: '개념', filterType: 'CONCEPT', limit: 5, items: [] },
+    { key: 'questions', label: '문제', filterType: 'QUESTION', limit: 5, items: [] },
+    { key: 'records', label: '내 기록', items: [] },
+    { key: 'references', label: '참고 자료', filterType: 'REFERENCE', items: [] },
+  ]
+  for (const item of items) {
+    if (item.documentType === 'CONCEPT') groups[0].items.push(item)
+    else if (item.documentType === 'QUESTION') groups[1].items.push(item)
+    else if (item.documentType === 'PERSONAL_NOTE' || item.documentType === 'WRONG_NOTE') groups[2].items.push(item)
+    else groups[3].items.push(item)
+  }
+  return groups.filter((group) => group.items.length > 0)
+}
+
 export function SearchPage() {
   const { authenticated } = useAccess()
   const publicOnly = !authenticated
@@ -82,7 +104,7 @@ export function SearchPage() {
   const selectedLevels = csvSearchValues(search.levels)
   const activeFilterCount = selectedTypes.length + selectedAreas.length + selectedTopics.length + selectedLevels.length
   const hasActiveFilters = activeFilterCount > 0
-  const [searchFiltersOpen, setSearchFiltersOpen] = useState(true)
+  const [searchFiltersOpen, setSearchFiltersOpen] = useState(!search.q)
   const visibleTopicGroups = filters.data?.filter((area) => selectedAreas.includes(area.areaSlug)
     || area.topics.some((topic) => selectedTopics.includes(topic.contentKey))) ?? []
   const showTopicRail = visibleTopicGroups.length > 0
@@ -106,6 +128,7 @@ export function SearchPage() {
     const data = new FormData(event.currentTarget)
     const q = String(data.get('q') ?? '').trim()
     if (!q) return
+    setSearchFiltersOpen(false)
     rememberQuery(q, publicOnly)
     update({ q, page: 0 })
   }
@@ -149,8 +172,8 @@ export function SearchPage() {
         onToggle={(event) => setSearchFiltersOpen(event.currentTarget.open)}
       >
         <summary>
-          <span><span className="eyebrow">검색 범위</span><strong>주요 필터</strong></span>
-          <span>{activeFilterCount > 0 ? `${activeFilterCount}개 선택됨` : '유형·레벨·영역'} <span aria-hidden="true">⌄</span></span>
+          <strong>필터</strong>
+          <span>적용 {activeFilterCount}개 <span aria-hidden="true">⌄</span></span>
         </summary>
         <div className="search-primary-filters" aria-label="주요 검색 필터">
         <div className="search-filter-cluster">
@@ -222,7 +245,6 @@ export function SearchPage() {
         </div>
       </details>
 
-      <p className="search-mode-guidance">상단 검색은 제출한 검색어로 전체 문서를 조회합니다. Ctrl/Cmd+K의 입력 중 제안은 제목 바로가기이며, 전체 검색 결과와 다를 수 있습니다.</p>
       <div className={`search-layout search-guide-layout${showTopicRail ? ' with-topic-rail' : ''}`}>
         {showTopicRail && (
           <aside className="search-topic-rail" aria-label="주제 필터">
@@ -275,28 +297,61 @@ export function SearchPage() {
               )}
             </div>
           )}
-          {!results.isError && results.data && results.data.items.length > 0 && (
-            <div className="search-result-list">
-              {results.data.items.map((item) => {
-                const related = relatedConceptDestination(item)
-                const primary = primarySearchDestination(item)
-                const preview = compactMarkdownPreview(item.snippet, 240)
-                return (
-                  <article className={`search-result-card search-result-${item.documentType.toLowerCase()}`} key={`${item.documentType}:${item.sourceId}`}>
-                    <div className="search-result-meta"><span className="search-type-badge">{documentTypeLabels[item.documentType]}</span><span>{resultContext(item)}</span><time dateTime={item.updatedAt}>{new Date(item.updatedAt).toLocaleDateString('ko-KR')}</time></div>
-                    <h2><HighlightText value={item.highlightedTitle || item.title} /></h2>
-                    <p className="search-snippet" aria-label="일치하는 검색 문맥"><HighlightText value={preview} /></p>
-                    <div className="search-result-actions">
-                      {primary?.kind === 'question' && <QuestionPracticeAction questionId={primary.questionId} />}
-                      {primary && primary.kind !== 'question' && <button className="secondary-button" type="button" onClick={() => openResult(item)}>{primary.kind === 'external' ? '자료 열기' : item.documentType === 'WRONG_NOTE' ? '오답 노트 열기' : '개념 열기'}</button>}
-                      {item.documentType === 'CONCEPT' && <button className="text-button" type="button" onClick={() => void navigate({ to: '/compare', search: { left: item.sourceId } })}>개념 비교하기</button>}
-                      {(item.documentType === 'REFERENCE' || item.documentType === 'QUESTION') && related?.kind === 'concept' && <button className="text-button" type="button" onClick={() => void navigate({ to: '/concepts/$conceptId', params: { conceptId: String(related.conceptId) } })}>관련 개념 보기</button>}
-                    </div>
-                  </article>
-                )
-              })}
-            </div>
-          )}
+          {!results.isError && results.data && results.data.items.length > 0 && (() => {
+            const renderCard = (item: SearchResultItem) => {
+              const related = relatedConceptDestination(item)
+              const primary = primarySearchDestination(item)
+              const preview = compactMarkdownPreview(item.snippet, Infinity)
+              return (
+                <article className={`search-result-card search-result-${item.documentType.toLowerCase()}`} key={`${item.documentType}:${item.sourceId}`}>
+                  <div className="search-result-meta">
+                    <span className="search-type-badge">{documentTypeLabels[item.documentType]}</span>
+                    <span>{resultContext(item)}</span>
+                  </div>
+                  <h2><HighlightText value={compactMarkdownPreview(item.highlightedTitle || item.title, Infinity)} /></h2>
+                  <p className="search-snippet" aria-label="일치하는 검색 문맥"><HighlightText value={preview} /></p>
+                  <div className="search-result-actions">
+                    {primary?.kind === 'question' && <QuestionPracticeAction questionId={primary.questionId} />}
+                    {primary && primary.kind !== 'question' && <button className="secondary-button" type="button" onClick={() => openResult(item)}>{primary.kind === 'external' ? '자료 열기' : item.documentType === 'WRONG_NOTE' ? '오답 노트 열기' : '개념 열기'}</button>}
+                    {(item.documentType === 'REFERENCE' || item.documentType === 'QUESTION') && related?.kind === 'concept' && <button className="text-button" type="button" onClick={() => void navigate({ to: '/concepts/$conceptId', params: { conceptId: String(related.conceptId) } })}>관련 개념 보기</button>}
+                  </div>
+                </article>
+              )
+            }
+
+            if (selectedTypes.length > 0) {
+              return <div className="search-result-list">{results.data.items.map(renderCard)}</div>
+            }
+
+            const grouped = groupSearchResults(results.data.items)
+            return (
+              <div className="search-grouped-results">
+                {grouped.map((group) => {
+                  const visibleItems = group.limit ? group.items.slice(0, group.limit) : group.items
+                  const hasMoreInGroup = group.limit !== undefined && group.items.length > group.limit
+                  return (
+                    <section className="search-result-group" key={group.key} aria-label={`${group.label} 검색 결과`}>
+                      <header className="search-result-group-head">
+                        <h2>{group.label} <span className="result-count">{group.items.length}</span></h2>
+                        {group.filterType && (hasMoreInGroup || results.data.totalPages > 1) && (
+                          <button
+                            className="text-button"
+                            type="button"
+                            onClick={() => update({ types: group.filterType, page: 0 })}
+                          >
+                            {group.label} 더 보기 →
+                          </button>
+                        )}
+                      </header>
+                      <div className="search-result-list">
+                        {visibleItems.map(renderCard)}
+                      </div>
+                    </section>
+                  )
+                })}
+              </div>
+            )
+          })()}
 
           {!results.isError && results.data && results.data.totalPages > 1 && (
             <div className="pagination">

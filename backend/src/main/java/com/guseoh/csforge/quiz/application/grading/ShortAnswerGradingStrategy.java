@@ -1,8 +1,7 @@
 package com.guseoh.csforge.quiz.application.grading;
 
 import java.util.List;
-import java.util.Locale;
-import java.util.regex.Pattern;
+import java.util.Optional;
 
 import org.springframework.stereotype.Component;
 
@@ -13,12 +12,10 @@ import com.guseoh.csforge.question.domain.QuestionType;
 import com.guseoh.csforge.quiz.domain.Attempt;
 
 /**
- * 단답형 답안을 공백·구분자·백틱 및 대소문자 정규화 후 허용 답안과 비교해 자동 채점하는 전략이다.
+ * 단답형 답안을 표기 차이만 정규화한 뒤 허용 답안과 비교해 자동 채점하는 전략이다.
  */
 @Component
 public class ShortAnswerGradingStrategy implements QuestionGradingStrategy {
-
-    private static final Pattern DELIMITERS = Pattern.compile("[\\s_-]+");
 
     @Override
     public boolean supports(Question question) {
@@ -27,26 +24,13 @@ public class ShortAnswerGradingStrategy implements QuestionGradingStrategy {
 
     @Override
     public GradeDecision grade(Question question, Attempt attempt, List<QuestionAnswer> answers) {
-        String submitted = normalize(attempt.getAnswerText());
-        boolean correct = submitted != null && answers.stream()
+        Optional<String> submitted = ShortAnswerNormalizer.normalize(attempt.getAnswerText());
+        boolean correct = submitted.isPresent() && answers.stream()
                 .filter(answer -> answer.getAnswerKind() == QuestionAnswerKind.ACCEPTED_TEXT)
                 .map(QuestionAnswer::getAnswerText)
-                .map(this::normalize)
-                .anyMatch(submitted::equals);
+                .map(ShortAnswerNormalizer::normalize)
+                .flatMap(Optional::stream)
+                .anyMatch(submitted.get()::equals);
         return new GradeDecision(GradeKind.AUTOMATIC, correct);
-    }
-
-    private String normalize(String answer) {
-        if (answer == null || answer.isBlank()) {
-            return null;
-        }
-        String trimmed = answer.trim();
-        if (trimmed.length() >= 2 && trimmed.startsWith("`") && trimmed.endsWith("`")) {
-            trimmed = trimmed.substring(1, trimmed.length() - 1).trim();
-        }
-        if (trimmed.isEmpty()) {
-            return null;
-        }
-        return DELIMITERS.matcher(trimmed).replaceAll(" ").toLowerCase(Locale.ROOT);
     }
 }

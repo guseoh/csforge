@@ -1,0 +1,78 @@
+name: UI baseline visual QA
+
+# Captures the main screens of the PR head and of its base branch with the same mock API and content,
+# then uploads both screenshot sets plus a pixel diff. The report is evidence for reviewers, not a gate.
+on:
+  pull_request:
+    branches:
+      - dev
+      - main
+    paths:
+      - 'frontend/**'
+      - 'content/**'
+      - '.github/workflows/ui-baseline-visual-qa.yml'
+  workflow_dispatch:
+    inputs:
+      base_ref:
+        description: Branch or commit to compare against
+        required: false
+        default: dev
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out head
+        uses: actions/checkout@v7
+        with:
+          path: head
+      - name: Check out base
+        uses: actions/checkout@v7
+        with:
+          path: base
+          ref: ${{ github.event.pull_request.base.sha || inputs.base_ref || 'dev' }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install head and base frontends
+        run: |
+          npm ci --prefix head/frontend
+          npm ci --prefix base/frontend
+      - name: Install isolated browser QA tooling
+        working-directory: head/frontend
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.65.1 pixelmatch@7 pngjs@7
+          npx playwright install --with-deps chromium
+      - name: Build both commits
+        run: |
+          npm run build --prefix head/frontend
+          npm run build --prefix base/frontend
+      - name: Capture base and head with the same mock API and content
+        run: |
+          set -euo pipefail
+          # The head's mock and content drive both captures so only the UI differs.
+          node head/frontend/scripts/ui-mock-api.mjs --port 8080 > mock-api.log 2>&1 &
+          for side in base head; do
+            (cd "$side/frontend" && npx vite preview --host 127.0.0.1 --port 4173 --strictPort > "../../preview-$side.log" 2>&1 &)
+            for attempt in $(seq 1 30); do curl --silent --fail http://127.0.0.1:4173/ > /dev/null && break; sleep 1; done
+            (cd head/frontend && node scripts/ui-baseline-visual-qa.mjs "../../artifacts/ui-baseline/$side")
+            pkill -f "vite preview --host 127.0.0.1 --port 4173" || true
+            sleep 1
+          done
+      - name: Diff screenshots
+        if: ${{ !cancelled() }}
+        working-directory: head/frontend
+        run: node scripts/ui-baseline-diff.mjs ../../artifacts/ui-baseline/base ../../artifacts/ui-baseline/head ../../artifacts/ui-baseline/diff >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload screenshots, metrics and diff
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: ui-baseline-${{ github.sha }}
+          path: |
+            artifacts/ui-baseline
+            *.log
+          retention-days: 14

@@ -150,12 +150,12 @@ describe('WrongNoteDetailPage', () => {
     expect(markup).not.toContain('choice-rationale')
     expect(markup).not.toContain('이 선택지가 맞는 이유')
   })
-  it('keeps the last wrong answer, reflection and concept learning ahead of retry', () => {
+  it('offers retry immediately after the last answer and before reflection', () => {
     const html = renderToStaticMarkup(<WrongNoteDetailPage />)
     expect(html.indexOf('내 답과 정답 비교')).toBeLessThan(html.indexOf('왜 틀렸을까요?'))
     expect(html.indexOf('왜 틀렸을까요?')).toBeLessThan(html.indexOf('이어 학습하기'))
-    expect(html.indexOf('이어 학습하기')).toBeLessThan(html.indexOf('이 문제 다시 풀기'))
-    expect(html).toContain('기존 풀이·오답 이력은 보존되고 새 Quiz가 생성됩니다')
+    expect(html.indexOf('내 답과 정답 비교')).toBeLessThan(html.indexOf('이 문제 다시 풀기'))
+    expect(html.indexOf('이 문제 다시 풀기')).toBeLessThan(html.indexOf('왜 틀렸을까요?'))
     expect(html).toContain('내 오답 원인 메모')
   })
 
@@ -212,5 +212,34 @@ describe('WrongNoteDetailPage', () => {
     const html = renderToStaticMarkup(<WrongNoteDetailPage />)
     expect(html).toContain('복습 일정 없음')
     expect(html).not.toContain('복습 완료')
+  })
+
+  it('renders a 3-column rubric comparison for descriptive questions with rubric items', () => {
+    const current = detail(null, false)
+    current.question.questionType = 'DESCRIPTIVE'
+    current.question.choices = []
+    current.latestWrongAttempt.selectedChoiceKey = null as never
+    current.latestWrongAttempt.answerText = '커널이 종료한다' as never
+    current.answer.correctChoiceKey = null as never
+    current.answer.modelAnswer = '회수 시도 후 OOM 처리된다' as never
+    ;(current.answer as Record<string, unknown>).rubric = [
+      { key: 'reclaim', pointMarkdown: '회수를 먼저 시도한다', required: true },
+    ]
+    mocks.detail.data = current
+    const html = renderToStaticMarkup(<WrongNoteDetailPage />)
+    expect(html).toContain('wrong-note-answer-comparison has-rubric')
+    expect(html).toContain('채점 기준 비교')
+    expect(html).toContain('회수를 먼저 시도한다')
+  })
+
+  it('shows an unanswered state with solve-now CTA when only an unanswered attempt exists', () => {
+    const current = detail('정답 선택지의 근거')
+    current.latestWrongAttempt.selectedChoiceKey = null as never
+    current.latestWrongAttempt.answerText = null as never
+    mocks.detail.data = current
+    const html = renderToStaticMarkup(<WrongNoteDetailPage />)
+    expect(html).toContain('아직 풀지 않은 문제')
+    expect(html).toContain('지금 풀기')
+    expect(html).not.toContain('왜 틀렸을까요?')
   })
 })

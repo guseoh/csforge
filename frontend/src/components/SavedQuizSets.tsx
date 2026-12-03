@@ -15,6 +15,7 @@ function readSets(): SavedQuizSet[] {
 /** Browser-local preference; actual Quiz attempts and progress remain persisted server-side. */
 export function SavedQuizSets({ current, onApply }: { current: QuizSearch; onApply: (settings: QuizSearch) => void }) {
   const [sets, setSets] = useState(readSets)
+  const [showCreate, setShowCreate] = useState(false)
   const [name, setName] = useState('')
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editName, setEditName] = useState('')
@@ -85,14 +86,14 @@ export function SavedQuizSets({ current, onApply }: { current: QuizSearch; onApp
   }
 
   return <section className="saved-quiz-sets" aria-labelledby="saved-quiz-sets-title">
-    <div><p className="eyebrow">자주 쓰는 조건</p><h2 id="saved-quiz-sets-title">나의 Quiz 세트</h2></div>
-    <p className="helper-text">설정은 현재 브라우저에만 보관됩니다. 로그인해도 다른 브라우저와 동기화되지 않습니다. 풀이·학습 기록은 서버에 보존됩니다.</p>
-    <div className="saved-quiz-create">
-      <label htmlFor="saved-quiz-name">현재 조건 저장</label>
+    <h2 id="saved-quiz-sets-title">저장한 문제 풀이 조건</h2>
+    <button type="button" className="text-button" aria-expanded={showCreate} onClick={() => setShowCreate(!showCreate)}>현재 조건 저장</button>
+    {showCreate && <div className="saved-quiz-create">
+      <label htmlFor="saved-quiz-name">이름 (이 브라우저에 저장)</label>
       <input id="saved-quiz-name" value={name} maxLength={50} placeholder="예: Java 면접 대비"
         onChange={event => setName(event.target.value)} />
       <button type="button" className="secondary-button" onClick={add}>세트 저장</button>
-    </div>
+    </div>}
     {error && <p className="helper-text error-text" role="alert">{error}</p>}
     {staleScope && <div className="state-card saved-quiz-scope-warning" role="alert">
       <strong>저장한 Quiz 세트의 일부 Concept를 사용할 수 없습니다.</strong>
@@ -110,7 +111,7 @@ export function SavedQuizSets({ current, onApply }: { current: QuizSearch; onApp
         <button type="button" className="text-button" onClick={() => setStaleScope(null)}>취소</button>
       </div>
     </div>}
-    {sets.length === 0 ? <p className="helper-text">저장한 세트가 없습니다. 위에서 현재 Quiz 조건을 저장하세요.</p> :
+    {sets.length > 0 &&
       <ul className="saved-quiz-list">
         {sets.map(item => <li key={item.id}>
           <div><strong>{item.name}</strong><small>{item.settings.concepts ? '개념 지정 · ' : ''}{item.settings.areas || '모든 영역'} · {item.settings.count}문항</small></div>

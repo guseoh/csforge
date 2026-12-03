@@ -276,7 +276,7 @@
     "choices": [
       {
         "key": "A",
-        "content": "OAuth 2.0은 리소스 접근 **권한 위임(Authorization)** 프레임워크로 API 호출용 `Access Token`을 발급하고, OIDC는 OAuth 2.0 위에 **사용자 인증(Authentication)** 계층을 얹어 사용자 신원 클레임(`iss`, `sub`, `aud`, `nonce`)을 담은 `ID Token`을 제공한다.",
+        "content": "OAuth 2.0은 리소스 접근 권한 위임(Authorization) 프레임워크로 API 호출용 `Access Token`을 발급하고, OIDC는 OAuth 2.0 위에 사용자 인증(Authentication) 계층을 얹어 사용자 신원 클레임(`iss`, `sub`, `aud`, `nonce`)을 담은 `ID Token`을 제공한다.",
         "displayOrder": 0,
         "rationaleMarkdown": "OAuth 2.0의 Access Token은 리소스 서버(API)용 권한 증서이고, OIDC의 ID Token은 클라이언트 앱이 '누가 로그인했는가'를 확인하는 인증 증서다."
       },

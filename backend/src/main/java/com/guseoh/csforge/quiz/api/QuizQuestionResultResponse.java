@@ -27,6 +27,7 @@ public record QuizQuestionResultResponse(
         String correctChoiceKey,
         List<String> acceptedAnswers,
         String modelAnswer,
+        List<QuizRubricItemResponse> rubric,
         String explanationMarkdown,
         Instant answeredAt,
         Instant gradedAt) {

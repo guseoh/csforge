@@ -108,19 +108,19 @@ describe('LearningPage canonical bootstrap recovery', () => {
     mocks.mutation.mutate.mockReset()
   })
 
-  it('shows the bootstrap CTA for EMPTY', () => {
-    expect(renderToStaticMarkup(<LearningPage />)).toContain('기본 학습 콘텐츠 준비')
+  it('links to content setup for an empty curriculum', () => {
+    expect(renderToStaticMarkup(<LearningPage />)).toContain('학습 콘텐츠 준비')
   })
 
-  it('keeps the retry UI mounted after PARTIAL failure with committed topics', () => {
+  it('keeps the existing curriculum visible and links to setup when no concepts are published', () => {
     mocks.areas.data = [area({ topicCount: 1 })]
     mocks.bootstrap.data = bootstrapStatus('PARTIAL')
     mocks.mutation.data = failedBootstrap()
 
     const markup = renderToStaticMarkup(<LearningPage />)
 
-    expect(markup).toContain('기본 학습 콘텐츠를 준비하지 못했습니다.')
-    expect(markup).toContain('다시 시도')
+    expect(markup).toContain('학습 콘텐츠 준비')
+    expect(markup).toContain('전체 학습 영역')
   })
 
   it('hides the first-run bootstrap CTA for READY', () => {
@@ -141,78 +141,28 @@ describe('LearningPage canonical bootstrap recovery', () => {
   })
 })
 
-describe('LearningPage next-step navigation', () => {
+describe('LearningPage as the curriculum index', () => {
   beforeEach(() => {
     mocks.areas.data = [area()]
     mocks.areas.isPending = false
     mocks.areas.isError = false
-    mocks.concepts.data = { items: [] }
-    mocks.concepts.isPending = false
-    mocks.concepts.isError = false
-    mocks.started.data = { items: [] }
-    mocks.started.isPending = false
-    mocks.started.isError = false
-    mocks.unseen.data = { items: [] }
-    mocks.unseen.isPending = false
-    mocks.unseen.isError = false
-    mocks.bootstrap.data = bootstrapStatus('READY')
-    mocks.mutation.data = null
-    mocks.mutation.isPending = false
-    mocks.mutation.isError = false
     mocks.queryOptions = []
   })
 
-  const next = (id: number, learningStatus: ConceptListItem['learningStatus']): ConceptListItem => ({
-    id, learningStatus, contentStatus: 'PUBLISHED', areaSlug: 'java', areaName: 'Java',
-    topicId: 2, topicSlug: 'java-basics', topicTitle: '기본 문법',
-    title: '다음 개념 ' + id, summary: null, level: 1, bookmarked: false, lastViewedAt: null,
-  })
-
-  it('distinguishes a recent read from the next unfinished concept', () => {
-    mocks.areas.data = [area({ publishedConceptCount: 4, startedConceptCount: 1 })]
-    mocks.concepts.data = { items: [{ ...next(11, 'COMPLETED'), lastViewedAt: '2026-10-20T10:00:00Z' }] }
-    mocks.started.data = { items: [next(12, 'LEARNING')] }
-    mocks.unseen.data = { items: [next(13, 'UNSEEN')] }
+  it('leaves continue-reading and next-concept suggestions to the home page', () => {
     const html = renderToStaticMarkup(<LearningPage />)
-    expect(html).toContain('최근 본 개념')
-    expect(html).toContain('다음 개념 11')
-    expect(html).toContain('학습 중인 개념 이어가기')
-    expect(html).toContain('다음 개념 12')
-    expect(html).not.toContain('다음 개념 13')
+    expect(html).toContain('전체 학습 영역')
+    expect(html).not.toContain('이어 읽기')
+    expect(html).not.toContain('새로 공부할 개념')
+    expect(html.match(/내 북마크 모아보기/g)).toHaveLength(1)
   })
 
-  it('only shows unseen next when there is no started work', () => {
-    mocks.areas.data = [area({ publishedConceptCount: 3 })]
-    mocks.started.data = { items: [] }
-    mocks.unseen.data = { items: [next(13, 'UNSEEN')] }
+  it('shows a small accuracy sample with its attempt count', () => {
+    mocks.areas.data = [area({ finalizedAttemptCount: 3, correctAttemptCount: 3, accuracyPercent: 100 })]
+    expect(renderToStaticMarkup(<LearningPage />)).toContain('정답률 100%(3회 풀이)')
+    mocks.areas.data = [area({ finalizedAttemptCount: 24, correctAttemptCount: 12, accuracyPercent: 50 })]
     const html = renderToStaticMarkup(<LearningPage />)
-    expect(html).toContain('다음 미학습 개념 시작하기')
-    expect(html).toContain('다음 개념 13')
-  })
-
-  it('does not query unfinished work for an empty curriculum', () => {
-    mocks.areas.data = [area()]
-    renderToStaticMarkup(<LearningPage />)
-    const enabled = mocks.queryOptions.filter((entry) => (
-      (entry.key[1] as { learningStatus?: string })?.learningStatus === 'LEARNING'
-      || (entry.key[1] as { learningStatus?: string })?.learningStatus === 'UNSEEN'
-    ))
-    expect(enabled).toHaveLength(2)
-    expect(enabled.every((entry) => entry.enabled === false)).toBe(true)
-  })
-
-  it('distinguishes completed from partially started areas', () => {
-    mocks.areas.data = [area({ publishedConceptCount: 2, completedConceptCount: 2, startedConceptCount: 2 })]
-    const html = renderToStaticMarkup(<LearningPage />)
-    expect(html).toContain('area-row-study-state">완료')
-    expect(html).toContain('2/2개 완료')
-  })
-
-  it('shows retry when the next learning request fails', () => {
-    mocks.areas.data = [area({ publishedConceptCount: 2 })]
-    mocks.started.isError = true
-    const html = renderToStaticMarkup(<LearningPage />)
-    expect(html).toContain('다음 학습 대상을 불러오지 못했습니다.')
-    expect(html).toContain('다시 시도')
+    expect(html).toContain('정답률 50%')
+    expect(html).not.toContain('회 풀이)')
   })
 })

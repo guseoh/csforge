@@ -159,8 +159,27 @@ public class ContentImportAnalyzer {
             if (!QuestionStructureComparator.matches(item, question)) {
                 diff(result, "structure", "existing", "imported");
             }
+            if (!QuestionStructureComparator.rubricMatches(item, question)) {
+                diff(result, "rubric", rubricSummary(question), rubricSummary(item));
+            }
         }
         return result;
+    }
+
+    private static String rubricSummary(Question question) {
+        return question.getRubricItems().stream()
+                .map(item -> item.getItemKey() + "|" + item.getPointMarkdown() + "|"
+                        + item.isRequired() + "|" + item.getDisplayOrder())
+                .toList()
+                .toString();
+    }
+
+    private static String rubricSummary(NormalizedImportItem item) {
+        return item.rubric().stream()
+                .map(entry -> entry.key() + "|" + entry.point() + "|"
+                        + entry.required() + "|" + entry.displayOrder())
+                .toList()
+                .toString();
     }
 
     private static void diffReferences(List<ImportFieldDiff> result, Concept concept, NormalizedImportItem item, ImportState state) {

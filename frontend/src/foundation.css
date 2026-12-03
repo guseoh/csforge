@@ -16,6 +16,7 @@
 
   --border-subtle: #e1e5ea;
   --border-default: #cbd2d9;
+  --border-control: #778391;
   --border-strong: #98a2ad;
   --border-accent: #2563eb;
   --border-code: #d4dce4;
@@ -64,11 +65,21 @@
   --font-sans: "Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
+  --control-height-sm: 32px;
+  --control-height: 38px;
+  --control-height-lg: 42px;
+  --highlight-surface: var(--state-warning-surface);
+  /* Type scale on the 15px desktop root: 12 · 13 · 14 · 15 · 16 · 18 · 22 · 30px. Nothing renders below 12px. */
+  --type-caption: 0.8rem;
+  --type-meta: 0.8667rem;
+  --type-label: var(--type-meta);
+  --type-control: 0.9333rem;
   --type-body: 1rem;
-  --type-control: 0.9rem;
-  --type-meta: 0.875rem;
-  --type-label: 0.82rem;
-  --type-reading: 1.09375rem;
+  --type-lead: 1.0667rem;
+  --type-reading: var(--type-lead);
+  --type-subtitle: 1.2rem;
+  --type-title: 1.4667rem;
+  --type-display: 2rem;
   --line-body: 1.62;
   --line-reading: 1.82;
   --reading-measure: 720px;
@@ -94,13 +105,14 @@
   --surface-accent: #1a293d;
   --border-subtle: #2a2d31;
   --border-default: #41454b;
+  --border-control: #748293;
   --border-strong: #5b6068;
   --border-accent: #82bbff;
   --border-code: #383c41;
   --text-strong: #f1f2f4;
   --text-default: #d5d7da;
   --text-muted: #a3a7ad;
-  --text-faint: #858a91;
+  --text-faint: #939aa3;
   --accent: #82bbff;
   --accent-strong: #b2d6ff;
   --accent-contrast: #101820;
@@ -147,13 +159,14 @@
     --surface-accent: #1a293d;
     --border-subtle: #2a2d31;
     --border-default: #41454b;
+    --border-control: #748293;
     --border-strong: #5b6068;
     --border-accent: #82bbff;
     --border-code: #383c41;
     --text-strong: #f1f2f4;
     --text-default: #d5d7da;
     --text-muted: #a3a7ad;
-    --text-faint: #858a91;
+    --text-faint: #939aa3;
     --accent: #82bbff;
     --accent-strong: #b2d6ff;
     --accent-contrast: #101820;
@@ -232,7 +245,7 @@ h2 {
 }
 
 h3 {
-  font-size: 1.15rem;
+  font-size: var(--type-subtitle);
   line-height: 1.45;
 }
 
@@ -271,7 +284,7 @@ samp {
 
 .lead {
   color: var(--text-muted);
-  font-size: 1rem;
+  font-size: var(--type-body);
   line-height: 1.75;
 }
 
@@ -332,6 +345,15 @@ textarea {
   cursor: not-allowed;
 }
 
+.primary-button:active:not(:disabled),
+.secondary-button:active:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.text-button:disabled {
+  color: var(--text-faint);
+}
+
 .text-link,
 .text-button,
 button.text-link {
@@ -339,25 +361,20 @@ button.text-link {
 }
 
 .text-link:hover,
-.text-button:hover,
+.text-button:hover:not(:disabled),
 button.text-link:hover {
   color: var(--accent-strong);
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-summary:focus-visible {
+:focus-visible {
   outline: 2px solid var(--border-accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 input,
 select,
 textarea {
-  border-color: var(--border-default);
+  border-color: var(--border-control);
   color: var(--text-strong);
   background: var(--surface-page);
 }
@@ -371,22 +388,17 @@ input:focus,
 select:focus,
 textarea:focus {
   border-color: var(--border-accent);
-  box-shadow: 0 0 0 3px var(--focus-glow);
 }
 
 input[type='checkbox'],
 input[type='radio'] {
+  min-height: 0;
   accent-color: var(--accent);
-}
-
-input[type='checkbox']:focus,
-input[type='radio']:focus {
-  box-shadow: none;
 }
 
 input[type='checkbox']:focus:not(:focus-visible),
 input[type='radio']:focus:not(:focus-visible) {
-  border-color: var(--border-default);
+  border-color: var(--border-control);
 }
 
 .page-card,
@@ -436,7 +448,7 @@ input[type='radio']:focus:not(:focus-visible) {
   border-radius: 4px;
   color: var(--text-code-inline);
   background: var(--surface-code-inline);
-  font-size: 0.98em;
+  font-size: max(0.88em, var(--type-caption));
   font-family: var(--font-mono);
 }
 
@@ -447,7 +459,7 @@ input[type='radio']:focus:not(:focus-visible) {
   color: var(--text-code);
   background: var(--surface-code);
   font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-size: var(--type-control);
   line-height: 1.62;
 }
 
@@ -464,13 +476,102 @@ input[type='radio']:focus:not(:focus-visible) {
 }
 
 @media (max-width: 680px) {
-  :root {
-    --type-control: 0.9rem;
-    --type-meta: 0.86rem;
-    --type-reading: 1.04rem;
-  }
 
   h1 {
     font-size: clamp(1.85rem, 8vw, 2.2rem);
+  }
+}
+
+/* Learning actions and status hierarchy. */
+.utility-account {
+  display: grid;
+  gap: 8px;
+  padding: 10px 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.utility-account strong { overflow-wrap: anywhere; }
+.utility-account .text-button { justify-self: start; }
+.wrong-note-sort-control { white-space: nowrap; }
+.review-session-count { display: grid; gap: 4px; white-space: nowrap; }
+.quiz-focus-header-actions .quiz-exit-link { width: auto; padding-inline: 12px; }
+.home-continuation-action { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.home-continuation > .secondary-button { justify-self: start; }
+.quiz-accuracy-card .primary-button { width: fit-content; margin-top: 10px; }
+.compare-selector[hidden] { display: none; }
+.compare-pair-summary,
+.import-example-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 16px; }
+.compare-pair-summary > div { padding: 14px; border: 1px solid var(--border-subtle); border-radius: 8px; }
+.compare-pair-summary h2, .import-example-grid h2 { font-size: var(--type-body); }
+.compare-pair-summary p { margin-bottom: 0; }
+.compare-read-switch { display: none; }
+.import-format-guide { margin-block: 16px; }
+.import-example-grid pre { overflow-x: auto; padding: 12px; background: var(--surface-elevated); }
+.bookmark-manage .text-button { margin-inline-end: 12px; }
+#learning-areas, #learning-actions { scroll-margin-top: 124px; }
+.review-timing-overdue, .quiz-session-save-summary, .wrong-note-status-row strong { font-weight: 650; }
+
+@media (max-width: 1100px) {
+  .compare-read-switch { display: flex; gap: 8px; position: sticky; top: 104px; z-index: 2; padding-block: 8px; background: var(--surface-page); }
+  .compare-read-switch [aria-pressed='true'] { border-color: currentColor; }
+  .compare-grid[data-read-side='left'] [data-compare-side='right'],
+  .compare-grid[data-read-side='right'] [data-compare-side='left'] { display: none; }
+}
+
+@media (max-width: 900px) {
+  .app-shell > .topbar { height: auto; }
+  .topbar > .topbar-inner { display: grid; grid-template-columns: 1fr auto; height: auto; gap: 0 8px; padding-top: 4px; }
+  .topbar-inner > .topbar-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .topbar-nav-link { min-height: 40px; padding: 8px 4px; text-align: center; justify-content: center; white-space: nowrap; }
+  .topbar-actions { grid-column: 2; grid-row: 1; }
+  .concept-reading-workspace .concept-reader-topic { display: none; }
+  .concept-reading-workspace .topic-focus-back-link { font-size: var(--type-meta); }
+  .review-primary-action { flex-wrap: wrap; }
+}
+
+@media (max-width: 540px) {
+  .import-example-grid { grid-template-columns: minmax(0, 1fr); }
+  .compare-pair-summary { gap: 8px; }
+  .compare-pair-summary > div { padding: 8px; }
+}
+
+summary:has(.disclosure-chevron) {
+  list-style: none;
+}
+
+summary:has(.disclosure-chevron)::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure-chevron {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-inline: 4px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform 120ms ease;
+}
+
+details[open] > summary .disclosure-chevron,
+[aria-expanded='true'] > .disclosure-chevron {
+  transform: rotate(225deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-chevron {
+    transition: none;
   }
 }

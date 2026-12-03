@@ -27,6 +27,7 @@ export interface DashboardAreaProgress {
   areaSlug: string
   areaName: string
   completedConceptCount: number
+  /** Concepts with any progress, completed ones included. */
   startedConceptCount: number
   publishedConceptCount: number
   completionPercent: number
@@ -52,6 +53,8 @@ export interface DashboardRecentQuiz {
   startedAt: string
   submittedAt: string | null
   completedAt: string | null
+  /** Areas and topics of the quiz's questions, e.g. "운영체제 · 스케줄링"; null when no concept is linked. */
+  scopeLabel: string | null
   totalCount: number
   finalizedCount: number
   correctCount: number

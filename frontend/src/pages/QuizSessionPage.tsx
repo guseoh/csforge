@@ -200,7 +200,7 @@ export function QuizSessionPage() {
               <span><kbd>R</kbd><span>복습 필요 전환</span></span>
             </div>
           </details>
-          <Link className="quiz-exit-link" to="/quiz" search={defaultQuizSearch} aria-label="문제 설정으로 나가기">×</Link>
+          <Link className="quiz-exit-link" to="/quiz" search={defaultQuizSearch} aria-label="문제 설정으로 나가기">나가기</Link>
         </div>
       </header>
 
@@ -288,10 +288,14 @@ export function QuizSessionPage() {
             <button className="text-button error-text" type="button" onClick={() => retryQuestionSave(question.questionId)}>
               저장 실패 · 다시 저장
             </button>
-          ) : (
-            <span className={`save-state ${saveState}`} role="status">
-              {saveState === 'saving' ? '저장 중' : '저장됨'}
-            </span>
+          ) : unansweredCount > 0 && (
+            <button className="text-button" type="button" onClick={() => {
+              const next = session.questions.findIndex((item) => {
+                const answer = drafts[item.questionId] ?? emptyQuizDraft
+                return !answer.selectedChoiceKey && !answer.answerText?.trim()
+              })
+              if (next >= 0) moveTo(next)
+            }}>첫 미답변으로</button>
           )}
           {position < session.questions.length - 1 ? (
             <button className="primary-button" type="button" disabled={submitMutation.isPending} onClick={() => moveTo(position + 1)}>다음 →</button>

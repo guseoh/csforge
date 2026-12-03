@@ -13,11 +13,11 @@ export function LearningInsightsResults({ data }: { data: LearningInsights }) {
   const { current, previous } = data
   return (
     <div className="insights-results">
-      <p className="helper-text">
-        기준: {data.studyDate} · {data.zoneId} · 확정된 답이 있는 풀이만 정확도 분모에 포함합니다.
+      <details className="helper-text"><summary>집계 기준 보기</summary><p>
+        기준  {data.studyDate} · {data.zoneId} · 확정된 답이 있는 풀이만 정확도 분모에 포함합니다.
         미응답·진행 중·자기채점 대기는 분모에서 제외합니다.
-        선택 기간에는 아직 끝나지 않은 오늘이 포함됩니다(기준 시각: {data.asOf}). 이전 기간은 완료된 날짜 전체이므로 실제 관찰 시간은 같지 않습니다.
-      </p>
+        선택 기간에는 아직 끝나지 않은 오늘이 포함됩니다. 이전 기간은 완료된 날짜 전체이므로 실제 관찰 시간은 같지 않습니다.
+      </p></details>
       <div className="insights-periods">
         <div className="insights-period">
           <strong>선택 기간 · {current.from} ~ {current.through}</strong>
@@ -52,10 +52,10 @@ export function LearningInsightsResults({ data }: { data: LearningInsights }) {
       </div>
       <div className="insights-weak">
         <div className="dashboard-section-heading">
-          <div><h3>복습할 이유가 있는 개념</h3><p className="helper-text">최근 오답 횟수 → 최근 오답 시각 → 개념 ID 순서 · 최대 5개</p></div>
+          <div><h3>복습할 이유가 있는 개념</h3></div>
         </div>
         {data.weakConcepts.length === 0
-          ? <p className="helper-text">이 기간에는 근거가 있는 오답 개념이 없습니다. 결과가 없어도 숙달을 의미하지 않습니다.</p>
+          ? <p className="helper-text">이 기간에는 근거가 있는 오답 개념이 없습니다.</p>
           : <div className="insights-weak-list">{data.weakConcepts.map((item) => (
             <div className="insights-weak-row" key={item.conceptId}>
               <div>
@@ -98,12 +98,11 @@ export function LearningInsightsSection({ areas }: { areas: DashboardAreaProgres
         <div><p className="eyebrow">추가 분석</p><h2 id="learning-insights-title">7·30일 학습 진단</h2></div>
         <button className="text-button" type="button" aria-expanded={open} aria-controls="learning-insights-panel"
           onClick={() => update({ insightsOpen: open ? '0' : '1' })}>
-          {open ? '학습 진단 접기 ↑' : '학습 진단 펼치기 ↓'}
+          {open ? '학습 진단 접기' : '학습 진단 펼치기'} <span className="disclosure-chevron" aria-hidden="true" />
         </button>
       </div>
       {open && (
         <div id="learning-insights-panel">
-          <p className="helper-text">학습 이력을 수정하지 않는 조회입니다. 기간과 영역은 주소에 유지됩니다.</p>
           <div className="insights-filters">
             <label>분석 기간
               <select value={search.insightsRange ?? '7d'}

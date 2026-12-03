@@ -9,11 +9,8 @@ html {
 }
 
 :root {
-  --type-body: 1rem;
-  --type-control: 0.88rem;
-  --type-meta: 0.84rem;
-  --type-label: 0.78rem;
-  --type-reading: 1.0667rem;
+  --desktop-meta-min: 0px;
+  --desktop-label-min: 0px;
   --line-body: 1.58;
   --line-reading: 1.76;
   --reading-measure: 700px;
@@ -44,12 +41,12 @@ h2 {
 }
 
 h3 {
-  font-size: 1.1rem;
+  font-size: var(--type-lead);
   line-height: 1.45;
 }
 
 .lead {
-  font-size: 0.94rem;
+  font-size: var(--type-control);
   line-height: 1.68;
 }
 
@@ -60,15 +57,15 @@ h3 {
 
 .primary-button,
 .secondary-button {
-  min-height: 38px;
+  min-height: var(--control-height);
   padding: 0 14px;
   border-radius: 7px;
-  font-size: 0.84rem;
+  font-size: var(--type-control);
 }
 
 .chip {
   padding: 4px 8px;
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--desktop-meta-min));
 }
 
 .topbar {
@@ -82,20 +79,20 @@ h3 {
 
 .brand {
   gap: 7px;
-  font-size: 0.96rem;
+  font-size: var(--type-control);
 }
 
 .brand-mark {
   width: 28px;
   height: 28px;
   border-radius: 7px;
-  font-size: 0.66rem;
+  font-size: var(--type-caption);
 }
 
 .topbar-nav-link {
   min-height: 36px;
   padding: 8px 9px 7px;
-  font-size: 0.84rem;
+  font-size: var(--type-control);
 }
 
 .topbar-actions {
@@ -110,18 +107,18 @@ h3 {
 }
 
 .search-trigger-placeholder {
-  font-size: 0.84rem;
+  font-size: var(--type-control);
 }
 
 .search-palette-trigger kbd {
   padding: 3px 5px;
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 
 .account-menu > summary {
   width: 34px;
   height: 34px;
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--desktop-meta-min));
 }
 
 .account-menu-panel {
@@ -138,12 +135,12 @@ h3 {
 
 .search-palette-form input {
   min-height: 44px;
-  font-size: 0.9rem;
+  font-size: var(--type-control);
 }
 
 .concept-page .breadcrumb {
   margin-bottom: 18px;
-  font-size: 0.76rem;
+  font-size: var(--type-caption);
 }
 
 .concept-reader-header {
@@ -152,7 +149,7 @@ h3 {
 
 .concept-page .concept-reader-header .concept-kicker {
   margin-bottom: 7px;
-  font-size: 0.78rem;
+  font-size: var(--type-caption);
 }
 
 .concept-page .concept-reader-header h1 {
@@ -162,13 +159,13 @@ h3 {
 
 .concept-page .concept-reader-header .lead {
   margin-top: 11px;
-  font-size: 0.94rem;
+  font-size: var(--type-control);
   line-height: 1.66;
 }
 
 .concept-reader-meta {
   margin-top: 12px;
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--desktop-meta-min));
 }
 
 .concept-reading-content .markdown-content {
@@ -185,13 +182,13 @@ h3 {
 .concept-reading-content h2 {
   margin-top: 2.45em;
   margin-bottom: 0.72em;
-  font-size: 1.38rem;
+  font-size: var(--type-title);
 }
 
 .concept-reading-content h3 {
   margin-top: 1.85em;
   margin-bottom: 0.62em;
-  font-size: 1.08rem;
+  font-size: var(--type-lead);
 }
 
 .concept-completion-section {
@@ -201,12 +198,12 @@ h3 {
 }
 
 .concept-completion-copy h2 {
-  font-size: 1.12rem;
+  font-size: var(--type-lead);
 }
 
 .concept-completion-copy > p:last-child {
   margin-top: 6px;
-  font-size: 0.82rem;
+  font-size: var(--type-caption);
   line-height: 1.6;
 }
 
@@ -226,7 +223,7 @@ h3 {
 }
 
 .concept-page .detail-section .section-heading h2 {
-  font-size: 1.14rem;
+  font-size: var(--type-subtitle);
 }
 
 .interview-recall-item > summary {
@@ -236,7 +233,7 @@ h3 {
 .personal-note-section .note-editor {
   min-height: 160px;
   padding: 14px 15px;
-  font-size: 0.9rem;
+  font-size: var(--type-control);
   line-height: 1.66;
 }
 
@@ -254,12 +251,12 @@ h3 {
 }
 
 .concept-toc-title {
-  font-size: 0.76rem;
+  font-size: var(--type-caption);
 }
 
 .concept-toc a {
   padding: 5px 6px;
-  font-size: 0.75rem;
+  font-size: var(--type-caption);
 }
 
 @media (max-width: 1180px) {
@@ -295,11 +292,6 @@ h3 {
     font-size: 16px;
   }
 
-  :root {
-    --type-control: 0.9rem;
-    --type-meta: 0.86rem;
-    --type-reading: 1.02rem;
-  }
 
   .main-content {
     padding: 28px 18px 80px;
@@ -324,7 +316,13 @@ h3 {
   }
 
   .concept-reading-content .markdown-content {
-    font-size: 1.02rem;
+    font-size: var(--type-body);
     line-height: 1.78;
+  }
+}
+@media (min-width: 901px) {
+  :root {
+    --desktop-meta-min: 13px;
+    --desktop-label-min: 12px;
   }
 }

@@ -24,7 +24,7 @@
   max-width: 620px;
   margin: 0;
   color: var(--text-muted);
-  font-size: 0.98rem;
+  font-size: var(--type-body);
   line-height: 1.68;
 }
 
@@ -83,7 +83,7 @@
 .result-breakdown-section .section-heading h2 {
   margin: 4px 0 0;
   color: var(--text-strong);
-  font-size: 1.22rem;
+  font-size: var(--type-subtitle);
 }
 
 .quiz-result-attention-list {
@@ -116,7 +116,7 @@
 
 .quiz-result-attention-list .quiz-prompt {
   margin: 18px 0 14px;
-  font-size: 1rem;
+  font-size: var(--type-body);
   line-height: 1.72;
 }
 
@@ -130,12 +130,12 @@
 
 .result-clear-state strong {
   color: var(--text-default);
-  font-size: 0.95rem;
+  font-size: var(--type-control);
 }
 
 .result-clear-state span {
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: var(--type-caption);
 }
 
 .quiz-result-actions-focused {
@@ -184,12 +184,12 @@
 
 .correct-result-disclosure > summary strong {
   color: var(--text-default);
-  font-size: 0.95rem;
+  font-size: var(--type-control);
 }
 
 .correct-result-disclosure > summary > span:last-child {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
 }
 
 .correct-result-list {

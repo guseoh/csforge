@@ -21,6 +21,7 @@ import com.guseoh.csforge.importcontent.application.ImportValidationError;
 import com.guseoh.csforge.importcontent.application.NormalizedChoice;
 import com.guseoh.csforge.importcontent.application.NormalizedImportItem;
 import com.guseoh.csforge.importcontent.application.NormalizedReference;
+import com.guseoh.csforge.importcontent.application.NormalizedRubricItem;
 
 /** Markdown/JSON 파일을 정규화된 import item으로 변환한다. */
 @Component
@@ -101,6 +102,7 @@ public class ContentImportParser {
         List<String> accepted = strings(values.get("acceptedAnswers"));
         String correctChoiceKey = text(values, "correctChoiceKey");
         String modelAnswer = normalizeMarkdown(text(values, "modelAnswer"));
+        List<NormalizedRubricItem> rubric = rubric(values.get("rubric"), errors);
         if (values.containsKey("correctChoiceKey") && correctChoiceKey == null) {
             errors.add(new ImportValidationError("correctChoiceKey", "비어 있을 수 없습니다"));
         }
@@ -122,7 +124,7 @@ public class ContentImportParser {
                 upper(values.get("status"), kind == ImportItemKind.QUESTION ? "DRAFT" : "DRAFT"), number(values.get("displayOrder"), 0),
                 bool(values.get("active"), true), refs, values.containsKey("references"), prompt, upper(values.get("questionType"), null), upper(values.get("difficulty"), null),
                 normalizeMarkdown(text(values, "explanationMarkdown")), concepts, choices, correctChoiceKey, accepted,
-                modelAnswer, errors, null);
+                modelAnswer, rubric, errors, null);
     }
 
     private static String titleOrPrompt(Map<String, Object> values, String prompt) { return text(values, "title") != null ? text(values, "title") : prompt; }
@@ -168,8 +170,36 @@ public class ContentImportParser {
         return result.stream().sorted(Comparator.comparingInt(NormalizedChoice::displayOrder)).toList();
     }
 
+    private static List<NormalizedRubricItem> rubric(Object value, List<ImportValidationError> errors) {
+        if (value == null) return List.of();
+        if (!(value instanceof Collection<?> collection)) {
+            errors.add(new ImportValidationError("rubric", "배열이어야 합니다"));
+            return List.of();
+        }
+        List<NormalizedRubricItem> result = new ArrayList<>();
+        int index = 0;
+        for (Object element : collection) {
+            if (!(element instanceof Map<?, ?> map)) {
+                errors.add(new ImportValidationError("rubric[" + index + "]", "객체여야 합니다"));
+                index++;
+                continue;
+            }
+            Map<String, Object> v = castMap(map);
+            String key = text(v, "key");
+            String point = normalizeMarkdown(text(v, "point"));
+            boolean required = bool(v.get("required"), true);
+            int displayOrder = number(v.get("displayOrder"), index);
+            if (key == null) errors.add(new ImportValidationError("rubric[" + index + "].key", "필수입니다"));
+            if (point == null) errors.add(new ImportValidationError("rubric[" + index + "].point", "필수입니다"));
+            if (displayOrder < 0) errors.add(new ImportValidationError("rubric[" + index + "].displayOrder", "0 이상이어야 합니다"));
+            result.add(new NormalizedRubricItem(key, point, required, displayOrder));
+            index++;
+        }
+        return result.stream().sorted(Comparator.comparingInt(NormalizedRubricItem::displayOrder)).toList();
+    }
+
     private static NormalizedImportItem errorItem(String fileName, int index, List<ImportValidationError> errors, String skipReason) {
-        return new NormalizedImportItem(fileName, index, null, null, null, null, null, null, null, null, null, (short) 0, null, 0, true, List.of(), false, null, null, null, null, List.of(), List.of(), null, List.of(), null, errors, skipReason);
+        return new NormalizedImportItem(fileName, index, null, null, null, null, null, null, null, null, null, (short) 0, null, 0, true, List.of(), false, null, null, null, null, List.of(), List.of(), null, List.of(), null, List.of(), errors, skipReason);
     }
 
     @SuppressWarnings("unchecked")

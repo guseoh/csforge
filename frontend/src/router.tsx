@@ -3,7 +3,6 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState, type ReactNode } from 'react'
 import { SearchPalette } from './components/SearchPalette'
 import { UtilityMenu } from './components/UtilityMenu'
-import { ThemeControl } from './components/ThemeControl'
 import { AppUpdatePrompt } from './components/AppUpdatePrompt'
 import { AuthGate } from './components/AuthGate'
 import { useAccess } from './lib/access-context'
@@ -16,6 +15,7 @@ import { defaultQuizSearch, parseQuizSearch } from './lib/quiz-search'
 import { defaultWrongNoteSearch, parseWrongNoteSearch } from './lib/wrong-note-search'
 import { parseReviewSearch } from './lib/review-search'
 import { parseSearchSearch } from './lib/search-search'
+import { parseUrlSearch, stringifyUrlSearch } from './lib/url-search'
 import { parseInsightsSearch } from './lib/insights-search'
 import { parseCompareSearch } from './lib/compare-search'
 import { parseBookmarksSearch } from './lib/bookmarks-search'
@@ -75,13 +75,11 @@ function ProtectedPage({ children }: { children: ReactNode }) {
 
 function AppShell() {
   const { authenticated, requestLogin } = useAccess()
-  const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const [activePopover, setActivePopover] = useState<HeaderPopoverId | null>(null)
   const location = useLocation()
 
   useEffect(() => {
     setActivePopover(null)
-    setMobileNavOpen(false)
   }, [location.pathname, location.searchStr, location.hash])
 
   useEffect(() => {
@@ -110,20 +108,7 @@ function AppShell() {
     }
   }, [activePopover])
 
-  useEffect(() => {
-    if (!mobileNavOpen) return
-
-    const closeMobileNavigationOnEscape = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      setMobileNavOpen(false)
-      document.querySelector<HTMLButtonElement>('.mobile-menu-toggle')?.focus()
-    }
-    document.addEventListener('keydown', closeMobileNavigationOnEscape)
-    return () => document.removeEventListener('keydown', closeMobileNavigationOnEscape)
-  }, [mobileNavOpen])
-
   const togglePopover = (popover: HeaderPopoverId) => {
-    setMobileNavOpen(false)
     setActivePopover((current) => toggleHeaderPopover(current, popover))
   }
   const closePopover = () => setActivePopover(null)
@@ -147,7 +132,7 @@ function AppShell() {
       <header className="topbar">
         <div className="topbar-inner">
           <Link className="brand" to="/"><span className="brand-mark" aria-hidden="true">CF</span><span>CSForge</span></Link>
-          <nav className={`topbar-nav${mobileNavOpen ? ' mobile-open' : ''}`} id="primary-navigation" aria-label="주요 학습 메뉴">
+          <nav className="topbar-nav" id="primary-navigation" aria-label="주요 학습 메뉴">
             {headerNavigation.map((item) => (
               <Link
                 key={item.to}
@@ -155,7 +140,6 @@ function AppShell() {
                 activeProps={{ className: 'topbar-nav-link active' }}
                 to={item.to}
                 search={item.search}
-                onClick={() => setMobileNavOpen(false)}
               >
                 {item.label}
               </Link>
@@ -163,22 +147,9 @@ function AppShell() {
           </nav>
           <div className="topbar-actions">
             <SearchPalette key={authenticated ? 'private' : 'public'} />
-            <ThemeControl />
-            <UtilityMenu open={activePopover === 'utility'} onToggle={() => togglePopover('utility')} onClose={closePopover} />
-            <AuthActions open={activePopover === 'account'} onToggle={() => togglePopover('account')} onClose={closePopover} />
-            <button
-              className="mobile-menu-toggle"
-              type="button"
-              aria-controls="primary-navigation"
-              aria-expanded={mobileNavOpen}
-              aria-label={mobileNavOpen ? '주요 메뉴 닫기' : '주요 메뉴 열기'}
-              onClick={() => {
-                setActivePopover(null)
-                setMobileNavOpen((open) => !open)
-              }}
-            >
-              <span aria-hidden="true">{mobileNavOpen ? '×' : '☰'}</span>
-            </button>
+            <UtilityMenu open={activePopover === 'utility'} onToggle={() => togglePopover('utility')} onClose={closePopover}>
+              <AuthActions onClose={closePopover} />
+            </UtilityMenu>
           </div>
         </div>
       </header>
@@ -190,7 +161,7 @@ function AppShell() {
   )
 }
 
-function AuthActions({ open, onToggle, onClose }: { open: boolean; onToggle: () => void; onClose: () => void }) {
+function AuthActions({ onClose }: { onClose: () => void }) {
   const navigate = useNavigate()
   const { requestLogin } = useAccess()
   const queryClient = useQueryClient()
@@ -209,43 +180,28 @@ function AuthActions({ open, onToggle, onClose }: { open: boolean; onToggle: () 
   if (!session.data) return null
   if (session.data.mode !== 'CLOUD') return <span className="environment-badge environment-badge-subtle">LOCAL</span>
 
-  if (!session.data.authenticated) return <button className="secondary-button" type="button" onClick={() => requestLogin()}>로그인</button>
+  if (!session.data.authenticated) return <button className="secondary-button" type="button" onClick={() => { onClose(); requestLogin() }}>로그인</button>
 
-  const email = session.data.email ?? 'Cloud 계정'
-  const accountInitial = email.charAt(0).toUpperCase()
+  const email = session.data.email ?? '로그인한 계정'
 
   return (
-    <div className="account-menu" data-header-popover="account">
-      <button
-        className="account-menu-trigger"
-        id="account-menu-trigger"
-        type="button"
-        aria-label="계정 메뉴 열기"
-        title={email}
-        aria-expanded={open}
-        aria-controls="account-menu-panel"
-        onClick={onToggle}
-      >
-        {accountInitial}
-      </button>
-      <div className="account-menu-panel" id="account-menu-panel" hidden={!open}>
-        <div className="account-menu-copy">
-          <strong>{email}</strong>
-          <span>Cloud 환경</span>
-        </div>
-        <button
-          className="text-button"
-          type="button"
-          disabled={logoutMutation.isPending}
-          onClick={() => {
-            clearAuthReturnLocation()
-            logoutMutation.mutate()
-          }}
-        >
-          {logoutMutation.isPending ? '로그아웃 중…' : '로그아웃'}
-        </button>
-        {logoutMutation.isError && <span className="auth-error">로그아웃하지 못했습니다.</span>}
+    <div className="utility-account" aria-label="계정">
+      <div className="account-menu-copy">
+        <strong>{email}</strong>
+        <span>CSForge 소유자 계정</span>
       </div>
+      <button
+        className="text-button"
+        type="button"
+        disabled={logoutMutation.isPending}
+        onClick={() => {
+          clearAuthReturnLocation()
+          logoutMutation.mutate()
+        }}
+      >
+        {logoutMutation.isPending ? '로그아웃 중…' : '로그아웃'}
+      </button>
+      {logoutMutation.isError && <span className="error-text" role="alert">로그아웃하지 못했습니다.</span>}
     </div>
   )
 }
@@ -342,6 +298,8 @@ export const router = createRouter({
   routeTree,
   defaultPendingComponent: LoadingPage,
   scrollRestoration: true,
+  parseSearch: parseUrlSearch,
+  stringifySearch: stringifyUrlSearch,
 })
 
 declare module '@tanstack/react-router' {

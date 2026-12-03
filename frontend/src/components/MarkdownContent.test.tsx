@@ -19,6 +19,24 @@ describe('MarkdownContent Korean strong delimiters', () => {
     expect(html).not.toContain('**')
   })
 
+  it.each([
+    ['**B의 IP(`192.168.1.20`)**의 MAC', '<strong>B의 IP(<code>192.168.1.20</code>)</strong>의 MAC'],
+    ['값은 **`final` 필드**와 같다', '<strong><code>final</code> 필드</strong>와'],
+    ['**`volatile`**은 가시성을', '<strong><code>volatile</code></strong>은'],
+    ['**[RFC 9110](https://www.rfc-editor.org/rfc/rfc9110)**을 본다', '<strong><a'],
+    ['A **`a`)**를, B **`b`)**를', '</strong>를, B <strong>'],
+  ])('joins Korean strong across inline nodes: %s', (source, expected) => {
+    const html = renderMarkdown(source)
+    expect(html).toContain(expected)
+    expect(html).not.toContain('**')
+  })
+
+  it('does not join across an escaped closing delimiter or a non-Korean follower', () => {
+    const tick = String.fromCharCode(96)
+    expect(renderMarkdown(String.raw`**A(` + tick + 'x' + tick + String.raw`)\*\*의`)).not.toContain('<strong>')
+    expect(renderMarkdown(`**A(${tick}x${tick})**abc`)).not.toContain('<strong>')
+  })
+
   it('preserves deliberate escapes, unmatched symbols, inline code and fenced code', () => {
     const tick = String.fromCharCode(96)
     const fence = tick.repeat(3)

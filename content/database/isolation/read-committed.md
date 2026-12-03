@@ -26,6 +26,10 @@ PostgreSQL의 기본 isolation level은 READ COMMITTED입니다. 이름만 보�
 
 T1이 같은 transaction 안에 있어도 두 SELECT의 시작 시점이 다르기 때문에 두 번째 SELECT는 T2의 commit을 볼 수 있습니다.
 
+```csforge-viz
+{"version":2,"family":"compare","preset":"isolation-levels","title":"READ COMMITTED vs REPEATABLE READ 동시 실행 비교","description":"같은 T1·T2 인터리빙이 두 격리 수준에서 어떤 결과를 관측하는지 시점별로 비교한다.","params":{"scenario":"non-repeatable-read","levels":["READ_COMMITTED","REPEATABLE_READ"]},"checkpoint":{"prompt":"T2가 balance를 500으로 커밋한 뒤 T1이 같은 행을 다시 SELECT하면 두 격리 수준은 각각 얼마를 읽는가?","answer":"READ COMMITTED는 새 문장 스냅샷으로 500을 읽고, REPEATABLE READ는 트랜잭션 스냅샷을 유지해 1000을 읽는다."}}
+```
+
 ### 한 statement 안에서는 일관된 snapshot을 본다
 
 하나의 SELECT가 실행되는 도중 다른 transaction이 commit했다고 해서 같은 SELECT의 앞쪽 row와 뒤쪽 row가 서로 다른 snapshot을 보는 식으로 움직이지는 않습니다. statement가 시작할 때 정한 snapshot 기준으로 visible row를 읽습니다.

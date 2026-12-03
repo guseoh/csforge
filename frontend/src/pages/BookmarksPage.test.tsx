@@ -46,7 +46,7 @@ describe('bookmark library', () => {
     expect(html).toContain('어려운 개념')
     expect(html).toContain('면접 대비')
     expect(html).toContain('분류하지 않은 기존 북마크도 전체 목록에 남습니다')
-    expect(html).toContain('이 분류에 저장된 북마크가 없습니다')
+    expect(html).toContain('아직 저장한 개념이 없습니다')
   })
 
   it('shows the active category and a recoverable backend error', () => {
@@ -56,5 +56,22 @@ describe('bookmark library', () => {
     const html = renderToStaticMarkup(<BookmarksPage />)
     expect(html).toContain('aria-pressed="true"')
     expect(html).toContain('북마크 목록을 불러오지 못했습니다')
+  })
+
+  it('shows a learning areas CTA on empty state and last-viewed metadata on saved rows', () => {
+    const emptyHtml = renderToStaticMarkup(<BookmarksPage />)
+    expect(emptyHtml).toContain('학습 영역 보기')
+
+    mocks.concepts.data = {
+      items: [{
+        id: 10, areaSlug: 'os', areaName: '운영체제', topicId: 1, topicSlug: 'sched', topicTitle: '스케줄링',
+        title: '라운드 로빈', summary: '시간 할당량 순환', level: 1, contentStatus: 'PUBLISHED',
+        learningStatus: 'LEARNING', bookmarked: true, lastViewedAt: '2026-12-01T00:00:00Z',
+      }],
+      page: { page: 0, size: 12, totalElements: 1, totalPages: 1, hasNext: false, hasPrevious: false },
+    }
+    const filledHtml = renderToStaticMarkup(<BookmarksPage />)
+    expect(filledHtml).toContain('라운드 로빈')
+    expect(filledHtml).toContain('최근 읽음')
   })
 })

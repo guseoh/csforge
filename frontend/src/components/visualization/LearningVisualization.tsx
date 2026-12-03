@@ -1,5 +1,6 @@
 import { Component, type ReactNode } from 'react'
 import { parseVisualization, type Visualization, type VisualizationOf } from '../../lib/learning-visualization'
+import { SimulationV2Renderer } from './viz/SimulationV2Renderer'
 import { DiagramArrow, DiagramCanvas, DiagramNode } from './DiagramPrimitives'
 import { TcpHandshakeDiagram } from './StepDiagram'
 import { NetworkCoreVisualization } from './NetworkCoreVisualization'
@@ -59,6 +60,9 @@ const renderers = {
 }
 
 function RegisteredDiagram({ data }: { data: Visualization }) {
+  if (data.version === 2) {
+    return <SimulationV2Renderer data={data} />
+  }
   switch (data.type) {
     case 'java-api-contract': {
       switch (data.example) {
@@ -148,8 +152,10 @@ function RegisteredDiagram({ data }: { data: Visualization }) {
 export function LearningVisualization({ source }: { source: string }) {
   const data = parseVisualization(source)
   if (!data) return <DiagramFallback />
-  const hasEmbeddedExplanation = data.type === 'network-area'
-  return <figure className={`learning-visualization${(data.type.startsWith('java-') || data.type === 'static-flow') ? ' java-visualization' : ''}${hasEmbeddedExplanation ? ' learning-visualization--network-area' : ''}`} data-java-pass={data.type === 'java-pass-by-value' ? 'true' : undefined}>
+  const isV1 = data.version === 1
+  const hasEmbeddedExplanation = isV1 && data.type === 'network-area'
+  const isJavaVisual = isV1 && (data.type.startsWith('java-') || data.type === 'static-flow')
+  return <figure className={`learning-visualization${isJavaVisual ? ' java-visualization' : ''}${hasEmbeddedExplanation ? ' learning-visualization--network-area' : ''}${data.version === 2 ? ' learning-visualization--v2' : ''}`} data-java-pass={isV1 && data.type === 'java-pass-by-value' ? 'true' : undefined}>
     <figcaption><strong>{data.title}</strong>{!hasEmbeddedExplanation && <p>{data.description}</p>}</figcaption>
     <DiagramErrorBoundary key={source} description={data.description}><RegisteredDiagram key={source} data={data} /></DiagramErrorBoundary>
   </figure>

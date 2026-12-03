@@ -33,8 +33,21 @@ function ThemeIcon({ preference }: { preference: ThemePreference }) {
   )
 }
 
-export function ThemeControl() {
+export function ThemeControl({ cycle = false }: { cycle?: boolean } = {}) {
   const { preference, setPreference } = useThemePreference()
+
+  if (cycle) {
+    const index = themeOptions.findIndex((option) => option.value === preference)
+    const next = themeOptions[(index + 1) % themeOptions.length]
+    const label = `현재 ${themeOptions[index].label} · ${next.label}로 전환`
+    return (
+      <div className="theme-control theme-cycle">
+        <button type="button" aria-label={label} title={label} onClick={() => setPreference(next.value)}>
+          <ThemeIcon preference={preference} />
+        </button>
+      </div>
+    )
+  }
 
   return (
     <div className="theme-control" role="group" aria-label="테마">

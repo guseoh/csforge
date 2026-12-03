@@ -30,8 +30,8 @@ vi.mock('@tanstack/react-query', () => ({
   useMutation: () => ({ mutate: vi.fn(), isPending: false, isError: false, data: undefined }),
 }))
 
-vi.mock('../components/ConceptLearningRail', () => ({
-  ConceptLearningRail: () => <aside>학습 목차</aside>,
+vi.mock('../components/TopicContentsDrawerList', () => ({
+  TopicContentsDrawerList: () => <nav>주제 개념 목록</nav>,
 }))
 
 vi.mock('../components/InterviewRecallSection', () => ({
@@ -84,19 +84,25 @@ describe('ConceptPage', () => {
     mocks.understanding.isError = false
   })
 
-  it('keeps the article before the learning actions', () => {
+  it('keeps the article first and gathers learning tools in one finish panel', () => {
     const markup = renderToStaticMarkup(<ConceptPage />)
     const articleIndex = markup.indexOf('concept-reading-content')
-    const actionIndex = markup.indexOf('concept-completion-section')
+    const finishIndex = markup.indexOf('class="concept-finish"')
 
     expect(articleIndex).toBeGreaterThan(-1)
-    expect(actionIndex).toBeGreaterThan(articleIndex)
+    expect(finishIndex).toBeGreaterThan(articleIndex)
     expect(markup).toContain('학습 마무리')
     expect(markup).toContain('이 개념 문제 풀기')
     expect(markup).toContain('concept-reader-meta')
     expect(markup).toContain('핵심 내용을 스스로 설명해 보기')
-    expect(markup.indexOf('concept-reading-content')).toBeLessThan(markup.indexOf('active-recall-section'))
-    expect(markup.indexOf('active-recall-section')).toBeLessThan(markup.indexOf('concept-completion-section'))
+    // Self-explanation and question evidence are disclosures inside the finish panel, not stacked sections.
+    expect(markup.indexOf('active-recall-section')).toBeGreaterThan(finishIndex)
+    expect(markup).toContain('<summary>스스로 설명해 보기')
+    expect(markup).toContain('<summary>문제 풀이 근거')
+    // Topic contents and the personal note open in drawers instead of a rail and a page section.
+    expect(markup).toContain('≡ 주제 목차')
+    expect(markup).toContain('✎ 노트')
+    expect(markup).not.toContain('concept-related-list')
     expect(markup).not.toContain('chip-row')
   })
 
