@@ -347,3 +347,64 @@
   color: var(--text-muted);
   white-space: nowrap;
 }
+
+/* Absorbed from step7-result-width.css */
+.quiz-result-page-focused {
+  width: min(1160px, calc(100% - 56px));
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.quiz-result-page-focused .detail-section,
+.quiz-result-page-focused .result-attention-section,
+.quiz-result-page-focused .result-breakdown-section,
+.quiz-result-page-focused .quiz-result-attention-list,
+.quiz-result-page-focused .correct-result-list,
+.quiz-result-page-focused .quiz-result-question,
+.quiz-result-page-focused .quiz-result-question-body {
+  width: 100%;
+  max-width: none;
+}
+
+.quiz-result-page-focused .result-answer-comparison {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  max-width: none;
+  gap: 12px;
+}
+
+.quiz-result-page-focused .result-explanation,
+.quiz-result-page-focused .result-related-concepts {
+  width: min(880px, 100%);
+  max-width: 880px;
+}
+
+.quiz-result-page-focused .result-explanation .markdown-content,
+.quiz-result-page-focused .result-explanation .markdown-content > p,
+.quiz-result-page-focused .result-explanation .markdown-content > ul,
+.quiz-result-page-focused .result-explanation .markdown-content > ol {
+  max-width: 100%;
+}
+
+.quiz-result-actions-focused .result-retry-history-note {
+  display: block;
+  max-width: 720px;
+  margin-top: 8px;
+  line-height: 1.65;
+}
+
+.result-self-check-actions [role='alert'] {
+  display: block;
+  flex-basis: 100%;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .quiz-result-page-focused {
+    width: min(100%, calc(100% - 28px));
+  }
+
+  .quiz-result-page-focused .result-answer-comparison {
+    grid-template-columns: 1fr;
+  }
+}

@@ -543,6 +543,8 @@ input[type='radio']:focus:not(:focus-visible) {
   .import-example-grid { grid-template-columns: minmax(0, 1fr); }
   .compare-pair-summary { gap: 8px; }
   .compare-pair-summary > div { padding: 8px; }
+}
+
 summary:has(.disclosure-chevron) {
   list-style: none;
 }
