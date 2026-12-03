@@ -60,7 +60,7 @@ function TopicUnderstandingEvidence({ areaSlug, topicId, titlesById }: {
   return (
     <section className="topic-understanding-preview" aria-label="문제 풀이 이해도 근거">
       <button className="text-button" type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
-        {expanded ? '문제 풀이 근거 접기' : '문제 풀이 근거 확인하기'} {expanded ? '↑' : '↓'}
+        {expanded ? '문제 풀이 근거 접기' : '문제 풀이 근거 확인하기'} <span className="disclosure-chevron" aria-hidden="true" />
       </button>
       {expanded && (query.isPending ? (
         <p className="helper-text" role="status">문제 풀이 근거 불러오는 중…</p>
@@ -70,7 +70,7 @@ function TopicUnderstandingEvidence({ areaSlug, topicId, titlesById }: {
           <button className="text-button" type="button" onClick={() => void query.refetch()}>다시 시도</button>
         </div>
       ) : query.data.items.length === 0 ? (
-        <p className="helper-text">이 주제에 표시할 개념이 없습니다.</p>
+        <EmptyState message="이 주제에 표시할 개념이 없습니다." />
       ) : <TopicUnderstandingResults data={query.data} onPageChange={setPage} titlesById={titlesById} />)}
     </section>
   )
@@ -222,7 +222,6 @@ export function AreaPage() {
                     <p className="eyebrow">현재 주제</p>
                     <h2 id="topic-index-heading">{selectedTopic.title}</h2>
                     <p>{selectedTopic.description ?? '이 주제의 개념을 커리큘럼 순서대로 학습하세요.'}</p>
-                    <p className="topic-order-note">표시된 개념은 커리큘럼 순서입니다. 레벨은 개념의 학습 단계이며, 복습 필요는 다음 미학습 개념과 별도로 표시됩니다.</p>
                     <nav className="topic-level-links" aria-label="레벨별 개념 보기">
                       {([1, 2, 3] as const).map((level) => (
                         <Link
@@ -264,7 +263,6 @@ export function AreaPage() {
                     <span>개념 읽기 완료</span>
                   </div>
                 </header>
-                <p className="topic-order-note">읽기 완료와 문제 풀이에 근거한 이해도는 다릅니다. 아래에서 주제별 확정 정답 근거를 펼쳐 확인하거나 개념 상세에서 개별 근거를 볼 수 있습니다.</p>
                 <TopicUnderstandingEvidence
                   key={selectedTopic.id}
                   areaSlug={area.slug}
@@ -314,7 +312,7 @@ export function AreaPage() {
         <details className="concept-filter-disclosure" open={hasActiveFilters}>
           <summary>
             <span><span className="eyebrow">필요할 때만</span><strong>개념 필터</strong></span>
-            <span>상태·레벨·검색어로 좁히기 <span aria-hidden="true">⌄</span></span>
+            <span>상태·레벨·검색어로 좁히기 <span className="disclosure-chevron" aria-hidden="true" /></span>
           </summary>
           <div className="filter-panel" aria-label="개념 필터">
             <label>
@@ -407,15 +405,15 @@ export function AreaPage() {
                 </div>
               ))}
             </div>
-            <div className="pagination" aria-label="개념 페이지네이션">
-              <button className="secondary-button" type="button" disabled={!page?.hasPrevious} onClick={() => void updateSearch({ page: search.page - 1 })}>
+            {page && page.totalPages > 1 && <div className="pagination" aria-label="개념 페이지네이션">
+              <button className="secondary-button" type="button" disabled={!page.hasPrevious} onClick={() => void updateSearch({ page: search.page - 1 })}>
                 이전
               </button>
-              <span>{(page?.page ?? 0) + 1} / {page?.totalPages || 1}</span>
-              <button className="secondary-button" type="button" disabled={!page?.hasNext} onClick={() => void updateSearch({ page: search.page + 1 })}>
+              <span>{page.page + 1} / {page.totalPages}</span>
+              <button className="secondary-button" type="button" disabled={!page.hasNext} onClick={() => void updateSearch({ page: search.page + 1 })}>
                 다음
               </button>
-            </div>
+            </div>}
           </>
         ) : null}
       </section>

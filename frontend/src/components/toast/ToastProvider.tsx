@@ -21,59 +21,56 @@ export function keepLatestToasts(toasts: readonly ToastItem[], toast: ToastItem)
   return [...toasts, toast].slice(-MAX_TOASTS)
 }
 
-function ToastRegion({ toasts, dismiss }: { toasts: ToastItem[]; dismiss: (id: number) => void }) {
+function Toast({ toast, dismiss }: { toast: ToastItem; dismiss: (id: number) => void }) {
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const remaining = useRef(TOAST_DURATION_MS)
+  const paused = hovered || focused
+
+  useEffect(() => {
+    if (paused) return
+    const started = performance.now()
+    const timer = setTimeout(() => dismiss(toast.id), remaining.current)
+    return () => {
+      clearTimeout(timer)
+      remaining.current = Math.max(0, remaining.current - (performance.now() - started))
+    }
+  }, [dismiss, paused, toast.id])
+
   return (
-    <div className="toast-region" aria-live="polite" aria-atomic="false">
-      {toasts.map((toast) => (
-        <div className={`toast toast-${toast.tone}`} key={toast.id} role={toast.tone === 'error' ? 'alert' : undefined}>
-          <span>{toast.message}</span>
-          <button type="button" aria-label="알림 닫기" onClick={() => dismiss(toast.id)}>닫기</button>
-        </div>
-      ))}
+    <div
+      className={`toast toast-${toast.tone}`}
+      role={toast.tone === 'error' ? 'alert' : undefined}
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}
+    >
+      <span>{toast.message}</span>
+      <button type="button" aria-label="알림 닫기" onClick={() => dismiss(toast.id)}>닫기</button>
     </div>
   )
 }
 
 export function ToastProvider({ children }: PropsWithChildren) {
   const [toasts, setToasts] = useState<ToastItem[]>([])
-  const timers = useRef(new Map<number, ReturnType<typeof setTimeout>>())
   const nextId = useRef(0)
 
   const dismissToast = useCallback((id: number) => {
-    const timer = timers.current.get(id)
-    if (timer) {
-      clearTimeout(timer)
-      timers.current.delete(id)
-    }
     setToasts((current) => current.filter((toast) => toast.id !== id))
   }, [])
 
   const showToast = useCallback((tone: ToastTone, message: string) => {
     const toast = { id: ++nextId.current, tone, message }
     setToasts((current) => keepLatestToasts(current, toast))
-    const timer = setTimeout(() => dismissToast(toast.id), TOAST_DURATION_MS)
-    timers.current.set(toast.id, timer)
-  }, [dismissToast])
-
-  useEffect(() => {
-    const activeIds = new Set(toasts.map((toast) => toast.id))
-    for (const [id, timer] of timers.current) {
-      if (!activeIds.has(id)) {
-        clearTimeout(timer)
-        timers.current.delete(id)
-      }
-    }
-  }, [toasts])
-
-  useEffect(() => () => {
-    for (const timer of timers.current.values()) clearTimeout(timer)
-    timers.current.clear()
   }, [])
 
   return (
     <ToastContext.Provider value={{ showToast, dismissToast }}>
       {children}
-      <ToastRegion toasts={toasts} dismiss={dismissToast} />
+      <div className="toast-region" aria-live="polite" aria-atomic="false">
+        {toasts.map((toast) => <Toast key={toast.id} toast={toast} dismiss={dismissToast} />)}
+      </div>
     </ToastContext.Provider>
   )
 }

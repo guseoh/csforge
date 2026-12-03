@@ -79,7 +79,7 @@ export function LoginPage() {
         <button className="primary-button" type="button" onClick={startGoogleLogin}>
           Google로 로그인
         </button>
-        <p className="auth-helper">Cloud 환경에서는 허용된 Google 계정으로 로그인할 수 있습니다.</p>
+        <Link className="text-button" to="/">공개 학습으로 돌아가기</Link>
       </div>
     </section>
   )

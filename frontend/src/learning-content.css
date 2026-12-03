@@ -68,7 +68,7 @@
 
 .interview-disclosure-label {
   color: var(--accent-strong);
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--desktop-meta-min));
   font-weight: 650;
 }
 

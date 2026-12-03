@@ -97,7 +97,10 @@ export function LearningPage() {
           <h1>학습 영역</h1>
           <p className="lead">어디서 이어갈지 고르고, 주제와 개념 순서대로 학습을 계속하세요.</p>
         </div>
-        <div className="learning-index-summary"><strong>{areasQuery.data.length}</strong><span>개 영역<br />커리큘럼 색인</span></div>
+        <div className="learning-index-actions">
+          <div className="learning-index-summary"><strong>{areasQuery.data.length}</strong><span>개 영역</span></div>
+          <Link className="secondary-button" to="/bookmarks" search={defaultBookmarksSearch}>내 북마크 모아보기</Link>
+        </div>
       </header>
 
       <Link className="secondary-button" to="/bookmarks" search={defaultBookmarksSearch}>내 북마크 모아보기</Link>
@@ -105,6 +108,7 @@ export function LearningPage() {
       {' '}<a className="text-button" href="#learning-areas">전체 영역 바로가기 ↓</a>
       {!hasPublishedConcepts && <Link className="secondary-button" to="/settings/import">학습 콘텐츠 준비</Link>}
 
+      <div className="learning-continuation-strip">
       {recentConceptsQuery.isPending && <div className="recent-concepts-state">최근 본 개념 불러오는 중…</div>}
       {recentConceptsQuery.isError && (
         <div className="recent-concepts-state error-text" role="alert">
@@ -119,7 +123,6 @@ export function LearningPage() {
               <p className="eyebrow">이어 학습하기</p>
               <h2 id="recent-concepts-heading">이어 읽기</h2>
             </div>
-            <span className="helper-text">최근 기록에서 바로 이동</span>
           </div>
           <div className="recent-concept-list">
             {recentConcepts.slice(0, 1).map((concept, index) => <RecentConceptRow key={concept.id} concept={concept} index={index} />)}
@@ -134,7 +137,6 @@ export function LearningPage() {
               <p className="eyebrow">다음 학습</p>
               <h2 id="learning-next-heading">새로 공부할 개념</h2>
             </div>
-            <span className="helper-text">최근 본 기록과는 별도로, 미완료 개념을 안내합니다.</span>
           </div>
           {nextConcept ? (
             <Link className="learning-next-link" to="/concepts/$conceptId" params={{ conceptId: String(nextConcept.id) }}>
@@ -156,10 +158,12 @@ export function LearningPage() {
           ) : nextPending ? (
             <p className="recent-concepts-state" role="status">다음 학습 대상을 찾는 중…</p>
           ) : (
-            <p className="recent-concepts-state">새로 학습할 개념이 없습니다. 복습 필요 항목은 주제 목록에서 별도로 확인할 수 있습니다.</p>
+            <EmptyState message="새로 학습할 개념이 없습니다." description="복습 필요 항목은 주제 목록에서 확인할 수 있습니다." />
           )}
         </section>
       )}
+
+      </div>
 
       <div className="learning-section-heading learning-area-heading">
         <div>

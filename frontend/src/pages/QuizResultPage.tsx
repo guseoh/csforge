@@ -12,6 +12,9 @@ import { hasSubmittedAnswer, hasUnresolvedSelfCheck } from '../lib/quiz-result'
 import { compactMarkdownPreview } from '../lib/markdown'
 import { useIdempotencyKey } from '../lib/use-idempotency-key'
 
+const questionTypes = { MULTIPLE_CHOICE: '객관식', SHORT_ANSWER: '단답형', DESCRIPTIVE: '서술형', SCENARIO: '시나리오' }
+const difficulties = { EASY: '쉬움', MEDIUM: '보통', HARD: '어려움' }
+
 function sourceLabel(source: string) {
   return ({ STANDARD: '일반 문제', WRONG_RETRY: '오답 다시 풀기', REVIEW: '복습' } as Record<string, string>)[source] ?? source
 }
@@ -175,9 +178,11 @@ function QuestionResultCard({ quizId, question, source, defaultOpen = false, has
           <span className="quiz-result-question-summary-meta">
             <span className={`result-status result-status-${stateClass}`}>{stateLabel}</span>
             <span>{detailHint}</span>
+            <span>{questionTypes[question.questionType]} · {difficulties[question.difficulty]}</span>
+            {question.concepts[0] && <span>{question.concepts[0].title}</span>}
           </span>
         </span>
-        <span className="quiz-result-question-chevron" aria-hidden="true">⌄</span>
+        <span className="disclosure-chevron" aria-hidden="true" />
       </summary>
 
       <div className="quiz-result-question-body">
@@ -189,22 +194,22 @@ function QuestionResultCard({ quizId, question, source, defaultOpen = false, has
 
         {question.gradingStatus === 'SELF_CHECK_REQUIRED' && (
           <div className="self-check-actions result-self-check-actions">
-            <span className="helper-text">내 답과 모범 답안을 비교한 뒤 직접 판정하세요. 아직 정답률에는 반영되지 않습니다.</span>
+            <span className="helper-text">내 답과 모범 답안을 비교해 직접 판정하세요.</span>
             <button
-              className="secondary-button"
+              className="secondary-button self-check-correct"
               type="button"
               disabled={selfCheckMutation.isPending}
               onClick={() => selfCheckMutation.mutate(true)}
             >
-              {selfCheckMutation.isPending ? '판정 저장 중…' : '맞았어요'}
+              {selfCheckMutation.isPending ? '판정 저장 중…' : <><span aria-hidden="true">✓</span> 맞았어요</>}
             </button>
             <button
-              className="secondary-button"
+              className="secondary-button self-check-incorrect"
               type="button"
               disabled={selfCheckMutation.isPending}
               onClick={() => selfCheckMutation.mutate(false)}
             >
-              {selfCheckMutation.isPending ? '판정 저장 중…' : '틀렸어요'}
+              {selfCheckMutation.isPending ? '판정 저장 중…' : <><span aria-hidden="true">✕</span> 틀렸어요</>}
             </button>
             {selfCheckMutation.isError && (
               <span className="helper-text error-text" role="alert">자기채점 결과를 저장하지 못했습니다. 다시 선택해 저장하세요.</span>
@@ -219,56 +224,56 @@ function QuestionResultCard({ quizId, question, source, defaultOpen = false, has
           </section>
         )}
 
-        {question.concepts.length > 0 && (
-          <div className="result-related-concepts">
-            <span className="helper-text">관련 개념 다시 보기</span>
-            {question.correct === false
-              ? <RelatedConceptPracticeActions questionId={question.questionId} concepts={question.concepts} linkClassName="chip text-link" />
-              : (
-                <div className="chip-row">
-                  {question.concepts.map((concept) => (
-                    <Link className="chip text-link" key={concept.id} to="/concepts/$conceptId" params={{ conceptId: String(concept.id) }}>
-                      {concept.title}
-                    </Link>
-                  ))}
-                </div>
-              )}
-          </div>
-        )}
-
-        {finalizedOutcome && (question.wrongNoteAvailable || reviewScheduleLabel) && (
-          <div className="result-related-concepts result-question-outcomes">
-            <span className="helper-text">후속 학습 상태</span>
-            <div className="chip-row">
-              {question.wrongNoteAvailable && (
-                <Link
-                  className="chip text-link"
-                  to="/wrong-notes/$questionId"
-                  params={{ questionId: String(question.questionId) }}
-                >
-                  오답 노트 열기
-                </Link>
-              )}
-              {reviewScheduleLabel && <span className="helper-text">{reviewScheduleLabel}</span>}
+        <footer className="result-question-followup">
+          {question.concepts.length > 0 && (
+            <div className="result-related-concepts">
+              <span className="helper-text">관련 개념 다시 보기</span>
+              {question.correct === false
+                ? <RelatedConceptPracticeActions questionId={question.questionId} concepts={question.concepts} linkClassName="chip text-link" />
+                : (
+                  <div className="chip-row">
+                    {question.concepts.map((concept) => (
+                      <Link className="chip text-link" key={concept.id} to="/concepts/$conceptId" params={{ conceptId: String(concept.id) }}>
+                        {concept.title}
+                      </Link>
+                    ))}
+                  </div>
+                )}
             </div>
-          </div>
-        )}
+          )}
 
-        {question.correct === false && (
-          <div className="result-question-retry-actions">
-            <button
-              className="secondary-button"
-              type="button"
-              disabled={hasPendingSelfCheck || retryQuestionMutation.isPending}
-              onClick={() => retryQuestionMutation.mutate()}
-            >
-              {retryQuestionMutation.isPending ? '준비 중…' : '이 문제 다시 풀기'}
-            </button>
-            {hasPendingSelfCheck && <span className="helper-text">자기채점을 모두 완료하면 이 문제를 다시 풀 수 있습니다.</span>}
-            {!hasPendingSelfCheck && <span className="helper-text">기존 풀이·오답 기록은 유지되고 새 Quiz가 생성됩니다.</span>}
-            {retryQuestionMutation.isError && <span className="helper-text error-text" role="alert">새 Quiz를 시작하지 못했습니다. 다시 시도해 주세요.</span>}
-          </div>
-        )}
+          {finalizedOutcome && (question.wrongNoteAvailable || reviewScheduleLabel) && (
+            <div className="result-related-concepts result-question-outcomes">
+              <div className="chip-row">
+                {question.wrongNoteAvailable && (
+                  <Link
+                    className="chip text-link"
+                    to="/wrong-notes/$questionId"
+                    params={{ questionId: String(question.questionId) }}
+                  >
+                    오답 노트 열기
+                  </Link>
+                )}
+                {reviewScheduleLabel && <span className="helper-text">{reviewScheduleLabel}</span>}
+              </div>
+            </div>
+          )}
+
+          {question.correct === false && (
+            <div className="result-question-retry-actions">
+              <button
+                className="secondary-button"
+                type="button"
+                disabled={hasPendingSelfCheck || retryQuestionMutation.isPending}
+                onClick={() => retryQuestionMutation.mutate()}
+              >
+                {retryQuestionMutation.isPending ? '준비 중…' : '이 문제 다시 풀기'}
+              </button>
+              {hasPendingSelfCheck && <span className="helper-text">자기채점을 모두 완료하면 이 문제를 다시 풀 수 있습니다.</span>}
+              {retryQuestionMutation.isError && <span className="helper-text error-text" role="alert">새 Quiz를 시작하지 못했습니다. 다시 시도해 주세요.</span>}
+            </div>
+          )}
+        </footer>
       </div>
     </details>
   )
@@ -469,7 +474,7 @@ export function QuizResultPage() {
 
       {correctQuestions.length > 0 && (
         <details className="correct-result-disclosure">
-          <summary><span><span className="eyebrow">필요할 때만</span><strong>정답 문항 {correctQuestions.length}개 보기</strong></span><span>해설과 답안 확인 ⌄</span></summary>
+          <summary><span><span className="eyebrow">필요할 때만</span><strong>정답 문항 {correctQuestions.length}개 보기</strong></span><span>해설과 답안 확인 <span className="disclosure-chevron" aria-hidden="true" /></span></summary>
           <div className="quiz-result-list correct-result-list">
             {correctQuestions.map((question, index) => <QuestionResultCard key={question.questionId} quizId={quizId} question={question} source={result.source} defaultOpen={index === 0} hasPendingSelfCheck={hasPendingSelfCheck} />)}
           </div>

@@ -55,7 +55,7 @@ export function LearningInsightsResults({ data }: { data: LearningInsights }) {
           <div><h3>복습할 이유가 있는 개념</h3></div>
         </div>
         {data.weakConcepts.length === 0
-          ? <p className="helper-text">이 기간에는 근거가 있는 오답 개념이 없습니다. 결과가 없어도 숙달을 의미하지 않습니다.</p>
+          ? <p className="helper-text">이 기간에는 근거가 있는 오답 개념이 없습니다.</p>
           : <div className="insights-weak-list">{data.weakConcepts.map((item) => (
             <div className="insights-weak-row" key={item.conceptId}>
               <div>
@@ -98,12 +98,11 @@ export function LearningInsightsSection({ areas }: { areas: DashboardAreaProgres
         <div><p className="eyebrow">추가 분석</p><h2 id="learning-insights-title">7·30일 학습 진단</h2></div>
         <button className="text-button" type="button" aria-expanded={open} aria-controls="learning-insights-panel"
           onClick={() => update({ insightsOpen: open ? '0' : '1' })}>
-          {open ? '학습 진단 접기 ↑' : '학습 진단 펼치기 ↓'}
+          {open ? '학습 진단 접기' : '학습 진단 펼치기'} <span className="disclosure-chevron" aria-hidden="true" />
         </button>
       </div>
       {open && (
         <div id="learning-insights-panel">
-          <p className="helper-text">학습 이력을 수정하지 않는 조회입니다. 기간과 영역은 주소에 유지됩니다.</p>
           <div className="insights-filters">
             <label>분석 기간
               <select value={search.insightsRange ?? '7d'}

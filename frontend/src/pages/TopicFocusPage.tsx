@@ -59,7 +59,7 @@ export function TopicFocusPage() {
   )
   if (areaQuery.isPending || first.isPending || remaining.some(query => query.isPending)) return <PageSkeleton rows={5} />
   if (!topic) return <section className="page-section topic-focus-page">
-    <EmptyState message="해당 학습 영역에 공개된 Topic이 없습니다." />{back}
+    <EmptyState message="해당 학습 영역에 공개된 주제가 없습니다." />{back}
   </section>
 
   return <section className="page-section topic-focus-page">
@@ -84,7 +84,7 @@ export function TopicFocusPage() {
       <ol className="topic-focus-list" aria-label="주제 개념 순서">
         {state.concepts.map(concept => <li key={concept.id}>
           <Link to="/concepts/$conceptId" params={{ conceptId: String(concept.id) }}>
-            <strong>{concept.title}</strong><span>레벨 {concept.level} · {statusLabels[concept.learningStatus]}</span>
+            <strong>{concept.learningStatus === 'COMPLETED' && <span aria-hidden="true">✓ </span>}{concept.title}</strong><span>레벨 {concept.level} · {statusLabels[concept.learningStatus]}</span>
           </Link>
         </li>)}
       </ol>

@@ -1,9 +1,12 @@
 /* Step 4 — Concept reading experience.
  * The article stays visually dominant; learning actions become a post-reading decision.
  */
+.concept-reading-progress { display: none; }
+
 .concept-reading-workspace {
-  grid-template-columns: 280px minmax(0, 720px) 180px;
-  column-gap: 32px;
+  grid-template-columns: 280px minmax(0, 760px) 200px;
+  column-gap: 24px;
+  justify-content: center;
   width: min(1360px, 100%);
 }
 
@@ -27,11 +30,36 @@
   margin: 0 0 38px;
 }
 
-.concept-page .concept-reader-header .concept-kicker {
-  margin: 0 0 9px;
+.concept-reader-location {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 14px;
+  margin-bottom: 16px;
+}
+
+.concept-page .concept-reader-location .breadcrumb {
+  margin: 0;
+}
+
+.topic-focus-back-link {
+  color: var(--accent-strong);
+  font-size: var(--type-meta);
+}
+
+.concept-toc-tools {
+  margin: 12px 0 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: var(--type-meta);
   font-weight: 650;
+}
+
+.concept-reading-content .markdown-content strong {
+  color: var(--text-strong);
+  font-weight: 700;
 }
 
 .concept-page .concept-reader-header h1 {
@@ -370,7 +398,7 @@
 .reference-item > div > span,
 .reference-item small {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--desktop-meta-min));
 }
 
 .navigation-section {
@@ -515,7 +543,7 @@
   background: var(--surface-interactive);
 }
 
-@media (max-width: 1280px) {
+@media (max-width: 1279px) {
   .concept-reading-workspace,
   .concept-reading-workspace:has(.concept-learning-rail[data-collapsed='true']) {
     grid-template-columns: max-content minmax(0, 760px);
@@ -536,10 +564,35 @@
   .concept-toc-compact { display: block; }
 }
 
-@media (min-width: 1281px) {
+@media (min-width: 1280px) {
   .concept-reading-workspace:has(.concept-learning-rail[data-collapsed='true']) {
-    grid-template-columns: 280px minmax(0, 720px) 180px;
-    column-gap: 32px;
+    grid-template-columns: 52px minmax(0, 760px) 200px;
+  }
+
+  .concept-reading-content {
+    padding: 24px clamp(16px, 1.4vw, 20px);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    background: var(--surface-page);
+  }
+
+  .concept-reading-progress {
+    position: sticky;
+    top: 60px;
+    z-index: 5;
+    display: block;
+    grid-column: 1 / -1;
+    height: 2px;
+    margin-bottom: -2px;
+    pointer-events: none;
+  }
+
+  .concept-reading-progress span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
   }
 }
 
@@ -633,7 +686,7 @@
 
 .reference-list .reference-item-metadata {
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--desktop-meta-min));
   line-height: 1.5;
 }
 
@@ -643,7 +696,7 @@
   gap: 12px;
   margin: 5px 0 0;
   color: var(--text-default);
-  font-size: 0.86rem;
+  font-size: max(0.86rem, var(--desktop-meta-min));
   line-height: 1.65;
   overflow-wrap: anywhere;
   word-break: keep-all;
@@ -651,7 +704,7 @@
 
 .reference-list .reference-item-guidance-label {
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--desktop-meta-min));
   font-weight: 600;
   white-space: nowrap;
 }
@@ -724,7 +777,7 @@
   gap: 8px;
   padding: 8px 0 12px;
   color: var(--state-error);
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--desktop-meta-min));
   line-height: 1.5;
 }
 
@@ -814,7 +867,7 @@
 
 .active-recall-input-label {
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--desktop-meta-min));
 }
 
 .active-recall-answer {

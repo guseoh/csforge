@@ -3,8 +3,8 @@
  */
 .home-page {
   display: grid;
-  gap: 38px;
-  width: min(1060px, 100%);
+  gap: 30px;
+  width: min(1080px, 100%);
   margin: 0 auto;
   text-align: left;
 }
@@ -25,18 +25,11 @@
   line-height: 1.2;
 }
 
-.home-heading .lead {
-  max-width: 620px;
-  margin: 7px 0 0;
-  font-size: 0.95rem;
-  line-height: 1.65;
-}
-
 .home-heading .dashboard-date {
   flex: 0 0 auto;
   margin: 0 0 2px;
   color: var(--text-faint);
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--desktop-meta-min));
 }
 
 .home-continuation {
@@ -44,8 +37,11 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: 32px;
-  padding: 2px 0 30px;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 20px 24px;
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 10px;
+  background: var(--surface-page);
 }
 
 .home-continuation-copy {
@@ -78,7 +74,7 @@
 
 .home-continuation-meta {
   color: var(--text-faint);
-  font-size: 0.82rem;
+  font-size: max(0.82rem, var(--desktop-meta-min));
 }
 
 .home-continuation-action {
@@ -120,12 +116,10 @@
   min-height: 72px;
   padding: 12px 2px;
   border-bottom: 1px solid var(--border-subtle);
-  transition: background 120ms ease, padding 120ms ease;
+  transition: background 120ms ease;
 }
 
 .home-follow-up-row[href]:hover {
-  padding-right: 8px;
-  padding-left: 8px;
   background: var(--surface-interactive);
 }
 
@@ -137,7 +131,7 @@
 
 .home-follow-up-copy > span {
   color: var(--text-faint);
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--desktop-meta-min));
   font-weight: 650;
 }
 
@@ -152,7 +146,7 @@
 
 .home-follow-up-copy small {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--desktop-meta-min));
   line-height: 1.45;
 }
 
@@ -186,38 +180,10 @@
   font-size: 0.82rem;
 }
 
-.home-page .dashboard-area-list,
 .home-page .dashboard-list {
   display: grid;
   gap: 0;
   border-top: 1px solid var(--border-subtle);
-}
-
-.home-page .dashboard-area-row {
-  grid-template-columns: 34px minmax(0, 1fr) minmax(150px, 210px) 22px;
-  gap: 18px;
-  padding: 16px 4px;
-  border: 0;
-  border-bottom: 1px solid var(--border-subtle);
-  border-radius: 0;
-  background: transparent;
-  transition: background 120ms ease, padding 120ms ease;
-}
-
-.home-page .dashboard-area-row:hover {
-  padding-right: 10px;
-  padding-left: 10px;
-  border-color: var(--border-subtle);
-  background: var(--surface-interactive);
-}
-
-.home-page .dashboard-area-copy strong {
-  font-size: 0.94rem;
-}
-
-.home-page .dashboard-area-copy span,
-.home-page .dashboard-area-progress b {
-  font-size: 0.8rem;
 }
 
 .home-page .dashboard-progress-track {
@@ -236,12 +202,10 @@
   border-bottom: 1px solid var(--border-subtle);
   border-radius: 0;
   background: transparent;
-  transition: background 120ms ease, padding 120ms ease;
+  transition: background 120ms ease;
 }
 
 .home-page .dashboard-list-item:hover {
-  padding-right: 8px;
-  padding-left: 8px;
   border-color: var(--border-subtle);
   background: var(--surface-interactive);
 }
@@ -252,12 +216,12 @@
 
 .home-page .dashboard-list-item > div:first-child span,
 .home-page .dashboard-list-metric span {
-  font-size: 0.79rem;
+  font-size: max(0.79rem, var(--desktop-meta-min));
 }
 
 .home-page .dashboard-list-metric strong {
   color: var(--text-default);
-  font-size: 0.86rem;
+  font-size: max(0.86rem, var(--desktop-meta-min));
 }
 
 .home-page .state-card {
@@ -340,7 +304,7 @@
 .home-stats-content .dashboard-status-item > span,
 .home-stats-content .dashboard-status-item small {
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--desktop-meta-min));
 }
 
 .home-stats-content .dashboard-status-item strong {
@@ -460,20 +424,6 @@
     gap: 5px;
   }
 
-  .home-page .dashboard-area-row {
-    grid-template-columns: 28px minmax(0, 1fr) 20px;
-    gap: 12px;
-    padding: 15px 2px;
-  }
-
-  .home-page .dashboard-area-progress {
-    grid-column: 2 / -1;
-  }
-
-  .home-page .dashboard-area-progress b {
-    text-align: left;
-  }
-
   .home-history-grid {
     gap: 34px;
   }
@@ -538,7 +488,7 @@
   display: grid;
   gap: 6px;
   min-width: min(220px, 100%);
-  font-size: 0.85rem;
+  font-size: max(0.85rem, var(--desktop-meta-min));
   color: var(--text-muted);
 }
 
@@ -621,7 +571,7 @@
 
 .insights-weak-row span,
 .insights-weak-row small {
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--desktop-meta-min));
   color: var(--text-muted);
 }
 
@@ -650,4 +600,101 @@
   .insights-weak-actions {
     width: 100%;
   }
+}
+
+.home-area-grid,
+.home-page .home-area-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.home-area-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--surface-page);
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+  text-decoration: none;
+  transition: border-color 120ms ease, background 120ms ease;
+}
+
+.home-area-card:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-elevated);
+}
+
+.home-area-card-heading,
+.home-area-progress,
+.home-area-levels {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.home-area-card-heading strong {
+  color: var(--text-strong);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.home-area-arrow {
+  margin-inline-start: auto;
+  transition: transform 120ms ease;
+}
+
+.home-area-card:hover .home-area-arrow {
+  transform: translateX(3px);
+}
+
+.home-area-progress {
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-area-card .dashboard-progress-track {
+  height: 3px;
+}
+
+.home-area-levels {
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 900px) {
+  .home-area-grid,
+  .home-page .home-area-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 901px) {
+  .home-page {
+    gap: 26px;
+  }
+
+  .home-continuation {
+    align-items: center;
+  }
+
+  .home-follow-up-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 22px;
+  }
+
+  .home-follow-up-row {
+    min-height: 62px;
+    padding-block: 8px;
+  }
+}
+
+.home-area-card .dashboard-area-index,
+.home-heading .dashboard-date,
+.home-continuation-meta {
+  font-size: var(--type-meta);
 }

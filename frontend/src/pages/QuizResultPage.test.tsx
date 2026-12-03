@@ -255,7 +255,7 @@ describe('QuizResultPage', () => {
     expect(markup).toContain('확정 0문항 중 0개 정답 · 자기채점 1개 대기')
     expect(markup).toContain('내가 작성한 설명')
     expect(markup).toContain('모범 답안')
-    expect(markup).toContain('내 답과 모범 답안을 비교한 뒤 직접 판정하세요.')
+    expect(markup).toContain('내 답과 모범 답안을 비교해 직접 판정하세요.')
     expect(markup).toContain('자기채점 대기')
     expect(markup).toContain('맞았어요')
     expect(markup).toContain('틀렸어요')

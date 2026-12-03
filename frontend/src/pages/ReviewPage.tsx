@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { useMutation, useQuery } from '@tanstack/react-query'
-import { ErrorState, PageSkeleton } from '../components/AsyncStates'
+import { EmptyState, ErrorState, PageSkeleton } from '../components/AsyncStates'
 import { useToast } from '../components/toast/ToastProvider'
 import { createReviewQuiz, getReviews, getReviewSummary } from '../lib/review-api'
 import type { ReviewScheduleStatus } from '../lib/wrong-note-api'
@@ -109,11 +109,9 @@ export function ReviewPage() {
       </div>
 
       {!hasSchedules ? (
-        <div className="state-card review-empty-state">
-          <strong>아직 복습할 내용이 없습니다.</strong>
-          <span>문제를 풀고 오답이나 복습 필요 항목이 생기면 이곳에 일정이 쌓입니다.</span>
+        <EmptyState message="아직 복습할 내용이 없습니다." description="문제를 풀고 오답이나 복습 필요 항목이 생기면 이곳에 일정이 쌓입니다.">
           <Link className="primary-button" to="/quiz" search={{ areas: '', concepts: '', levels: '', difficulties: '', questionTypes: '', state: 'ALL', count: 10, timeLimitSeconds: null }}>문제 풀러 가기</Link>
-        </div>
+        </EmptyState>
       ) : (
         <>
           <div className="review-window-toolbar" aria-label="복습 시점과 건수">
@@ -132,13 +130,12 @@ export function ReviewPage() {
               ))}
             </div>
           </div>
+          <p className="review-count-guidance">기한이 지났거나 오늘 도래한 문제를 지금 복습할 수 있습니다. 이후 예정 문항은 기한에 맞춰 복습하세요.</p>
 
           {reviews.data.items.length === 0 ? (
-            <div className="state-card">
-              <strong>선택한 시점에 복습할 항목이 없습니다.</strong>
-              <span>다른 복습 시점을 선택하거나 전체 일정으로 돌아가세요.</span>
+            <EmptyState message="선택한 시점에 복습할 항목이 없습니다." description="다른 복습 시점을 선택하거나 전체 일정으로 돌아가세요.">
               {search.due !== 'ALL' && <button className="secondary-button" type="button" onClick={() => updateDue('ALL')}>전체 일정 보기</button>}
-            </div>
+            </EmptyState>
           ) : (
             <div className="review-list">
               {reviews.data.items.map((item) => {
@@ -178,11 +175,11 @@ export function ReviewPage() {
             </div>
           )}
 
-          <div className="pagination">
+          {reviews.data.page.totalPages > 1 && <div className="pagination">
             <button className="secondary-button" disabled={!reviews.data.page.hasPrevious} onClick={() => void navigate({ search: (current) => ({ ...current, page: Math.max(0, search.page - 1) }) })}>이전</button>
             <span>{search.page + 1} / {Math.max(1, reviews.data.page.totalPages)}</span>
             <button className="secondary-button" disabled={!reviews.data.page.hasNext} onClick={() => void navigate({ search: (current) => ({ ...current, page: search.page + 1 }) })}>다음</button>
-          </div>
+          </div>}
         </>
       )}
     </section>

@@ -69,7 +69,7 @@ body {
   padding: 5px 8px;
   border-radius: 6px;
   color: var(--text-faint);
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--desktop-label-min));
 }
 
 .mobile-menu-toggle {
@@ -125,7 +125,7 @@ h1 {
 .concept-topic,
 .topic-card-meta {
   color: var(--text-muted);
-  font-size: 0.86rem;
+  font-size: max(0.86rem, var(--desktop-meta-min));
 }
 
 .page-heading {
@@ -161,7 +161,7 @@ h1 {
   padding: 5px 9px;
   border-color: var(--border-default);
   color: var(--text-default);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--desktop-meta-min));
   letter-spacing: 0;
   text-transform: none;
 }
@@ -244,9 +244,9 @@ textarea {
   font-size: 0.9rem;
 }
 
-input,
+input:where(:not([type='checkbox'], [type='radio'])),
 select {
-  min-height: 42px;
+  min-height: var(--control-height);
 }
 
 input::placeholder,
@@ -333,7 +333,7 @@ textarea::placeholder {
 .dashboard-status-item > span,
 .dashboard-status-item small {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--desktop-meta-min));
   line-height: 1.45;
 }
 
@@ -376,7 +376,7 @@ textarea::placeholder {
 .dashboard-area-copy span,
 .dashboard-list-item > div:first-child span,
 .dashboard-list-metric span {
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--desktop-meta-min));
 }
 
 .dashboard-list-item {
@@ -512,7 +512,7 @@ textarea::placeholder {
 .wrong-note-metrics {
   min-width: 100px;
   color: var(--text-muted);
-  font-size: 0.84rem;
+  font-size: max(0.84rem, var(--desktop-meta-min));
 }
 
 .wrong-note-metrics strong {
@@ -623,17 +623,7 @@ textarea::placeholder {
   flex-wrap: wrap;
   gap: 8px;
   color: var(--text-muted);
-  font-size: 0.76rem;
-}
-
-.quiz-result-question-chevron {
-  color: var(--accent-strong);
-  font-size: 1.1rem;
-  transition: transform 140ms ease;
-}
-
-.quiz-result-question[open] .quiz-result-question-chevron {
-  transform: rotate(180deg);
+  font-size: max(0.76rem, var(--desktop-meta-min));
 }
 
 .quiz-result-question-body {
@@ -674,19 +664,6 @@ textarea::placeholder {
 
 .wrong-note-metrics strong {
   font-variant-numeric: tabular-nums;
-}
-
-/* Keep the common search filters close to the query, while allowing mobile users to tuck them away. */
-.search-filter-disclosure {
-  margin-bottom: 24px;
-}
-
-.search-filter-disclosure > summary {
-  display: none;
-}
-
-.search-filter-disclosure .search-primary-filters {
-  margin-bottom: 0;
 }
 
 .learning-page {
@@ -1079,56 +1056,6 @@ textarea::placeholder {
 }
 
 @media (max-width: 900px) {
-  .search-filter-disclosure {
-    border: 1px solid var(--border-subtle);
-    border-radius: 12px;
-    background: var(--surface-page);
-  }
-
-  .search-filter-disclosure > summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    min-height: 58px;
-    padding: 10px 15px;
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .search-filter-disclosure > summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .search-filter-disclosure > summary > span:first-child {
-    display: grid;
-    gap: 2px;
-  }
-
-  .search-filter-disclosure > summary .eyebrow {
-    margin-bottom: 0;
-  }
-
-  .search-filter-disclosure > summary strong {
-    color: var(--text-strong);
-    font-size: 0.92rem;
-  }
-
-  .search-filter-disclosure > summary > span:last-child {
-    color: var(--text-muted);
-    font-size: 0.76rem;
-    text-align: right;
-  }
-
-  .search-filter-disclosure[open] > summary {
-    border-bottom: 1px solid var(--border-subtle);
-  }
-
-  .search-filter-disclosure .search-primary-filters {
-    padding: 13px 15px 16px;
-    border-bottom: 0;
-  }
-
   .learning-page .area-row {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 14px;

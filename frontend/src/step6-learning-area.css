@@ -427,7 +427,7 @@
   width: 44px;
   height: 32px;
   border-color: transparent;
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--desktop-label-min));
 }
 
 .selected-topic-guide {

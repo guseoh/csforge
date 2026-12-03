@@ -210,7 +210,7 @@
   display: inline-block;
   margin-bottom: 30px;
   color: var(--accent-strong);
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--desktop-meta-min));
 }
 
 .rail-back-link:hover { color: var(--accent-strong); }
@@ -219,7 +219,7 @@
 .rail-section-title {
   margin: 0;
   color: #817d91;
-  font-size: 0.68rem;
+  font-size: max(0.68rem, var(--desktop-meta-min));
   font-weight: 750;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -245,7 +245,7 @@
 .rail-progress-label {
   margin-bottom: 8px;
   color: #9f9aaa;
-  font-size: 0.74rem;
+  font-size: max(0.74rem, var(--desktop-meta-min));
 }
 
 .rail-progress-label strong { color: #c9baff; }
@@ -268,12 +268,12 @@
   gap: 8px;
   border-radius: 6px;
   color: #9d99a9;
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--desktop-meta-min));
   transition: background 120ms ease, color 120ms ease;
 }
 
 .rail-topic { justify-content: space-between; padding: 8px 9px; }
-.rail-topic small { color: #696577; font-size: 0.66rem; }
+.rail-topic small { color: #696577; font-size: max(0.66rem, var(--desktop-meta-min)); }
 
 .rail-topic:hover,
 .rail-topic.active,
@@ -288,9 +288,9 @@
 
 .rail-concept-index {
   flex: 0 0 20px;
-  color: #6f6a7d;
+  color: var(--text-muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.64rem;
+  font-size: max(0.64rem, var(--desktop-label-min));
 }
 
 .rail-concept-title {
@@ -300,11 +300,11 @@
   white-space: nowrap;
 }
 
-.rail-status { margin-left: auto; color: #625e6c; font-size: 0.66rem; }
+.rail-status { margin-left: auto; color: #625e6c; font-size: max(0.66rem, var(--desktop-label-min)); }
 .rail-status.status-completed { color: var(--state-success); }
 .rail-status.status-learning { color: var(--accent-strong); }
 .rail-status.status-review_needed { color: #e4af68; }
-.rail-muted { color: #6f6a7d; font-size: 0.7rem; }
+.rail-muted { color: var(--text-muted); font-size: max(0.7rem, var(--desktop-meta-min)); }
 
 .concept-page {
   width: 100%;
@@ -317,7 +317,7 @@
   font-size: 0.74rem;
 }
 
-.concept-page .breadcrumb strong { color: #b5afc0; }
+.concept-page .breadcrumb strong { color: var(--text-muted); }
 .concept-header { margin-bottom: 34px; }
 
 .concept-kicker {
@@ -334,7 +334,7 @@
   border-color: var(--border-default);
   color: var(--accent-strong);
   background: var(--surface-page);
-  font-size: 0.65rem;
+  font-size: max(0.65rem, var(--desktop-meta-min));
   text-transform: none;
 }
 
@@ -383,7 +383,7 @@
 
 .concept-reading-content h1 {
   margin: 46px 0 18px;
-  color: #f4f0fa;
+  color: var(--text-strong);
   font-size: 1.75rem;
   letter-spacing: -0.045em;
   line-height: 1.25;
@@ -392,8 +392,8 @@
 .concept-reading-content h2 {
   margin: 48px 0 16px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #2b2834;
-  color: #f0ebf6;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-strong);
   font-size: 1.42rem;
   letter-spacing: -0.04em;
   line-height: 1.3;
@@ -401,20 +401,20 @@
 
 .concept-reading-content h3 {
   margin: 34px 0 12px;
-  color: #e5dfed;
+  color: var(--text-strong);
   font-size: 1.06rem;
   letter-spacing: -0.025em;
   line-height: 1.45;
 }
 
-.concept-reading-content h4 { margin: 24px 0 9px; color: #d7d0df; font-size: 0.94rem; }
+.concept-reading-content h4 { margin: 24px 0 9px; color: var(--text-strong); font-size: 0.94rem; }
 .concept-reading-content p,
 .concept-reading-content ul,
 .concept-reading-content ol { max-width: 740px; margin: 0 0 18px; }
 .concept-reading-content ul,
 .concept-reading-content ol { padding-left: 23px; }
 .concept-reading-content li { padding-left: 4px; }
-.concept-reading-content strong { color: #eee9f5; }
+.concept-reading-content strong { color: var(--text-strong); }
 
 .concept-reading-content blockquote {
   margin: 28px 0 32px;
@@ -497,10 +497,10 @@
 }
 
 .reference-list { display: grid; gap: 2px; }
-.reference-item { padding: 13px 0; border-bottom: 1px solid #24212c; border-radius: 0; background: transparent; }
+.reference-item { padding: 13px 0; border-bottom: 1px solid var(--border-subtle); border-radius: 0; background: transparent; }
 .reference-item:hover { border-color: #4f426b; background: transparent; transform: none; }
 .reference-item strong { color: #dbd4e4; font-size: 0.84rem; }
-.reference-item span { color: #837d8f; font-size: 0.73rem; }
+.reference-item span { color: var(--text-muted); font-size: max(0.73rem, var(--desktop-meta-min)); }
 .external-icon { color: var(--accent-strong) !important; font-size: 1rem !important; }
 
 .concept-navigation { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
@@ -509,9 +509,9 @@
 .navigation-card span { color: #817b90; font-size: 0.73rem; }
 .navigation-card strong { color: #d5cde0; font-size: 0.9rem; }
 
-.related-list a { border-bottom-color: #24212c; color: #b8afc3; }
+.related-list a { border-bottom-color: var(--border-subtle); color: var(--text-default); }
 .related-list a:hover { color: var(--accent-strong); }
-.note-editor { min-height: 140px; border-color: #332d41; background: #141118; }
+.note-editor { min-height: 140px; border-color: var(--border-control); background: var(--surface-page); }
 
 @media (min-width: 721px) {
   .concept-workspace {
@@ -611,9 +611,9 @@
 .detail-section { width: 100%; max-width: 760px; }
 .concept-related-list { display: grid; gap: 0; margin-top: 30px; }
 .concept-related-list .eyebrow { margin-bottom: 8px; }
-.concept-related-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; padding: 12px 0; border-bottom: 1px solid #24212c; color: #b8afc3; font-size: 0.84rem; }
+.concept-related-list a { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; padding: 12px 0; border-bottom: 1px solid var(--border-subtle); color: var(--text-default); font-size: 0.84rem; }
 .concept-related-list a:hover { color: var(--accent-strong); }
-.concept-related-list a span { flex: 0 0 auto; color: #837d8f; font-size: 0.72rem; }
+.concept-related-list a span { flex: 0 0 auto; color: var(--text-muted); font-size: max(0.72rem, var(--desktop-meta-min)); }
 
 @media (max-width: 720px) {
   .concept-page .concept-header h1 { font-size: 2.2rem; }

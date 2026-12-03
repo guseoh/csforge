@@ -27,8 +27,8 @@
 /* Give desktop Reader diagrams the full central reading track, not a clipped text measure. */
 @media (min-width: 1200px) {
   .concept-reading-content .learning-visualization.learning-visualization--network-area {
-    width: calc(100% + 76px);
+    width: calc(100% + 32px);
     max-width: none;
-    margin-inline: -38px;
+    margin-inline: -16px;
   }
 }

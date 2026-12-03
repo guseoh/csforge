@@ -16,6 +16,7 @@
 
   --border-subtle: #e1e5ea;
   --border-default: #cbd2d9;
+  --border-control: #778391;
   --border-strong: #98a2ad;
   --border-accent: #2563eb;
   --border-code: #d4dce4;
@@ -64,6 +65,10 @@
   --font-sans: "Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
+  --control-height-sm: 32px;
+  --control-height: 38px;
+  --control-height-lg: 42px;
+  --highlight-surface: var(--state-warning-surface);
   --type-body: 1rem;
   --type-control: 0.9rem;
   --type-meta: 0.875rem;
@@ -94,13 +99,14 @@
   --surface-accent: #1a293d;
   --border-subtle: #2a2d31;
   --border-default: #41454b;
+  --border-control: #748293;
   --border-strong: #5b6068;
   --border-accent: #82bbff;
   --border-code: #383c41;
   --text-strong: #f1f2f4;
   --text-default: #d5d7da;
   --text-muted: #a3a7ad;
-  --text-faint: #858a91;
+  --text-faint: #939aa3;
   --accent: #82bbff;
   --accent-strong: #b2d6ff;
   --accent-contrast: #101820;
@@ -147,13 +153,14 @@
     --surface-accent: #1a293d;
     --border-subtle: #2a2d31;
     --border-default: #41454b;
+    --border-control: #748293;
     --border-strong: #5b6068;
     --border-accent: #82bbff;
     --border-code: #383c41;
     --text-strong: #f1f2f4;
     --text-default: #d5d7da;
     --text-muted: #a3a7ad;
-    --text-faint: #858a91;
+    --text-faint: #939aa3;
     --accent: #82bbff;
     --accent-strong: #b2d6ff;
     --accent-contrast: #101820;
@@ -332,6 +339,15 @@ textarea {
   cursor: not-allowed;
 }
 
+.primary-button:active:not(:disabled),
+.secondary-button:active:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.text-button:disabled {
+  color: var(--text-faint);
+}
+
 .text-link,
 .text-button,
 button.text-link {
@@ -339,25 +355,20 @@ button.text-link {
 }
 
 .text-link:hover,
-.text-button:hover,
+.text-button:hover:not(:disabled),
 button.text-link:hover {
   color: var(--accent-strong);
 }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-summary:focus-visible {
+:focus-visible {
   outline: 2px solid var(--border-accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 input,
 select,
 textarea {
-  border-color: var(--border-default);
+  border-color: var(--border-control);
   color: var(--text-strong);
   background: var(--surface-page);
 }
@@ -371,22 +382,17 @@ input:focus,
 select:focus,
 textarea:focus {
   border-color: var(--border-accent);
-  box-shadow: 0 0 0 3px var(--focus-glow);
 }
 
 input[type='checkbox'],
 input[type='radio'] {
+  min-height: 0;
   accent-color: var(--accent);
-}
-
-input[type='checkbox']:focus,
-input[type='radio']:focus {
-  box-shadow: none;
 }
 
 input[type='checkbox']:focus:not(:focus-visible),
 input[type='radio']:focus:not(:focus-visible) {
-  border-color: var(--border-default);
+  border-color: var(--border-control);
 }
 
 .page-card,
@@ -436,7 +442,7 @@ input[type='radio']:focus:not(:focus-visible) {
   border-radius: 4px;
   color: var(--text-code-inline);
   background: var(--surface-code-inline);
-  font-size: 0.98em;
+  font-size: 0.88em;
   font-family: var(--font-mono);
 }
 
@@ -536,4 +542,33 @@ input[type='radio']:focus:not(:focus-visible) {
   .import-example-grid { grid-template-columns: minmax(0, 1fr); }
   .compare-pair-summary { gap: 8px; }
   .compare-pair-summary > div { padding: 8px; }
+summary:has(.disclosure-chevron) {
+  list-style: none;
+}
+
+summary:has(.disclosure-chevron)::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure-chevron {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-inline: 4px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform 120ms ease;
+}
+
+details[open] > summary .disclosure-chevron,
+[aria-expanded='true'] > .disclosure-chevron {
+  transform: rotate(225deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-chevron {
+    transition: none;
+  }
 }

@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { getBookmarkCategories, renameBookmarkCategory } from '../lib/bookmark-api'
 import { getConcepts } from '../lib/learning-api'
-import { ErrorState, PageSkeleton } from '../components/AsyncStates'
+import { EmptyState, ErrorState, PageSkeleton } from '../components/AsyncStates'
 import { useToast } from '../components/toast/ToastProvider'
 import { defaultLearningSearch } from '../lib/learning-search'
 
@@ -54,7 +54,7 @@ export function BookmarksPage() {
         aria-pressed={search.category === undefined} onClick={() => select(undefined)}>전체 북마크</button>
       {categories.isPending ? <p role="status">분류 불러오는 중…</p>
         : categories.isError || !categories.data ?
-          <div role="alert">분류를 불러오지 못했습니다.
+          <div className="error-text" role="alert">분류를 불러오지 못했습니다.
             <button type="button" className="text-button" onClick={() => void categories.refetch()}>다시 시도</button>
           </div> : categories.data.map((category) =>
             <div key={category.id} className="bookmark-category-item">

@@ -105,3 +105,26 @@
     display: none;
   }
 }
+
+.learning-visualization .diagram-controls button:not(:disabled):hover,
+.learning-visualization .java-ed-steps button:not(:disabled):hover {
+  border-color: var(--border-strong);
+  background: var(--surface-interactive);
+}
+
+.learning-visualization [role='alert'] {
+  color: var(--state-error);
+}
+
+@media (min-width: 901px) {
+  .learning-visualization .diagram-controls :is(button, input),
+  .learning-visualization .java-ed-steps button {
+    min-height: var(--control-height);
+    padding: 6px 10px;
+    border: 1px solid var(--border-default);
+    border-radius: 6px;
+    color: var(--text-default);
+    background: var(--surface-page);
+    font-size: var(--type-meta);
+  }
+}

@@ -52,20 +52,8 @@ export function ConceptLearningRail({ concept }: { concept: ConceptDetail }) {
       aria-label={`${concept.area.name} 주제의 개념 목록`}
       data-collapsed={collapsed}
     >
-      <button
-        className="rail-collapse-toggle"
-        type="button"
-        aria-controls={railContentId}
-        aria-expanded={!collapsed}
-        aria-label={toggleLabel}
-        title={toggleLabel}
-        onClick={toggleCollapsed}
-      >
-        <span aria-hidden="true">{collapsed ? '펼치기' : '접기'}</span>
-      </button>
-
-      <div className="learning-rail-content" id={railContentId} hidden={collapsed}>
-        <div className="learning-rail-static">
+      <div className="concept-rail-header">
+        {!collapsed && (
           <Link
             className="rail-back-link"
             to="/learning/$areaSlug"
@@ -75,7 +63,22 @@ export function ConceptLearningRail({ concept }: { concept: ConceptDetail }) {
           >
             ← {concept.area.name} 가이드
           </Link>
+        )}
+        <button
+          className="rail-collapse-toggle"
+          type="button"
+          aria-controls={railContentId}
+          aria-expanded={!collapsed}
+          aria-label={toggleLabel}
+          title={toggleLabel}
+          onClick={toggleCollapsed}
+        >
+          <span aria-hidden="true">{collapsed ? '펼치기' : '접기'}</span>
+        </button>
+      </div>
 
+      <div className="learning-rail-content" id={railContentId} hidden={collapsed}>
+        <div className="learning-rail-static">
           <p className="rail-kicker">학습 가이드</p>
           <h2>{concept.area.name}</h2>
 
@@ -142,6 +145,7 @@ export function ConceptLearningRail({ concept }: { concept: ConceptDetail }) {
             <summary>
               <span>전체 주제 보기</span>
               <small>{areaQuery.isPending ? '불러오는 중' : areaQuery.isError ? '조회 오류' : topics.length + '개'}</small>
+              <span className="disclosure-chevron" aria-hidden="true" />
             </summary>
             <nav aria-label="전체 학습 주제">
               <div className="rail-topic-list">

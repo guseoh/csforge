@@ -324,7 +324,7 @@ export function QuizSetupPage() {
       <details className="quiz-config-disclosure" open={hasDetailedSettings ? true : undefined}>
         <summary>
           <span><span className="eyebrow">직접 설정</span><strong>학습 범위와 조건 고르기</strong></span>
-          <span>{hasDetailedSettings ? '현재 세부 조건 사용 중' : '영역 · 레벨 · 난이도 · 유형 · 시간'} <span aria-hidden="true">⌄</span></span>
+          <span>{hasDetailedSettings ? '현재 세부 조건 사용 중' : '영역 · 레벨 · 난이도 · 유형 · 시간'} <span className="disclosure-chevron" aria-hidden="true" /></span>
         </summary>
         <div className="quiz-config-panel" aria-label="문제 조건 설정">
           <div className="quiz-selection-stack">
@@ -366,21 +366,14 @@ export function QuizSetupPage() {
           </div>
 
           <details className="quiz-advanced-options" open={settings.concepts.length > 0}>
-            <summary><span>고급 설정</span><small>개념 번호, 문제 상태, 문항 수, 제한 시간</small></summary>
+            <summary><span>고급 설정</span><small>문제 상태, 문항 수, 제한 시간</small><span className="disclosure-chevron" aria-hidden="true" /></summary>
             <div className="quiz-advanced-grid">
-              <label className="quiz-deep-link-field">
-                개념 번호
-                <span>개념 화면에서 이어질 때만 사용합니다.</span>
-                <input
-                  value={settings.concepts.join(',')}
-                  inputMode="numeric"
-                  placeholder="예: 12,15"
-                  onChange={(event) => update(
-                    'concepts',
-                    csvValues(event.target.value).map(Number).filter((value) => Number.isSafeInteger(value) && value > 0),
-                  )}
-                />
-              </label>
+              {settings.concepts.length > 0 && (
+                <div className="quiz-deep-link-field">
+                  <span className="chip">연결된 개념 {settings.concepts.length}개</span>
+                  <button className="text-button" type="button" onClick={() => update('concepts', [])}>개념 범위 해제</button>
+                </div>
+              )}
               <label>
                 문제 상태
                 <select value={settings.state} onChange={(event) => update('state', event.target.value as QuizSetupPayload['state'])}>
@@ -419,6 +412,7 @@ export function QuizSetupPage() {
       <SavedQuizSets current={search} onApply={navigateToSettings} />
       <div className="quiz-unified-start" aria-label="문제 풀이 시작">
         <div>
+          <span className="quiz-start-conditions" aria-label="현재 적용된 문제 조건">{conditionsSummary.join(' · ')}</span>
           <strong>{conceptScopedNoQuestions ? 0 : effectiveCount}문제</strong>
           <span className={availabilityState === 'ERROR' || (availabilityState === 'INSUFFICIENT' && !conceptScopedNoQuestions) ? 'helper-text error-text' : 'helper-text'}>{availabilityMessage}</span>
         </div>

@@ -11,8 +11,10 @@ html {
 :root {
   --type-body: 1rem;
   --type-control: 0.88rem;
-  --type-meta: 0.84rem;
-  --type-label: 0.78rem;
+  --type-meta: 0.875rem;
+  --type-label: 0.82rem;
+  --desktop-meta-min: 0px;
+  --desktop-label-min: 0px;
   --type-reading: 1.0667rem;
   --line-body: 1.58;
   --line-reading: 1.76;
@@ -60,15 +62,15 @@ h3 {
 
 .primary-button,
 .secondary-button {
-  min-height: 38px;
+  min-height: var(--control-height);
   padding: 0 14px;
   border-radius: 7px;
-  font-size: 0.84rem;
+  font-size: var(--type-control);
 }
 
 .chip {
   padding: 4px 8px;
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--desktop-meta-min));
 }
 
 .topbar {
@@ -95,7 +97,7 @@ h3 {
 .topbar-nav-link {
   min-height: 36px;
   padding: 8px 9px 7px;
-  font-size: 0.84rem;
+  font-size: var(--type-control);
 }
 
 .topbar-actions {
@@ -110,7 +112,7 @@ h3 {
 }
 
 .search-trigger-placeholder {
-  font-size: 0.84rem;
+  font-size: var(--type-control);
 }
 
 .search-palette-trigger kbd {
@@ -121,7 +123,7 @@ h3 {
 .account-menu > summary {
   width: 34px;
   height: 34px;
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--desktop-meta-min));
 }
 
 .account-menu-panel {
@@ -168,7 +170,7 @@ h3 {
 
 .concept-reader-meta {
   margin-top: 12px;
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--desktop-meta-min));
 }
 
 .concept-reading-content .markdown-content {
@@ -326,5 +328,11 @@ h3 {
   .concept-reading-content .markdown-content {
     font-size: 1.02rem;
     line-height: 1.78;
+  }
+}
+@media (min-width: 901px) {
+  :root {
+    --desktop-meta-min: 13px;
+    --desktop-label-min: 12px;
   }
 }

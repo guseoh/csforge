@@ -191,7 +191,7 @@
 .topic-concept-copy { display: grid; gap: 5px; min-width: 0; }
 .topic-concept-copy strong { overflow: hidden; color: #dcd4e3; font-size: 0.84rem; text-overflow: ellipsis; white-space: nowrap; }
 .topic-concept-copy span { overflow: hidden; color: #80778b; font-size: 0.72rem; text-overflow: ellipsis; white-space: nowrap; }
-.topic-concept-status { color: #736a7d; font-size: 0.68rem; white-space: nowrap; }
+.topic-concept-status { color: #736a7d; font-size: max(0.68rem, var(--desktop-meta-min)); white-space: nowrap; }
 .topic-concept-status.status-learning { color: var(--accent-strong); }
 .topic-concept-status.status-completed { color: var(--state-success); }
 .topic-concept-status.status-review_needed { color: #e0b16c; }
@@ -379,7 +379,7 @@
   border-radius: 999px;
   color: var(--text-muted);
   background: transparent;
-  font-size: 0.62rem;
+  font-size: max(0.62rem, var(--desktop-meta-min));
   line-height: 1.2;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -524,7 +524,7 @@
 .recent-concept-copy span,
 .recent-concept-meta {
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--desktop-meta-min));
 }
 
 .recent-concept-meta {
@@ -588,7 +588,7 @@
 .area-row-title > span,
 .area-row-context {
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: max(0.72rem, var(--desktop-meta-min));
   white-space: nowrap;
 }
 
@@ -616,7 +616,7 @@
   justify-content: space-between;
   gap: 8px;
   color: var(--text-muted);
-  font-size: 0.7rem;
+  font-size: max(0.7rem, var(--desktop-meta-min));
 }
 
 .area-row-progress-label strong {

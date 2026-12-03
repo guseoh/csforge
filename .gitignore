@@ -25,3 +25,6 @@ infra/data/
 
 # GitHub Actions Google Cloud credentials
 gha-creds-*.json
+
+# IDE compiler output
+backend/bin/

@@ -232,7 +232,7 @@ describe('DashboardPage', () => {
     }))
     expect(html).toContain('확정 채점 문항이 없어 정확도를 계산하지 않습니다.')
     expect(html).toContain('공개된 개념 없음')
-    expect(html).toContain('콘텐츠 없음')
+    expect(html).toContain('home-area-card')
     expect(html).not.toContain('NaN%')
   })
 

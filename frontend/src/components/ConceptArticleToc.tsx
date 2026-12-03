@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 type TocHeading = {
   id: string
@@ -24,12 +24,13 @@ export function useConceptArticleToc(conceptId: number, contentMarkdown: string)
       { element: document.getElementById('active-recall'), heading: { id: 'active-recall', label: '스스로 설명해 보기', level: 2 } },
       { element: document.getElementById('interview'), heading: { id: 'interview', label: '면접에서 이렇게 나옵니다', level: 2 } },
       { element: document.getElementById('learning-actions'), heading: { id: 'learning-actions', label: '학습 마무리', level: 2 } },
-      { element: document.getElementById('personal-note'), heading: { id: 'personal-note', label: '학습 노트', level: 2 } },
+      { element: document.getElementById('understanding'), heading: { id: 'understanding', label: '문제 풀이 근거', level: 2 } },
+      { element: document.getElementById('personal-note'), heading: { id: 'personal-note', label: '개인 노트', level: 2 } },
       { element: document.getElementById('references'), heading: { id: 'references', label: '함께 볼 자료', level: 2 } },
     ]
     const extras = extraSectionCandidates.filter(
       (item): item is { element: HTMLElement; heading: TocHeading } => item.element !== null,
-    )
+    ).sort((left, right) => left.element.compareDocumentPosition(right.element) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)
     const mapped = articleHeadings.map((heading, index): TocHeading => {
       const id = 'concept-' + conceptId + '-section-' + (index + 1)
       heading.id = id
@@ -89,13 +90,39 @@ export function useConceptArticleToc(conceptId: number, contentMarkdown: string)
   return { headings, activeId, navigateToHeading }
 }
 
+export function ConceptReadingProgress({ conceptId }: { conceptId: number }) {
+  const indicator = useRef<HTMLSpanElement>(null)
+
+  useEffect(() => {
+    const article = document.getElementById('concept-reading-start')
+    if (!article) return
+    const update = () => {
+      const { top, height } = article.getBoundingClientRect()
+      const progress = Math.max(0, Math.min(1, (120 - top) / Math.max(1, height - 120)))
+      if (indicator.current) indicator.current.style.transform = `scaleX(${progress})`
+    }
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(article)
+    window.addEventListener('scroll', update, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', update)
+    }
+  }, [conceptId])
+
+  return <div className="concept-reading-progress" aria-hidden="true"><span ref={indicator} /></div>
+}
+
 export function ConceptArticleToc({ headings, activeId, onNavigate }: ArticleTocProps) {
   if (headings.length === 0) return null
   return (
     <aside className="concept-toc concept-toc-desktop" aria-label="이 글의 목차">
       <p className="concept-toc-title">이 글에서</p>
       <nav>
-        {headings.map((heading) => (
+        {headings.map((heading, index) => (
+          <div key={heading.id}>
+          {!heading.id.startsWith('concept-') && headings[index - 1]?.id.startsWith('concept-') && <p className="concept-toc-tools">학습 도구</p>}
           <a
             className={(heading.level === 3 ? 'toc-level-3' : 'toc-level-2') + (activeId === heading.id ? ' active' : '')}
             href={'#' + heading.id}
@@ -105,6 +132,7 @@ export function ConceptArticleToc({ headings, activeId, onNavigate }: ArticleToc
           >
             {heading.label}
           </a>
+          </div>
         ))}
       </nav>
     </aside>
@@ -115,7 +143,7 @@ export function CompactConceptArticleToc({ headings, activeId, onNavigate }: Art
   if (headings.length === 0) return null
   return (
     <details className="concept-toc-compact">
-      <summary>이 글의 목차 <span>{headings.length}개 섹션</span></summary>
+      <summary>이 글의 목차 <span>{headings.length}개 섹션 <span className="disclosure-chevron" aria-hidden="true" /></span></summary>
       <nav aria-label="이 글의 목차">
         {headings.map((heading) => (
           <a

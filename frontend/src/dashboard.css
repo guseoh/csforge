@@ -35,7 +35,7 @@
 .dashboard-date {
   margin: 14px 0 0;
   color: var(--text-faint);
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--desktop-meta-min));
 }
 
 .dashboard-next-action-actions {
@@ -76,7 +76,7 @@
 .dashboard-status-item > span,
 .dashboard-status-item small {
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: max(0.78rem, var(--desktop-meta-min));
   line-height: 1.45;
 }
 
@@ -184,7 +184,7 @@
 .dashboard-area-index {
   color: var(--text-faint);
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.75rem;
+  font-size: max(0.75rem, var(--desktop-meta-min));
 }
 
 .dashboard-area-copy {
@@ -281,7 +281,7 @@
 .dashboard-list-item > div:first-child span,
 .dashboard-list-metric span {
   color: var(--text-muted);
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--desktop-meta-min));
 }
 
 .dashboard-list-metric {
@@ -292,7 +292,7 @@
 
 .dashboard-list-metric strong {
   color: var(--text-default);
-  font-size: 0.84rem;
+  font-size: max(0.84rem, var(--desktop-meta-min));
 }
 
 .dashboard-activity-disclosure {
@@ -336,12 +336,15 @@
 }
 
 .heatmap-months {
-  display: flex;
-  justify-content: space-between;
-  min-width: 760px;
-  margin: 0 0 8px 2px;
+  display: grid;
+  grid-template-columns: repeat(53, 16px);
+  margin-bottom: 8px;
   color: var(--text-muted);
-  font-size: 0.72rem;
+  font-size: var(--type-label);
+}
+
+.heatmap-months > span {
+  white-space: nowrap;
 }
 
 .heatmap {

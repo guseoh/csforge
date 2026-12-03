@@ -26,6 +26,12 @@ function formatDate(value: string | null) {
   return new Date(value).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' })
 }
 
+const quizSources = {
+  STANDARD: '일반 문제',
+  REVIEW: '복습 퀴즈',
+  WRONG_RETRY: '오답 다시 풀기',
+}
+
 function quizStatus(status: string) {
   if (status === 'COMPLETED') return '완료'
   if (status === 'SUBMITTED') return '제출됨'
@@ -145,11 +151,7 @@ export function DashboardPage() {
   return (
     <section className="page-section dashboard-page home-page">
       <header className="home-heading">
-        <div>
-          <p className="eyebrow">홈</p>
-          <h1>오늘의 학습</h1>
-          <p className="lead">지금 이어갈 학습과 필요한 복습을 먼저 확인하세요.</p>
-        </div>
+        <h1>오늘의 학습</h1>
         <p className="dashboard-date">{formatDate(dashboard.asOf)} 기준</p>
       </header>
 
@@ -190,7 +192,7 @@ export function DashboardPage() {
       {(showConceptFollowUp || showNewLearningFollowUp) && (
         <section className="home-follow-up" aria-labelledby="home-follow-up-heading">
           <div className="dashboard-section-heading home-follow-up-heading">
-            <div><p className="eyebrow">그다음</p><h2 id="home-follow-up-heading">이어갈 학습</h2></div>
+            <h2 id="home-follow-up-heading">이어갈 학습</h2>
           </div>
           <div className="home-follow-up-list">
             {showConceptFollowUp && recentConcept && (
@@ -214,30 +216,33 @@ export function DashboardPage() {
       {dashboard.areaProgress.length > 0 && (
         <section className="dashboard-section dashboard-area-section">
           <div className="dashboard-section-heading">
-            <div><p className="eyebrow">커리큘럼</p><h2>{areaSectionTitle}</h2></div>
+            <h2>{areaSectionTitle}</h2>
             <Link className="text-link" to="/learning" search={defaultLearningSearch}>전체 {dashboard.areaProgress.length}개 영역 보기 →</Link>
           </div>
           <p className="dashboard-section-copy">{areaSectionDescription}</p>
-          <div className="dashboard-area-list">
+          <div className="dashboard-area-list home-area-grid">
             {featuredAreas.map((area, index) => {
               const started = area.startedConceptCount > 0 || area.completedConceptCount > 0
               const hasPublished = area.publishedConceptCount > 0
               return (
-                <Link className="dashboard-area-row" key={area.areaSlug} to="/learning/$areaSlug" params={{ areaSlug: area.areaSlug }} search={defaultLearningSearch}>
-                  <span className="dashboard-area-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                  <span className="dashboard-area-copy">
+                <Link className="home-area-card" key={area.areaSlug} to="/learning/$areaSlug" params={{ areaSlug: area.areaSlug }} search={defaultLearningSearch}>
+                  <span className="home-area-card-heading">
+                    <span className="dashboard-area-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                     <strong>{area.areaName}</strong>
-                    <span>{!hasPublished ? '공개된 개념 없음' : started ? `${area.completedConceptCount}/${area.publishedConceptCount}개 개념 완료` : `${area.publishedConceptCount}개 개념 · 미시작`}</span>
+                    <span className="home-area-arrow" aria-hidden="true">→</span>
                   </span>
-                  <span className="dashboard-area-progress">
-                    {started && hasPublished ? (
-                      <>
+                  {started && hasPublished ? (
+                    <>
+                      <span className="home-area-progress">
+                        <span>{area.completedConceptCount}/{area.publishedConceptCount}개 개념 완료</span>
                         <b>{percent(area.completionPercent)}</b>
-                        <span className="dashboard-progress-track" aria-hidden="true"><span style={{ width: `${Math.min(100, area.completionPercent)}%` }} /></span>
-                      </>
-                    ) : <span className="helper-text">{hasPublished ? '미시작' : '콘텐츠 없음'}</span>}
-                  </span>
-                  <span className="dashboard-area-arrow" aria-hidden="true">→</span>
+                      </span>
+                      <span className="dashboard-progress-track" aria-hidden="true"><span style={{ width: `${Math.min(100, area.completionPercent)}%` }} /></span>
+                      <span className="home-area-levels">
+                        {area.levels.map((level) => <span key={level.level}>L{level.level} {level.completed}/{level.total}</span>)}
+                      </span>
+                    </>
+                  ) : <span>{hasPublished ? `${area.publishedConceptCount}개 개념 · 미시작` : '공개된 개념 없음'}</span>}
                 </Link>
               )
             })}
@@ -260,7 +265,7 @@ export function DashboardPage() {
       <LearningInsightsSection areas={dashboard.areaProgress} />
 
       <details className="home-stats-disclosure">
-        <summary><span><span className="eyebrow">학습 통계</span><strong>오늘 기록과 장기 활동 보기</strong></span><span>펼치기 <span aria-hidden="true">⌄</span></span></summary>
+        <summary><span><span className="eyebrow">학습 통계</span><strong>오늘 기록과 장기 활동 보기</strong></span><span className="disclosure-chevron" aria-hidden="true" /></summary>
         <div className="home-stats-content">
           <section className="dashboard-status-strip" aria-label="오늘의 학습 통계">
             <div className="dashboard-status-item"><span>오늘 푼 문제</span><strong>{dashboard.today.solvedCount}</strong><small>정답 {dashboard.today.correctCount} · 오답 {dashboard.today.wrongCount}</small></div>

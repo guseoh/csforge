@@ -65,7 +65,7 @@
 }
 
 .quiz-quick-start .quiz-preset-button small {
-  font-size: 0.76rem;
+  font-size: max(0.76rem, var(--desktop-meta-min));
   line-height: 1.4;
 }
 
@@ -155,7 +155,7 @@
 }
 
 .quiz-config-disclosure .quiz-choice-option small {
-  font-size: 0.74rem;
+  font-size: max(0.74rem, var(--desktop-meta-min));
 }
 
 .quiz-config-disclosure .quiz-choice-option:hover {
@@ -197,7 +197,7 @@
 
 .quiz-unified-start .helper-text {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: max(0.8rem, var(--desktop-meta-min));
 }
 
 .quiz-unified-start-actions {
@@ -224,19 +224,6 @@
 }
 
 /* #212: applied filter summary is quieter than the quick-start action. */
-.quiz-selection-summary {
-  display: grid;
-  gap: 5px;
-  margin: 18px 0 0;
-  padding: 12px 0;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.quiz-selection-summary strong {
-  color: var(--text-strong);
-  font-size: 0.82rem;
-}
-
 .quiz-selection-summary p {
   margin: 0;
   color: var(--text-muted);
