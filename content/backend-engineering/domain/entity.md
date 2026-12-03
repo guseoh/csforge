@@ -22,11 +22,67 @@ references:
 
 주문 하나를 생각해 보겠습니다.
 
-```text
-Order #1024
- ├─ status  : CREATED → PAID → SHIPPED
- ├─ address : A → B
- └─ total   : 30,000
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "엔티티 식별자와 시간에 따라 변하는 속성",
+  "description": "Order #1024는 상태와 배송지가 바뀌더라도 동일한 식별자로 계속 추적되는 하나의 엔티티입니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "identity",
+        "title": "불변 식별자 (Identity)",
+        "subtitle": "생명주기 동안 동일한 대상을 구분하는 기준",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "order",
+            "label": "Order #1024",
+            "detail": "속성이 변경되어도 같은 주문으로 추적됨",
+            "badge": "Entity ID",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "id": "attributes",
+        "title": "시간에 따라 변할 수 있는 속성",
+        "subtitle": "상태 전이와 수정이 일어나도 식별자는 유지",
+        "tone": "neutral",
+        "nodes": [
+          {
+            "id": "status",
+            "label": "status",
+            "detail": "CREATED → PAID → SHIPPED",
+            "badge": "생명주기",
+            "tone": "success"
+          },
+          {
+            "id": "address",
+            "label": "address",
+            "detail": "배송지 A → 배송지 B로 변경 가능",
+            "badge": "가변 속성",
+            "tone": "warning"
+          },
+          {
+            "id": "total",
+            "label": "total",
+            "detail": "30,000원 (주문 금액)",
+            "badge": "값 속성",
+            "tone": "neutral"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "order", "to": "status", "label": "상태 전이 추적", "tone": "success" },
+      { "from": "order", "to": "address", "label": "속성 변경 추적", "tone": "warning" },
+      { "from": "order", "to": "total", "label": "금액 보유", "tone": "neutral" }
+    ]
+  }
+}
 ```
 
 상태와 배송지가 바뀌어도 `#1024`는 같은 주문입니다. 반대로 `Money(10000, KRW)`처럼 어느 객체에서 왔는지보다 값 자체가 중요한 대상은 값 객체(Value Object)에 더 가깝습니다.

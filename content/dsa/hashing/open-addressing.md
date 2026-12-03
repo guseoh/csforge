@@ -21,10 +21,43 @@ references:
 
 개방 주소법은 별도의 버킷 자료구조를 두지 않고 모든 항목을 테이블의 슬롯 안에 직접 저장한다. 첫 후보 슬롯이 이미 다른 키로 차 있으면 정해진 탐사 순서에 따라 다음 슬롯을 찾는다.
 
-```text
-첫 후보 슬롯이 사용 중
-        ↓
-탐사 1 → 탐사 2 → 탐사 3 → ...
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "개방 주소법의 순차 탐사(Probing) 흐름",
+  "description": "첫 후보 슬롯이 이미 다른 키로 점유되어 있으면 정해진 탐사 순서(선형·이차·이중 해싱)에 따라 빈 슬롯이나 대상 키를 찾을 때까지 이동합니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "init",
+        "label": "첫 후보 슬롯 충돌",
+        "badge": "사용 중",
+        "tone": "danger"
+      },
+      {
+        "id": "p1",
+        "label": "탐사 1",
+        "detail": "다음 후보 슬롯 검사",
+        "tone": "warning"
+      },
+      {
+        "id": "p2",
+        "label": "탐사 2",
+        "detail": "점유 시 계속 이동",
+        "tone": "warning"
+      },
+      {
+        "id": "p3",
+        "label": "탐사 3 ...",
+        "detail": "빈 슬롯 또는 키 일치 시 종료",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 선형 탐사(linear probing), 이차 탐사(quadratic probing), 이중 해싱(double hashing)처럼 다음 후보를 정하는 방식은 다를 수 있지만 삽입과 조회는 같은 탐사 규칙을 사용해야 한다.

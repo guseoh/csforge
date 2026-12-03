@@ -39,11 +39,46 @@ references:
 
 예를 들어 결제 공급자 adapter에 **순수 fake**를 주입하면 결제 성공·실패라는 유스케이스 분기와 도메인 상태를 빠르게 검증할 수 있지만, 실제 HTTP client의 직렬화·헤더·timeout 처리까지 검증한 것은 아닙니다. 반면 로컬 **stub/mock HTTP 서버**에 실제 client를 붙이면 응답 코드와 본문이 어떻게 해석되는지 검증할 수 있습니다.
 
-```text
-200 OK + 필수 transactionId 누락 → 정상으로 저장하지 않고 응답 계약 오류
-429 Too Many Requests           → Retry-After/남은 deadline/멱등성 정책 확인
-500 Internal Server Error        → 재시도 가능한지와 실패 기록 확인
-응답 없는 timeout               → 원격 요청이 성공했을 가능성도 유지하고 대사
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "로컬 Stub/Mock HTTP 서버로 검증해야 할 원격 실패 시나리오",
+  "description": "순수 fake만으로는 HTTP 클라이언트의 응답 해석·오류 번역을 검증할 수 없으므로, 로컬 stub HTTP 서버로 주요 경계 응답을 직접 테스트합니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "stub",
+        "title": "Stub / Mock HTTP 응답 시나리오",
+        "tone": "warning",
+        "nodes": [
+          { "id": "s200", "label": "200 OK + 필수값 누락", "detail": "transactionId 누락 응답", "tone": "danger" },
+          { "id": "s429", "label": "429 Too Many Requests", "detail": "속도 제한 응답", "tone": "warning" },
+          { "id": "s500", "label": "500 Internal Error", "detail": "원격 서버 내부 오류", "tone": "warning" },
+          { "id": "sto", "label": "응답 없는 Timeout", "detail": "지연·유실로 시간 초과", "tone": "danger" }
+        ]
+      },
+      {
+        "id": "verify",
+        "title": "클라이언트 · 어댑터 검증 기대 동작",
+        "tone": "primary",
+        "nodes": [
+          { "id": "v200", "label": "응답 계약 오류 처리", "detail": "정상으로 저장하지 않고 계약 위반으로 거부", "tone": "primary" },
+          { "id": "v429", "label": "재시도 정책 확인", "detail": "Retry-After·남은 deadline·멱등성 정책 점검", "tone": "primary" },
+          { "id": "v500", "label": "재시도·실패 기록 확인", "detail": "재시도 가능 여부 판별 및 진단 로그 기록", "tone": "primary" },
+          { "id": "vto", "label": "결과 미확정 유지·대사", "detail": "원격 성공 가능성을 유지하고 대사 대상으로 전환", "tone": "danger" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "s200", "to": "v200", "tone": "danger" },
+      { "from": "s429", "to": "v429", "tone": "warning" },
+      { "from": "s500", "to": "v500", "tone": "warning" },
+      { "from": "sto", "to": "vto", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 테스트용 provider fixture에는 실제 계약의 **버전/샘플 생성 근거**를 기록하고 토큰·고객 식별자 같은 민감값을 제거해야 합니다. HTTP stub이 통과해도 실제 공급자가 그 계약을 지킨다는 보장은 없으므로, 필요하면 provider sandbox 검증과 운영 관측으로 계약의 외부 경계를 보완합니다.

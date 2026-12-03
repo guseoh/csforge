@@ -38,16 +38,43 @@ references:
 
 서버가 세션과 연결된 예측하기 어려운 토큰을 발급하고 상태 변경 요청에서 그 값을 검증합니다.
 
-```text
-브라우저의 정상 폼
-SESSION=S123
-CSRF=T987
-        │
-        ▼
-서버
-세션 S123에 기대하는 토큰 == T987 ?
-        ├─ 일치 → 처리
-        └─ 불일치 → 거부
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "CSRF 토큰 검증 흐름",
+  "description": "상태 변경 요청에 세션 쿠키(S123)와 예측 불가능한 CSRF 토큰(T987)을 함께 보내면, 서버는 세션에 저장된 기대 토큰과 비교해 일치할 때만 요청을 처리합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "form",
+        "label": "브라우저 정상 폼 전송",
+        "detail": "쿠키 SESSION=S123과 요청 파라미터/헤더 CSRF=T987을 함께 전송",
+        "tone": "primary"
+      },
+      {
+        "id": "verify",
+        "label": "서버: 세션 기대 토큰과 T987 비교",
+        "detail": "세션 S123에 연결된 CSRF 토큰과 요청의 T987 일치 여부 검사",
+        "tone": "warning",
+        "branches": [
+          {
+            "label": "일치 → 요청 처리",
+            "condition": "토큰 일치",
+            "tone": "success"
+          },
+          {
+            "label": "불일치 → 요청 거부 (403)",
+            "condition": "누락·불일치",
+            "tone": "danger"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 공격자 사이트는 브라우저가 피해자의 쿠키를 자동 전송하게 할 수 있지만, 동일 출처 정책 때문에 보통 정상 페이지의 CSRF 토큰 값은 읽지 못합니다.

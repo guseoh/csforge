@@ -46,12 +46,40 @@ scope            : singleton(기본값)
 
 `BeanDefinition`은 설계도·등록 정보에 가깝고 실제 Bean 객체는 그 정보를 사용해 생성된 결과입니다.
 
-```text
-BeanDefinition
-     │
-     │ 객체 생성
-     ▼
-PaymentClient 객체
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "BeanDefinition에서 실제 Bean 객체로의 생성 흐름",
+  "description": "컨테이너는 먼저 BeanDefinition(설계도·등록 정보)을 수집한 뒤, scope와 생명주기 정책에 따라 실제 PaymentClient 객체를 생성한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "definition",
+        "label": "BeanDefinition (등록 정보)",
+        "detail": "클래스, @Bean factory 메서드, 필요 의존성, scope 등 메타데이터 보관",
+        "badge": "설계도",
+        "tone": "primary"
+      },
+      {
+        "id": "instantiate",
+        "label": "객체 생성 및 의존성 해결",
+        "detail": "컨테이너가 등록 정보를 읽어 PaymentProperties 주입 후 인스턴스화",
+        "badge": "Container",
+        "tone": "neutral"
+      },
+      {
+        "id": "instance",
+        "label": "PaymentClient 실제 객체",
+        "detail": "singleton이면 공유 객체 1개, prototype이면 요청마다 새 객체 생성",
+        "badge": "Instance",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 singleton Bean이라면 Bean 정의 하나에서 일반적으로 컨테이너가 공유 객체 하나를 만들고 같은 Bean을 요청할 때 그 객체를 돌려줍니다. prototype이면 같은 Bean 정의로 여러 객체를 만들 수 있습니다. **Bean 정의의 수와 실제 객체 수는 같은 개념이 아닙니다.**

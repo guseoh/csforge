@@ -46,11 +46,42 @@ class ApiExceptionHandler {
 
 도메인·애플리케이션 예외는 “무엇이 실패했는가”를 표현하고 API 계층은 그 실패가 HTTP 계약에서 어떤 상태 코드와 오류 코드가 되는지 결정합니다.
 
-```text
-OrderNotFoundException ──► 404 ORDER_NOT_FOUND
-DuplicateOrderException ─► 409 ORDER_CONFLICT
-InvalidRequestException ─► 400 INVALID_REQUEST
-RemoteTimeoutException ──► 상황에 따라 502/503 등 정책 판단
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "내부 도메인·애플리케이션 예외와 HTTP 오류 계약 매핑",
+  "description": "도메인 예외는 실패의 업무 의미를 표현하고, @RestControllerAdvice는 이를 HTTP 상태 코드와 안정적인 오류 코드로 번역한다.",
+  "params": {
+    "columns": [
+      {
+        "title": "내부 예외 (실패 의미)",
+        "badge": "Domain / App",
+        "tone": "neutral",
+        "summary": "HTTP 프로토콜에 종속되지 않고 무엇이 실패했는지 표현한다.",
+        "items": [
+          { "label": "OrderNotFoundException", "value": "요청한 주문 리소스가 존재하지 않음", "tone": "neutral" },
+          { "label": "DuplicateOrderException", "value": "이미 존재하는 주문으로 상태 충돌 발생", "tone": "warning" },
+          { "label": "InvalidRequestException", "value": "입력 값 또는 요청 전제 조건 위반", "tone": "warning" },
+          { "label": "RemoteTimeoutException", "value": "외부 연동 호출 응답 시간 초과", "tone": "danger" }
+        ]
+      },
+      {
+        "title": "외부 HTTP 응답 계약",
+        "badge": "@ExceptionHandler",
+        "tone": "primary",
+        "summary": "API 경계에서 각 예외를 일관된 HTTP 상태 코드와 오류 코드로 매핑한다.",
+        "items": [
+          { "label": "404 Not Found", "value": "ORDER_NOT_FOUND", "tone": "primary" },
+          { "label": "409 Conflict", "value": "ORDER_CONFLICT", "tone": "warning" },
+          { "label": "400 Bad Request", "value": "INVALID_REQUEST", "tone": "warning" },
+          { "label": "502 / 503 등 정책 판단", "value": "외부 장애 성격에 따라 게이트웨이·가용성 상태 선택", "tone": "danger" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 같은 예외를 다른 프로토콜 어댑터가 CLI나 배치 오류로 표현할 수도 있으므로 도메인 예외 안에 `HttpStatus`를 직접 넣는 것은 계층 결합이 될 수 있습니다.

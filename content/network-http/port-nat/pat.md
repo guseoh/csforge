@@ -21,9 +21,41 @@ references:
 
 PAT 또는 NAPT는 IP 주소와 TCP·UDP 포트를 함께 변환하여 여러 내부 흐름이 외부 주소를 공유할 수 있게 합니다.
 
-```text
-10.0.0.5:40000 → 203.0.113.9:62001
-10.0.0.6:40000 → 203.0.113.9:62002
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "PAT(NAPT) 주소·포트 동시 변환 구조",
+  "description": "여러 내부 호스트가 동일한 내부 포트를 쓰더라도 PAT가 서로 다른 외부 포트를 할당해 하나의 공인 IP를 공유합니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "internal",
+        "title": "내부 사설 종단점",
+        "tone": "primary",
+        "nodes": [
+          { "id": "in-a", "label": "10.0.0.5:40000", "badge": "내부 호스트 A", "tone": "primary" },
+          { "id": "in-b", "label": "10.0.0.6:40000", "badge": "내부 호스트 B", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "external",
+        "title": "공유 공인 IP · 구분된 외부 포트",
+        "subtitle": "단일 외부 주소 203.0.113.9를 포트 번호로 다중화",
+        "tone": "success",
+        "nodes": [
+          { "id": "out-a", "label": "203.0.113.9:62001", "badge": "매핑 A", "tone": "success" },
+          { "id": "out-b", "label": "203.0.113.9:62002", "badge": "매핑 B", "tone": "success" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "in-a", "to": "out-a", "label": "PAT 변환", "tone": "primary" },
+      { "from": "in-b", "to": "out-b", "label": "PAT 변환", "tone": "success" }
+    ]
+  }
+}
 ```
 
 같은 외부 목적지로 연결한다고 가정하면 위 변환 포트는 응답을 각 내부 흐름으로 구분하는 역할을 합니다. 실제 매핑 키 및 포트 재사용 범위는 NAT 구현과 정책에 따라 다릅니다.

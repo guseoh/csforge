@@ -86,8 +86,42 @@ CAS를 사용하면 잠금을 직접 획득하지 않는 갱신 알고리즘을 
 
 경쟁이 낮을 때는 CAS 실패가 드물 수 있지만, 많은 스레드가 같은 값에 몰리면 다음처럼 반복 재시도가 생길 수 있습니다.
 
-```text
-읽기 → CAS 실패 → 다시 읽기 → CAS 실패 → ...
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "높은 경쟁 상황에서 CAS 재시도 루프",
+  "description": "다수 스레드가 같은 원자적 변수를 동시에 갱신하려 하면 CAS가 반복 실패하며 다시 읽고 시도하는 스핀 경쟁이 커질 수 있습니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "r1",
+        "label": "현재 값 읽기",
+        "tone": "neutral"
+      },
+      {
+        "id": "f1",
+        "label": "CAS 실패",
+        "detail": "다른 스레드가 먼저 갱신",
+        "tone": "warning"
+      },
+      {
+        "id": "r2",
+        "label": "새 값 다시 읽기",
+        "tone": "neutral"
+      },
+      {
+        "id": "f2",
+        "label": "CAS 재실패 반복",
+        "badge": "경쟁 심화",
+        "detail": "CPU 사이클 소모 증가",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 따라서 "CAS는 잠금보다 항상 빠르다"는 규칙도 없습니다. 경쟁 정도와 작업 크기, 전체 알고리즘을 실제로 봐야 합니다.

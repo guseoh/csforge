@@ -23,8 +23,43 @@ references:
 
 조회는 해시 값과 버킷·슬롯을 계산한 뒤 충돌 처리 경로에서 실제 키가 같은지 확인한다.
 
-```text
-해시 계산 → 후보 위치 → 충돌 처리 경로 → 실제 키 확인
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "해시 테이블 조회 경로",
+  "description": "해시 테이블 조회는 해시 값 계산과 후보 위치 결정 후, 충돌 처리 경로를 따라가며 실제 키가 일치하는지 비교하는 단계로 이루어집니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "hash",
+        "label": "해시 계산",
+        "detail": "hash(key) 산출",
+        "tone": "primary"
+      },
+      {
+        "id": "slot",
+        "label": "후보 위치 결정",
+        "detail": "버킷·슬롯 인덱스 매핑",
+        "tone": "neutral"
+      },
+      {
+        "id": "probe",
+        "label": "충돌 처리 경로",
+        "detail": "체이닝 순회 또는 탐사",
+        "tone": "warning"
+      },
+      {
+        "id": "eq",
+        "label": "실제 키 확인",
+        "detail": "키 동등성 비교 후 반환",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 분리 연결법에서 키들이 한 버킷에 몰리면 그 버킷의 항목을 길게 순회해야 하고, 개방 주소법에서도 긴 탐사 군집이 생기면 많은 슬롯을 확인해야 한다. 극단적으로 확인할 후보가 `n`개 가까이 늘어나면 조회가 `O(n)`까지 악화될 수 있다.

@@ -86,12 +86,48 @@ new RetryReader(new MetricsReader(target));
 
 첫 번째는 바깥 Metrics가 논리적인 호출 한 번을 측정하고 내부에서 Retry가 여러 번 시도할 수 있습니다. 두 번째는 각 재시도마다 Metrics를 다시 통과할 수 있습니다.
 
-```text
-Metrics(Retry(target))
-→ 요청 1회 측정, 내부 시도 여러 번 가능
-
-Retry(Metrics(target))
-→ 각 시도가 측정 대상이 될 수 있음
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "데코레이터 감싸기 순서에 따른 동작 차이",
+  "description": "Metrics와 Retry 데코레이터의 중첩 순서가 바뀌면 논리적 요청 1회를 측정할지, 개별 재시도마다 측정할지 의미가 달라집니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Metrics(Retry(target))",
+        "badge": "요청 단위 측정",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "바깥 데코레이터",
+            "value": "Metrics (논리 요청 1회 측정)"
+          },
+          {
+            "label": "안쪽 데코레이터",
+            "value": "Retry (내부 재시도 여러 번 수행)"
+          }
+        ]
+      },
+      {
+        "title": "Retry(Metrics(target))",
+        "badge": "시도 단위 측정",
+        "tone": "warning",
+        "items": [
+          {
+            "label": "바깥 데코레이터",
+            "value": "Retry (실패 시 전체 재호출)"
+          },
+          {
+            "label": "안쪽 데코레이터",
+            "value": "Metrics (각 재시도마다 측정 기록)"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 즉 “조합할 수 있다”는 말이 “순서가 중요하지 않다”는 뜻은 아닙니다. 어떤 래퍼가 어느 호출 범위를 감싸는지를 추적해야 합니다.

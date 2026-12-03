@@ -63,9 +63,50 @@ final class Money {
 
 상위 타입은 공통 필드만 비교하고 하위 타입은 추가 필드까지 비교하면 한쪽에서는 같다고 판단하고 반대쪽에서는 다르다고 판단할 수 있습니다.
 
-```text
-money.equals(voucher)  → true
-voucher.equals(money)  → false
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "상속 계층에서 equals 대칭성(Symmetry) 위반 예시",
+  "description": "상위 타입 Money는 공통 필드만 비교해 true를 반환하지만, 하위 타입 Voucher는 추가 필드까지 비교해 false를 반환하면 equals 대칭성 계약이 깨집니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "money.equals(voucher)",
+        "badge": "true",
+        "tone": "warning",
+        "items": [
+          {
+            "label": "비교 기준",
+            "value": "상위 타입의 공통 필드만 비교"
+          },
+          {
+            "label": "결과",
+            "value": "true 반환",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "title": "voucher.equals(money)",
+        "badge": "false (대칭성 위반)",
+        "tone": "danger",
+        "items": [
+          {
+            "label": "비교 기준",
+            "value": "하위 타입의 추가 필드까지 비교"
+          },
+          {
+            "label": "결과",
+            "value": "false 반환 (계약 위반)",
+            "tone": "danger"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 `instanceof`를 쓸지 `getClass()`를 쓸지는 타입 계층의 의미에 따라 달라질 수 있습니다. 중요한 것은 **서로 다른 런타임 타입을 같은 값으로 볼 것인지 정하고, 그 선택이 대칭성과 추이성을 끝까지 지키는지**입니다.

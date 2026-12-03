@@ -85,9 +85,48 @@ System.out.println(a.equals(b));    // false
 
 `Member`를 이름, 가입일, 점수, ID 중 무엇으로 정렬해야 할지 문맥마다 달라진다면 타입 자체에 하나를 자연 순서로 고정하는 것이 오히려 애매할 수 있습니다.
 
-```text
-타입 자체에 대표 순서가 분명함 → Comparable 후보
-문맥마다 정렬 기준이 달라짐     → Comparator 후보
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "Comparable(자연 순서) vs Comparator(문맥별 순서) 선택",
+  "description": "타입 자체에 누구나 합의하는 대표 순서가 하나 분명하면 Comparable을 구현하고, 화면·요구사항마다 정렬 기준이 바뀌면 Comparator로 분리합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Comparable 후보",
+        "badge": "자연 순서",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "적합 조건",
+            "value": "타입 자체에 대표 순서가 분명함"
+          },
+          {
+            "label": "위치",
+            "value": "도메인 타입 내부(compareTo)"
+          }
+        ]
+      },
+      {
+        "title": "Comparator 후보",
+        "badge": "외부 정렬 기준",
+        "tone": "success",
+        "items": [
+          {
+            "label": "적합 조건",
+            "value": "이름·가입일·점수 등 문맥마다 기준이 달라짐"
+          },
+          {
+            "label": "위치",
+            "value": "호출·유스케이스 경계에서 별도 주입"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 `Comparable`은 단순히 “정렬 가능하게 만드는 인터페이스”가 아니라 **타입 자체가 제공하는 대표적인 순서 계약**이라고 이해하면 됩니다.

@@ -43,9 +43,52 @@ resolve 결과가 기준 디렉터리 밖으로 벗어날 수 있음
 
 표시 이름을 저장 경로로 사용하지 않는 예입니다. 경로 정규화, 링크, 파일 내용 검사, 다운로드 인가를 별도로 확인합니다.
 
-```text
-originalName: "resume.pdf"   ← 화면에 표시할 메타데이터
-storageKey  : UUID/무작위 값     ← 실제 저장 키
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "표시 파일명과 내부 저장 키의 분리",
+  "description": "사용자가 올린 원본 파일명은 메타데이터로만 보관하고, 실제 스토리지 경로에는 서버가 생성한 무작위 키를 사용해 경로 탐색 공격을 차단합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "originalName (표시용)",
+        "badge": "메타데이터",
+        "tone": "neutral",
+        "summary": "화면에 노출하거나 다운로드 헤더에 참고하는 값",
+        "items": [
+          {
+            "label": "예시 값",
+            "value": "resume.pdf"
+          },
+          {
+            "label": "저장 경로 사용",
+            "value": "금지 (경로 조작 위험)",
+            "tone": "danger"
+          }
+        ]
+      },
+      {
+        "title": "storageKey (저장용)",
+        "badge": "내부 식별자",
+        "tone": "success",
+        "summary": "서버가 생성해 실제 파일 시스템·오브젝트 키로 사용",
+        "items": [
+          {
+            "label": "예시 값",
+            "value": "UUID / 무작위 문자열"
+          },
+          {
+            "label": "저장 경로 사용",
+            "value": "허용 (예측·조작 불가)",
+            "tone": "success"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 실제 파일·객체 저장소 경로는 서버가 생성하고, 사용자가 준 이름은 화면에 표시할 정보로만 취급합니다.
@@ -62,11 +105,55 @@ storageKey  : UUID/무작위 값     ← 실제 저장 키
 
 저장 키가 무작위여도 다른 사용자의 비공개 파일 주소를 알게 되면 다운로드할 수 있는 구조라면 BOLA가 남습니다.
 
-```text
-GET /files/{id}
-   │
-   ├─ 파일 존재?
-   └─ 현재 인증 주체 canRead(파일)?
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "비공개 파일 다운로드 인가 흐름",
+  "description": "무작위 저장 키를 사용하더라도 다운로드 요청 시 파일 존재 여부와 현재 인증 주체의 읽기 권한을 반드시 검증해야 BOLA를 방지할 수 있습니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "req",
+        "label": "GET /files/{id} 요청",
+        "detail": "클라이언트가 파일 식별자로 다운로드를 요청한다",
+        "tone": "primary"
+      },
+      {
+        "id": "exists",
+        "label": "파일 존재 여부 확인",
+        "detail": "DB 메타데이터와 저장소에서 대상 파일을 조회한다",
+        "branches": [
+          {
+            "label": "없음 → 404 반환",
+            "condition": "미존재",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "id": "authz",
+        "label": "소유권·읽기 권한 검사",
+        "detail": "현재 인증 주체가 canRead(파일) 조건을 만족하는지 확인한다",
+        "tone": "primary",
+        "branches": [
+          {
+            "label": "허용 → 파일 스트림 반환",
+            "condition": "권한 있음",
+            "tone": "success"
+          },
+          {
+            "label": "거부 → 403/404 반환",
+            "condition": "권한 없음",
+            "tone": "danger"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### 경로 정규화만으로 끝내지 않는다

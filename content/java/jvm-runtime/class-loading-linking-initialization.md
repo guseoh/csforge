@@ -59,9 +59,34 @@ class Config {
 
 준비 단계는 개념적으로 소스에 적힌 초기화식의 결과를 실행하는 단계가 아닙니다.
 
-```text
-port -> 0
-name -> null
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "클래스 링크 준비(Preparation) 단계의 static 필드 기본값",
+  "description": "준비(preparation) 단계에서는 소스의 초기화식을 실행하지 않고 static 필드에 JVM 타입별 기본값(int=0, 참조=null)만 먼저 할당합니다.",
+  "params": {
+    "rows": [
+      {
+        "label": "static 필드 (준비 단계)",
+        "annotation": "초기화식 실행 전 타입 기본값 설정",
+        "cells": [
+          {
+            "value": "0",
+            "sublabel": "int port",
+            "tone": "primary"
+          },
+          {
+            "value": "null",
+            "sublabel": "String name",
+            "tone": "neutral"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 `8080`을 대입하거나 `loadName()`을 호출하는 소스 초기화식은 초기화 단계에서 실행됩니다. 컴파일 시점 상수에는 별도 규칙이 있으므로 모든 정적 필드의 처리를 하나로 일반화하지 않습니다.

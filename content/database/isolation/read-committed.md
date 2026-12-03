@@ -34,12 +34,27 @@ T1이 같은 transaction 안에 있어도 두 SELECT의 시작 시점이 다르�
 
 하나의 SELECT가 실행되는 도중 다른 transaction이 commit했다고 해서 같은 SELECT의 앞쪽 row와 뒤쪽 row가 서로 다른 snapshot을 보는 식으로 움직이지는 않습니다. statement가 시작할 때 정한 snapshot 기준으로 visible row를 읽습니다.
 
-```text
-SELECT 시작 ───────────────────────── SELECT 종료
-      │
-      └─ snapshot S 사용
-
-중간에 T2 COMMIT ──► 다음 statement에서는 보일 수 있음
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "READ COMMITTED 문장 스냅샷 수명",
+  "description": "하나의 SELECT 실행 도중에는 시작 시점의 스냅샷 S를 끝까지 유지하며, 중간에 발생한 T2의 COMMIT은 다음 문장의 새 스냅샷부터 관측된다.",
+  "params": {
+    "participants": [
+      { "id": "t1", "label": "T1", "role": "조회 트랜잭션", "tone": "primary" },
+      { "id": "snap", "label": "스냅샷 관리자", "role": "MVCC Snapshot", "tone": "neutral" },
+      { "id": "t2", "label": "T2", "role": "갱신 트랜잭션", "tone": "warning" }
+    ],
+    "steps": [
+      { "from": "t1", "to": "snap", "label": "첫 번째 SELECT 시작 (snapshot S 획득)", "detail": "문장 시작 시점 기준 스냅샷 S를 고정", "kind": "request", "tone": "primary" },
+      { "from": "t2", "to": "snap", "label": "T2 COMMIT 완료", "detail": "T1의 SELECT 실행 도중 새 버전 커밋", "kind": "async", "tone": "warning" },
+      { "from": "snap", "to": "t1", "label": "SELECT 종료까지 snapshot S 유지", "detail": "실행 중인 문장에서는 T2 커밋이 보이지 않음", "kind": "response", "tone": "success" },
+      { "from": "t1", "to": "snap", "label": "다음 statement 시작 (새 snapshot S2)", "detail": "새 스냅샷을 얻으므로 T2의 COMMIT 결과 관측 가능", "kind": "request", "tone": "primary" }
+    ]
+  }
+}
 ```
 
 ### concurrent UPDATE는 단순 snapshot read보다 더 복잡하다

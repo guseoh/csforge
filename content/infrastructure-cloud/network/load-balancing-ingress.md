@@ -38,17 +38,59 @@ references:
 
 애플리케이션 인스턴스가 여러 개라면 클라이언트가 각 인스턴스 주소를 직접 알 필요는 없습니다. 앞단의 부하 분산 장치나 Ingress가 안정적인 진입점을 제공하고, 경로 규칙에 따라 실제 백엔드로 트래픽을 전달할 수 있습니다.
 
-```text
-클라이언트
-   │ HTTPS
-   ▼
-부하 분산 장치 / Ingress
-   │ host/path 기반 경로 규칙
-   ▼
-Service / 백엔드 집합
-   ├─ 인스턴스 A
-   ├─ 인스턴스 B
-   └─ 인스턴스 C
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "외부 HTTPS 요청의 진입점과 백엔드 부하 분산 구조",
+  "description": "클라이언트 요청은 부하 분산 장치·Ingress의 host/path 규칙을 거쳐 Service와 여러 애플리케이션 인스턴스로 분산됩니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "client-layer",
+        "title": "외부 클라이언트",
+        "tone": "neutral",
+        "nodes": [
+          { "id": "client", "label": "클라이언트", "detail": "개별 인스턴스 주소를 알지 않고 고정 진입점으로 요청", "tone": "neutral" }
+        ]
+      },
+      {
+        "id": "ingress-layer",
+        "title": "트래픽 진입점",
+        "tone": "primary",
+        "nodes": [
+          { "id": "lb", "label": "부하 분산 장치 / Ingress", "badge": "HTTPS", "detail": "host/path 기반 경로 규칙으로 백엔드 집합 선택", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "service-layer",
+        "title": "서비스 추상화",
+        "tone": "primary",
+        "nodes": [
+          { "id": "svc", "label": "Service / 백엔드 집합", "detail": "정상 상태 인스턴스 목록으로 트래픽을 전달", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "backend-layer",
+        "title": "애플리케이션 인스턴스",
+        "tone": "success",
+        "nodes": [
+          { "id": "inst-a", "label": "인스턴스 A", "tone": "success" },
+          { "id": "inst-b", "label": "인스턴스 B", "tone": "success" },
+          { "id": "inst-c", "label": "인스턴스 C", "tone": "success" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "client", "to": "lb", "label": "HTTPS", "tone": "primary" },
+      { "from": "lb", "to": "svc", "label": "host/path 경로 규칙", "tone": "primary" },
+      { "from": "svc", "to": "inst-a", "tone": "success" },
+      { "from": "svc", "to": "inst-b", "tone": "success" },
+      { "from": "svc", "to": "inst-c", "tone": "success" }
+    ]
+  }
+}
 ```
 
 Kubernetes Ingress API는 안정적이지만 새 기능 개발은 동결(frozen)된 상태이며, 새 기능이 필요하면 Gateway API를 우선 검토하도록 Kubernetes 프로젝트가 안내합니다. Ingress나 Gateway 구현은 별도 컨트롤러가 맡으므로 실제 사용 기능과 지원 범위는 클러스터의 구현체에서 확인해야 합니다.

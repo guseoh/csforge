@@ -21,12 +21,39 @@ references:
 
 스택은 `push`로 한쪽 끝인 top에 원소를 추가하고 `pop`으로 top 원소를 제거하는 LIFO(Last In, First Out) 자료구조다. 가장 나중에 들어온 원소가 가장 먼저 나온다.
 
-```text
-push A → push B → push C
-bottom [A][B][C] top
-
-pop → C
-pop → B
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "스택(Stack)의 LIFO 입출력 구조",
+  "description": "A, B, C 순서로 top에 push하면 가장 나중에 들어온 C가 top에 놓이며, pop을 호출할 때 C, B 순으로 역순 제거됩니다.",
+  "params": {
+    "rows": [
+      {
+        "label": "Stack (LIFO)",
+        "annotation": "1차 pop → C, 2차 pop → B",
+        "cells": [
+          {
+            "value": "A",
+            "sublabel": "bottom",
+            "tone": "neutral"
+          },
+          {
+            "value": "B",
+            "sublabel": "2차 pop",
+            "tone": "primary"
+          },
+          {
+            "value": "C",
+            "sublabel": "top (1차 pop)",
+            "tone": "success"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 핵심 불변식은 현재 저장된 원소 중 **가장 최근에 push된 원소가 다음 pop 대상**이라는 것이다. 배열로 구현한다면 `size`가 live range를 나타내고 `size - 1`이 top이 될 수 있다. Linked structure라면 head를 top으로 사용해 같은 추상 연산을 구현할 수 있다.

@@ -36,16 +36,83 @@ Cookie: SESSION=S123...
 
 애플리케이션 DB보다 접근 통제가 느슨하거나 보관 기간이 길고, 여러 시스템으로 복제될 수도 있습니다.
 
-```text
-애플리케이션
-   │ 표준 출력/파일
-   ▼
-로그 수집기
-   │
-   ├─ 중앙 검색
-   ├─ 알림
-   ├─ 보관소
-   └─ 외부 SaaS
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "로그 파이프라인을 통한 민감정보 확산 경로",
+  "description": "애플리케이션이 남긴 한 줄의 로그는 수집기를 거쳐 중앙 검색, 알림, 장기 보관소, 외부 SaaS까지 복제되므로 민감정보가 포함되면 회수가 매우 어렵습니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "app",
+        "title": "애플리케이션",
+        "nodes": [
+          {
+            "id": "svc",
+            "label": "애플리케이션 프로세스",
+            "detail": "표준 출력(stdout) 또는 파일로 로그 기록",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "id": "collector",
+        "title": "수집 계층",
+        "nodes": [
+          {
+            "id": "agent",
+            "label": "로그 수집기",
+            "detail": "로그를 파싱·전송·복제",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "id": "sinks",
+        "title": "확산 대상 시스템",
+        "subtitle": "DB보다 접근 통제가 느슨하거나 보관 기간이 길 수 있음",
+        "tone": "danger",
+        "nodes": [
+          {
+            "id": "search",
+            "label": "중앙 검색",
+            "tone": "danger"
+          },
+          {
+            "id": "alert",
+            "label": "알림 채널",
+            "tone": "danger"
+          },
+          {
+            "id": "archive",
+            "label": "장기 보관소",
+            "tone": "danger"
+          },
+          {
+            "id": "saas",
+            "label": "외부 SaaS",
+            "tone": "danger"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "svc",
+        "to": "agent",
+        "label": "표준 출력 / 파일"
+      },
+      {
+        "from": "agent",
+        "to": "sinks",
+        "label": "다중 복제 및 전송",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 한 번 비밀정보가 로그에 들어가면 여러 복사본에서 삭제하기 어렵습니다.

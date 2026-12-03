@@ -30,9 +30,39 @@ references:
 
 주문 하나에 `Placed → Paid → Shipped` 순서가 필요하더라도 토픽 전체의 모든 메시지를 직렬 처리할 필요는 없습니다. 먼저 **어떤 업무 단위 안에서만 순서가 필요한지**를 찾습니다.
 
-```text
-order-7: Placed → Paid → Shipped
-order-8: Placed → Cancelled
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "주문 단위별 독립적인 상태 전이 순서",
+  "description": "같은 주문 안에서는 상태 전이 순서가 유지되어야 하지만 서로 다른 주문은 독립적으로 병렬 처리할 수 있습니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "order-7",
+        "badge": "정상 배송 흐름",
+        "tone": "primary",
+        "summary": "order-7 내부 이벤트는 Placed → Paid → Shipped 순서를 유지합니다.",
+        "items": [
+          { "label": "1단계", "value": "Placed (주문 생성)", "tone": "neutral" },
+          { "label": "2단계", "value": "Paid (결제 완료)", "tone": "primary" },
+          { "label": "3단계", "value": "Shipped (배송 시작)", "tone": "success" }
+        ]
+      },
+      {
+        "title": "order-8",
+        "badge": "취소 흐름",
+        "tone": "warning",
+        "summary": "order-8은 order-7과 무관하게 Placed → Cancelled 순서만 보장하면 됩니다.",
+        "items": [
+          { "label": "1단계", "value": "Placed (주문 생성)", "tone": "neutral" },
+          { "label": "2단계", "value": "Cancelled (주문 취소)", "tone": "danger" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 `orderId`처럼 같은 업무 단위를 한 파티션에 모으면 그 파티션에 추가된 레코드 순서를 이용할 수 있습니다. 다른 주문끼리는 서로 다른 파티션에서 병렬로 처리할 수 있습니다.
@@ -53,14 +83,38 @@ order-8: Placed → Cancelled
 
 모든 메시지를 한 파티션에 넣으면 순서를 설명하기는 쉽지만 동시에 처리할 수 있는 범위가 크게 줄어듭니다. 반대로 파티션과 작업자를 많이 늘리면 처리량은 높아질 수 있지만 순서 경계와 핫 파티션을 더 신중하게 관리해야 합니다.
 
-```text
-강한 전역 순서
-→ 단순한 ordering
-→ 낮은 parallelism
-
-key별 순서
-→ aggregate 내부 ordering
-→ aggregate 사이 parallelism 가능
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "전역 순서 vs 키별 순서 트레이드오프",
+  "description": "순서 보장 범위를 전체 토픽으로 넓힐수록 병렬성이 줄어들고, 키 단위로 좁히면 애그리게이트 간 병렬 처리가 가능합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "강한 전역 순서",
+        "badge": "단일 파티션",
+        "tone": "warning",
+        "summary": "모든 메시지를 한 줄로 세워 순서 모델은 단순하지만 확장성이 제한됩니다.",
+        "items": [
+          { "label": "순서 보장", "value": "단순한 전역 ordering", "tone": "primary" },
+          { "label": "병렬 처리", "value": "낮은 parallelism (직렬 병목)", "tone": "danger" }
+        ]
+      },
+      {
+        "title": "key별 순서",
+        "badge": "파티션 분산",
+        "tone": "success",
+        "summary": "업무 키 단위로 순서를 유지하면서 서로 다른 키는 동시에 처리합니다.",
+        "items": [
+          { "label": "순서 보장", "value": "aggregate 내부 ordering 유지", "tone": "primary" },
+          { "label": "병렬 처리", "value": "aggregate 사이 parallelism 가능", "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 업무에서 필요한 것은 대부분 “모든 이벤트의 전역 순서”가 아니라 특정 업무 단위의 상태 전이가 역전되지 않는 것입니다.

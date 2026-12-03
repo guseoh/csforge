@@ -77,11 +77,38 @@ ThreadPoolExecutor executor = new ThreadPoolExecutor(
 
 작업자가 초당 100개를 처리하는데 초당 500개의 작업이 계속 들어온다고 해 보겠습니다.
 
-```text
-들어오는 속도  500/s
-처리 속도      100/s
-───────────────────
-queue 증가     400/s
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "유입 속도와 처리 속도 불균형에 따른 작업 큐 증가",
+  "description": "유입 속도(500/s)가 스레드 풀 처리 속도(100/s)를 계속 웃돌면 매초 400개씩 작업이 큐에 쌓여 지연과 메모리 압박이 누적됩니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "in",
+        "label": "유입 속도 500/s",
+        "detail": "요청이 지속적으로 제출됨",
+        "tone": "warning"
+      },
+      {
+        "id": "proc",
+        "label": "스레드 풀 처리 100/s",
+        "detail": "작업자 처리량 상한 도달",
+        "tone": "primary"
+      },
+      {
+        "id": "q",
+        "label": "큐 적체 +400/s",
+        "badge": "지연 누적",
+        "detail": "큐 상한과 거부 정책 필요",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 큐에 제한이 없다면 당장은 거부가 보이지 않을 수 있지만 대기 시간이 계속 늘고 메모리도 사용합니다. 결국 사용자는 오래된 작업의 결과를 한참 뒤에 받거나 메모리 부족을 만날 수 있습니다.

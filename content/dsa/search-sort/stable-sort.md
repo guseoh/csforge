@@ -21,10 +21,59 @@ references:
 
 안정 정렬은 비교 key가 같은 두 원소의 **입력에서의 상대 순서**를 결과에서도 유지하는 정렬이다.
 
-```text
-input:  A(10), B(20), C(10)
-stable sort by score
-      → A(10), C(10), B(20)
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "안정 정렬(Stable Sort)에서의 동점 원소 상대 순서 보존",
+  "description": "점수가 10으로 같은 A(10)와 C(10)는 입력에서 A가 C보다 앞에 있었으므로, 안정 정렬 결과에서도 A(10)가 C(10)보다 앞에 유지됩니다.",
+  "params": {
+    "rows": [
+      {
+        "label": "정렬 전 (input)",
+        "cells": [
+          {
+            "value": "A(10)",
+            "sublabel": "동점 1번째",
+            "tone": "primary"
+          },
+          {
+            "value": "B(20)",
+            "sublabel": "점수 20",
+            "tone": "neutral"
+          },
+          {
+            "value": "C(10)",
+            "sublabel": "동점 2번째",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "label": "안정 정렬 후",
+        "annotation": "A(10) → C(10) 상대 순서 유지",
+        "cells": [
+          {
+            "value": "A(10)",
+            "sublabel": "순서 유지",
+            "tone": "primary"
+          },
+          {
+            "value": "C(10)",
+            "sublabel": "순서 유지",
+            "tone": "warning"
+          },
+          {
+            "value": "B(20)",
+            "sublabel": "점수 20",
+            "tone": "neutral"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 A와 C의 score는 같지만 A가 먼저 있었으므로 결과에서도 A가 앞선다. Unstable sort에서는 C와 A의 순서가 바뀌어도 score 기준 정렬 자체는 맞을 수 있다.

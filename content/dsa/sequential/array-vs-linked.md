@@ -25,12 +25,62 @@ references:
 
 연결 리스트는 노드를 link로 연결하므로 인덱스 access는 일반적으로 `O(n)`이다. 반면 삽입·삭제할 노드 또는 그 이웃을 이미 알고 있다면 몇 개의 link만 변경해 `O(1)`에 구조를 바꿀 수 있다.
 
-```text
-                 Array        Linked list
-index access     O(1)         O(n)
-sequential scan  O(n)         O(n)
-known-position
-link change      shift O(n)    O(1)
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "배열과 연결 리스트의 주요 연산 복잡도 비교",
+  "description": "배열은 인덱스 임의 접근이 O(1)인 대신 중간 삽입·삭제에 이동 비용이 들고, 연결 리스트는 위치를 이미 알 때 링크 변경이 O(1)인 대신 인덱스 접근이 O(n)입니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "배열 (Array)",
+        "badge": "연속 메모리",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "인덱스 접근",
+            "value": "O(1)",
+            "tone": "success"
+          },
+          {
+            "label": "순차 탐색",
+            "value": "O(n)",
+            "tone": "neutral"
+          },
+          {
+            "label": "알려진 위치 변경",
+            "value": "원소 이동(shift) O(n)",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "title": "연결 리스트 (Linked List)",
+        "badge": "노드 링크",
+        "tone": "success",
+        "items": [
+          {
+            "label": "인덱스 접근",
+            "value": "O(n)",
+            "tone": "warning"
+          },
+          {
+            "label": "순차 탐색",
+            "value": "O(n)",
+            "tone": "neutral"
+          },
+          {
+            "label": "알려진 위치 변경",
+            "value": "링크 변경 O(1)",
+            "tone": "success"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 여기서 표의 `O(n)` scan이 실제 실행 시간까지 같다는 뜻은 아니다. 배열은 연속 메모리 덕분에 캐시 지역성이 좋은 반면 linked structure는 pointer chasing과 per-node 메모리 할당 비용이 생길 수 있다.

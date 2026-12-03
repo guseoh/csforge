@@ -30,10 +30,45 @@ references:
 
 컨슈머가 실패했다고 같은 메시지를 무한히 다시 처리하면 복구가 아니라 장애를 증폭시킬 수 있습니다. 먼저 **시간이 지나면 성공할 가능성이 있는 실패인지, 같은 입력으로 계속 실패할 오류인지**를 구분합니다.
 
-```text
-consumer failure
-   ├─ temporary timeout ─▶ 제한된 retry + backoff
-   └─ invalid payload   ─▶ 정상 흐름에서 분리
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "컨슈머 실패 유형별 재시도와 격리 분기",
+  "description": "일시적 장애는 제한된 재시도와 백오프로 복구하고, 영구적 입력 오류는 정상 흐름에서 격리합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "failure",
+        "label": "Consumer 처리 실패 감지",
+        "detail": "재시도 시 성공 가능성이 있는 일시 오류인지 영구 오류인지 먼저 분류합니다.",
+        "tone": "warning",
+        "branches": [
+          {
+            "label": "제한된 retry + backoff",
+            "condition": "temporary timeout",
+            "detail": "일시적 네트워크·하위 시스템 지연은 간격을 두고 제한 횟수만 재시도합니다.",
+            "tone": "primary"
+          },
+          {
+            "label": "정상 흐름에서 분리 (DLQ)",
+            "condition": "invalid payload",
+            "detail": "같은 입력으로 계속 실패하는 메시지는 즉시 격리해 파티션 막힘을 막습니다.",
+            "tone": "danger"
+          }
+        ]
+      },
+      {
+        "id": "observe",
+        "label": "격리·복구 모니터링",
+        "detail": "재시도 한도 초과 메시지와 DLQ 적재 건을 추적해 원인 수정 후 재처리합니다.",
+        "tone": "neutral"
+      }
+    ]
+  }
+}
 ```
 
 일시적인 네트워크 오류나 하위 시스템 사용 불가는 재시도 후보가 될 수 있습니다. 반면 스키마가 깨졌거나 필수 업무 데이터가 없는 메시지는 반복해도 같은 이유로 실패할 가능성이 큽니다.

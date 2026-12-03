@@ -32,7 +32,10 @@ describe('Java G3 per-Concept declaration and renderer inventory (#292)', () => 
     expect(new Set(sources).size).toBe(145)
     for (const { sourcePath } of audit.conceptsWithoutDiagrams) {
       const source = markdownSource(sourcePath)
-      expect(declarationsOf(bodyOf(source)), sourcePath).toHaveLength(0)
+      const allDeclarations = declarationsOf(bodyOf(source))
+      for (const d of allDeclarations) expect(parseVisualization(d[1]), sourcePath).not.toBeNull()
+      const v1Declarations = allDeclarations.filter((d) => parseVisualization(d[1])?.version === 1)
+      expect(v1Declarations, sourcePath).toHaveLength(0)
     }
   })
 
@@ -42,9 +45,11 @@ describe('Java G3 per-Concept declaration and renderer inventory (#292)', () => 
     for (const item of audit.conceptDiagrams) {
       const source = markdownSource(item.sourcePath)
       const body = bodyOf(source)
-      const declaration = declarationsOf(body)
-      expect(declaration, item.sourcePath).toHaveLength(1)
-      const parsed = parseVisualization(declaration[0][1])
+      const allDeclarations = declarationsOf(body)
+      for (const d of allDeclarations) expect(parseVisualization(d[1]), item.sourcePath).not.toBeNull()
+      const v1Declarations = allDeclarations.filter((d) => parseVisualization(d[1])?.version === 1)
+      expect(v1Declarations, item.sourcePath).toHaveLength(1)
+      const parsed = parseVisualization(v1Declarations[0][1])
       expect(parsed, item.sourcePath).not.toBeNull()
       expect(parsed?.version === 1 ? parsed.type : null, item.sourcePath).toBe(item.visualizationType)
       const example = 'example' in (parsed ?? {}) ? (parsed as { example?: string }).example ?? null : null

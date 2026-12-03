@@ -99,12 +99,48 @@ ZonedDateTime userTime = createdAt.atZone(ZoneId.of("Asia/Seoul"));
 
 지역을 바꿀 때 가장 중요한 질문은 무엇을 보존하려는가입니다.
 
-```text
-사건을 다른 지역 시각으로 표시
-→ 같은 Instant 유지, local 표현만 변경
-
-"어느 지역에서든 현지 오전 9시"라는 일정
-→ local clock 의미를 유지, 실제 Instant는 달라질 수 있음
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "시간대 변환 시 보존할 기준: Instant vs Local 시각",
+  "description": "이미 발생한 사건을 다른 지역 시각으로 보여줄 때는 같은 Instant를 유지하고, 현지 오전 9시 같은 반복 일정은 지역 시계 의미를 유지해 실제 Instant가 달라집니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "사건의 다른 지역 표시",
+        "badge": "Instant 보존",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "보존 대상",
+            "value": "동일한 물리적 시점(Instant) 유지"
+          },
+          {
+            "label": "변화",
+            "value": "지역별 local 표현만 변경 (withZoneSameInstant)"
+          }
+        ]
+      },
+      {
+        "title": "현지 시각 기준 일정",
+        "badge": "Local 시계 보존",
+        "tone": "warning",
+        "items": [
+          {
+            "label": "보존 대상",
+            "value": "어느 지역에서든 현지 오전 9시 의미 유지"
+          },
+          {
+            "label": "변화",
+            "value": "실제 물리적 Instant는 지역마다 달라짐"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 그래서 시간대 변환 API를 읽을 때는 메서드 이름만 외우기보다 **same instant인지 same 지역인지**를 확인해야 합니다.

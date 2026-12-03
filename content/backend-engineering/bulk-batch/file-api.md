@@ -76,14 +76,63 @@ Path temp = Files.createTempFile("catalog-", ".upload");
 
 수초~수분이 걸리는 변환 작업을 하나의 HTTP 요청에서 끝까지 기다리게 할 필요는 없습니다.
 
-```text
-POST upload
-   ↓
-202 + processingId
-   ↓
-백그라운드 처리
-   ↓
-GET status / result
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "파일 업로드와 비동기 후처리 분리 흐름",
+  "description": "시간이 오래 걸리는 파일 변환·검증 작업을 HTTP 요청에서 분리하고, 202 Accepted와 processingId로 상태를 추적하는 패턴입니다.",
+  "params": {
+    "participants": [
+      { "id": "client", "label": "클라이언트", "role": "Caller", "tone": "neutral" },
+      { "id": "api", "label": "API 서버", "role": "Upload Endpoint", "tone": "primary" },
+      { "id": "worker", "label": "백그라운드 워커", "role": "Async Processor", "tone": "success" }
+    ],
+    "steps": [
+      {
+        "from": "client",
+        "to": "api",
+        "label": "POST /uploads",
+        "detail": "파일 업로드 및 처리 요청 전달",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "api",
+        "to": "worker",
+        "label": "작업 등록 (processingId)",
+        "detail": "파일 저장 후 비동기 변환 작업을 큐 또는 DB에 기록",
+        "kind": "async",
+        "tone": "neutral"
+      },
+      {
+        "from": "api",
+        "to": "client",
+        "label": "202 Accepted + processingId",
+        "detail": "처리 완료를 기다리지 않고 추적 식별자를 즉시 반환",
+        "kind": "response",
+        "tone": "success"
+      },
+      {
+        "from": "worker",
+        "to": "worker",
+        "label": "백그라운드 변환·검증 수행",
+        "detail": "수초~수분 소요되는 작업을 독립적으로 완료하고 결과 저장",
+        "kind": "self",
+        "tone": "primary"
+      },
+      {
+        "from": "client",
+        "to": "api",
+        "label": "GET /uploads/{processingId}",
+        "detail": "진행 상태 및 최종 결과 조회",
+        "kind": "request",
+        "tone": "neutral"
+      }
+    ]
+  }
+}
 ```
 
 비동기 처리가 항상 필요한 것은 아닙니다. 파일 크기와 실제 처리 시간을 측정한 뒤 동기 요청의 timeout·작업 스레드 점유가 문제가 될 때 분리합니다.

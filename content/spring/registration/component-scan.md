@@ -22,34 +22,94 @@ references:
 
 Spring Boot의 전형적인 구조에서는 애플리케이션 시작 클래스가 놓인 패키지를 기준으로 하위 패키지를 컴포넌트 스캔 대상으로 잡습니다.
 
-```text
-com.example.shop
-├─ ShopApplication      <- 스캔 시작점 근처
-├─ order
-│  └─ OrderService      <- 발견
-└─ payment
-   └─ PaymentClient
-
-com.other.shared
-└─ LegacyService        <- 범위 밖이면 발견되지 않을 수 있음
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "기준 패키지 하위 스캔 범위와 범위 밖 클래스",
+  "description": "Spring Boot는 시작 클래스(ShopApplication)가 위치한 패키지 아래를 스캔하므로, 다른 최상위 패키지의 클래스는 기본 스캔 대상에서 제외된다.",
+  "params": {
+    "layers": [
+      {
+        "id": "in_scope",
+        "title": "스캔 범위 내 (com.example.shop)",
+        "subtitle": "ShopApplication 기준 하위 패키지 탐색",
+        "tone": "success",
+        "nodes": [
+          { "id": "app", "label": "ShopApplication", "detail": "스캔 시작 기준 패키지 위치", "badge": "Root", "tone": "primary" },
+          { "id": "order", "label": "order.OrderService", "detail": "하위 패키지로 자동 발견·등록", "badge": "발견", "tone": "success" },
+          { "id": "payment", "label": "payment.PaymentClient", "detail": "하위 패키지로 자동 발견·등록", "badge": "발견", "tone": "success" }
+        ]
+      },
+      {
+        "id": "out_scope",
+        "title": "스캔 범위 밖 (com.other.shared)",
+        "subtitle": "별도 스캔 설정이 없으면 제외됨",
+        "tone": "warning",
+        "nodes": [
+          { "id": "legacy", "label": "LegacyService", "detail": "기본 스캔 기준 패키지 밖이라 Bean으로 미발견 가능", "badge": "범위 밖", "tone": "danger" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "app", "to": "order", "label": "하위 패키지 스캔", "tone": "success" },
+      { "from": "app", "to": "payment", "label": "하위 패키지 스캔", "tone": "success" }
+    ]
+  }
+}
 ```
 
 ### 스캔은 클래스를 발견한 뒤 Bean 정의를 등록한다
 
-```text
-스캔 기준 패키지
-      │
-      ▼
-클래스 등록 정보 탐색
-      │
-      ▼
-@Component 계열 stereotype 후보 판별
-      │
-      ▼
-BeanDefinition 등록
-      │
-      ▼
-이후 객체 생성 / 의존성 해결
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "컴포넌트 스캔에서 Bean 객체 생성까지의 등록 흐름",
+  "description": "컴포넌트 스캔은 클래스를 곧바로 객체로 만들지 않고 stereotype 후보를 판별해 BeanDefinition으로 먼저 등록한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "base_pkg",
+        "label": "스캔 기준 패키지 결정",
+        "detail": "@SpringBootApplication 또는 @ComponentScan 지정 범위 확정",
+        "badge": "Scope",
+        "tone": "neutral"
+      },
+      {
+        "id": "inspect",
+        "label": "클래스 메타데이터 탐색",
+        "detail": "classpath 리소스를 읽어 클래스 등록 정보 스캔",
+        "badge": "Scan",
+        "tone": "primary"
+      },
+      {
+        "id": "filter",
+        "label": "@Component 계열 후보 판별",
+        "detail": "@Service, @Repository, @Controller 등 stereotype 및 필터 평가",
+        "badge": "Filter",
+        "tone": "primary"
+      },
+      {
+        "id": "bdef",
+        "label": "BeanDefinition 등록",
+        "detail": "발견된 후보를 컨테이너의 Bean 정의 레지스트리에 기록",
+        "badge": "Registry",
+        "tone": "warning"
+      },
+      {
+        "id": "create",
+        "label": "객체 생성 및 의존성 해결",
+        "detail": "등록된 BeanDefinition을 바탕으로 실제 인스턴스화 수행",
+        "badge": "Instantiate",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 따라서 “클래스가 classpath에 존재한다”와 “Spring Bean으로 등록되었다”는 같은 말이 아닙니다.

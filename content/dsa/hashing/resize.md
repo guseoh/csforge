@@ -21,9 +21,48 @@ references:
 
 해시 테이블의 버킷이나 슬롯 위치는 보통 해시 값과 현재 용량을 함께 사용해 계산한다. 따라서 용량이 바뀌면 같은 키도 다른 위치로 매핑될 수 있다.
 
-```text
-기존 용량 8  → index = map(h, 8)
-새 용량 16   → index = map(h, 16)
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "해시 테이블 리사이즈 전후 위치 매핑 변화",
+  "description": "버킷·슬롯 위치가 해시 값과 현재 용량에 의해 결정되므로 리사이즈 시 기존 항목들을 새 용량 기준으로 모두 재배치(rehashing)해야 합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "기존 용량 8",
+        "badge": "리사이즈 전",
+        "tone": "neutral",
+        "items": [
+          {
+            "label": "위치 계산",
+            "value": "index = map(h, 8)"
+          },
+          {
+            "label": "상태",
+            "value": "부하율 임계치 도달"
+          }
+        ]
+      },
+      {
+        "title": "새 용량 16",
+        "badge": "재배치 필요",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "위치 계산",
+            "value": "index = map(h, 16)"
+          },
+          {
+            "label": "동작",
+            "value": "동일 키도 새 인덱스로 이동"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 그래서 크기 조정은 내부 배열을 단순히 더 큰 공간에 복사하는 작업이 아니다. 새 테이블을 만든 뒤 현재 저장된 각 항목을 새 용량 기준으로 다시 버킷 또는 탐사 순서에 배치해야 한다.

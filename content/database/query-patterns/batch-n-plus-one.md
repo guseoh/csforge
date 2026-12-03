@@ -57,10 +57,39 @@ WHERE id IN (1, 2, 3, 4, ...);
 
 주문 1개에 항목이 10개라면 JOIN 결과는 주문 행이 10번 반복됩니다. DB의 `LIMIT 20`이 “주문 20개”가 아니라 JOIN 결과 20행에 적용될 수 있어 원하는 페이지 의미와 충돌합니다.
 
-```text
-Order 1 × 10 items → 10 rows
-Order 2 × 10 items → 10 rows
-LIMIT 20 → 실제 order는 2개
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "컬렉션 JOIN이 LIMIT 페이지네이션을 왜곡하는 구조",
+  "description": "1:N 컬렉션 JOIN에서는 자식 행 수만큼 부모 주문 행이 복제되므로, LIMIT 20이 주문 20건이 아니라 조인된 20행(실제 주문 2건)에 적용된다.",
+  "params": {
+    "layers": [
+      {
+        "id": "joined",
+        "title": "컬렉션 JOIN 확장 결과 (주문당 10개 항목)",
+        "tone": "warning",
+        "nodes": [
+          { "id": "o1", "label": "Order 1 × 10 items", "detail": "주문 1건이 조인 결과 10행으로 확장", "badge": "10 rows", "tone": "warning" },
+          { "id": "o2", "label": "Order 2 × 10 items", "detail": "주문 1건이 조인 결과 10행으로 확장", "badge": "10 rows", "tone": "warning" }
+        ]
+      },
+      {
+        "id": "limited",
+        "title": "DB LIMIT 20 적용 결과",
+        "tone": "danger",
+        "nodes": [
+          { "id": "res", "label": "실제 반환된 주문: 2건", "detail": "LIMIT 20이 조인 행 기준으로 잘려 페이지 의미가 깨짐", "badge": "페이지 왜곡", "tone": "danger" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "o1", "to": "res", "label": "1~10번째 행 소비", "tone": "warning" },
+      { "from": "o2", "to": "res", "label": "11~20번째 행 소비", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 그래서 “N+1이면 무조건 fetch join”도 정답이 아닙니다. 부모를 먼저 페이지네이션한 뒤 자식을 배치 조회하거나, DTO 쿼리·별도 집계 등을 결과 행 수에 맞춰 선택합니다.

@@ -34,11 +34,29 @@ references:
 
 송금에서 항상 작은 계좌 ID부터 잠근다고 정하면 두 트랜잭션이 반대 순서로 잠금을 잡는 상황을 줄일 수 있습니다.
 
-```text
-Rule: account id 오름차순으로 lock
-
-Transfer 1→2 : lock 1 → lock 2
-Transfer 2→1 : lock 1 → lock 2
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "계좌 ID 오름차순 잠금 규칙으로 교착 상태 예방",
+  "description": "송금 방향과 무관하게 항상 작은 account id부터 잠그면 두 번째 트랜잭션이 첫 자원(계좌 1)에서 대기하므로 대기 순환이 생기지 않는다.",
+  "params": {
+    "participants": [
+      { "id": "t1", "label": "Transfer 1→2", "role": "트랜잭션 1", "tone": "primary" },
+      { "id": "a1", "label": "계좌 1", "role": "id=1 (먼저 잠금)", "tone": "neutral" },
+      { "id": "a2", "label": "계좌 2", "role": "id=2 (나중 잠금)", "tone": "neutral" },
+      { "id": "t2", "label": "Transfer 2→1", "role": "트랜잭션 2", "tone": "warning" }
+    ],
+    "steps": [
+      { "from": "t1", "to": "a1", "label": "lock 계좌 1 획득", "detail": "오름차순 규칙에 따라 id=1부터 잠금", "kind": "request", "tone": "primary" },
+      { "from": "t2", "to": "a1", "label": "lock 계좌 1 요청 (대기)", "detail": "계좌 2를 먼저 잡지 않고 id=1에서 대기해 순환 차단", "kind": "request", "tone": "warning" },
+      { "from": "t1", "to": "a2", "label": "lock 계좌 2 획득 및 COMMIT", "detail": "두 계좌 갱신 후 잠금 모두 해제", "kind": "request", "tone": "success" },
+      { "from": "t2", "to": "a1", "label": "lock 계좌 1 획득", "detail": "대기 해제 후 순서대로 진행", "kind": "response", "tone": "primary" },
+      { "from": "t2", "to": "a2", "label": "lock 계좌 2 획득 및 COMMIT", "detail": "교착 상태 없이 정상 완료", "kind": "request", "tone": "success" }
+    ]
+  }
+}
 ```
 
 두 번째 트랜잭션은 처음부터 계좌 1에서 기다리므로 순환이 생기지 않습니다.

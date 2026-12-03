@@ -53,16 +53,51 @@ Controller가 `int page`를 요구한다면 `abc`를 정수로 바꾸는 과정�
 
 Spring 내부의 예외 클래스나 validator code는 프레임워크 버전과 구현 세부에 영향을 받을 수 있습니다. 클라이언트가 장기간 의존할 외부 오류 코드는 애플리케이션 API 계약으로 정의하고 내부 오류를 여기에 변환하는 편이 안정적입니다.
 
-```text
-MethodArgumentNotValidException
-TypeMismatchException
-HttpMessageNotReadableException
-          │
-          ▼
-API 오류 변환기
-          │
-          ▼
-안정적인 외부 오류 형식
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "내부 바인딩·검증 예외를 안정적인 외부 API 오류로 변환",
+  "description": "Spring 내부 예외 클래스와 검증 코드를 클라이언트에 직접 노출하지 않고 API 오류 변환기를 거쳐 일관된 외부 오류 계약으로 번역한다.",
+  "params": {
+    "layers": [
+      {
+        "id": "internal_ex",
+        "title": "Spring MVC 내부 바인딩·검증 예외",
+        "subtitle": "프레임워크 버전과 구현 세부에 종속된 예외들",
+        "tone": "warning",
+        "nodes": [
+          { "id": "ex_valid", "label": "MethodArgumentNotValidException", "detail": "@Valid Bean Validation 제약 위반", "tone": "warning" },
+          { "id": "ex_type", "label": "TypeMismatchException", "detail": "경로·쿼리 파라미터 타입 변환 실패", "tone": "warning" },
+          { "id": "ex_read", "label": "HttpMessageNotReadableException", "detail": "JSON 문법 오류·역직렬화 불가", "tone": "danger" }
+        ]
+      },
+      {
+        "id": "translator",
+        "title": "API 오류 변환 경계",
+        "tone": "primary",
+        "nodes": [
+          { "id": "err_conv", "label": "API 오류 변환기", "detail": "내부 예외를 애플리케이션 오류 코드와 필드 오류 목록으로 매핑", "badge": "@ExceptionHandler", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "external_res",
+        "title": "외부 클라이언트 오류 계약",
+        "tone": "success",
+        "nodes": [
+          { "id": "api_err", "label": "안정적인 외부 오류 형식", "detail": "code, message, fieldErrors 구조로 클라이언트가 수정 가능하게 응답", "badge": "400 Contract", "tone": "success" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "ex_valid", "to": "err_conv", "label": "검증 오류 전달", "tone": "warning" },
+      { "from": "ex_type", "to": "err_conv", "label": "타입 오류 전달", "tone": "warning" },
+      { "from": "ex_read", "to": "err_conv", "label": "본문 파싱 오류 전달", "tone": "danger" },
+      { "from": "err_conv", "to": "api_err", "label": "외부 오류 계약으로 변환", "tone": "primary" }
+    ]
+  }
+}
 ```
 
 ### 거부된 값을 로그·응답에 그대로 넣지 않는다

@@ -22,16 +22,52 @@ references:
 
 ### 문제보다 해법이 먼저 나오면 검증하기 어렵다
 
-```text
-"느리다"
-   ↓
-측정: 어느 요청? p95? DB? CPU? network?
-   ↓
-원인 후보
-   ↓
-가장 작은 변경
-   ↓
-전후 측정
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "측정 기반 성능 개선 및 기술 선택 루프",
+  "description": "막연한 체감에서 바로 무거운 기술을 도입하지 않고, 측정 → 원인 후보 도출 → 가장 작은 변경 → 전후 측정으로 검증합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "symptom",
+        "label": "문제 제기: \"느리다\"",
+        "detail": "아직 원인과 범위가 특정되지 않은 현상 단계",
+        "tone": "warning"
+      },
+      {
+        "id": "measure",
+        "label": "정량 측정",
+        "detail": "어느 요청인지, p95 지연과 DB·CPU·네트워크 구간 확인",
+        "badge": "Measure",
+        "tone": "primary"
+      },
+      {
+        "id": "cause",
+        "label": "원인 후보 특정",
+        "detail": "실제 병목 구간에 기반한 가설 수립",
+        "tone": "neutral"
+      },
+      {
+        "id": "change",
+        "label": "가장 작은 변경 적용",
+        "detail": "운영 복잡도를 최소화하는 단순한 해법부터 적용",
+        "badge": "Minimal Change",
+        "tone": "primary"
+      },
+      {
+        "id": "verify",
+        "label": "전후 측정으로 효과 검증",
+        "detail": "실제 지표 개선 여부를 확인하고 다음 단계 결정",
+        "badge": "Validate",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 이 과정을 건너뛰고 cache나 message broker를 넣으면 실제 병목은 그대로인데 복잡성만 늘어날 수 있다.

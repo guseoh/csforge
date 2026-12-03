@@ -61,12 +61,38 @@ ON orders(member_id);
 
 API에서 “존재하지 않는 회원입니다”처럼 친절한 오류를 빨리 주기 위해 애플리케이션 검사를 할 수 있습니다. 그래도 마지막 경쟁 조건을 막는 최종 제약은 DB에 둘 수 있습니다.
 
-```text
-API/application check
-  └─ 빠르고 친절한 오류
-
-DB foreign key
-  └─ 모든 write 경로의 최종 무결성
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "애플리케이션 사전 검증과 DB 외래 키의 역할 분담",
+  "description": "애플리케이션 검사는 친절한 사용자 오류를 빠르게 반환하고, DB 외래 키는 동시성 경쟁이나 우회 쓰기 경로까지 포함해 최종 참조 무결성을 보장한다.",
+  "params": {
+    "columns": [
+      {
+        "title": "API / 애플리케이션 검사",
+        "badge": "사용자 경험 계층",
+        "tone": "primary",
+        "summary": "요청 초기에 친절하고 구체적인 오류 메시지를 빠르게 반환한다.",
+        "items": [
+          { "label": "핵심 역할", "value": "존재하지 않는 회원 등 명확한 도메인 오류 안내", "tone": "primary" },
+          { "label": "한계", "value": "조회와 INSERT 사이 동시 삭제·외부 스크립트 우회 차단 불가", "tone": "warning" }
+        ]
+      },
+      {
+        "title": "DB 외래 키 (Foreign Key)",
+        "badge": "최종 무결성 경계",
+        "tone": "success",
+        "summary": "어떤 쓰기 경로를 거치든 고아 참조가 저장되지 않도록 마지막 경계를 지킨다.",
+        "items": [
+          { "label": "핵심 역할", "value": "모든 write 경로의 최종 참조 무결성 보장", "tone": "success" },
+          { "label": "보완 관계", "value": "애플리케이션 검사를 대체하지 않고 경쟁 조건을 최종 차단", "tone": "neutral" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 이 두 층을 구분하면 “이미 서비스에서 검사했으니 외래 키는 필요 없다”와 “외래 키가 있으니 사용자 오류 처리는 필요 없다”라는 양쪽 극단을 피할 수 있습니다.

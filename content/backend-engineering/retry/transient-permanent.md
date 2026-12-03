@@ -24,14 +24,45 @@ Retry는 실패를 해결하는 기능이 아니라 **같은 작업을 다시 �
 
 일시적인 connection reset, 일부 503·429, DB serialization failure처럼 다음 시도에서는 조건이 달라질 수 있는 실패는 transient 후보입니다. 반대로 잘못된 credential, 입력 검증 실패, business rule 위반처럼 같은 입력과 조건으로 반복해도 결과가 바뀌지 않는 실패는 retry가 해결하지 못합니다.
 
-```text
-실패
-  │
-  ├─ 시간이 지나면 조건이 달라질 수 있는가?
-  │        └─ yes → transient 후보
-  │
-  └─ 입력·권한·계약 자체가 잘못됐는가?
-           └─ yes → permanent 후보
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "실패 원인의 재시도 가능성(Transient vs Permanent) 분류",
+  "description": "시간이 지나면 조건이 바뀔 수 있는 일시적 실패와, 같은 입력·권한으로 반복해도 결과가 바뀌지 않는 영구적 실패를 구분합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "fail",
+        "label": "호출 실패 발생",
+        "detail": "예외 유형, HTTP 상태 코드, 오류 원인을 먼저 확인",
+        "tone": "warning"
+      },
+      {
+        "id": "classify",
+        "label": "원인 성격 판별",
+        "detail": "재시도 시 조건이 달라질 가능성이 있는지 점검",
+        "tone": "primary",
+        "branches": [
+          {
+            "label": "Transient 후보 (재시도 검토)",
+            "condition": "시간이 지나면 조건 변화 가능",
+            "detail": "connection reset, 일부 503·429, DB serialization failure 등",
+            "tone": "success"
+          },
+          {
+            "label": "Permanent 후보 (즉시 실패)",
+            "condition": "입력·권한·계약 자체 오류",
+            "detail": "잘못된 credential, 입력 검증 실패, 비즈니스 규칙 위반 등",
+            "tone": "danger"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 HTTP 상태 코드만으로 이 분류를 기계적으로 결정하지는 않습니다. `429`는 서버가 알려 준 대기 시간 뒤 재시도할 수 있고, 어떤 `5xx`는 공급자 계약 오류처럼 반복해도 해결되지 않을 수 있습니다.

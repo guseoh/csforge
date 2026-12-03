@@ -30,10 +30,45 @@ Spring Security에서 `SecurityFilterChain` 빈을 여러 개 정의해도 모�
 
 `http.securityMatcher("/api/**")`는 **이 SecurityFilterChain이 적용되는 요청 범위**를 결정합니다. 그 안의 `authorizeHttpRequests().requestMatchers(...)`나 `anyRequest()`는 **이미 선택된 체인 내부**의 인가 규칙만 평가합니다.
 
-```text
-등록된 체인 A: securityMatcher("/api/**")
-  /api/orders   → 체인 A 선택 → A 내부 anyRequest().authenticated() 검사
-  /admin/users  → A와 일치하지 않음 → 다른 체인 없으면 Spring Security 보호 밖
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "securityMatcher와 체인 내부 인가 규칙의 분리",
+  "description": "securityMatcher(\"/api/**\")는 체인 A가 적용될 요청 범위만 결정합니다. 일치하지 않는 /admin/users는 다른 체인이 없으면 보안 보호 밖에 놓일 수 있습니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "match",
+        "label": "체인 A: securityMatcher(\"/api/**\")",
+        "detail": "요청 경로가 체인 A의 적용 범위에 속하는지 먼저 판별한다",
+        "tone": "primary",
+        "branches": [
+          {
+            "label": "체인 A 선택 → 인증 검사",
+            "condition": "/api/orders",
+            "detail": "체인 A 내부의 anyRequest().authenticated() 적용",
+            "tone": "success"
+          },
+          {
+            "label": "체인 A 미적용 → 보호 누락 위험",
+            "condition": "/admin/users",
+            "detail": "일치하는 다른 SecurityFilterChain이 없으면 보안 필터 미적용",
+            "tone": "danger"
+          }
+        ]
+      },
+      {
+        "id": "rule",
+        "label": "선택된 체인 내부 인가 규칙 평가",
+        "detail": "authorizeHttpRequests 규칙은 매칭된 체인 안에서만 동작한다",
+        "tone": "neutral"
+      }
+    ]
+  }
+}
 ```
 
 예를 들어 별도로 `/admin/**` 체인을 만들지 않았고 catch-all 체인도 없다면 `/admin/users`는 A 내부의 `anyRequest().authenticated()`에 의해 보호되지 않습니다. 서비스 정책에 맞는 마지막 catch-all 체인을 명시적으로 배치해 인증 또는 거부 규칙을 적용하고, **체인 밖에서 누락되는 경로가 없는지 실제 요청으로 확인**해야 합니다. 모든 경로를 단순히 `permitAll`로 설정하는 것과, 체인 자체가 일치하지 않는 것은 서로 다릅니다.

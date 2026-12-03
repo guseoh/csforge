@@ -31,11 +31,74 @@ address(i) = base + i × elementSize
 
 반면 중간에 원소를 삽입하거나 삭제하면서 순서를 유지하려면 뒤쪽 원소를 이동해야 한다.
 
-```text
-[A][B][C][D]
-insert X at 2
-[A][B][X][C][D]
-        ← C,D 이동 필요
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "배열 중간 삽입 시 뒤쪽 원소의 이동(Shift)",
+  "description": "연속된 메모리 순서를 유지하기 위해 인덱스 2에 X를 삽입하면 기존 C와 D를 한 칸씩 뒤로 밀어야 합니다.",
+  "params": {
+    "rows": [
+      {
+        "label": "삽입 전",
+        "cells": [
+          {
+            "value": "A",
+            "sublabel": "idx 0",
+            "tone": "neutral"
+          },
+          {
+            "value": "B",
+            "sublabel": "idx 1",
+            "tone": "neutral"
+          },
+          {
+            "value": "C",
+            "sublabel": "idx 2",
+            "tone": "warning"
+          },
+          {
+            "value": "D",
+            "sublabel": "idx 3",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "label": "idx 2에 X 삽입 후",
+        "annotation": "C, D가 우측으로 1칸씩 이동",
+        "cells": [
+          {
+            "value": "A",
+            "sublabel": "idx 0",
+            "tone": "neutral"
+          },
+          {
+            "value": "B",
+            "sublabel": "idx 1",
+            "tone": "neutral"
+          },
+          {
+            "value": "X",
+            "sublabel": "신규 삽입",
+            "tone": "primary"
+          },
+          {
+            "value": "C",
+            "sublabel": "이동됨",
+            "tone": "warning"
+          },
+          {
+            "value": "D",
+            "sublabel": "이동됨",
+            "tone": "warning"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 이동해야 하는 원소 수가 입력 크기에 비례할 수 있으므로 일반적인 중간 삽입·삭제는 `O(n)`이다. **배열의 핵심 상충 관계는 빠른 인덱스 접근과 좋은 지역성을 얻는 대신, 크기 변경과 중간 이동 비용을 감수하는 것**이다.

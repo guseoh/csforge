@@ -45,16 +45,46 @@ RETURNING sku_id;
 
 주문 INSERT 뒤 재고 차감에서 SQL 오류가 나거나, 조건에 맞는 재고 행이 없어 애플리케이션이 트랜잭션을 취소하면 둘 다 롤백하도록 경계를 만들 수 있습니다.
 
-```text
-BEGIN
-  │
-  ├─ order INSERT ✓
-  ├─ inventory UPDATE error / no row
-  ├─ application rolls back on no row
-  │
-  ▼
-ROLLBACK
-  └─ 둘 다 transaction 전 상태
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Atomicity: 주문 생성 후 재고 차감 실패 시 전체 롤백 흐름",
+  "description": "같은 트랜잭션 안에서 주문 INSERT가 성공했더라도 재고 UPDATE가 오류나 0행 반환으로 실패하면 ROLLBACK으로 두 작업 모두 트랜잭션 전 상태로 되돌린다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "begin",
+        "label": "BEGIN (트랜잭션 시작)",
+        "detail": "주문 생성과 재고 차감을 하나의 원자적 경계로 묶음",
+        "tone": "primary"
+      },
+      {
+        "id": "ins",
+        "label": "order INSERT 성공",
+        "detail": "주문 행이 트랜잭션 내부에 기록됨",
+        "badge": "성공",
+        "tone": "success"
+      },
+      {
+        "id": "inv",
+        "label": "inventory UPDATE 오류 또는 0행",
+        "detail": "조건 미충족(0행)을 애플리케이션이 감지해 롤백 결정",
+        "badge": "실패 감지",
+        "tone": "danger"
+      },
+      {
+        "id": "rb",
+        "label": "ROLLBACK 완료",
+        "detail": "주문 INSERT와 재고 모두 트랜잭션 이전 상태로 원복",
+        "badge": "All-or-Nothing",
+        "tone": "warning"
+      }
+    ]
+  }
+}
 ```
 
 원자성은 외부 결제 API 호출까지 자동으로 되돌려 주는 기능은 아닙니다. DB 롤백이 HTTP로 이미 전송된 결제를 취소하지는 못합니다.

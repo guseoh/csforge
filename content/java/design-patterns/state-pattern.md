@@ -103,9 +103,48 @@ State 객체가 다음 상태를 직접 Context에 설정할 수도 있고, 다�
 
 둘 다 인터페이스와 여러 구현 객체를 사용해 코드 모양이 비슷할 수 있습니다.
 
-```text
-전략 패턴(Strategy) → 어떤 정책을 선택할 것인가
-상태 패턴(State) → 현재 상태에서 무엇을 할 수 있고 어디로 전이하는가
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "전략 패턴(Strategy)과 상태 패턴(State)의 의도 비교",
+  "description": "두 패턴은 인터페이스와 구현체 구조가 비슷하지만, Strategy는 교체 가능한 정책 선택에, State는 현재 상태의 허용 동작과 전이 규칙에 초점을 둡니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "전략 패턴 (Strategy)",
+        "badge": "정책 선택",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "핵심 질문",
+            "value": "어떤 알고리즘·정책을 선택할 것인가"
+          },
+          {
+            "label": "교체 주체",
+            "value": "주로 외부·호출자가 정책을 주입"
+          }
+        ]
+      },
+      {
+        "title": "상태 패턴 (State)",
+        "badge": "상태·전이 모델",
+        "tone": "success",
+        "items": [
+          {
+            "label": "핵심 질문",
+            "value": "현재 상태에서 무엇을 할 수 있고 어디로 전이하는가"
+          },
+          {
+            "label": "교체 주체",
+            "value": "객체 생명주기 이벤트에 따라 상태가 전이"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 할인 계산 방식을 고르는 문제는 Strategy에 가깝고, 주문이 `PAID → SHIPPED`로 진행되면서 가능한 행동이 달라지는 문제는 State에 가깝습니다.

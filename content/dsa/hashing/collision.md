@@ -21,10 +21,60 @@ references:
 
 서로 다른 키가 같은 해시 값이나 같은 버킷·슬롯 후보를 선택하는 현상을 충돌이라고 한다. 제한된 수의 저장 위치에 더 큰 키 공간을 매핑하기 때문에 일반적인 해시 테이블에서는 충돌이 정상적으로 발생할 수 있다.
 
-```text
-키 A ─┐
-      ├─> 버킷 3
-키 B ─┘
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "서로 다른 키의 동일 버킷 충돌",
+  "description": "넓은 키 공간을 제한된 수의 버킷에 매핑하므로 서로 다른 키 A와 키 B가 같은 버킷 3으로 대응되는 충돌이 자연스럽게 발생합니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "keys",
+        "title": "입력 키 공간",
+        "nodes": [
+          {
+            "id": "keyA",
+            "label": "키 A",
+            "tone": "primary"
+          },
+          {
+            "id": "keyB",
+            "label": "키 B",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "id": "buckets",
+        "title": "해시 테이블 버킷",
+        "nodes": [
+          {
+            "id": "b3",
+            "label": "버킷 3",
+            "badge": "충돌 발생",
+            "detail": "체이닝 또는 개방 주소법으로 충돌 해결 필요",
+            "tone": "danger"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "keyA",
+        "to": "b3",
+        "label": "인덱스 3 매핑"
+      },
+      {
+        "from": "keyB",
+        "to": "b3",
+        "label": "인덱스 3 매핑",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 충돌이 발생했다고 둘 중 하나를 버릴 수는 없다. 해시 테이블은 같은 후보 위치에 여러 키가 있다는 전제 아래 실제 키가 같은지 확인하면서 원하는 항목을 찾아야 한다.

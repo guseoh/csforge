@@ -74,11 +74,47 @@ qualifier를 단순히 Bean 이름 문자열을 맞추는 용도로만 보기보
 
 아래처럼 서비스마다 qualifier 문자열이 수십 개 퍼져 있다면 구현 선택 책임이 너무 많은 곳에 흩어진 것일 수 있습니다.
 
-```text
-Controller A -> @Qualifier("foo")
-Service B    -> @Qualifier("bar")
-Service C    -> @Qualifier("foo")
-Scheduler D  -> @Qualifier("batch")
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "문자열 @Qualifier가 호출자 전반에 분산된 구조",
+  "description": "각 서비스·컨트롤러마다 문자열 qualifier를 직접 지정하면 구현 선택 책임이 여러 계층에 흩어져 리팩터링과 설정 변경이 어려워진다.",
+  "params": {
+    "layers": [
+      {
+        "id": "callers",
+        "title": "호출자 Bean (선택 책임 분산)",
+        "subtitle": "각 주입 지점이 구현 이름 문자열에 직접 결합",
+        "tone": "warning",
+        "nodes": [
+          { "id": "ctrl_a", "label": "Controller A", "detail": "@Qualifier(\"foo\") 직접 지정", "tone": "warning" },
+          { "id": "svc_b", "label": "Service B", "detail": "@Qualifier(\"bar\") 직접 지정", "tone": "warning" },
+          { "id": "svc_c", "label": "Service C", "detail": "@Qualifier(\"foo\") 중복 지정", "tone": "warning" },
+          { "id": "sched_d", "label": "Scheduler D", "detail": "@Qualifier(\"batch\") 직접 지정", "tone": "warning" }
+        ]
+      },
+      {
+        "id": "candidates",
+        "title": "동일 타입 구현 후보 Bean",
+        "subtitle": "설정 경계에서 한 번 조립하는 대신 문자열로 개별 참조됨",
+        "tone": "neutral",
+        "nodes": [
+          { "id": "bean_foo", "label": "foo 구현체", "badge": "Bean", "tone": "neutral" },
+          { "id": "bean_bar", "label": "bar 구현체", "badge": "Bean", "tone": "neutral" },
+          { "id": "bean_batch", "label": "batch 구현체", "badge": "Bean", "tone": "neutral" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "ctrl_a", "to": "bean_foo", "label": "@Qualifier(\"foo\")", "tone": "warning" },
+      { "from": "svc_b", "to": "bean_bar", "label": "@Qualifier(\"bar\")", "tone": "warning" },
+      { "from": "svc_c", "to": "bean_foo", "label": "@Qualifier(\"foo\")", "tone": "warning" },
+      { "from": "sched_d", "to": "bean_batch", "label": "@Qualifier(\"batch\")", "tone": "warning" }
+    ]
+  }
+}
 ```
 
 구현 선택이 환경 설정이나 한 기능의 조립 결정이라면 설정 코드에서 한 번 선택해 더 구체적인 어댑터를 주입하는 편이 나을 수도 있습니다.

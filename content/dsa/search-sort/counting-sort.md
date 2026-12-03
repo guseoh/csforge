@@ -21,10 +21,70 @@ references:
 
 계수 정렬은 key가 작은 정수 범위에 있다는 정보를 이용해 원소끼리 직접 비교하지 않고 정렬한다. 값 범위가 `0..k-1`이라면 크기 k의 count 배열을 만들고 각 값의 빈도를 센다.
 
-```text
-input : 2 0 2 1 0
-value : 0 1 2
-count : 2 1 2
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "계수 정렬의 입력 배열과 빈도(count) 배열 매핑",
+  "description": "값의 범위가 0..2로 작을 때 원소끼리 비교하지 않고 각 값이 등장한 횟수를 count 배열의 해당 인덱스에 누적합니다.",
+  "params": {
+    "rows": [
+      {
+        "label": "input 배열",
+        "annotation": "원본 입력 5개",
+        "cells": [
+          {
+            "value": "2",
+            "sublabel": "idx 0",
+            "tone": "primary"
+          },
+          {
+            "value": "0",
+            "sublabel": "idx 1",
+            "tone": "neutral"
+          },
+          {
+            "value": "2",
+            "sublabel": "idx 2",
+            "tone": "primary"
+          },
+          {
+            "value": "1",
+            "sublabel": "idx 3",
+            "tone": "warning"
+          },
+          {
+            "value": "0",
+            "sublabel": "idx 4",
+            "tone": "neutral"
+          }
+        ]
+      },
+      {
+        "label": "count 배열",
+        "annotation": "인덱스 = 값, 저장값 = 빈도",
+        "cells": [
+          {
+            "value": "2",
+            "sublabel": "값 0",
+            "tone": "success"
+          },
+          {
+            "value": "1",
+            "sublabel": "값 1",
+            "tone": "success"
+          },
+          {
+            "value": "2",
+            "sublabel": "값 2",
+            "tone": "success"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 단순 정수라면 count를 작은 key부터 읽어 `0,0,1,2,2`를 만들 수 있다. Record를 stable하게 정렬해야 한다면 누적 count를 이용해 각 key가 들어갈 output range를 계산하고 기존 상대 순서를 보존하도록 배치한다.

@@ -50,14 +50,40 @@ class OrderRepositoryTest { ... }
 
 슬라이스는 애플리케이션 컨텍스트에서 특정 영역의 자동 설정과 컴포넌트만 집중적으로 로드합니다.
 
-```text
-@WebMvcTest
-  -> MVC 인프라 + 선택한 Controller
-  -> Service 협력 객체는 mock/stub으로 대체할 수 있음
-
-@DataJpaTest
-  -> JPA/Repository/영속성 인프라 중심
-  -> 실제 Entity 매핑과 쿼리를 검증
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "대표 슬라이스 테스트의 컨텍스트 로딩 범위 비교",
+  "description": "슬라이스 테스트는 mock 전용 테스트가 아니라, 특정 계층의 Spring 자동 설정과 인프라만 선별적으로 로드해 통합 동작을 검증한다.",
+  "params": {
+    "columns": [
+      {
+        "title": "@WebMvcTest",
+        "badge": "웹 슬라이스",
+        "tone": "primary",
+        "summary": "MVC 요청 매핑, 인자 바인딩, 검증, JSON 오류 계약 검증에 집중한다.",
+        "items": [
+          { "label": "로드 범위", "value": "Spring MVC 인프라 + 지정한 Controller", "tone": "primary" },
+          { "label": "협력 객체", "value": "Service 계층은 @MockitoBean 등으로 대체 가능", "tone": "neutral" },
+          { "label": "제외 영역", "value": "JPA Repository, DB, 전체 비즈니스 서비스 빈", "tone": "warning" }
+        ]
+      },
+      {
+        "title": "@DataJpaTest",
+        "badge": "영속성 슬라이스",
+        "tone": "success",
+        "summary": "실제 JPA/Hibernate와 데이터베이스 위에서 매핑·쿼리·제약을 검증한다.",
+        "items": [
+          { "label": "로드 범위", "value": "JPA, Spring Data Repository, 영속성 인프라 중심", "tone": "success" },
+          { "label": "검증 방식", "value": "Repository를 mock하지 않고 실제 쿼리·매핑 실행", "tone": "primary" },
+          { "label": "제외 영역", "value": "Controller, 웹 필터 등 HTTP MVC 계층", "tone": "neutral" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 `@DataJpaTest`가 Repository를 mock한다는 뜻은 아닙니다. 어떤 슬라이스인지에 따라 실제 Framework 통합을 꽤 깊게 검증할 수 있습니다.

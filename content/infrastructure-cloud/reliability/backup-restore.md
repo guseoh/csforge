@@ -40,9 +40,22 @@ RTO는 서비스가 중단된 시점부터 복구될 때까지 허용할 **최�
 
 복제본(replica)은 주 시스템 장애 시 빠르게 전환하거나 읽기 부하를 분산하는 데 도움이 될 수 있습니다. 하지만 잘못된 DELETE나 잘못된 애플리케이션 쓰기 역시 복제본에 전달될 수 있습니다.
 
-```text
-사용자 실수 DELETE
-주 시스템 ─▶ 복제본에도 반영
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "논리적 삭제 오류의 주 시스템·복제본 전파",
+  "description": "복제본은 주 시스템의 변경을 그대로 따라가므로 잘못된 DELETE나 버그성 쓰기도 복제본에 동일하게 반영됩니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "mistake", "label": "사용자 실수 DELETE", "detail": "잘못된 조건의 삭제·갱신 쿼리가 실행됩니다.", "tone": "danger" },
+      { "id": "primary", "label": "주 시스템 반영", "detail": "원본 데이터베이스에 삭제 변경이 정상 커밋됩니다.", "tone": "warning" },
+      { "id": "replica", "label": "복제본에도 동일 반영", "detail": "복제 스트림을 통해 복제본에서도 데이터가 함께 삭제되므로 별도 백업이 필요합니다.", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 이런 실패에서 이전 상태로 돌아가려면 독립된 백업, 버전 관리, 시점 복구 같은 별도 복구 수단이 필요합니다.

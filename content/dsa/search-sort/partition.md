@@ -23,8 +23,47 @@ Partition은 현재 range를 완전히 정렬하는 연산이 아니라, pivot�
 
 예를 들어 한 구현에서는 다음과 같이 생각할 수 있다.
 
-```text
-[ < pivot | >= pivot | unclassified | pivot ]
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "파티션 진행 중 배열의 불변식 구간 분할",
+  "description": "Lomuto 방식 파티션이 진행되는 동안 배열은 pivot 미만 구간, pivot 이상 구간, 미분류 구간, 그리고 끝 위치의 pivot으로 나뉩니다.",
+  "params": {
+    "rows": [
+      {
+        "label": "파티션 구간 불변식",
+        "cells": [
+          {
+            "value": "pivot 미만",
+            "sublabel": "확정 좌측",
+            "span": 2,
+            "tone": "primary"
+          },
+          {
+            "value": "pivot 이상",
+            "sublabel": "확정 우측",
+            "span": 2,
+            "tone": "warning"
+          },
+          {
+            "value": "unclassified",
+            "sublabel": "미분류",
+            "span": 2,
+            "tone": "neutral"
+          },
+          {
+            "value": "pivot",
+            "sublabel": "기준값",
+            "span": 1,
+            "tone": "success"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 새 원소를 하나 검사할 때 pivot보다 작다면 `< pivot` 구간 끝으로 이동시키고, 그렇지 않다면 현재 구간에 남긴다. 매 반복에서 unclassified 영역은 반드시 줄어든다.

@@ -31,24 +31,88 @@ FROM orders;
 
 결과는 다음처럼 행 수가 유지됩니다.
 
-```text
-id  │ member │ amount │ member_total
-────┼────────┼────────┼─────────────
-101 │ 7      │ 1000   │ 3000
-102 │ 7      │ 2000   │ 3000
-103 │ 8      │ 5000   │ 5000
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "윈도 함수 SUM() OVER 결과 (원래 행 수 유지)",
+  "description": "GROUP BY와 달리 개별 주문 행(101, 102, 103)이 모두 유지되며 각 행에 회원별 합계(member_total) 컬럼이 추가된다.",
+  "params": {
+    "rows": [
+      {
+        "label": "Row #1",
+        "annotation": "member 7 파티션",
+        "cells": [
+          { "value": "101", "sublabel": "id", "tone": "neutral" },
+          { "value": "7", "sublabel": "member_id", "tone": "primary" },
+          { "value": "1000", "sublabel": "amount", "tone": "neutral" },
+          { "value": "3000", "sublabel": "member_total", "tone": "success" }
+        ]
+      },
+      {
+        "label": "Row #2",
+        "annotation": "member 7 파티션",
+        "cells": [
+          { "value": "102", "sublabel": "id", "tone": "neutral" },
+          { "value": "7", "sublabel": "member_id", "tone": "primary" },
+          { "value": "2000", "sublabel": "amount", "tone": "neutral" },
+          { "value": "3000", "sublabel": "member_total", "tone": "success" }
+        ]
+      },
+      {
+        "label": "Row #3",
+        "annotation": "member 8 파티션",
+        "cells": [
+          { "value": "103", "sublabel": "id", "tone": "neutral" },
+          { "value": "8", "sublabel": "member_id", "tone": "warning" },
+          { "value": "5000", "sublabel": "amount", "tone": "neutral" },
+          { "value": "5000", "sublabel": "member_total", "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### PARTITION BY는 그룹처럼 묶지만 행을 없애지 않는다
 
 `PARTITION BY member_id`는 계산 범위를 회원별로 나눕니다. 그러나 GROUP BY와 달리 각 주문 행 자체는 남습니다.
 
-```text
-partition member=7
-  ├─ order 101
-  └─ order 102
-       │ SUM window
-       └─ 각 row에 3000 부착
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "PARTITION BY member_id 윈도 계산과 행 보존",
+  "description": "member=7 파티션 안의 주문 101과 102를 묶어 합계 3000을 계산하되, 행을 하나로 합치지 않고 각 주문 행에 계산 결과를 그대로 부착한다.",
+  "params": {
+    "layers": [
+      {
+        "id": "part",
+        "title": "partition member = 7 (계산 범위)",
+        "tone": "primary",
+        "nodes": [
+          { "id": "in101", "label": "order 101", "detail": "amount = 1000", "tone": "primary" },
+          { "id": "in102", "label": "order 102", "detail": "amount = 2000", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "win",
+        "title": "SUM(amount) OVER 계산 결과 (행 보존)",
+        "tone": "success",
+        "nodes": [
+          { "id": "out101", "label": "order 101 + 3000", "detail": "원래 행 유지, member_total=3000 부착", "badge": "행 유지", "tone": "success" },
+          { "id": "out102", "label": "order 102 + 3000", "detail": "원래 행 유지, member_total=3000 부착", "badge": "행 유지", "tone": "success" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "in101", "to": "out101", "label": "윈도 합계 3000 부착", "tone": "success" },
+      { "from": "in102", "to": "out102", "label": "윈도 합계 3000 부착", "tone": "success" }
+    ]
+  }
+}
 ```
 
 ### ORDER BY를 넣으면 순서 의존 계산이 가능하다

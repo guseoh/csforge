@@ -37,10 +37,52 @@ Map<OrderStatus, List<Order>> byStatus = orders.stream()
 
 결과는 상태마다 여러 주문을 가진 Map입니다.
 
-```text
-READY     → [Order1, Order4]
-PAID      → [Order2]
-CANCELLED → [Order3]
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "Collectors.groupingBy 상태별 주문 그룹화 결과",
+  "description": "groupingBy(Order::status)는 각 주문 상태를 키로 삼아 해당 상태에 속하는 주문들을 리스트로 묶은 Map을 생성합니다.",
+  "params": {
+    "rows": [
+      {
+        "label": "READY",
+        "annotation": "2건 그룹화",
+        "cells": [
+          {
+            "value": "Order1",
+            "tone": "primary"
+          },
+          {
+            "value": "Order4",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "label": "PAID",
+        "annotation": "1건 그룹화",
+        "cells": [
+          {
+            "value": "Order2",
+            "tone": "success"
+          }
+        ]
+      },
+      {
+        "label": "CANCELLED",
+        "annotation": "1건 그룹화",
+        "cells": [
+          {
+            "value": "Order3",
+            "tone": "danger"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 후속 수집기(downstream collector)를 사용하면 각 그룹에서 다시 개수나 합계를 계산할 수 있습니다.

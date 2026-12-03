@@ -30,10 +30,50 @@ references:
 
 비동기 시스템에서는 프로듀서와 컨슈머를 동시에 배포하기 어렵습니다. 토픽 안에는 이전 버전 메시지가 오래 남아 있을 수 있고, 장애 복구나 프로젝션 재구축을 위해 과거 레코드를 다시 읽기도 합니다. 그래서 메시지 페이로드는 내부 DTO보다 **더 긴 시간 동안 여러 버전의 코드가 공유하는 계약**이 됩니다.
 
-```text
-old producer ─┐
-              ├─ topic: old/new payload 공존 ─▶ old/new consumer
-new producer ─┘
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "토픽 내 구·신 페이로드 공존 구조",
+  "description": "배포 전환 기간에는 이전 버전과 새 버전 프로듀서·컨슈머가 하나의 토픽에서 구·신 페이로드를 함께 다룹니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "producers",
+        "title": "프로듀서 계층",
+        "tone": "primary",
+        "nodes": [
+          { "id": "old-prod", "label": "old producer", "badge": "v1", "tone": "neutral" },
+          { "id": "new-prod", "label": "new producer", "badge": "v2", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "topic",
+        "title": "공유 토픽",
+        "tone": "warning",
+        "nodes": [
+          { "id": "mixed-topic", "label": "old / new payload 공존", "detail": "이전 레코드와 신규 레코드가 같은 토픽에 함께 존재합니다.", "tone": "warning" }
+        ]
+      },
+      {
+        "id": "consumers",
+        "title": "컨슈머 계층",
+        "tone": "success",
+        "nodes": [
+          { "id": "old-cons", "label": "old consumer", "badge": "v1", "tone": "neutral" },
+          { "id": "new-cons", "label": "new consumer", "badge": "v2", "tone": "success" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "old-prod", "to": "mixed-topic", "label": "old payload", "tone": "neutral" },
+      { "from": "new-prod", "to": "mixed-topic", "label": "new payload", "tone": "primary" },
+      { "from": "mixed-topic", "to": "old-cons", "label": "소비", "tone": "warning" },
+      { "from": "mixed-topic", "to": "new-cons", "label": "소비", "tone": "success" }
+    ]
+  }
+}
 ```
 
 ### 필드 추가도 컨슈머 가정에 따라 달라진다
@@ -58,13 +98,37 @@ Confluent Schema Registry 용어에서 호환성 방향은 다음처럼 정의�
 
 새 컨슈머가 이전 페이로드를 읽을 수 있는 하위 호환성만 확보된 경우, 새 프로듀서를 먼저 배포하면 아직 남아 있는 이전 컨슈머가 새 페이로드를 처리하지 못할 수 있습니다. 새 컨슈머를 먼저 모두 배포하고 이전 컨슈머를 종료한 뒤 프로듀서를 바꾸는 순서가 안전합니다. 이전 컨슈머도 새 페이로드를 읽을 수 있는 상위 호환성이 확보됐다면 다른 순서를 선택할 수 있으므로, 실제 읽기·쓰기 조합과 배포 중 공존 기간을 확인합니다.
 
-```text
-1. 새 consumer 배포
-   └─ 이전 payload를 처리할 수 있는지 확인
-2. 이전 consumer 종료
-   └─ 새 payload를 읽지 못하는 reader 제거
-3. 새 producer 배포
-   └─ 새 payload 생산 시작
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "하위 호환 스키마의 안전한 배포 순서",
+  "description": "새 컨슈머가 이전 페이로드를 읽을 수 있는 하위 호환 구성에서는 컨슈머를 먼저 교체한 뒤 새 프로듀서를 배포합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "deploy-new-c",
+        "label": "1. 새 consumer 배포",
+        "detail": "이전 payload를 문제없이 처리할 수 있는지 확인합니다.",
+        "tone": "primary"
+      },
+      {
+        "id": "stop-old-c",
+        "label": "2. 이전 consumer 종료",
+        "detail": "새 payload를 읽지 못하는 이전 reader를 모두 제거합니다.",
+        "tone": "warning"
+      },
+      {
+        "id": "deploy-new-p",
+        "label": "3. 새 producer 배포",
+        "detail": "모든 컨슈머가 준비된 상태에서 새 payload 생산을 시작합니다.",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 실제 순서는 호환성 방향과 제품 배포 구조에 따라 달라집니다.

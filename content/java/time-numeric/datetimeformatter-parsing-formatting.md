@@ -48,9 +48,40 @@ String text = time.format(formatter);
 
 Pattern은 단순한 출력 예시 문자열이 아닙니다. 각 문자가 서로 다른 필드를 나타냅니다.
 
-```text
-MM -> month
-mm -> minute
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "DateTimeFormatter 패턴 대소문자 구분 (MM vs mm)",
+  "description": "DateTimeFormatter 패턴은 단순 예시가 아니라 각 문자가 서로 다른 시간 필드를 뜻하므로 대문자 MM(월)과 소문자 mm(분)을 혼동하면 완전히 잘못된 값이 출력됩니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "MM (대문자)",
+        "badge": "월 (Month)",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "의미",
+            "value": "연도 중 월 (01~12)"
+          }
+        ]
+      },
+      {
+        "title": "mm (소문자)",
+        "badge": "분 (Minute)",
+        "tone": "warning",
+        "items": [
+          {
+            "label": "의미",
+            "value": "시간 중 분 (00~59)"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 대소문자 하나가 의미를 바꿀 수 있으므로 중요한 외부 형식이라면 패턴 정의를 API 문서와 대조해야 합니다. `yyyy`와 `uuuu`처럼 비슷해 보여도 달력 의미가 다른 문자도 있습니다.
@@ -85,9 +116,40 @@ application/domain 책임
 
 `Locale`은 월 이름이나 요일 이름처럼 **사람에게 표시되는 언어·지역 표현**에 영향을 줍니다. `ZoneId`는 한 실제 순간을 어느 지역 시각으로 표현할지 결정합니다.
 
-```text
-Locale -> January / 1월 같은 문자 표현
-ZoneId -> 같은 Instant가 지역별로 몇 시인지 계산
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "Locale(언어·표현)과 ZoneId(지역 시각 계산)의 역할 분리",
+  "description": "Locale은 월·요일의 언어와 문화권 표기 방식을 결정하고, ZoneId는 동일한 Instant 시점을 해당 지역의 몇 시로 환산할지 결정합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Locale",
+        "badge": "언어·표기",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "역할",
+            "value": "January / 1월 같은 언어·지역 문자 표현 결정"
+          }
+        ]
+      },
+      {
+        "title": "ZoneId",
+        "badge": "시간대 규칙",
+        "tone": "success",
+        "items": [
+          {
+            "label": "역할",
+            "value": "같은 Instant가 특정 지역에서 몇 시인지 계산"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 `LocalDateTime`처럼 원래 시간대가 없는 값에 formatter를 사용한다고 숨은 실제 시점이 자동으로 생기지는 않습니다.

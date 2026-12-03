@@ -30,13 +30,42 @@ references:
 
 같은 애플리케이션 이미지를 로컬·스테이징·운영 환경에서 재사용하려면 DB 접속 주소, 기능 플래그, 시간 제한처럼 환경에 따라 달라지는 값을 이미지 밖에서 공급해야 합니다.
 
-```text
-버전이 고정된 이미지
-    + 실행 환경 설정
-    + Secret 참조
-          │
-          ▼
-      실행 프로세스
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "불변 이미지와 외부 설정·Secret의 실행 시점 결합",
+  "description": "버전이 고정된 애플리케이션 이미지에 환경별 실행 설정과 Secret 참조를 외부에서 주입해 실행 프로세스를 구성합니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "inputs",
+        "title": "실행 입력 요소",
+        "subtitle": "이미지는 불변으로 유지하고 환경값·비밀은 외부 주입",
+        "tone": "primary",
+        "nodes": [
+          { "id": "image", "label": "버전이 고정된 이미지", "badge": "불변", "tone": "primary" },
+          { "id": "config", "label": "실행 환경 설정", "badge": "환경별", "detail": "DB 주소, 기능 플래그, 타임아웃 등", "tone": "neutral" },
+          { "id": "secret", "label": "Secret 참조", "badge": "민감 정보", "detail": "자격 증명·토큰·인증서 키 참조", "tone": "warning" }
+        ]
+      },
+      {
+        "id": "runtime",
+        "title": "런타임 실행 단위",
+        "tone": "success",
+        "nodes": [
+          { "id": "process", "label": "실행 프로세스", "detail": "동일 이미지로 로컬·스테이징·운영 환경에 맞게 기동", "tone": "success" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "image", "to": "process", "label": "실행 코드", "tone": "primary" },
+      { "from": "config", "to": "process", "label": "설정 주입", "tone": "neutral" },
+      { "from": "secret", "to": "process", "label": "비밀 주입", "tone": "warning" }
+    ]
+  }
+}
 ```
 
 이 구조는 환경마다 이미지를 다시 만드는 대신 **배포 산출물과 환경 입력을 분리**합니다.

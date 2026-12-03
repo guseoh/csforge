@@ -44,10 +44,38 @@ idempotency_record
 
 처음에는 `key=abc`로 10,000원 결제를 요청했는데 다음 요청이 같은 key로 20,000원을 보냈다고 해 보겠습니다.
 
-```text
-key = abc
-first payload  → amount 10,000
-second payload → amount 20,000
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "동일 Idempotency Key에 다른 Payload가 들어온 충돌 상황",
+  "description": "같은 key=abc로 서로 다른 금액(10,000원 vs 20,000원)을 요청하면 첫 결과를 조용히 반환하지 않고 payload 불일치 오류로 거부해야 합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "첫 번째 요청 (key=abc)",
+        "badge": "최초 기록",
+        "tone": "primary",
+        "items": [
+          { "label": "Idempotency Key", "value": "abc", "tone": "primary" },
+          { "label": "Payload (amount)", "value": "10,000원", "tone": "success" },
+          { "label": "처리", "value": "요청 지문(fingerprint)과 결과를 저장", "tone": "neutral" }
+        ]
+      },
+      {
+        "title": "두 번째 요청 (key=abc)",
+        "badge": "Payload 불일치",
+        "tone": "danger",
+        "items": [
+          { "label": "Idempotency Key", "value": "abc (동일)", "tone": "warning" },
+          { "label": "Payload (amount)", "value": "20,000원 (다름)", "tone": "danger" },
+          { "label": "올바른 대응", "value": "첫 결과를 재사용하지 않고 422/409 오류 반환", "tone": "danger" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 두 요청을 같은 논리 작업이라고 취급해 첫 응답을 그대로 돌려주면 클라이언트가 예상한 작업과 다른 결과가 됩니다. 그래서 request fingerprint나 주요 parameter를 저장하고 **같은 key에 다른 payload가 들어오면 충돌로 거절**하는 정책을 둘 수 있습니다. Stripe의 idempotent request도 같은 key 재사용 시 parameter 차이를 검사하는 사례를 제공합니다.
@@ -56,12 +84,38 @@ second payload → amount 20,000
 
 요청 형식 검증에서 바로 실패해 실제 작업이 시작되지 않았다면 그 key를 소비하지 않을 수도 있습니다. 반대로 주문 INSERT와 commit이 끝난 뒤 응답 전송만 실패했다면 같은 key의 재요청은 새로운 주문을 만들지 않고 이미 확정된 결과를 반환해야 합니다.
 
-```text
-검증 실패
-→ operation 미시작: key 처리 정책 선택
-
-DB commit 완료
-→ operation 완료: 재요청에 완료 결과 재사용
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "작업 단계별 Idempotency Key 확정 정책 비교",
+  "description": "요청 검증 단계에서 실패해 실제 작업이 시작되지 않은 경우와 DB 커밋까지 완료된 경우는 key 소비 정책이 달라집니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "요청 검증 실패 시",
+        "badge": "Operation 미시작",
+        "tone": "warning",
+        "summary": "실제 비즈니스 작업이 시작되기 전 실패한 상태입니다.",
+        "items": [
+          { "label": "상태", "value": "부수 효과 및 DB 반영 없음", "tone": "neutral" },
+          { "label": "Key 처리 정책", "value": "key를 소비하지 않거나 정책에 따라 재사용 허용 여부 결정", "tone": "warning" }
+        ]
+      },
+      {
+        "title": "DB Commit 완료 시",
+        "badge": "Operation 완료",
+        "tone": "success",
+        "summary": "응답 전송이 실패했더라도 작업 자체는 이미 확정된 상태입니다.",
+        "items": [
+          { "label": "상태", "value": "주문 INSERT 및 트랜잭션 커밋 완료", "tone": "success" },
+          { "label": "Key 처리 정책", "value": "같은 key 재요청 시 새 주문을 만들지 않고 확정 결과 재사용", "tone": "primary" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 실패를 어디까지 저장하고 재사용할지는 제품 의미와 복구 정책에 따라 달라질 수 있으므로 명시적으로 정합니다.

@@ -32,14 +32,36 @@ CREATE TABLE member (
 
 이 정의는 단순히 열 이름을 정하는 것이 아닙니다. `member_id`는 정수 계열이어야 하고, `email`과 `nickname`은 NULL일 수 없다는 **허용 가능한 행의 조건**을 만듭니다. 이후 들어오는 각 행은 이 스키마를 만족해야 합니다.
 
-```text
-member
-┌───────────┬──────────────────────┬──────────┐
-│ member_id │ email                │ nickname │
-├───────────┼──────────────────────┼──────────┤
-│ 1         │ a@example.com        │ alice    │
-│ 2         │ b@example.com        │ bob      │
-└───────────┴──────────────────────┴──────────┘
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "member 스키마를 만족하는 튜플 집합",
+  "description": "각 튜플은 member_id(PK), email(NOT NULL), nickname(NOT NULL) 속성 제약을 충족하며 물리적 순서가 아니라 값의 조합으로 존재한다.",
+  "params": {
+    "rows": [
+      {
+        "label": "Tuple #1",
+        "annotation": "member_id = 1",
+        "cells": [
+          { "value": "1", "sublabel": "member_id (PK)", "tone": "primary" },
+          { "value": "a@example.com", "sublabel": "email (NOT NULL)", "span": 2, "tone": "neutral" },
+          { "value": "alice", "sublabel": "nickname", "tone": "neutral" }
+        ]
+      },
+      {
+        "label": "Tuple #2",
+        "annotation": "member_id = 2",
+        "cells": [
+          { "value": "2", "sublabel": "member_id (PK)", "tone": "primary" },
+          { "value": "b@example.com", "sublabel": "email (NOT NULL)", "span": 2, "tone": "neutral" },
+          { "value": "bob", "sublabel": "nickname", "tone": "neutral" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 관계형 모델에서 중요한 것은 “첫 번째 행, 두 번째 행”이라는 물리 순서가 아닙니다. SQL 결과에 `ORDER BY`가 없다면 애플리케이션이 안정적인 출력 순서를 기대해서는 안 됩니다. 페이지네이션에서 안정적인 정렬 기준이 필요한 이유도 여기와 연결됩니다.
@@ -54,14 +76,46 @@ member
 
 SQL 테이블에서 어떤 값을 같은 개체의 식별자로 볼지는 키가 결정합니다. 실무에서는 `PRIMARY KEY`로 한 행을 안정적으로 식별하는 경우가 많습니다.
 
-```text
-사람이라는 의미상의 동일성
-        │
-        ▼
-member_id = 17
-        │
-        ├─ email 변경 가능
-        └─ nickname 변경 가능
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "개체 식별자(PK)와 변경 가능한 속성의 분리",
+  "description": "사람이라는 의미상 동일성은 불변 식별자 member_id로 고정하고, email이나 nickname처럼 바뀔 수 있는 속성과 구분한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "entity",
+        "label": "사람이라는 의미상의 동일성",
+        "detail": "도메인에서 같은 회원으로 추적해야 하는 대상",
+        "tone": "neutral"
+      },
+      {
+        "id": "pk",
+        "label": "식별자 member_id = 17",
+        "detail": "행의 정체성을 안정적으로 고정하는 PRIMARY KEY",
+        "badge": "불변 식별자",
+        "tone": "primary",
+        "branches": [
+          {
+            "label": "email 변경 가능",
+            "condition": "속성 갱신",
+            "detail": "이메일이 바뀌어도 member_id=17은 같은 회원",
+            "tone": "success"
+          },
+          {
+            "label": "nickname 변경 가능",
+            "condition": "속성 갱신",
+            "detail": "닉네임이 바뀌어도 행의 정체성은 유지됨",
+            "tone": "success"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 이메일이 바뀌어도 같은 회원이라면 이메일은 식별자 자체가 아닙니다. 즉 “행의 모든 컬럼 값”과 “이 행이 누구인가”는 다른 문제입니다.

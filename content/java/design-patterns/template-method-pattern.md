@@ -20,8 +20,43 @@ references:
 
 여러 작업이 **전체 처리 순서는 같고 일부 단계만 다를 때** 각 구현이 전체 흐름을 복사하면 순서 규칙까지 중복될 수 있습니다.
 
-```text
-검증 → 변환 → 저장 → 후처리
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "템플릿 메서드가 고정하는 공통 처리 골격",
+  "description": "검증, 변환, 저장, 후처리처럼 전체 순서는 동일하고 일부 단계의 구현만 다를 때 상위 템플릿 메서드가 실행 골격을 고정합니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "val",
+        "label": "1. 검증",
+        "detail": "입력·사전 조건 확인",
+        "tone": "primary"
+      },
+      {
+        "id": "tr",
+        "label": "2. 변환",
+        "detail": "하위 타입별 변형 지점",
+        "tone": "warning"
+      },
+      {
+        "id": "save",
+        "label": "3. 저장",
+        "detail": "공통 영속화 단계",
+        "tone": "primary"
+      },
+      {
+        "id": "post",
+        "label": "4. 후처리",
+        "detail": "알림·정리 등 마무리",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 Template Method 패턴은 이 공통 순서를 상위 타입이 소유하고, 달라져야 하는 일부 단계만 하위 타입의 override 지점으로 둡니다.
@@ -94,9 +129,40 @@ class CsvImportJob extends ImportJob {
 
 압축 방식과 암호화 방식처럼 서로 독립적으로 조합되는 정책까지 모두 하위 클래스로 표현하면 조합 수가 빠르게 늘 수 있습니다.
 
-```text
-공통 실행 순서       → Template Method 후보
-독립적으로 교체할 정책 → Strategy/합성 후보
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "Template Method vs Strategy·합성 선택 기준",
+  "description": "고정된 실행 순서 골격을 공유하면 Template Method가 어울리고, 압축·암호화처럼 독립적으로 조합·교체되는 정책은 Strategy와 합성이 적합합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Template Method 후보",
+        "badge": "상속 기반 골격",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "적합한 상황",
+            "value": "공통 실행 순서가 고정되고 일부 단계만 변형"
+          }
+        ]
+      },
+      {
+        "title": "Strategy / 합성 후보",
+        "badge": "조합·교체 유연",
+        "tone": "success",
+        "items": [
+          {
+            "label": "적합한 상황",
+            "value": "독립적으로 교체·조합해야 하는 여러 정책"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 따라서 “공통 코드가 있다”는 이유만으로 Template Method를 적용하기보다 **정말 하나의 알고리즘 골격을 공유하는 하위 타입 관계인지**를 먼저 확인해야 합니다. 단순한 중복이라면 작은 helper나 협력 객체가 더 직접적일 수 있습니다.

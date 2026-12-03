@@ -39,10 +39,31 @@ LIMIT 20 OFFSET 20;
 
 `created_at` 값이 같은 row가 여러 개라면 그것만으로는 상대 순서가 완전히 결정되지 않습니다. `id` 같은 unique tie-breaker를 함께 사용하면 동일한 데이터 상태에서 정렬 순서를 안정적으로 만들 수 있습니다.
 
-```text
-ORDER BY created_at DESC, id DESC
-                          ▲
-                          └─ 같은 created_at 안의 순서를 결정
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "안정적인 페이지네이션을 위한 ORDER BY 정렬 키 구성",
+  "description": "created_at이 같은 row가 여러 개일 때 고유 식별자(id)를 tie-breaker로 두어 상대 순서를 결정적으로 고정합니다.",
+  "params": {
+    "rows": [
+      {
+        "label": "ORDER BY 절",
+        "annotation": "결정적 정렬 순서 보장",
+        "cells": [
+          { "value": "ORDER BY", "sublabel": "정렬 키워드", "span": 2, "tone": "neutral" },
+          { "value": "created_at DESC", "sublabel": "주 정렬 기준", "span": 3, "tone": "primary" },
+          { "value": "id DESC", "sublabel": "동률 순서 결정", "span": 3, "tone": "success" }
+        ],
+        "groups": [
+          { "label": "중복 가능 키", "start": 1, "span": 1, "tone": "primary" },
+          { "label": "Unique Tie-Breaker", "start": 2, "span": 1, "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 다만 deterministic ordering이 여러 HTTP 요청을 하나의 DB snapshot으로 묶어 주는 것은 아닙니다. 첫 페이지와 두 번째 페이지 사이에 row가 삽입·삭제되면 offset 기반 페이지네이션에서는 중복이나 누락이 생길 수 있습니다. 정렬 안정성과 요청 간 snapshot 일관성은 다른 문제입니다.
@@ -74,10 +95,45 @@ LIMIT 20 OFFSET 100000
 
 페이지 번호와 총 페이지 수를 제공하려면 별도의 `COUNT(*)`가 필요할 수 있습니다. 하지만 UI가 "다음 항목이 더 있는가"만 필요하다면 `size + 1`개를 조회해 `hasNext`만 계산하는 방식이 더 적합할 수 있습니다.
 
-```text
-총 페이지 수가 제품 기능인가?
-  ├─ yes → count 비용까지 포함해 설계
-  └─ no  → 다음 페이지 존재 여부만 계산 가능
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "총 페이지 수 필요 여부에 따른 조회 전략 분기",
+  "description": "UI가 총 페이지 수를 실제로 요구하는지 여부에 따라 별도 COUNT(*) 비용을 감수할지, size + 1 조회로 hasNext만 계산할지 결정합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "ask",
+        "label": "총 페이지 수가 제품 기능인가?",
+        "detail": "UI 요구사항에서 전체 건수·페이지 번호 표시가 필수인지 확인",
+        "tone": "primary",
+        "branches": [
+          {
+            "label": "COUNT(*) 비용 포함 설계",
+            "condition": "Yes (필수)",
+            "detail": "별도 count 쿼리 비용과 인덱스 전략까지 함께 설계",
+            "tone": "warning"
+          },
+          {
+            "label": "hasNext만 계산 (size + 1)",
+            "condition": "No (불필요)",
+            "detail": "전체 건수 조회 없이 다음 페이지 존재 여부만 가볍게 계산",
+            "tone": "success"
+          }
+        ]
+      },
+      {
+        "id": "resp",
+        "label": "응답 메타데이터 계약 확정",
+        "detail": "선택한 전략에 맞게 totalCount 또는 hasNext 필드를 API로 제공",
+        "tone": "neutral"
+      }
+    ]
+  }
+}
 ```
 
 페이지네이션을 선택할 때는 framework의 `Page<T>`를 기본값처럼 쓰기보다 **목록이 요구하는 이동 방식, 데이터 규모, 정렬 안정성, count 비용, 한 요청의 최대 자원 사용량**을 함께 봐야 합니다.

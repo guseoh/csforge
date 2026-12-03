@@ -82,12 +82,40 @@ Lock은 중요한 해결책이지만 유일한 해결책은 아닙니다. Immuta
 
 한 스레드의 쓰기가 다른 스레드에 올바르게 관찰되는지와, 여러 단계의 갱신 사이에 다른 스레드가 끼어들 수 없는지는 별개의 질문입니다.
 
-```text
-가시성(visibility) / 순서 보장(ordering)
-→ 한 thread의 write를 다른 thread가 어떤 규칙으로 관찰하는가
-
-원자성(atomicity)
-→ 여러 단계를 하나의 분할 불가능한 상태 전이로 다뤄야 하는가
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "동시성에서 가시성·순서 보장과 원자성의 구분",
+  "description": "다른 스레드의 쓰기를 올바르게 관찰하는 문제(가시성·순서)와 여러 갱신 단계를 끼어들기 없이 묶는 문제(원자성)는 별도로 판단해야 합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "가시성 / 순서 보장",
+        "badge": "Visibility & Ordering",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "핵심 질문",
+            "value": "한 스레드의 write를 다른 스레드가 어떤 규칙으로 관찰하는가"
+          }
+        ]
+      },
+      {
+        "title": "원자성",
+        "badge": "Atomicity",
+        "tone": "warning",
+        "items": [
+          {
+            "label": "핵심 질문",
+            "value": "여러 단계를 하나의 분할 불가능한 상태 전이로 다뤄야 하는가"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 그래서 `volatile int count`는 `count++` 전체를 원자적 increment로 만들지 않습니다. 이후의 `volatile`, `synchronized`, 원자적 클래스는 각각 이 두 문제를 어떤 범위에서 해결하는지 구분해서 배워야 합니다.

@@ -47,16 +47,54 @@ public OrderEntity create(@RequestBody OrderEntity entity) {
 
 대신 다음처럼 경계를 통과할 때 필요한 의미만 변환할 수 있습니다.
 
-```text
-HTTP Request
-   ↓
-Request DTO
-   ↓
-Application Command
-   ↓
-Domain creation / behavior
-   ↓
-Persistence adapter
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "계층 경계를 통과하는 데이터 변환 파이프라인",
+  "description": "외부 HTTP 요청을 영속성 엔티티에 직접 바인딩하지 않고, 각 계층 경계에서 필요한 의미만 변환해 전달합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "http",
+        "label": "HTTP Request",
+        "detail": "클라이언트가 전송한 외부 프로토콜 입력",
+        "badge": "Transport",
+        "tone": "neutral"
+      },
+      {
+        "id": "dto",
+        "label": "Request DTO",
+        "detail": "API 계약을 표현하고 입력 형식 검증 수행",
+        "badge": "API Layer",
+        "tone": "primary"
+      },
+      {
+        "id": "cmd",
+        "label": "Application Command",
+        "detail": "유스케이스 실행에 필요한 의도와 값만 전달",
+        "badge": "Application",
+        "tone": "primary"
+      },
+      {
+        "id": "domain",
+        "label": "Domain Creation / Behavior",
+        "detail": "도메인 불변식을 지키며 객체 생성 및 상태 전이",
+        "badge": "Domain",
+        "tone": "success"
+      },
+      {
+        "id": "persist",
+        "label": "Persistence Adapter",
+        "detail": "도메인 상태를 저장소 모델로 영속화",
+        "badge": "Infrastructure",
+        "tone": "neutral"
+      }
+    ]
+  }
+}
 ```
 
 각 단계가 분리되면 API 표현, 유스케이스 입력, 도메인 상태, DB 저장 구조를 서로 다른 변경 이유로 다룰 수 있습니다.

@@ -22,10 +22,51 @@ references:
 
 ### Comparator는 실제 차이보다 순서의 부호를 표현한다
 
-```text
-음수 -> 첫 번째 값이 앞
-0    -> 현재 비교 기준에서 동점
-양수 -> 첫 번째 값이 뒤
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "Comparator.compare 반환 부호의 의미",
+  "description": "Comparator는 두 값의 실제 차이 크기가 아니라 음수·0·양수 부호로 첫 번째 인자(a)가 두 번째 인자(b)보다 앞인지, 동점인지, 뒤인지를 표현합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "음수 반환",
+        "badge": "a가 앞",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "정렬 결과",
+            "value": "첫 번째 값이 두 번째 값보다 앞에 위치"
+          }
+        ]
+      },
+      {
+        "title": "0 반환",
+        "badge": "동점",
+        "tone": "neutral",
+        "items": [
+          {
+            "label": "정렬 결과",
+            "value": "현재 비교 기준에서 같은 순위로 판단"
+          }
+        ]
+      },
+      {
+        "title": "양수 반환",
+        "badge": "a가 뒤",
+        "tone": "warning",
+        "items": [
+          {
+            "label": "정렬 결과",
+            "value": "첫 번째 값이 두 번째 값보다 뒤에 위치"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 따라서 다음처럼 뺄셈으로 비교하는 것은 피하는 편이 안전합니다.

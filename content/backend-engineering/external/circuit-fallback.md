@@ -42,9 +42,38 @@ Resilience4j 같은 구현에서는 최소 표본 수, sliding window, failure r
 
 Breaker가 `CLOSED` 상태라면 실제 remote 호출은 여전히 실행됩니다. 한 호출이 얼마나 오래 기다릴지는 timeout/deadline이 제한해야 합니다.
 
-```text
-timeout          → 한 호출이 기다릴 수 있는 시간
-circuit breaker  → 최근 실패 상태를 보고 새 호출을 허용할지
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "Timeout과 Circuit Breaker의 책임 비교",
+  "description": "Timeout은 단일 호출의 대기 시간 상한을, Circuit Breaker는 최근 실패 상태에 따라 새 호출 허용 여부를 결정합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Timeout",
+        "badge": "단일 호출 시간 제한",
+        "tone": "primary",
+        "summary": "하나의 원격 호출이 얼마나 오래 기다릴 수 있는지 상한을 제한합니다.",
+        "items": [
+          { "label": "주요 역할", "value": "한 호출이 기다릴 수 있는 최대 시간 통제", "tone": "primary" },
+          { "label": "필요 시점", "value": "Breaker가 CLOSED 상태일 때도 항상 필요", "tone": "warning" }
+        ]
+      },
+      {
+        "title": "Circuit Breaker",
+        "badge": "호출 허용 여부 제어",
+        "tone": "warning",
+        "summary": "최근 실패율을 기준으로 원격 의존성으로 새 호출을 보낼지 차단할지 판단합니다.",
+        "items": [
+          { "label": "주요 역할", "value": "장애 중인 대상에 대한 새 호출 빠른 차단", "tone": "warning" },
+          { "label": "한계", "value": "이미 실행된 단일 호출의 응답 지연은 막지 못함", "tone": "neutral" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 Timeout이 없는데 breaker만 둔다면 첫 호출들이 매우 오래 매달릴 수 있고, breaker가 OPEN되기 위한 결과 자체도 늦게 쌓일 수 있습니다.
@@ -53,10 +82,42 @@ Timeout이 없는데 breaker만 둔다면 첫 호출들이 매우 오래 매달�
 
 Remote가 느릴 때 CLOSED 상태에서 수백 개 요청이 동시에 들어오면 breaker가 아직 열리기 전 local capacity가 소진될 수 있습니다. Bulkhead는 특정 dependency가 사용할 수 있는 **동시 실행량이나 별도 execution resource를 제한**해 다른 작업까지 함께 고갈되는 것을 줄이는 패턴입니다.
 
-```text
-Circuit breaker → 호출 허용 여부
-Bulkhead        → 동시에 사용할 수 있는 capacity
-Timeout         → 호출 하나의 시간 상한
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "원격 호출 보호 장치 3종의 책임 분리",
+  "description": "Circuit Breaker, Bulkhead, Timeout은 서로 대체하는 관계가 아니라 호출 허용·동시 자원·시간 상한을 각기 맡습니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Circuit Breaker",
+        "badge": "호출 허용 여부",
+        "tone": "warning",
+        "items": [
+          { "label": "통제 대상", "value": "최근 실패 상태에 따라 새 호출 진입 허용/차단", "tone": "warning" }
+        ]
+      },
+      {
+        "title": "Bulkhead",
+        "badge": "동시 실행량 격리",
+        "tone": "primary",
+        "items": [
+          { "label": "통제 대상", "value": "특정 의존성이 동시에 점유할 수 있는 capacity 제한", "tone": "primary" }
+        ]
+      },
+      {
+        "title": "Timeout",
+        "badge": "단일 호출 시간 상한",
+        "tone": "danger",
+        "items": [
+          { "label": "통제 대상", "value": "개별 원격 호출이 대기할 수 있는 최대 시간", "tone": "danger" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 이 세 가지를 항상 모두 도입해야 한다는 뜻은 아닙니다. 실제 장애에서 어떤 자원이 고갈되는지 측정한 뒤 필요한 보호 수단을 선택합니다.
@@ -65,15 +126,45 @@ Timeout         → 호출 하나의 시간 상한
 
 외부 호출에 실패했을 때 대체할 수 있는 결과가 제품 의미상 존재할 때만 fallback이 안전합니다.
 
-```text
-추천 서비스 실패
-→ 최근 캐시된 추천 + stale 표시       가능할 수 있음
-
-결제 승인 실패
-→ "결제 성공"으로 임의 응답          허용하면 안 됨
-
-재고 조회 실패
-→ 재고 충분하다고 추정                위험
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "도메인별 Fallback 허용 가능 여부 비교",
+  "description": "Fallback은 실패를 성공으로 위장하는 장치가 아니며, 제품 의미상 안전한 대체 결과가 존재할 때만 사용할 수 있습니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "추천 서비스 실패",
+        "badge": "Fallback 가능",
+        "tone": "success",
+        "items": [
+          { "label": "대체 전략", "value": "최근 캐시된 추천 결과 반환 + stale 표시", "tone": "success" },
+          { "label": "판단", "value": "정확성보다 가용성 우선이 허용되는 영역", "tone": "neutral" }
+        ]
+      },
+      {
+        "title": "결제 승인 실패",
+        "badge": "허용 불가",
+        "tone": "danger",
+        "items": [
+          { "label": "위험한 대체", "value": "실패를 '결제 성공'으로 임의 응답", "tone": "danger" },
+          { "label": "판단", "value": "금전·계약 정합성을 깨므로 절대 금지", "tone": "danger" }
+        ]
+      },
+      {
+        "title": "재고 조회 실패",
+        "badge": "위험",
+        "tone": "warning",
+        "items": [
+          { "label": "위험한 대체", "value": "재고가 충분하다고 임의 추정", "tone": "warning" },
+          { "label": "판단", "value": "초과 판매(overselling)로 이어질 위험 높음", "tone": "danger" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 Fallback 결과가 정상 결과보다 오래됐거나 기능이 줄어든 상태라면 그 차이를 사용자나 상위 로직이 알아야 할 수 있습니다. 대체 처리는 availability 숫자를 높이는 것이 목적이 아니라 **제품이 허용한 degraded mode를 명시적으로 제공하는 것**입니다.
