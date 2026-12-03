@@ -3,6 +3,7 @@ import { useInfiniteQuery, useMutation, useQuery } from '@tanstack/react-query'
 import { ErrorState, PageSkeleton } from '../components/AsyncStates'
 import { ChoiceRationale, OtherChoiceRationales } from '../components/ChoiceRationaleReview'
 import { MarkdownContent } from '../components/MarkdownContent'
+import { RubricChecklist } from '../components/RubricChecklist'
 import { WrongAnswerAnalysisCard } from '../components/WrongAnswerAnalysisCard'
 import { RelatedConceptPracticeActions } from '../components/RelatedConceptPracticeActions'
 import { useToast } from '../components/toast/ToastProvider'
@@ -108,6 +109,8 @@ export function WrongNoteDetailPage() {
   const isShortAnswer = item.question.questionType === 'SHORT_ANSWER'
   const hasAcceptedAnswers = item.answer.acceptedAnswers.length > 0
   const hasModelAnswer = Boolean(item.answer.modelAnswer)
+  const rubric = item.answer.rubric ?? []
+  const unansweredOnly = latestUnanswered || latestAttempt == null
 
   return (
     <section className="page-section wrong-note-detail">
@@ -135,80 +138,102 @@ export function WrongNoteDetailPage() {
         <div><span>복습 일정</span><strong>{wrongNoteReviewLabel(item.state.reviewStatus, item.state.dueAt)}</strong></div>
       </div>
 
-      <section className="detail-section wrong-note-recovery-section">
-        <div className="section-heading wrong-note-recovery-heading">
-          <div>
-            <p className="eyebrow">틀린 지점 확인</p>
-            <h2>내 답과 정답 비교</h2>
+      {unansweredOnly ? (
+        <section className="detail-section wrong-note-unanswered-card">
+          <p className="eyebrow">아직 풀지 않은 문제</p>
+          <h2>제출한 답안이 아직 없습니다.</h2>
+          <p className="helper-text">먼저 문제를 풀어 답안을 남기면 내 답과 정답을 비교해 복습할 수 있습니다.</p>
+          <div className="wrong-note-retry-area">
+            <button className="primary-button" type="button" onClick={() => retryMutation.mutate()} disabled={retryMutation.isPending}>
+              {retryMutation.isPending ? '새 문제 준비 중…' : '지금 풀기'}
+            </button>
+            {retryMutation.isError && <span className="helper-text error-text" role="alert">새 문제를 시작하지 못했습니다. 다시 시도해 주세요.</span>}
           </div>
-          {latestAttempt && <span className="chip state-badge state-active">{latestUnanswered ? '최근 시도 · 미답변' : gradingStatusLabels[latestAttempt.gradingStatus] ?? latestAttempt.gradingStatus}</span>}
-        </div>
+        </section>
+      ) : (
+        <>
+          <section className="detail-section wrong-note-recovery-section">
+            <div className="section-heading wrong-note-recovery-heading">
+              <div>
+                <p className="eyebrow">틀린 지점 확인</p>
+                <h2>내 답과 정답 비교</h2>
+              </div>
+              {latestAttempt && <span className="chip state-badge state-active">{gradingStatusLabels[latestAttempt.gradingStatus] ?? latestAttempt.gradingStatus}</span>}
+            </div>
 
-        <div className="wrong-note-answer-comparison">
-          <article className="wrong-note-answer-panel wrong-note-answer-user">
-            <span className="wrong-note-answer-label">내 답</span>
-            {isMultipleChoice && latestAttempt?.selectedChoiceKey && (
-              <>
-                <strong className="wrong-note-answer-choice-key">선택지 {latestAttempt.selectedChoiceKey}</strong>
-                {latestAttempt.selectedChoiceContentMarkdown
-                  ? <MarkdownContent className="wrong-note-answer-value">{latestAttempt.selectedChoiceContentMarkdown}</MarkdownContent>
-                  : <p className="wrong-note-answer-value">선택지 내용을 불러오지 못했습니다.</p>}
-                {selectedChoice && <ChoiceRationale rationaleMarkdown={selectedChoice.rationaleMarkdown} label="이 선택지가 틀린 이유" />}
-              </>
+            <div className={`wrong-note-answer-comparison${rubric.length > 0 ? ' has-rubric' : ''}`}>
+              <article className="wrong-note-answer-panel wrong-note-answer-user">
+                <span className="wrong-note-answer-label">내 답</span>
+                {isMultipleChoice && latestAttempt?.selectedChoiceKey && (
+                  <>
+                    <strong className="wrong-note-answer-choice-key">선택지 {latestAttempt.selectedChoiceKey}</strong>
+                    {latestAttempt.selectedChoiceContentMarkdown
+                      ? <MarkdownContent className="wrong-note-answer-value">{latestAttempt.selectedChoiceContentMarkdown}</MarkdownContent>
+                      : <p className="wrong-note-answer-value">선택지 내용을 불러오지 못했습니다.</p>}
+                    {selectedChoice && <ChoiceRationale rationaleMarkdown={selectedChoice.rationaleMarkdown} label="이 선택지가 틀린 이유" />}
+                  </>
+                )}
+                {isMultipleChoice && !latestAttempt?.selectedChoiceKey && <p className="wrong-note-answer-value">답변하지 않음</p>}
+                {!isMultipleChoice && <p className="wrong-note-answer-value">{latestAnswer}</p>}
+                <small>{latestAttempt ? `${sourceLabel(latestAttempt.source)} · ${latestAttempt.answeredAt ? new Date(latestAttempt.answeredAt).toLocaleString('ko-KR') : '답변 시간 없음'}` : '최근 오답 기록이 없습니다.'}</small>
+              </article>
+
+              <article className="wrong-note-answer-panel wrong-note-answer-correct">
+                <span className="wrong-note-answer-label">{isMultipleChoice || isShortAnswer ? '정답' : '모범 답안'}</span>
+                {isMultipleChoice && item.answer.correctChoiceKey && (
+                  <>
+                    <strong className="wrong-note-answer-choice-key">선택지 {item.answer.correctChoiceKey}</strong>
+                    {item.answer.correctChoiceContentMarkdown
+                      ? <MarkdownContent className="wrong-note-answer-value">{item.answer.correctChoiceContentMarkdown}</MarkdownContent>
+                      : <p className="wrong-note-answer-value">선택지 내용을 불러오지 못했습니다.</p>}
+                    {correctChoice && <ChoiceRationale rationaleMarkdown={correctChoice.rationaleMarkdown} label="이 선택지가 맞는 이유" />}
+                  </>
+                )}
+                {isShortAnswer && hasAcceptedAnswers && <p className="wrong-note-answer-value">{item.answer.acceptedAnswers.join(', ')}</p>}
+                {!isMultipleChoice && !isShortAnswer && hasModelAnswer && <MarkdownContent className="wrong-note-model-answer">{item.answer.modelAnswer!}</MarkdownContent>}
+                {(isMultipleChoice || isShortAnswer) && hasModelAnswer && <MarkdownContent className="wrong-note-model-answer wrong-note-model-answer-secondary">{item.answer.modelAnswer!}</MarkdownContent>}
+                {!item.answer.correctChoiceKey && !hasAcceptedAnswers && !hasModelAnswer && <p className="helper-text">등록된 정답 정보가 없습니다.</p>}
+              </article>
+
+              {rubric.length > 0 && (
+                <article className="wrong-note-answer-panel wrong-note-answer-rubric">
+                  <RubricChecklist rubric={rubric} interactive title="채점 기준 비교" />
+                </article>
+              )}
+            </div>
+
+            <OtherChoiceRationales
+              choices={item.question.choices}
+              excludedChoiceKeys={[latestAttempt?.selectedChoiceKey ?? null, item.answer.correctChoiceKey]
+                .filter((key): key is string => key !== null)}
+            />
+
+            {item.question.explanationMarkdown && (
+              <div className="wrong-note-explanation">
+                <p className="eyebrow">해설</p>
+                <MarkdownContent>{item.question.explanationMarkdown}</MarkdownContent>
+              </div>
             )}
-            {isMultipleChoice && !latestAttempt?.selectedChoiceKey && <p className="wrong-note-answer-value">답변하지 않음</p>}
-            {!isMultipleChoice && <p className="wrong-note-answer-value">{latestAnswer}</p>}
-            <small>{latestAttempt ? `${sourceLabel(latestAttempt.source)} · ${latestAttempt.answeredAt ? new Date(latestAttempt.answeredAt).toLocaleString('ko-KR') : '답변 시간 없음'}` : '최근 오답 기록이 없습니다.'}</small>
-          </article>
+            <div className="wrong-note-retry-area">
+              <button className="primary-button" type="button" onClick={() => retryMutation.mutate()} disabled={retryMutation.isPending}>
+                {retryMutation.isPending ? '새 문제 준비 중…' : '이 문제 다시 풀기'}
+              </button>
+              {retryMutation.isError && <span className="helper-text error-text" role="alert">새 문제를 시작하지 못했습니다. 다시 시도해 주세요.</span>}
+            </div>
+          </section>
 
-          <article className="wrong-note-answer-panel wrong-note-answer-correct">
-            <span className="wrong-note-answer-label">{isMultipleChoice || isShortAnswer ? '정답' : '모범 답안'}</span>
-            {isMultipleChoice && item.answer.correctChoiceKey && (
-              <>
-                <strong className="wrong-note-answer-choice-key">선택지 {item.answer.correctChoiceKey}</strong>
-                {item.answer.correctChoiceContentMarkdown
-                  ? <MarkdownContent className="wrong-note-answer-value">{item.answer.correctChoiceContentMarkdown}</MarkdownContent>
-                  : <p className="wrong-note-answer-value">선택지 내용을 불러오지 못했습니다.</p>}
-                {correctChoice && <ChoiceRationale rationaleMarkdown={correctChoice.rationaleMarkdown} label="이 선택지가 맞는 이유" />}
-              </>
+          <section className="detail-section wrong-note-reflection-section">
+            <p className="eyebrow">개인 메모</p>
+            <h2>왜 틀렸을까요?</h2>
+            <p className="helper-text">실수 원인과 다음 풀이에서 확인할 기준을 짧게 남겨두세요.</p>
+            <textarea rows={5} aria-label="내 오답 원인 메모" value={note} onChange={(event) => updateNote(event.target.value)} placeholder="실수 원인과 다음에 확인할 점을 적어보세요." />
+            <p className={`save-state ${noteMutation.isError ? 'error' : noteMutation.isPending ? 'saving' : dirty ? 'saving' : 'saved'}`} role="status">{noteMutation.isError ? '메모 저장 실패 — 입력한 내용은 임시 보관됩니다.' : noteMutation.isPending ? '저장 중' : dirty ? '변경 사항 저장 대기 중' : '저장됨'} · Ctrl/Cmd+S</p>
+            {noteMutation.isError && dirty && (
+              <button className="secondary-button wrong-note-save-retry" type="button" disabled={noteMutation.isPending} onClick={retryNoteSave}>메모 다시 저장</button>
             )}
-            {isShortAnswer && hasAcceptedAnswers && <p className="wrong-note-answer-value">{item.answer.acceptedAnswers.join(', ')}</p>}
-            {!isMultipleChoice && !isShortAnswer && hasModelAnswer && <MarkdownContent className="wrong-note-model-answer">{item.answer.modelAnswer!}</MarkdownContent>}
-            {(isMultipleChoice || isShortAnswer) && hasModelAnswer && <MarkdownContent className="wrong-note-model-answer wrong-note-model-answer-secondary">{item.answer.modelAnswer!}</MarkdownContent>}
-            {!item.answer.correctChoiceKey && !hasAcceptedAnswers && !hasModelAnswer && <p className="helper-text">등록된 정답 정보가 없습니다.</p>}
-          </article>
-        </div>
-
-        <OtherChoiceRationales
-          choices={item.question.choices}
-          excludedChoiceKeys={[latestAttempt?.selectedChoiceKey ?? null, item.answer.correctChoiceKey]
-            .filter((key): key is string => key !== null)}
-        />
-
-        {item.question.explanationMarkdown && (
-          <div className="wrong-note-explanation">
-            <p className="eyebrow">해설</p>
-            <MarkdownContent>{item.question.explanationMarkdown}</MarkdownContent>
-          </div>
-        )}
-        <div className="wrong-note-retry-area">
-          <button className="primary-button" type="button" onClick={() => retryMutation.mutate()} disabled={retryMutation.isPending}>
-            {retryMutation.isPending ? '새 문제 준비 중…' : '이 문제 다시 풀기'}
-          </button>
-          {retryMutation.isError && <span className="helper-text error-text" role="alert">새 문제를 시작하지 못했습니다. 다시 시도해 주세요.</span>}
-        </div>
-      </section>
-
-      <section className="detail-section wrong-note-reflection-section">
-        <p className="eyebrow">개인 메모</p>
-        <h2>{latestUnanswered ? '어디에서 막혔나요?' : '왜 틀렸을까요?'}</h2>
-        <p className="helper-text">실수 원인과 다음 풀이에서 확인할 기준을 짧게 남겨두세요.</p>
-        <textarea rows={5} aria-label="내 오답 원인 메모" value={note} onChange={(event) => updateNote(event.target.value)} placeholder="실수 원인과 다음에 확인할 점을 적어보세요." />
-        <p className={`save-state ${noteMutation.isError ? 'error' : noteMutation.isPending ? 'saving' : dirty ? 'saving' : 'saved'}`} role="status">{noteMutation.isError ? '메모 저장 실패 — 입력한 내용은 임시 보관됩니다.' : noteMutation.isPending ? '저장 중' : dirty ? '변경 사항 저장 대기 중' : '저장됨'} · Ctrl/Cmd+S</p>
-        {noteMutation.isError && dirty && (
-          <button className="secondary-button wrong-note-save-retry" type="button" disabled={noteMutation.isPending} onClick={retryNoteSave}>메모 다시 저장</button>
-        )}
-      </section>
+          </section>
+        </>
+      )}
 
       <section className="detail-section related-learning-section wrong-note-secondary-section">
         <div className="section-heading">

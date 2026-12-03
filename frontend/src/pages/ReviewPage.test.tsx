@@ -67,9 +67,16 @@ describe('ReviewPage timing and recovery', () => {
   it('allows starting a review when only overdue items exist', () => {
     mocks.summary.data = { overdue: 2, dueNow: 0, next24Hours: 0, next7Days: 0, mastered: 0 }
     const html = renderToStaticMarkup(<ReviewPage />)
-    expect(html).toContain('지금 풀 수 있는 2문항')
-    expect(html).toContain('기한 지남 2개 · 오늘 도래 0개')
+    expect(html).toContain('오늘의 복습 세트')
     expect(html).toContain('2문항 복습 시작</button>')
+  })
+
+  it('caps the default daily set at 15 when 32 overdue items exist without repeating 32 in the header', () => {
+    mocks.summary.data = { overdue: 32, dueNow: 0, next24Hours: 0, next7Days: 0, mastered: 0 }
+    const html = renderToStaticMarkup(<ReviewPage />)
+    expect(html).toContain('오늘의 복습 세트')
+    expect(html).toContain('15문항 복습 시작</button>')
+    expect(html).not.toContain('지금 풀 수 있는 32문항')
   })
 
   it('offers a clear return path for an empty date filter', () => {

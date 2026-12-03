@@ -18,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.PageRequest;
 
 import com.guseoh.csforge.importcontent.application.ContentImportGuard;
+import com.guseoh.csforge.question.domain.QuestionConceptRepository;
 import com.guseoh.csforge.question.domain.QuestionRepository;
 import com.guseoh.csforge.quiz.application.QuizCreatedResult;
 import com.guseoh.csforge.quiz.application.QuizSessionCreator;
@@ -43,12 +44,13 @@ class ReviewCommandServiceTest {
                 scheduleRepository,
                 searchRepository,
                 mock(QuestionRepository.class),
+                mock(QuestionConceptRepository.class),
                 sessionCreator,
                 Clock.fixed(NOW, ZoneOffset.UTC),
                 mock(ContentImportGuard.class));
 
         when(sessionCreator.findExisting(any())).thenReturn(Optional.empty());
-        when(scheduleRepository.findEligibleQuestionIds(ReviewScheduleStatus.SCHEDULED, NOW, PageRequest.of(0, 5)))
+        when(scheduleRepository.findEligibleQuestionIds(ReviewScheduleStatus.SCHEDULED, NOW, PageRequest.of(0, 20)))
                 .thenReturn(List.of(10L, 11L));
         QuizCreatedResult created = new QuizCreatedResult(
                 99L, QuizSessionStatus.IN_PROGRESS, 2, NOW, null, 0, QuizSessionSource.REVIEW);
@@ -58,7 +60,7 @@ class ReviewCommandServiceTest {
         QuizCreatedResult result = service.createQuiz(new ReviewQuizSetupCommand(5));
 
         assertEquals(99L, result.quizId());
-        verify(scheduleRepository).findEligibleQuestionIds(ReviewScheduleStatus.SCHEDULED, NOW, PageRequest.of(0, 5));
+        verify(scheduleRepository).findEligibleQuestionIds(ReviewScheduleStatus.SCHEDULED, NOW, PageRequest.of(0, 20));
     }
 
     @Test
@@ -70,6 +72,7 @@ class ReviewCommandServiceTest {
                 scheduleRepository,
                 searchRepository,
                 mock(QuestionRepository.class),
+                mock(QuestionConceptRepository.class),
                 sessionCreator,
                 Clock.fixed(NOW, ZoneOffset.UTC),
                 mock(ContentImportGuard.class));
@@ -98,6 +101,7 @@ class ReviewCommandServiceTest {
                 scheduleRepository,
                 searchRepository,
                 mock(QuestionRepository.class),
+                mock(QuestionConceptRepository.class),
                 sessionCreator,
                 Clock.fixed(NOW, ZoneOffset.UTC),
                 mock(ContentImportGuard.class));

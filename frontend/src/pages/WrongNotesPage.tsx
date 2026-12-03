@@ -27,10 +27,25 @@ const analysisLabels: Record<Exclude<WrongAnswerAnalysisStatus, 'PROVIDER_NOT_CO
 }
 
 const wrongNoteStatusLabels: Record<WrongNoteStatus, string> = { ACTIVE: '진행 중', MASTERED: '정리 완료' }
-const reviewLabels = { ALL: '전체', DUE: '복습할 문제', SCHEDULED: '예약됨', MASTERED: '정리 완료', NONE: '일정 없음' }
 const sortLabels = { RECENT: '최근 오답', WRONG_COUNT: '오답 많은 순', REVIEW_DUE: '복습 임박 순' }
 const difficultyLabels = { EASY: '쉬움', MEDIUM: '보통', HARD: '어려움' }
 const questionTypeLabels = { MULTIPLE_CHOICE: '객관식', SHORT_ANSWER: '단답형', DESCRIPTIVE: '서술형', SCENARIO: '시나리오' }
+
+type WrongNoteSegment = 'DUE' | 'SCHEDULED' | 'MASTERED' | 'ALL'
+
+const wrongNoteSegments: { value: WrongNoteSegment; label: string }[] = [
+  { value: 'DUE', label: '지금 복습할 것' },
+  { value: 'SCHEDULED', label: '예약됨' },
+  { value: 'MASTERED', label: '정리 완료' },
+  { value: 'ALL', label: '전체' },
+]
+
+function activeWrongNoteSegment(status: string, review: string): WrongNoteSegment {
+  if (status === 'MASTERED' || review === 'MASTERED') return 'MASTERED'
+  if (review === 'DUE') return 'DUE'
+  if (review === 'SCHEDULED') return 'SCHEDULED'
+  return 'ALL'
+}
 
 function FilterChoice({ label, selected, onClick }: { label: string; selected: boolean; onClick: () => void }) {
   return <button className={`filter-choice${selected ? ' selected' : ''}`} type="button" aria-pressed={selected} onClick={onClick}>{label}</button>
@@ -90,6 +105,15 @@ export function WrongNotesPage() {
   const updateFilter = (key: WrongNoteFilterKey, value: string) => void navigate({
     search: (current) => withWrongNoteFilter(current, key, value),
   })
+  const updateSegment = (segment: WrongNoteSegment) => void navigate({
+    search: (current) => {
+      if (segment === 'DUE') return { ...current, status: '', review: 'DUE', page: 0 }
+      if (segment === 'SCHEDULED') return { ...current, status: '', review: 'SCHEDULED', page: 0 }
+      if (segment === 'MASTERED') return { ...current, status: 'MASTERED', review: 'ALL', page: 0 }
+      return { ...current, status: '', review: 'ALL', page: 0 }
+    },
+  })
+  const currentSegment = activeWrongNoteSegment(search.status, search.review)
   const updateArea = (value: string) => void navigate({
     search: (current) => withWrongNoteArea(current, value),
   })
@@ -111,15 +135,15 @@ export function WrongNotesPage() {
       <div className="page-heading"><div><p className="eyebrow">오답 복습</p><h1>오답 노트</h1><p className="lead">틀린 문제를 다시 이해하고, 다음 복습 시점까지 이어가세요.</p></div><span className="result-count">{query.data.page.totalElements}개</span></div>
       {showFilters && <div className="wrong-note-filters">
         <div className="wrong-note-filter-toolbar">
-          <div className="wrong-note-filter-cluster" role="group" aria-label="노트 상태">
-            <span>노트 상태</span>
-            <FilterChoice label="전체" selected={!search.status} onClick={() => updateFilter('status', '')} />
-            <FilterChoice label="진행 중" selected={search.status === 'ACTIVE'} onClick={() => updateFilter('status', 'ACTIVE')} />
-            <FilterChoice label="정리 완료" selected={search.status === 'MASTERED'} onClick={() => updateFilter('status', 'MASTERED')} />
-          </div>
-          <div className="wrong-note-filter-cluster" role="group" aria-label="복습 시점">
-            <span>복습 시점</span>
-            {(Object.entries(reviewLabels) as [keyof typeof reviewLabels, string][]).map(([value, label]) => <FilterChoice key={value} label={label} selected={search.review === value} onClick={() => updateFilter('review', value)} />)}
+          <div className="wrong-note-filter-cluster wrong-note-segment-bar" role="group" aria-label="오답 보기">
+            {wrongNoteSegments.map((segment) => (
+              <FilterChoice
+                key={segment.value}
+                label={segment.label}
+                selected={currentSegment === segment.value}
+                onClick={() => updateSegment(segment.value)}
+              />
+            ))}
           </div>
           <label className="wrong-note-sort-control">정렬
             <select value={search.sort} onChange={(event) => updateFilter('sort', event.target.value)}>
