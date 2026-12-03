@@ -239,6 +239,7 @@ on('GET', /^\/api\/dashboard$/, () => ({ asOf: NOW, studyDate: '2026-12-03', zon
   }),
   weakTopics: [],
   recentQuizzes: [34, 33, 30].map((quizId, i) => ({ quizId, source: 'STANDARD', status: 'COMPLETED', startedAt: due(i), submittedAt: due(i), completedAt: due(i),
+    scopeLabel: ['운영체제 · 문맥 전환과 스케줄링', '운영체제 외 1개 영역', null][i],
     totalCount: [10, 7, 1][i], finalizedCount: [9, 7, 1][i], correctCount: [2, 2, 1][i], wrongCount: [1, 5, 0][i], unansweredCount: [6, 0, 0][i], pendingSelfCheckCount: [1, 0, 0][i], accuracyPercent: [66.7, 28.6, 100][i] })),
   activeQuiz: { quizId: 41, questionCount: 10, answeredCount: 1, lastPosition: 1, startedAt: NOW, expiresAt: null } }))
 on('GET', /^\/api\/learning-insights$/, (_m, query) => {

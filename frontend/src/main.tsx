@@ -50,6 +50,7 @@ import './public-learning.css'
 // Redesigned route owners (2026-12) load last; their rules replace the legacy correction layers above.
 import './area-map.css'
 import './concept-reader-v2.css'
+import './home-v2.css'
 
 const queryClient = new QueryClient({
   defaultOptions: {

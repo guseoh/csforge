@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { quizScoreDescription } from '../lib/quiz-score'
+import { ProgressLine } from '../components/ProgressLine'
 import { Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { EmptyState, ErrorState, PageSkeleton } from '../components/AsyncStates'
@@ -237,10 +238,10 @@ export function DashboardPage() {
                   {started && hasPublished ? (
                     <>
                       <span className="home-area-progress">
-                        <span>{area.completedConceptCount}/{area.publishedConceptCount}개 개념 완료</span>
+                        <span>완료 {area.completedConceptCount} · 읽는 중 {Math.max(0, area.startedConceptCount - area.completedConceptCount)} · 전체 {area.publishedConceptCount}개 개념</span>
                         <b>{percent(area.completionPercent)}</b>
                       </span>
-                      <span className="dashboard-progress-track" aria-hidden="true"><span style={{ width: `${Math.min(100, area.completionPercent)}%` }} /></span>
+                      <ProgressLine total={area.publishedConceptCount} started={area.startedConceptCount} completed={area.completedConceptCount} label={`${area.areaName} 진행`} />
                       <span className="home-area-levels">
                         {area.levels.map((level) => <span key={level.level}>L{level.level} {level.completed}/{level.total}</span>)}
                       </span>
@@ -256,12 +257,12 @@ export function DashboardPage() {
       <div className="dashboard-lower-grid home-history-grid">
         <section className="dashboard-section">
           <div className="dashboard-section-heading"><div><p className="eyebrow">학습 이력</p><h2>최근 문제 풀이</h2></div><Link className="text-link" to="/quiz" search={defaultQuizSearch}>새 문제 →</Link></div>
-          {dashboard.recentQuizzes.length === 0 ? <EmptyState message="제출된 문제가 아직 없습니다." /> : <div className="dashboard-list">{dashboard.recentQuizzes.map((quiz) => <Link className="dashboard-list-item" key={quiz.quizId} to="/quiz/$quizId/result" params={{ quizId: String(quiz.quizId) }}><div><strong>#{quiz.quizId} · {quizSourceLabel(quiz.source)}</strong><span>{quizStatus(quiz.status)} · {formatDate(quiz.startedAt)}</span></div><div className="dashboard-list-metric"><strong>{percent(quiz.accuracyPercent)}</strong><span>{recentQuizPerformanceLabel(quiz)}</span></div></Link>)}</div>}
+          {dashboard.recentQuizzes.length === 0 ? <EmptyState message="제출된 문제가 아직 없습니다." /> : <div className="dashboard-list">{dashboard.recentQuizzes.map((quiz) => <Link className="dashboard-list-item" key={quiz.quizId} to="/quiz/$quizId/result" params={{ quizId: String(quiz.quizId) }}><div><strong>{quiz.scopeLabel ?? quizSourceLabel(quiz.source)}</strong><span>{quiz.scopeLabel ? `${quizSourceLabel(quiz.source)} · ` : ''}{quizStatus(quiz.status)} · {formatDate(quiz.startedAt)}</span></div><div className="dashboard-list-metric"><strong>{percent(quiz.accuracyPercent)}</strong><span>{recentQuizPerformanceLabel(quiz)}</span></div></Link>)}</div>}
         </section>
 
         <section className="dashboard-section">
           <div className="dashboard-section-heading"><div><p className="eyebrow">다시 보기</p><h2>약점 주제</h2></div><Link className="text-link" to="/wrong-notes" search={defaultWrongNoteSearch}>오답 노트 →</Link></div>
-          {dashboard.weakTopics.length === 0 ? <EmptyState message="최근 30일에 3회 이상 시도한 약점 주제가 없습니다." /> : <div className="dashboard-list">{dashboard.weakTopics.map((topic) => <Link className="dashboard-list-item" key={topic.topicId} to="/learning/$areaSlug" params={{ areaSlug: topic.areaSlug }} search={defaultLearningSearch}><div><strong>{topic.topicTitle}</strong><span>{topic.areaName}</span></div><div className="dashboard-list-metric"><strong>{percent(topic.accuracyPercent)}</strong><span>{topic.attemptCount}회 시도 · 오답 {topic.wrongCount}</span></div></Link>)}</div>}
+          {dashboard.weakTopics.length === 0 ? <p className="home-empty-line">최근 30일에 3회 이상 시도한 주제 중 약점으로 볼 주제가 없습니다.</p> : <div className="dashboard-list">{dashboard.weakTopics.map((topic) => <Link className="dashboard-list-item" key={topic.topicId} to="/learning/$areaSlug" params={{ areaSlug: topic.areaSlug }} search={defaultLearningSearch}><div><strong>{topic.topicTitle}</strong><span>{topic.areaName}</span></div><div className="dashboard-list-metric"><strong>{percent(topic.accuracyPercent)}</strong><span>{topic.attemptCount}회 시도 · 오답 {topic.wrongCount}</span></div></Link>)}</div>}
         </section>
       </div>
 

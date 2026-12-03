@@ -25,6 +25,7 @@ import com.guseoh.csforge.dashboard.infrastructure.DashboardConceptViewProjectio
 import com.guseoh.csforge.dashboard.infrastructure.DashboardQueryRepository;
 import com.guseoh.csforge.dashboard.infrastructure.DashboardQuizAttemptAggregateProjection;
 import com.guseoh.csforge.dashboard.infrastructure.DashboardQuizQuestionCountProjection;
+import com.guseoh.csforge.dashboard.infrastructure.DashboardQuizTopicScopeProjection;
 import com.guseoh.csforge.dashboard.infrastructure.DashboardWeakTopicProjection;
 import com.guseoh.csforge.quiz.application.QuizActiveView;
 import com.guseoh.csforge.quiz.application.QuizPerformance;
@@ -197,15 +198,23 @@ public class DashboardQueryService {
                         DashboardQuizQuestionCountProjection::quizId,
                         value -> value));
 
+        Map<Long, List<QuizScopeLabel.AreaTopic>> scopes = dashboardQueryRepository
+                .findQuizTopicScopes(quizIds).stream()
+                .collect(Collectors.groupingBy(
+                        DashboardQuizTopicScopeProjection::quizId,
+                        Collectors.mapping(scope -> new QuizScopeLabel.AreaTopic(scope.areaName(), scope.topicTitle()), Collectors.toList())));
+
         return sessions.stream()
-                .map(session -> toRecentQuiz(session, aggregates.get(session.getId()), questionCounts.get(session.getId())))
+                .map(session -> toRecentQuiz(session, aggregates.get(session.getId()), questionCounts.get(session.getId()),
+                        QuizScopeLabel.describe(scopes.getOrDefault(session.getId(), List.of()))))
                 .toList();
     }
 
     private DashboardRecentQuizView toRecentQuiz(
             QuizSession session,
             DashboardQuizAttemptAggregateProjection aggregate,
-            DashboardQuizQuestionCountProjection questionCount) {
+            DashboardQuizQuestionCountProjection questionCount,
+            String scopeLabel) {
         long totalCount = questionCount == null ? 0 : questionCount.questionCount();
         long correctCount = aggregate == null ? 0 : aggregate.correctCount();
         long wrongCount = aggregate == null ? 0 : aggregate.wrongCount();
@@ -220,6 +229,7 @@ public class DashboardQueryService {
                 session.getStartedAt(),
                 session.getSubmittedAt(),
                 session.getCompletedAt(),
+                scopeLabel,
                 totalCount,
                 performance.finalizedCount(),
                 correctCount,

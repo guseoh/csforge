@@ -99,7 +99,7 @@ describe('DashboardPage', () => {
   it('renders weak-topic and review empty states when nothing is due', () => {
     const markup = render(dashboard({ today: { solvedCount: 0, correctCount: 0, wrongCount: 0, accuracyPercent: 0, reviewDueCount: 0 } }))
 
-    expect(markup).toContain('최근 30일에 3회 이상 시도한 약점 주제가 없습니다.')
+    expect(markup).toContain('최근 30일에 3회 이상 시도한 주제 중 약점으로 볼 주제가 없습니다.')
     expect(markup).not.toContain('이어 풀기')
     expect(markup).toContain('현재 대기 중인 복습이 없습니다.')
     expect(markup).not.toContain('복습 · 지금 풀 수 있는 2문항')
@@ -135,7 +135,7 @@ describe('DashboardPage', () => {
   it('explains the finalized denominator while a self-check is pending', () => {
     const markup = render(dashboard({
       weakTopics: [{ topicId: 7, topicContentKey: 'java-topic', topicTitle: 'JPA 기초', areaSlug: 'java', areaName: 'Java', attemptCount: 3, correctCount: 1, wrongCount: 2, accuracyPercent: 33.33 }],
-      recentQuizzes: [{ quizId: 41, source: 'STANDARD', status: 'SUBMITTED', startedAt: '2026-09-03T12:00:00Z', submittedAt: '2026-09-03T12:10:00Z', completedAt: null, totalCount: 4, finalizedCount: 3, correctCount: 2, wrongCount: 0, unansweredCount: 1, pendingSelfCheckCount: 1, accuracyPercent: 66.67 }],
+      recentQuizzes: [{ quizId: 41, source: 'STANDARD', status: 'SUBMITTED', startedAt: '2026-09-03T12:00:00Z', submittedAt: '2026-09-03T12:10:00Z', completedAt: null, scopeLabel: null, totalCount: 4, finalizedCount: 3, correctCount: 2, wrongCount: 0, unansweredCount: 1, pendingSelfCheckCount: 1, accuracyPercent: 66.67 }],
     }))
 
     expect(markup).toContain('JPA 기초')
@@ -144,7 +144,7 @@ describe('DashboardPage', () => {
 
   it('uses total questions as the finalized denominator after self-check completes', () => {
     const markup = render(dashboard({
-      recentQuizzes: [{ quizId: 42, source: 'STANDARD', status: 'COMPLETED', startedAt: '2026-09-03T12:00:00Z', submittedAt: '2026-09-03T12:10:00Z', completedAt: '2026-09-03T12:11:00Z', totalCount: 4, finalizedCount: 4, correctCount: 1, wrongCount: 1, unansweredCount: 2, pendingSelfCheckCount: 0, accuracyPercent: 25 }],
+      recentQuizzes: [{ quizId: 42, source: 'STANDARD', status: 'COMPLETED', startedAt: '2026-09-03T12:00:00Z', submittedAt: '2026-09-03T12:10:00Z', completedAt: '2026-09-03T12:11:00Z', scopeLabel: '운영체제 · 스케줄링', totalCount: 4, finalizedCount: 4, correctCount: 1, wrongCount: 1, unansweredCount: 2, pendingSelfCheckCount: 0, accuracyPercent: 25 }],
     }))
 
     expect(markup).toContain('25%')
@@ -153,7 +153,7 @@ describe('DashboardPage', () => {
 
   it('shows no accuracy when every recent quiz question is pending self-check', () => {
     const markup = render(dashboard({
-      recentQuizzes: [{ quizId: 43, source: 'STANDARD', status: 'SUBMITTED', startedAt: '2026-09-03T12:00:00Z', submittedAt: '2026-09-03T12:10:00Z', completedAt: null, totalCount: 2, finalizedCount: 0, correctCount: 0, wrongCount: 0, unansweredCount: 0, pendingSelfCheckCount: 2, accuracyPercent: null }],
+      recentQuizzes: [{ quizId: 43, source: 'STANDARD', status: 'SUBMITTED', startedAt: '2026-09-03T12:00:00Z', submittedAt: '2026-09-03T12:10:00Z', completedAt: null, scopeLabel: null, totalCount: 2, finalizedCount: 0, correctCount: 0, wrongCount: 0, unansweredCount: 0, pendingSelfCheckCount: 2, accuracyPercent: null }],
     }))
 
     expect(markup).toContain('—')
@@ -187,7 +187,7 @@ describe('DashboardPage', () => {
       }],
     }))
 
-    expect(markup).toContain('0/1개 개념 완료')
+    expect(markup).toContain('완료 0 · 읽는 중 1 · 전체 1개 개념')
     expect(markup).toContain('0%')
     expect(markup).not.toContain('미시작')
   })
@@ -277,6 +277,7 @@ describe('DashboardPage', () => {
       recentQuizzes: [{
         quizId: 7,
         source: 'WRONG_RETRY',
+        scopeLabel: null,
         status: 'COMPLETED',
         startedAt: '2026-09-03T10:00:00Z',
         submittedAt: '2026-09-03T10:10:00Z',
@@ -290,7 +291,7 @@ describe('DashboardPage', () => {
         accuracyPercent: 80,
       }],
     }))
-    expect(html).toContain('#7 · 오답 다시 풀기')
+    expect(html).toContain('<strong>오답 다시 풀기</strong>')
     expect(html).not.toContain('WRONG RETRY')
   })
 })

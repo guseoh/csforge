@@ -80,6 +80,7 @@ public class DashboardApiMapper {
                 quiz.startedAt(),
                 quiz.submittedAt(),
                 quiz.completedAt(),
+                quiz.scopeLabel(),
                 quiz.totalCount(),
                 quiz.finalizedCount(),
                 quiz.correctCount(),

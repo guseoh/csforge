@@ -13,6 +13,7 @@ public record DashboardRecentQuizResponse(
         Instant startedAt,
         Instant submittedAt,
         Instant completedAt,
+        String scopeLabel,
         long totalCount,
         long finalizedCount,
         long correctCount,
