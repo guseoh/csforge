@@ -190,8 +190,12 @@ try {
   const owner = await makePage(true)
   for (const item of [concepts[0], concepts[14], concepts[25], concepts[48]]) {
     await openConcept(owner, item)
+    const noteButton = owner.getByRole('button', { name: /노트/ }).first()
+    await noteButton.waitFor()
+    await noteButton.click()
     const note = owner.getByRole('textbox', { name: '개인 노트' })
     await note.waitFor()
+    await owner.keyboard.press('Escape')
     checks.push({ contentKey: item.contentKey, mode: 'owner', result: 'PASS' })
   }
   assert.deepEqual(errors, [], 'Browser JavaScript errors')
