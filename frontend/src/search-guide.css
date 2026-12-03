@@ -65,7 +65,7 @@
   color: var(--text-default);
   background: var(--surface-page);
   font: inherit;
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
 }
 
 .search-filter-chip {
@@ -108,7 +108,7 @@
 
 .search-area-picker > summary strong {
   color: var(--text-default);
-  font-size: 0.78rem;
+  font-size: var(--type-caption);
 }
 
 .search-area-picker[open] > summary {
@@ -172,7 +172,7 @@
 
 .search-area-picker-heading strong {
   color: var(--text-strong);
-  font-size: 0.86rem;
+  font-size: var(--type-meta);
 }
 
 .search-area-picker-heading button {
@@ -180,7 +180,7 @@
   border: 0;
   color: var(--text-muted);
   background: transparent;
-  font-size: 0.78rem;
+  font-size: var(--type-caption);
 }
 
 .search-area-picker-heading button:hover {
@@ -296,12 +296,12 @@
 
 .search-topic-rail-heading strong {
   color: var(--text-strong);
-  font-size: 1rem;
+  font-size: var(--type-body);
 }
 
 .search-topic-rail-heading > span {
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: var(--type-caption);
 }
 
 .search-topic-groups {
@@ -325,7 +325,7 @@
   color: var(--text-default);
   cursor: pointer;
   list-style: none;
-  font-size: 0.84rem;
+  font-size: var(--type-meta);
   font-weight: 700;
 }
 
@@ -371,7 +371,7 @@
   padding: 0 0 12px;
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-muted);
-  font-size: 0.86rem;
+  font-size: var(--type-meta);
 }
 
 .search-page .search-results-toolbar label {
@@ -421,14 +421,14 @@
 .search-page .search-result-card h2 {
   margin: 10px 0 8px;
   color: var(--text-strong);
-  font-size: 1.16rem;
+  font-size: var(--type-subtitle);
   line-height: 1.45;
 }
 
 .search-page .search-snippet {
   max-width: 820px;
   color: var(--text-default);
-  font-size: 0.94rem;
+  font-size: var(--type-control);
   line-height: 1.68;
 }
 
@@ -439,7 +439,7 @@
 .search-page .search-result-actions .secondary-button {
   min-height: var(--control-height);
   padding: 7px 11px;
-  font-size: 0.78rem;
+  font-size: var(--type-caption);
 }
 
 @media (max-width: 1080px) {

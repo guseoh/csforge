@@ -26,12 +26,12 @@
 
 .wrong-note-summary span {
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: var(--type-caption);
 }
 
 .wrong-note-summary strong {
   color: var(--text-strong);
-  font-size: 1.3rem;
+  font-size: var(--type-title);
 }
 
 .wrong-note-filters {
@@ -59,7 +59,7 @@
 .wrong-note-filter-cluster > span,
 .wrong-note-sort-control {
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: var(--type-caption);
   font-weight: 700;
 }
 
@@ -156,7 +156,7 @@
 }
 
 .wrong-notes-page .page-heading .lead {
-  font-size: 0.98rem;
+  font-size: var(--type-body);
   line-height: 1.68;
 }
 
@@ -234,7 +234,7 @@
 .wrong-note-detail-kicker {
   margin: 0 0 8px;
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: var(--type-caption);
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.4;
@@ -325,7 +325,7 @@
 
 .wrong-note-status-row strong {
   color: var(--text-strong);
-  font-size: 0.9rem;
+  font-size: var(--type-control);
 }
 
 .wrong-note-detail .detail-section {
@@ -339,7 +339,7 @@
 
 .wrong-note-detail .detail-section h2 {
   color: var(--text-strong);
-  font-size: 1.35rem;
+  font-size: var(--type-title);
   line-height: 1.35;
 }
 
@@ -377,7 +377,7 @@
 .wrong-note-answer-value {
   margin: 0;
   color: var(--text-strong);
-  font-size: 1rem;
+  font-size: var(--type-body);
   font-weight: 650;
   line-height: 1.65;
 }
@@ -386,7 +386,7 @@
   display: block;
   margin-bottom: 7px;
   color: var(--accent-strong);
-  font-size: 0.78rem;
+  font-size: var(--type-caption);
 }
 
 .wrong-note-answer-value.markdown-content p {
@@ -405,7 +405,7 @@
 .wrong-note-model-answer p {
   margin: 0;
   color: var(--text-default);
-  font-size: 0.95rem;
+  font-size: var(--type-control);
   line-height: 1.72;
 }
 

@@ -57,10 +57,10 @@ jobs:
           # The head's mock and content drive both captures so only the UI differs.
           node head/frontend/scripts/ui-mock-api.mjs --port 8080 > mock-api.log 2>&1 &
           for side in base head; do
-            (cd "$side/frontend" && npx vite preview --port 4173 --strictPort > "../../preview-$side.log" 2>&1 &)
+            (cd "$side/frontend" && npx vite preview --host 127.0.0.1 --port 4173 --strictPort > "../../preview-$side.log" 2>&1 &)
             for attempt in $(seq 1 30); do curl --silent --fail http://127.0.0.1:4173/ > /dev/null && break; sleep 1; done
             (cd head/frontend && node scripts/ui-baseline-visual-qa.mjs "../../artifacts/ui-baseline/$side")
-            pkill -f "vite preview --port 4173" || true
+            pkill -f "vite preview --host 127.0.0.1 --port 4173" || true
             sleep 1
           done
       - name: Diff screenshots

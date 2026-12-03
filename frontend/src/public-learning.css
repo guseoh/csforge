@@ -33,7 +33,7 @@
   max-width: 74ch;
   margin: 0 0 8px;
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: var(--type-control);
   line-height: 1.65;
   overflow-wrap: break-word;
 }
@@ -226,7 +226,7 @@
   border-radius: 8px;
   background: var(--surface-elevated);
   color: var(--text-default);
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
   line-height: 1.5;
   overflow-wrap: anywhere;
   word-break: keep-all;
@@ -273,7 +273,7 @@
 
 .public-page-navigation > span {
   color: var(--text-muted);
-  font-size: 0.85rem;
+  font-size: var(--type-meta);
   font-variant-numeric: tabular-nums;
 }
 

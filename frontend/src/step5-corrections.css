@@ -147,12 +147,12 @@
 /* Final Area summary contrast correction after browser QA. */
 .guide-summary-stats strong {
   color: var(--text-default);
-  font-size: 0.82rem;
+  font-size: var(--type-caption);
 }
 
 .guide-summary-stats span {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
 }
 
 .markdown-content pre,
@@ -168,7 +168,7 @@
   border-radius: 5px;
   color: var(--text-code);
   background: var(--surface-code);
-  font-size: 0.95rem;
+  font-size: var(--type-control);
   line-height: 1.62;
   box-shadow: none;
 }
@@ -196,7 +196,7 @@
   left: 16px;
   color: var(--text-muted);
   font-family: var(--font-sans);
-  font-size: 0.64rem;
+  font-size: var(--type-caption);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: none;
@@ -255,7 +255,7 @@
   border-spacing: 0;
   color: var(--text-default);
   background: var(--surface-page);
-  font-size: 0.84rem;
+  font-size: var(--type-meta);
   line-height: 1.55;
 }
 
@@ -336,6 +336,6 @@
   .result-answer pre,
   .answer-block pre {
     padding: 13px 14px;
-    font-size: 0.86rem;
+    font-size: var(--type-meta);
   }
 }

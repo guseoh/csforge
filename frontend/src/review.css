@@ -15,8 +15,8 @@
   border-radius: 10px;
   background: var(--surface-elevated);
 }
-.review-summary-grid span { color: var(--text-muted); font-size: 0.78rem; }
-.review-summary-grid strong { color: var(--text-strong); font-size: 1.3rem; }
+.review-summary-grid span { color: var(--text-muted); font-size: var(--type-caption); }
+.review-summary-grid strong { color: var(--text-strong); font-size: var(--type-title); }
 .review-filters { grid-template-columns: minmax(240px, 320px); align-items: start; }
 .review-filter-helper { grid-column: 1 / -1; margin: 0; max-width: none; }
 .review-filters > label { display: grid; gap: 6px; }
@@ -30,7 +30,7 @@
   border-radius: 8px;
   color: var(--text-default);
   background: var(--surface-elevated);
-  font-size: 0.82rem;
+  font-size: var(--type-caption);
 }
 .history-row strong { color: var(--state-warning); }
 .history-row time { color: var(--text-muted); }
@@ -46,7 +46,7 @@
 }
 
 .review-page .page-heading .lead {
-  font-size: 0.98rem;
+  font-size: var(--type-body);
   line-height: 1.68;
 }
 
@@ -77,13 +77,13 @@
   border-radius: 7px;
   color: var(--text-muted);
   background: transparent;
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
   transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
 }
 
 .review-window-tab strong {
   color: var(--text-faint);
-  font-size: 0.76rem;
+  font-size: var(--type-caption);
   font-variant-numeric: tabular-nums;
 }
 
@@ -204,5 +204,5 @@
 
 .review-page .review-row-info {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
 }

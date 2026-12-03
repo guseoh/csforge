@@ -67,7 +67,7 @@
   max-width: 700px;
   margin: 2px 0 0;
   color: var(--text-default);
-  font-size: 0.96rem;
+  font-size: var(--type-control);
   line-height: 1.68;
   word-break: keep-all;
 }
@@ -92,7 +92,7 @@
   align-items: center;
   gap: 10px;
   margin: -22px 0 0;
-  font-size: 0.82rem;
+  font-size: var(--type-caption);
 }
 
 .home-follow-up {
@@ -138,7 +138,7 @@
 .home-follow-up-copy strong {
   overflow: hidden;
   color: var(--text-strong);
-  font-size: 0.94rem;
+  font-size: var(--type-control);
   line-height: 1.4;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -152,7 +152,7 @@
 
 .home-row-action {
   color: var(--accent);
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -170,14 +170,14 @@
 }
 
 .home-page .dashboard-section-heading h2 {
-  font-size: 1.16rem;
+  font-size: var(--type-subtitle);
   letter-spacing: -0.02em;
 }
 
 .home-page .dashboard-section-copy {
   margin: -2px 0 0;
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: var(--type-caption);
 }
 
 .home-page .dashboard-list {
@@ -211,7 +211,7 @@
 }
 
 .home-page .dashboard-list-item > div:first-child strong {
-  font-size: 0.9rem;
+  font-size: var(--type-control);
 }
 
 .home-page .dashboard-list-item > div:first-child span,
@@ -261,12 +261,12 @@
 
 .home-stats-disclosure > summary strong {
   color: var(--text-default);
-  font-size: 0.94rem;
+  font-size: var(--type-control);
 }
 
 .home-stats-disclosure > summary > span:last-child {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
 }
 
 .home-stats-disclosure[open] > summary {
@@ -309,7 +309,7 @@
 
 .home-stats-content .dashboard-status-item strong {
   color: var(--text-strong);
-  font-size: 1.35rem;
+  font-size: var(--type-title);
 }
 
 .home-heatmap-heading {
@@ -321,12 +321,12 @@
 
 .home-heatmap-heading strong {
   color: var(--text-default);
-  font-size: 0.9rem;
+  font-size: var(--type-control);
 }
 
 .home-heatmap-heading span {
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: var(--type-caption);
 }
 
 .home-stats-content .heatmap-cell {
@@ -517,7 +517,7 @@
 }
 
 .insights-period > strong {
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
   color: var(--text-strong);
 }
 
@@ -530,7 +530,7 @@
   display: flex;
   gap: 12px;
   justify-content: space-between;
-  font-size: 0.83rem;
+  font-size: var(--type-meta);
   color: var(--text-muted);
 }
 

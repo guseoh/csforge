@@ -69,11 +69,17 @@
   --control-height: 38px;
   --control-height-lg: 42px;
   --highlight-surface: var(--state-warning-surface);
+  /* Type scale on the 15px desktop root: 12 · 13 · 14 · 15 · 16 · 18 · 22 · 30px. Nothing renders below 12px. */
+  --type-caption: 0.8rem;
+  --type-meta: 0.8667rem;
+  --type-label: var(--type-meta);
+  --type-control: 0.9333rem;
   --type-body: 1rem;
-  --type-control: 0.9rem;
-  --type-meta: 0.875rem;
-  --type-label: 0.82rem;
-  --type-reading: 1.09375rem;
+  --type-lead: 1.0667rem;
+  --type-reading: var(--type-lead);
+  --type-subtitle: 1.2rem;
+  --type-title: 1.4667rem;
+  --type-display: 2rem;
   --line-body: 1.62;
   --line-reading: 1.82;
   --reading-measure: 720px;
@@ -239,7 +245,7 @@ h2 {
 }
 
 h3 {
-  font-size: 1.15rem;
+  font-size: var(--type-subtitle);
   line-height: 1.45;
 }
 
@@ -278,7 +284,7 @@ samp {
 
 .lead {
   color: var(--text-muted);
-  font-size: 1rem;
+  font-size: var(--type-body);
   line-height: 1.75;
 }
 
@@ -442,7 +448,7 @@ input[type='radio']:focus:not(:focus-visible) {
   border-radius: 4px;
   color: var(--text-code-inline);
   background: var(--surface-code-inline);
-  font-size: 0.88em;
+  font-size: max(0.88em, var(--type-caption));
   font-family: var(--font-mono);
 }
 
@@ -453,7 +459,7 @@ input[type='radio']:focus:not(:focus-visible) {
   color: var(--text-code);
   background: var(--surface-code);
   font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-size: var(--type-control);
   line-height: 1.62;
 }
 
@@ -470,11 +476,6 @@ input[type='radio']:focus:not(:focus-visible) {
 }
 
 @media (max-width: 680px) {
-  :root {
-    --type-control: 0.9rem;
-    --type-meta: 0.86rem;
-    --type-reading: 1.04rem;
-  }
 
   h1 {
     font-size: clamp(1.85rem, 8vw, 2.2rem);
@@ -501,7 +502,7 @@ input[type='radio']:focus:not(:focus-visible) {
 .compare-pair-summary,
 .import-example-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 16px; }
 .compare-pair-summary > div { padding: 14px; border: 1px solid var(--border-subtle); border-radius: 8px; }
-.compare-pair-summary h2, .import-example-grid h2 { font-size: 1rem; }
+.compare-pair-summary h2, .import-example-grid h2 { font-size: var(--type-body); }
 .compare-pair-summary p { margin-bottom: 0; }
 .compare-read-switch { display: none; }
 .import-format-guide { margin-block: 16px; }

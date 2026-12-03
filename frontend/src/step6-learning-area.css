@@ -44,14 +44,14 @@
 
 .learning-index-summary strong {
   color: var(--text-strong);
-  font-size: 1.5rem;
+  font-size: var(--type-title);
   font-weight: 750;
   line-height: 1;
 }
 
 .learning-index-summary span {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
   line-height: 1.45;
 }
 
@@ -185,7 +185,7 @@
 .area-row-title h2 {
   margin: 0;
   color: var(--text-strong);
-  font-size: 1rem;
+  font-size: var(--type-body);
   font-weight: 750;
 }
 
@@ -312,13 +312,13 @@
 
 .guide-summary-stats strong {
   color: var(--text-default);
-  font-size: 0.82rem;
+  font-size: var(--type-caption);
   font-weight: 650;
 }
 
 .guide-summary-stats span {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
 }
 
 .guide-quiz-link {
@@ -326,7 +326,7 @@
   align-items: center;
   gap: 7px;
   color: var(--accent-strong);
-  font-size: 0.82rem;
+  font-size: var(--type-caption);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -447,7 +447,7 @@
 .selected-topic-number {
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: 1rem;
+  font-size: var(--type-body);
   font-weight: 700;
 }
 
@@ -474,7 +474,7 @@
 .selected-topic-progress strong {
   display: block;
   color: var(--text-strong);
-  font-size: 1rem;
+  font-size: var(--type-body);
 }
 
 .selected-topic-progress span {

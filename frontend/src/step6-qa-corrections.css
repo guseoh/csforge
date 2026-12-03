@@ -21,7 +21,7 @@
 
   .brand {
     gap: 8px;
-    font-size: 1rem;
+    font-size: var(--type-body);
   }
 
   .brand-mark {
@@ -145,24 +145,24 @@
   .concept-reading-content h2 {
     margin-top: 2.2em;
     margin-bottom: 0.65em;
-    font-size: 1.32rem;
+    font-size: var(--type-title);
   }
 
   .concept-reading-content h3 {
     margin-top: 1.7em;
     margin-bottom: 0.58em;
-    font-size: 1.05rem;
+    font-size: var(--type-lead);
   }
 
   .markdown-content pre,
   .concept-reading-content pre,
   .result-answer pre,
   .answer-block pre {
-    font-size: 0.96rem;
+    font-size: var(--type-control);
     line-height: 1.58;
   }
 
   .concept-reading-workspace .concept-learning-rail[data-collapsed='true'] .rail-collapse-toggle {
-    font-size: 0.82rem;
+    font-size: var(--type-caption);
   }
 }

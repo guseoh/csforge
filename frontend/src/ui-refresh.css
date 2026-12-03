@@ -23,14 +23,14 @@ body {
 .brand {
   gap: 9px;
   color: var(--text-strong);
-  font-size: 1.05rem;
+  font-size: var(--type-lead);
 }
 
 .brand-mark {
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  font-size: 0.72rem;
+  font-size: var(--type-caption);
 }
 
 .topbar-nav {
@@ -42,7 +42,7 @@ body {
   padding: 9px 12px;
   border-radius: 8px;
   color: var(--text-muted);
-  font-size: 0.86rem;
+  font-size: var(--type-meta);
   font-weight: 600;
 }
 
@@ -62,7 +62,7 @@ body {
   padding: 6px 11px;
   border-radius: 8px;
   color: var(--text-default);
-  font-size: 0.84rem;
+  font-size: var(--type-meta);
 }
 
 .environment-badge {
@@ -83,7 +83,7 @@ body {
   border-radius: 8px;
   color: var(--text-default);
   background: transparent;
-  font-size: 1.1rem;
+  font-size: var(--type-lead);
 }
 
 .mobile-menu-toggle:hover,
@@ -104,7 +104,7 @@ body {
 .eyebrow {
   margin-bottom: 10px;
   color: var(--text-faint);
-  font-size: 0.76rem;
+  font-size: var(--type-caption);
   letter-spacing: 0.08em;
 }
 
@@ -115,7 +115,7 @@ h1 {
 
 .lead {
   color: var(--text-muted);
-  font-size: 1rem;
+  font-size: var(--type-body);
   line-height: 1.75;
 }
 
@@ -137,7 +137,7 @@ h1 {
   min-height: 42px;
   padding: 0 16px;
   border-radius: 8px;
-  font-size: 0.86rem;
+  font-size: var(--type-meta);
   font-weight: 700;
 }
 
@@ -241,7 +241,7 @@ textarea {
   border-color: var(--border-default);
   color: var(--text-strong);
   background: var(--color-page);
-  font-size: 0.9rem;
+  font-size: var(--type-control);
 }
 
 input:where(:not([type='checkbox'], [type='radio'])),
@@ -272,13 +272,13 @@ textarea::placeholder {
 }
 
 .concept-list-item h3 {
-  font-size: 1rem;
+  font-size: var(--type-body);
   line-height: 1.5;
 }
 
 .concept-list-item p {
   color: var(--text-muted);
-  font-size: 0.86rem;
+  font-size: var(--type-meta);
   line-height: 1.6;
 }
 
@@ -338,7 +338,7 @@ textarea::placeholder {
 }
 
 .dashboard-status-item strong {
-  font-size: 1.65rem;
+  font-size: var(--type-display);
 }
 
 .dashboard-status-item-attention {
@@ -370,7 +370,7 @@ textarea::placeholder {
 
 .dashboard-area-copy strong,
 .dashboard-list-item > div:first-child strong {
-  font-size: 0.94rem;
+  font-size: var(--type-control);
 }
 
 .dashboard-area-copy span,
@@ -406,7 +406,7 @@ textarea::placeholder {
 
 .concept-page .lead {
   max-width: 760px;
-  font-size: 1.02rem;
+  font-size: var(--type-body);
   line-height: 1.8;
 }
 
@@ -418,7 +418,7 @@ textarea::placeholder {
 
 .concept-reading-content .markdown-content {
   color: var(--text-default);
-  font-size: 1.04rem;
+  font-size: var(--type-lead);
   line-height: 1.92;
 }
 
@@ -444,7 +444,7 @@ textarea::placeholder {
   border-color: var(--border-subtle);
   border-radius: 10px;
   background: #0d1319;
-  font-size: 0.95rem;
+  font-size: var(--type-control);
   line-height: 1.7;
 }
 
@@ -462,7 +462,7 @@ textarea::placeholder {
 }
 
 .concept-reading-content table {
-  font-size: 0.94rem;
+  font-size: var(--type-control);
 }
 
 .concept-reading-content th,
@@ -598,7 +598,7 @@ textarea::placeholder {
   border-radius: 9px;
   color: var(--text-strong);
   background: var(--surface-interactive);
-  font-size: 0.76rem;
+  font-size: var(--type-caption);
   font-weight: 800;
 }
 
@@ -611,7 +611,7 @@ textarea::placeholder {
 .quiz-result-question-summary-copy > strong {
   overflow: hidden;
   color: var(--text-strong);
-  font-size: 0.94rem;
+  font-size: var(--type-control);
   line-height: 1.5;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -650,7 +650,7 @@ textarea::placeholder {
   display: block;
   margin-top: 3px;
   color: var(--accent-strong);
-  font-size: 0.75rem;
+  font-size: var(--type-caption);
   font-weight: 750;
 }
 
@@ -825,7 +825,7 @@ textarea::placeholder {
     justify-content: space-between;
     padding: 0 13px;
     border-radius: 9px;
-    font-size: 0.9rem;
+    font-size: var(--type-control);
   }
 
   .learning-rail .rail-collapse-toggle::before {
@@ -870,7 +870,7 @@ textarea::placeholder {
   }
 
   .brand {
-    font-size: 0.98rem;
+    font-size: var(--type-body);
   }
 
   .brand-mark {
@@ -900,7 +900,7 @@ textarea::placeholder {
   }
 
   .lead {
-    font-size: 0.98rem;
+    font-size: var(--type-body);
     line-height: 1.75;
   }
 
@@ -964,7 +964,7 @@ textarea::placeholder {
 
   .concept-page .breadcrumb {
     margin-bottom: 24px;
-    font-size: 0.8rem;
+    font-size: var(--type-caption);
   }
 
   .concept-page .concept-header h1 {
@@ -981,29 +981,29 @@ textarea::placeholder {
   }
 
   .concept-reading-content .markdown-content {
-    font-size: 1rem;
+    font-size: var(--type-body);
     line-height: 1.86;
   }
 
   .concept-reading-content h2 {
     margin-top: 42px;
-    font-size: 1.38rem;
+    font-size: var(--type-title);
   }
 
   .concept-reading-content h3 {
-    font-size: 1.1rem;
+    font-size: var(--type-lead);
   }
 
   .concept-reading-content pre {
     margin-right: 0;
     margin-left: 0;
     padding: 16px;
-    font-size: 0.88rem;
+    font-size: var(--type-meta);
   }
 
   .concept-reading-content table {
     min-width: 520px;
-    font-size: 0.88rem;
+    font-size: var(--type-meta);
   }
 
   .concept-list-item {
@@ -1075,7 +1075,7 @@ textarea::placeholder {
   .quiz-result-question-number {
     width: 34px;
     height: 34px;
-    font-size: 0.7rem;
+    font-size: var(--type-caption);
   }
 
   .quiz-result-question-summary-copy > strong {

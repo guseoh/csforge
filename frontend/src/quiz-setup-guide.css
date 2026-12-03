@@ -18,7 +18,7 @@
 
 .quiz-setup-page .quiz-setup-heading .lead {
   margin: 12px 0 0;
-  font-size: 0.98rem;
+  font-size: var(--type-body);
   line-height: 1.68;
 }
 
@@ -41,12 +41,12 @@
 .quiz-quick-start .quiz-quick-intro h2 {
   margin: 4px 0 2px;
   color: var(--text-strong);
-  font-size: 1.2rem;
+  font-size: var(--type-subtitle);
 }
 
 .quiz-quick-start .quiz-quick-intro > span {
   color: var(--text-muted);
-  font-size: 0.82rem;
+  font-size: var(--type-caption);
 }
 
 .quiz-quick-start .quiz-quick-presets {
@@ -61,7 +61,7 @@
 }
 
 .quiz-quick-start .quiz-preset-button strong {
-  font-size: 0.86rem;
+  font-size: var(--type-meta);
 }
 
 .quiz-quick-start .quiz-preset-button small {
@@ -94,7 +94,7 @@
   padding: 17px 2px;
   color: var(--text-muted);
   cursor: pointer;
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
   list-style: none;
 }
 
@@ -113,7 +113,7 @@
 
 .quiz-config-disclosure > summary strong {
   color: var(--text-strong);
-  font-size: 0.98rem;
+  font-size: var(--type-body);
 }
 
 .quiz-config-disclosure > .quiz-config-panel {
@@ -138,11 +138,11 @@
 }
 
 .quiz-config-disclosure .quiz-selection-group legend {
-  font-size: 0.84rem;
+  font-size: var(--type-meta);
 }
 
 .quiz-config-disclosure .quiz-selection-group legend span {
-  font-size: 0.75rem;
+  font-size: var(--type-caption);
 }
 
 .quiz-config-disclosure .quiz-choice-option {
@@ -151,7 +151,7 @@
 }
 
 .quiz-config-disclosure .quiz-choice-option > span {
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
 }
 
 .quiz-config-disclosure .quiz-choice-option small {
@@ -192,7 +192,7 @@
 
 .quiz-unified-start > div:first-child > strong {
   color: var(--text-strong);
-  font-size: 0.9rem;
+  font-size: var(--type-control);
 }
 
 .quiz-unified-start .helper-text {
@@ -227,7 +227,7 @@
 .quiz-selection-summary p {
   margin: 0;
   color: var(--text-muted);
-  font-size: 0.83rem;
+  font-size: var(--type-meta);
   line-height: 1.65;
   overflow-wrap: anywhere;
 }

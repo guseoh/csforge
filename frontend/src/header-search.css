@@ -19,7 +19,7 @@
 .brand {
   gap: 8px;
   color: var(--text-strong);
-  font-size: 1rem;
+  font-size: var(--type-body);
   font-weight: 760;
   letter-spacing: -0.03em;
 }
@@ -31,7 +31,7 @@
   border-radius: 8px;
   color: var(--text-strong);
   background: var(--surface-page);
-  font-size: 0.68rem;
+  font-size: var(--type-caption);
 }
 
 .topbar-nav {
@@ -46,7 +46,7 @@
   border-radius: 0;
   color: var(--text-muted);
   background: transparent;
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
   font-weight: 620;
 }
 
@@ -173,7 +173,7 @@
   padding: 0 10px;
   border-radius: 6px;
   color: var(--text-default);
-  font-size: 0.82rem;
+  font-size: var(--type-caption);
   font-weight: 650;
   text-decoration: none;
 }
@@ -240,7 +240,7 @@
 .search-trigger-placeholder {
   overflow: hidden;
   color: var(--text-muted);
-  font-size: 0.88rem;
+  font-size: var(--type-meta);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -252,7 +252,7 @@
   color: var(--text-faint);
   background: var(--surface-elevated);
   font-family: var(--font-sans);
-  font-size: 0.7rem;
+  font-size: var(--type-caption);
   line-height: 1;
 }
 
@@ -378,7 +378,7 @@
   border-color: var(--border-control);
   color: var(--text-strong);
   background: var(--surface-page);
-  font-size: 0.95rem;
+  font-size: var(--type-control);
 }
 
 .search-palette-form input:focus {
@@ -437,7 +437,7 @@
   .topbar-nav-link {
     padding-right: 8px;
     padding-left: 8px;
-    font-size: 0.84rem;
+    font-size: var(--type-meta);
   }
 
   .search-palette-trigger {

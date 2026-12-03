@@ -28,7 +28,7 @@
   margin: 0;
   padding: 0;
   color: var(--text-muted);
-  font-size: 0.84rem;
+  font-size: var(--type-meta);
   list-style: none;
 }
 
@@ -54,14 +54,14 @@
   max-width: 16rem;
   overflow: hidden;
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .auth-error {
   color: var(--state-error);
-  font-size: 0.75rem;
+  font-size: var(--type-caption);
 }
 
 .login-modal {
@@ -77,5 +77,5 @@
 
 .login-modal::backdrop { background: var(--overlay-backdrop); }
 .login-modal .auth-card { position: relative; width: 100%; box-sizing: border-box; padding-top: 3rem; }
-.login-modal h2 { margin: 0; font-size: 1.5rem; }
+.login-modal h2 { margin: 0; font-size: var(--type-title); }
 .login-modal-close { position: absolute; top: 0.6rem; right: 0.6rem; min-width: 2.75rem; min-height: 2.75rem; }

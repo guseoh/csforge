@@ -16,8 +16,8 @@ type CanonicalQuestion = {
 function canonicalQuestions(): CanonicalQuestion[] {
   const questions: CanonicalQuestion[] = []
   for (const area of readdirSync(contentRoot)) {
+    if (!statSync(new URL(area, contentRoot)).isDirectory()) continue
     const areaUrl = new URL(`${area}/`, contentRoot)
-    if (!statSync(areaUrl).isDirectory()) continue
     for (const topic of readdirSync(areaUrl)) {
       const file = new URL(`${topic}/questions.json`, areaUrl)
       try {

@@ -13,7 +13,7 @@
 }
 
 .import-page .page-heading .lead {
-  font-size: 0.98rem;
+  font-size: var(--type-body);
   line-height: 1.68;
 }
 
@@ -46,7 +46,7 @@
   padding: 0 6px;
   color: var(--text-muted);
   text-align: center;
-  font-size: 0.78rem;
+  font-size: var(--type-caption);
 }
 
 .import-step-index {
@@ -58,13 +58,13 @@
   border-radius: 50%;
   color: var(--text-muted);
   background: var(--color-page);
-  font-size: 0.75rem;
+  font-size: var(--type-caption);
   font-weight: 750;
 }
 
 .import-step strong {
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: var(--type-caption);
   font-weight: 650;
 }
 
@@ -116,7 +116,7 @@
   border-radius: 7px;
   color: var(--text-default) !important;
   background: var(--surface-elevated);
-  font-size: 0.8rem;
+  font-size: var(--type-caption);
   font-weight: 650;
 }
 
@@ -166,7 +166,7 @@
 .import-stage .section-heading h2 {
   margin: 4px 0 0;
   color: var(--text-strong);
-  font-size: 1.2rem;
+  font-size: var(--type-subtitle);
 }
 
 .import-summary {
@@ -192,12 +192,12 @@
 
 .import-summary span {
   color: var(--text-muted);
-  font-size: 0.78rem;
+  font-size: var(--type-caption);
 }
 
 .import-summary strong {
   color: var(--text-strong);
-  font-size: 1rem;
+  font-size: var(--type-body);
   font-variant-numeric: tabular-nums;
 }
 
@@ -293,7 +293,7 @@
   max-width: 100%;
   margin-top: 12px;
   color: var(--text-default);
-  font-size: 0.82rem;
+  font-size: var(--type-caption);
 }
 
 .import-diffs div {
