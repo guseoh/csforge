@@ -51,7 +51,7 @@ class QuestionRationaleContractTest {
 
     private static Question questionWithSecondRationale(String secondRationale) {
         Question question = Question.createDraft("rationale-contract", "Choose", QuestionType.MULTIPLE_CHOICE,
-                QuestionDifficulty.EASY, "Explanation");
+                QuestionDifficulty.LEVEL_2, "Explanation");
         QuestionChoice correct = question.addChoice("A", "Correct", "This follows from the contract.", 0);
         question.addChoice("B", "Incorrect", secondRationale, 1);
         question.defineCorrectChoice(correct);

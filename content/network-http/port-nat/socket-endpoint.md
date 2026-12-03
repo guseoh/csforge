@@ -23,10 +23,58 @@ references:
 
 ### 수신 대기와 성립된 연결
 
-```text
-리스닝: 0.0.0.0:443 / TCP
-연결 1: 198.51.100.20:443 ↔ 192.0.2.10:53124
-연결 2: 198.51.100.20:443 ↔ 192.0.2.11:60431
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "단일 리스닝 소켓과 다중 성립 연결 구분",
+  "description": "서버는 하나의 리스닝 포트(0.0.0.0:443/TCP)로 대기하면서 서로 다른 클라이언트 종단점과의 4-튜플 연결을 독립적으로 유지합니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "listen-layer",
+        "title": "서버 리스닝 소켓",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "listener",
+            "label": "0.0.0.0:443 / TCP",
+            "badge": "LISTENING",
+            "detail": "신규 TCP 연결 수락을 대기하는 리스닝 종단점",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "id": "conn-layer",
+        "title": "성립된 개별 TCP 연결",
+        "subtitle": "로컬 198.51.100.20:443과 각 원격 주소·포트 조합으로 식별",
+        "tone": "success",
+        "nodes": [
+          {
+            "id": "conn1",
+            "label": "연결 1",
+            "badge": "ESTABLISHED",
+            "detail": "198.51.100.20:443 ↔ 192.0.2.10:53124",
+            "tone": "success"
+          },
+          {
+            "id": "conn2",
+            "label": "연결 2",
+            "badge": "ESTABLISHED",
+            "detail": "198.51.100.20:443 ↔ 192.0.2.11:60431",
+            "tone": "success"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "listener", "to": "conn1", "label": "accept", "tone": "success" },
+      { "from": "listener", "to": "conn2", "label": "accept", "tone": "success" }
+    ]
+  }
+}
 ```
 
 리스닝 소켓은 새 연결을 기다립니다. 연결이 성립하면 accept 등을 통해 별도의 연결 소켓을 사용할 수 있습니다. 각 연결은 로컬과 원격 종단점의 상태를 가집니다. UDP 소켓도 주소·포트에 바인딩할 수 있지만 TCP의 핸드셰이크와 신뢰성 상태를 제공하지 않습니다.

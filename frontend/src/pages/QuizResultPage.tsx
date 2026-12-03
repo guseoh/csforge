@@ -15,7 +15,7 @@ import { quizScoreDescription } from '../lib/quiz-score'
 import { useIdempotencyKey } from '../lib/use-idempotency-key'
 
 const questionTypes = { MULTIPLE_CHOICE: '객관식', SHORT_ANSWER: '단답형', DESCRIPTIVE: '서술형', SCENARIO: '시나리오' }
-const difficulties = { EASY: '쉬움', MEDIUM: '보통', HARD: '어려움' }
+import { formatQuestionDifficulty } from '../lib/question-difficulty'
 
 function sourceLabel(source: string) {
   return ({ STANDARD: '일반 문제', WRONG_RETRY: '오답 다시 풀기', REVIEW: '복습' } as Record<string, string>)[source] ?? source
@@ -195,7 +195,7 @@ function SelfCheckCard({
           <div className="quiz-result-question-summary-meta">
             <span className="quiz-result-question-number">Q{question.position + 1}</span>
             <span className="result-status result-status-pending">자기채점 대기</span>
-            <span>{questionTypes[question.questionType]} · {difficulties[question.difficulty]}</span>
+            <span>{questionTypes[question.questionType]} · {formatQuestionDifficulty(question.difficulty)}</span>
             {question.concepts[0] && <span>{question.concepts[0].title}</span>}
           </div>
           {total > 1 && (
@@ -288,7 +288,7 @@ function QuestionResultCard({ quizId, question, source, defaultOpen = false, has
           <strong>{compactMarkdownPreview(question.promptMarkdown, 180)}</strong>
           <span className="quiz-result-question-summary-meta">
             <span className={`result-status result-status-${stateClass}`}>{stateLabel}</span>
-            <span>{questionTypes[question.questionType]} · {difficulties[question.difficulty]}</span>
+            <span>{questionTypes[question.questionType]} · {formatQuestionDifficulty(question.difficulty)}</span>
             {primaryConcept && <span>{primaryConcept.title}</span>}
           </span>
         </span>

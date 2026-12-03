@@ -28,12 +28,22 @@ Write-through와 write-back은 **이미 캐시에 있는 라인을 수정했을 
 
 Write-allocate에서는 쓰기 미스가 나면 해당 메모리 블록을 캐시 라인으로 가져온 뒤 대상 바이트나 워드를 수정한다.
 
-```text
-write miss
-   ↓
-lower level에서 line fill
-   ↓
-cache line 수정
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Write-Allocate 쓰기 미스 처리 흐름",
+  "description": "쓰기 미스가 발생하면 하위 계층에서 해당 메모리 블록을 먼저 캐시 라인으로 채운 뒤 캐시 안에서 값을 수정한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      { "id": "miss", "label": "쓰기 미스 (Write Miss)", "detail": "수정할 주소의 블록이 현재 캐시에 없다.", "tone": "warning" },
+      { "id": "fill", "label": "하위 계층에서 라인 채우기", "badge": "Line Fill", "detail": "하위 캐시 또는 메인 메모리에서 해당 블록을 캐시 라인으로 적재한다.", "tone": "primary" },
+      { "id": "mod", "label": "캐시 라인 수정", "detail": "적재된 캐시 라인의 대상 바이트나 워드를 갱신해 지역성을 활용한다.", "tone": "success" }
+    ]
+  }
+}
 ```
 
 같은 라인을 곧 다시 읽거나 여러 번 수정할 가능성이 높다면 지역성을 활용할 수 있다. 그래서 write-back 캐시와 잘 어울리는 경우가 많다.
@@ -44,8 +54,22 @@ cache line 수정
 
 No-write-allocate에서는 쓰기 미스가 난 블록을 캐시에 채우지 않고 하위 계층 쓰기 경로로 전달한다.
 
-```text
-write miss ──> cache fill 없음 ──> lower level write
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "No-Write-Allocate 쓰기 미스 우회 흐름",
+  "description": "쓰기 미스가 발생해도 블록을 캐시에 적재하지 않고 하위 메모리 계층으로 직접 쓰기를 전달한다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "miss", "label": "쓰기 미스 (Write Miss)", "detail": "수정할 블록이 캐시에 존재하지 않는다.", "tone": "warning" },
+      { "id": "bypass", "label": "캐시 채우기 생략", "badge": "No Line Fill", "detail": "불필요한 캐시 오염을 막기 위해 라인을 적재하지 않는다.", "tone": "neutral" },
+      { "id": "lower", "label": "하위 계층 직접 쓰기", "detail": "쓰기 요청을 하위 캐시나 메모리 쓰기 경로로 전달한다.", "tone": "primary" }
+    ]
+  }
+}
 ```
 
 한 번만 쓰는 스트리밍 작업 부하라면 불필요한 라인 채우기와 캐시 오염을 줄일 수 있다. 반대로 같은 블록을 곧 다시 읽거나 수정한다면 지역성 이점을 놓쳐 이후 접근에서 다시 미스가 날 수 있다.

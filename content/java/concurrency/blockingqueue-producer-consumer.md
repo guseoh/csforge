@@ -80,10 +80,40 @@ Task consume() throws InterruptedException {
 
 생산 속도가 1,000/s, 소비 속도가 500/s라면 차이는 계속 쌓입니다.
 
-```text
-초당 +500 task
-10초  -> +5,000
-60초  -> +30,000
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "생산 속도가 소비 속도를 초과할 때 큐 적체 증가",
+  "description": "생산 속도(1,000/s)가 소비 속도(500/s)보다 빠르면 초당 500건씩 미처리 작업이 누적되어 무제한 큐에서 메모리 고갈로 이어질 수 있습니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "s1",
+        "label": "1초 경과",
+        "badge": "+500 task",
+        "detail": "생산 1,000/s - 소비 500/s",
+        "tone": "neutral"
+      },
+      {
+        "id": "s10",
+        "label": "10초 경과",
+        "badge": "+5,000 task",
+        "detail": "대기열 지연과 메모리 사용 증가",
+        "tone": "warning"
+      },
+      {
+        "id": "s60",
+        "label": "60초 경과",
+        "badge": "+30,000 task",
+        "detail": "상한·배압 없으면 OOM 위험",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 무제한 큐는 이 차이를 메모리에 계속 숨길 수 있습니다. bounded 큐는 결국 생산자에게 "더 이상 바로 받을 수 없다"는 상태를 드러냅니다.

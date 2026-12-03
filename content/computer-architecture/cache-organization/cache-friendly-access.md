@@ -24,17 +24,62 @@ references:
 
 연속된 배열을 순서대로 읽으면 한 캐시 라인을 가져온 뒤 그 안의 인접 원소를 여러 번 사용할 수 있다.
 
-```text
-sequential:    [0][1][2][3][4][5]
-                 └─ same line reuse ─┘
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "순차 접근에서의 동일 캐시 라인 재사용",
+  "description": "배열 원소 [0]~[5]를 순서대로 읽으면 처음 가져온 하나의 캐시 라인 안에서 인접 원소를 연속 적중으로 재사용한다.",
+  "params": {
+    "rows": [
+      {
+        "label": "순차 접근",
+        "annotation": "같은 캐시 라인 재사용",
+        "cells": [
+          { "value": "[0]", "sublabel": "미스 후 적재", "tone": "warning" },
+          { "value": "[1]", "sublabel": "라인 적중", "tone": "success" },
+          { "value": "[2]", "sublabel": "라인 적중", "tone": "success" },
+          { "value": "[3]", "sublabel": "라인 적중", "tone": "success" },
+          { "value": "[4]", "sublabel": "라인 적중", "tone": "success" },
+          { "value": "[5]", "sublabel": "라인 적중", "tone": "success" }
+        ],
+        "groups": [
+          { "label": "동일 캐시 라인 재사용 구간", "start": 0, "span": 6, "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 반대로 큰 간격(stride)으로 건너뛰면 매 접근이 다른 캐시 라인을 요구해 가져온 데이터 대부분을 사용하지 못할 수 있다.
 
-```text
-large stride: [0]      [16]      [32]      [48]
-               ↓         ↓         ↓         ↓
-             new line  new line  new line  new line
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "큰 간격(Stride) 접근에서의 반복 캐시 라인 적재",
+  "description": "16원소 간격으로 건너뛰며 읽으면 매 접근마다 새 캐시 라인을 불러와야 하고 가져온 인접 원소 대부분을 활용하지 못한다.",
+  "params": {
+    "rows": [
+      {
+        "label": "큰 Stride 접근",
+        "annotation": "매 접근마다 새 라인 요청",
+        "cells": [
+          { "value": "[0]", "sublabel": "새 라인 0", "tone": "danger" },
+          { "value": "...", "sublabel": "미사용" },
+          { "value": "[16]", "sublabel": "새 라인 1", "tone": "danger" },
+          { "value": "...", "sublabel": "미사용" },
+          { "value": "[32]", "sublabel": "새 라인 2", "tone": "danger" },
+          { "value": "...", "sublabel": "미사용" },
+          { "value": "[48]", "sublabel": "새 라인 3", "tone": "danger" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### 작업 집합을 작게 유지하면 재사용 기회가 커진다

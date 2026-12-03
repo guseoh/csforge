@@ -4,7 +4,7 @@
     "contentKey": "security.core.auth-architecture.authentication-token.q1",
     "promptMarkdown": "로그인 요청에서 생성된 인증 전 `Authentication` 객체의 인증 주체는 검증 전 어떤 신뢰 상태인가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.auth-architecture.authentication-token"
@@ -22,7 +22,7 @@
     "contentKey": "security.core.auth-architecture.manager-provider.q1",
     "promptMarkdown": "비밀번호 로그인과 API 키 인증을 하나의 AuthenticationProvider에 큰 조건문으로 넣는 대신 제공자를 나눌 때 얻는 핵심 설계 이점은?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.auth-architecture.manager-provider"
@@ -35,7 +35,7 @@
     "contentKey": "security.core.auth-architecture.user-details.q1",
     "promptMarkdown": "Spring Security의 비밀번호 인증에서 저장된 사용자 정보를 조회하고 입력 비밀번호를 검증하는 핵심 협력자 두 가지를 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.auth-architecture.user-details"
@@ -53,7 +53,7 @@
     "contentKey": "security.core.auth-architecture.authentication-token.q2",
     "promptMarkdown": "`Authentication` 토큰의 상태가 다음 순서로 바뀐다.\n\n1. 로그인 필터가 요청 비밀번호를 토큰에 담는다.\n2. 토큰을 `AuthenticationManager`에 전달한다.\n3. 인증 관리자가 성공 결과를 반환한다.\n\n3단계 전까지 이 토큰을 어떤 상태로 취급해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.auth-architecture.authentication-token"
@@ -66,7 +66,7 @@
     "contentKey": "security.core.auth-architecture.manager-provider.q2",
     "promptMarkdown": "ProviderManager에 비밀번호 제공자와 API 키 제공자가 함께 등록되어 있을 때 API 키 토큰이 비밀번호 제공자에서 처리되지 않아도 되는 구조적 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.auth-architecture.manager-provider"
@@ -105,7 +105,7 @@
     "contentKey": "security.core.auth-architecture.user-details.q2",
     "promptMarkdown": "`UserDetailsService.loadUserByUsername`이 사용자 정보를 찾지 못했을 때 DB 예외 원문을 그대로 로그인 응답에 노출하면 안 되는 이유는?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.auth-architecture.user-details"
@@ -118,7 +118,7 @@
     "contentKey": "security.core.auth-architecture.authentication-token.q4",
     "promptMarkdown": "Spring Security에서 `UsernamePasswordAuthenticationToken`이 인증 전과 인증 후 어떻게 달라지는지 가장 정확하게 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.auth-architecture.authentication-token"
@@ -157,7 +157,7 @@
     "contentKey": "security.core.auth-architecture.authentication-token.q5",
     "promptMarkdown": "커스텀 인증 필터에서 JWT 검증 없이 단순히 `new UsernamePasswordAuthenticationToken(userId, null, List.of())`를 만들어 `SecurityContextHolder`에 넣으면 발생하는 위험은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.auth-architecture.authentication-token"
@@ -196,7 +196,7 @@
     "contentKey": "security.core.auth-architecture.manager-provider.q4",
     "promptMarkdown": "Spring Security의 `ProviderManager`(`AuthenticationManager` 구현체)가 여러 `AuthenticationProvider`(예: `DaoAuthenticationProvider`, `JwtAuthenticationProvider`)를 보유할 때 인증을 위임하는 방식은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.auth-architecture.manager-provider"
@@ -235,7 +235,7 @@
     "contentKey": "security.core.auth-architecture.manager-provider.q5",
     "promptMarkdown": "비밀번호 로그인과 OAuth2/JWT 인증을 함께 지원하는 백엔드에서 인증 필터가 직접 `UserDetailsService`와 `PasswordEncoder`를 호출하지 않고 `AuthenticationManager`에 위임할 때 얻는 설계 이점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.auth-architecture.manager-provider"
@@ -274,7 +274,7 @@
     "contentKey": "security.core.auth-architecture.user-details.q4",
     "promptMarkdown": "Spring Security의 `DaoAuthenticationProvider`에서 `UserDetailsService`와 `PasswordEncoder`의 역할 분담으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.auth-architecture.user-details"
@@ -313,7 +313,7 @@
     "contentKey": "security.core.auth-architecture.user-details.q5",
     "promptMarkdown": "기존 운영 DB에 `{bcrypt}` 해시로 저장된 수십만 명 사용자의 비밀번호를 서비스 중단 없이 `{argon2}`로 점진적 마이그레이션하려 한다. Spring Security에서 가장 적합한 전략은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.auth-architecture.user-details"

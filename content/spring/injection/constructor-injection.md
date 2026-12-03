@@ -48,11 +48,48 @@ class OrderService {
 
 일반 Java로 `new OrderService()`를 호출하면 일단 Repository가 없는 객체가 만들어지고 프레임워크가 이후 필드를 채워야 사용할 수 있습니다. 생성자 주입은 반대로 **객체 생성 자체가 필수 의존성 제공과 함께 일어납니다.**
 
-```text
-Repository 준비 ─┐
-Gateway 준비 ────┼─► new OrderService(...) ─► 사용 가능한 객체
-                │
-                └─ 하나라도 없으면 생성 실패
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "생성자 주입으로 보장되는 완전한 객체 생성 흐름",
+  "description": "필수 협력 객체(Repository, Gateway)가 모두 준비되어야 생성자 호출이 성공하며, 생성 완료 시점부터 유효한 불변 객체를 얻는다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "deps",
+        "label": "필수 의존성 준비",
+        "detail": "OrderRepository와 PaymentGateway 빈을 컨테이너가 먼저 해결",
+        "badge": "Collaborators",
+        "tone": "neutral"
+      },
+      {
+        "id": "ctor",
+        "label": "new OrderService(...)",
+        "detail": "생성자에서 필수 인자를 전달받아 final 필드에 즉시 할당",
+        "badge": "Constructor",
+        "tone": "primary",
+        "branches": [
+          {
+            "label": "객체 생성 실패",
+            "condition": "필수 의존성 누락 시",
+            "detail": "불완전한 객체를 만들지 않고 시작 시점에 즉시 실패",
+            "tone": "danger"
+          }
+        ]
+      },
+      {
+        "id": "ready",
+        "label": "사용 가능한 완성 객체",
+        "detail": "생성 직후부터 null 없는 유효 상태 보장",
+        "badge": "Valid State",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 이 성질은 필수 의존성을 코드 계약으로 만들고 `final` 필드와도 자연스럽게 연결됩니다.

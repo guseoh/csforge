@@ -4,7 +4,7 @@
     "contentKey": "security.core.filter-chain.servlet-filter.q1",
     "promptMarkdown": "401로 끝나고 컨트롤러가 호출되지 않았다면 먼저 확인할 Spring Security 경계를 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.filter-chain.servlet-filter"
@@ -22,7 +22,7 @@
     "contentKey": "security.core.filter-chain.security-filter-chain.q1",
     "promptMarkdown": "`permitAll()`로 지정한 엔드포인트는 Spring Security 필터를 전혀 거치지 않는다고 설명해도 되는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.filter-chain.security-filter-chain"
@@ -61,7 +61,7 @@
     "contentKey": "security.core.filter-chain.exception-translation.q1",
     "promptMarkdown": "REST API의 Spring Security 401/403 응답 형식을 `@ControllerAdvice`만 수정했는데 바뀌지 않았다. 왜 그럴 수 있으며 어디를 커스텀해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.filter-chain.exception-translation"
@@ -74,7 +74,7 @@
     "contentKey": "security.core.filter-chain.servlet-filter.q2",
     "promptMarkdown": "서블릿 필터가 요청 본문을 먼저 읽고 컨트롤러에서 다시 읽으려 할 때 생기는 문제를 보안 필터 설계 관점에서 무엇과 연결해 볼 수 있는가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.filter-chain.servlet-filter"
@@ -87,7 +87,7 @@
     "contentKey": "security.core.filter-chain.security-filter-chain.q2",
     "promptMarkdown": "다음 필터 체인 설정에서 `/api/admin/report` 요청이 일반 API 체인의 `permitAll` 규칙을 탄다.\n\n1. `/api/**` 체인을 먼저 등록한다.\n2. 그 뒤 `/api/admin/**` 체인을 등록한다.\n\n어느 체인이 선택됐으며 관리자 요청에 필요한 인증·인가를 적용하려면 어떻게 수정해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.filter-chain.security-filter-chain"
@@ -100,7 +100,7 @@
     "contentKey": "security.core.filter-chain.exception-translation.q2",
     "promptMarkdown": "인증되지 않은 요청과 인증됐지만 권한이 없는 요청을 REST API에서 같은 응답으로만 처리할 때 잃는 보안·클라이언트 의미는?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.filter-chain.exception-translation"
@@ -113,7 +113,7 @@
     "contentKey": "security.core.filter-chain.exception-translation.q4",
     "promptMarkdown": "Spring Security 필터 체인에서 `ExceptionTranslationFilter`가 `AuthenticationException`과 `AccessDeniedException`을 받아 각각 어떤 HTTP 응답(또는 위임 컴포넌트)으로 변환하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.filter-chain.exception-translation"
@@ -152,7 +152,7 @@
     "contentKey": "security.core.filter-chain.exception-translation.q5",
     "promptMarkdown": "JSON REST API에서 Spring Security의 인증 실패(401)·인가 실패(403) 응답을 우리 서비스의 표준 Error JSON 포맷으로 통일하려면 어디를 커스터마이징해야 하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.filter-chain.exception-translation"
@@ -191,7 +191,7 @@
     "contentKey": "security.core.filter-chain.security-filter-chain.q4",
     "promptMarkdown": "하나의 Spring Boot 애플리케이션에 `/api/**`(JWT Stateless)와 `/admin/**`(세션 폼 로그인) 두 개의 `SecurityFilterChain` 빈을 등록할 때 반드시 주의해야 할 설정은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.filter-chain.security-filter-chain"
@@ -230,7 +230,7 @@
     "contentKey": "security.core.filter-chain.security-filter-chain.q5",
     "promptMarkdown": "Spring Security `SecurityFilterChain`에 커스텀 JWT 인증 필터를 추가할 때, 필터 체인 내 배치 위치로 가장 적절한 곳은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.filter-chain.security-filter-chain"
@@ -269,7 +269,7 @@
     "contentKey": "security.core.filter-chain.servlet-filter.q4",
     "promptMarkdown": "Spring MVC 요청 처리 흐름에서 Spring Security의 `DelegatingFilterProxy` / `FilterChainProxy`가 실행되는 정확한 위치와 그 이점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.filter-chain.servlet-filter"
@@ -308,7 +308,7 @@
     "contentKey": "security.core.filter-chain.servlet-filter.q5",
     "promptMarkdown": "Spring Security의 `DelegatingFilterProxy`가 서블릿 컨테이너와 Spring 애플리케이션 컨텍스트 사이에서 맡는 역할은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.filter-chain.servlet-filter"

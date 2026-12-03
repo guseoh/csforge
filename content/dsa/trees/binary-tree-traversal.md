@@ -30,10 +30,63 @@ Binary tree traversal은 모든 노드를 방문하되, 노드 자신을 left/ri
 
 세 가지 depth-first traversal은 재귀 구조에서 처리 위치만 바뀐다고 볼 수 있다.
 
-```text
-preorder  : visit(node) → left → right
-inorder   : left → visit(node) → right
-postorder : left → right → visit(node)
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "이진 트리 DFS 순회 3종 방문 순서 비교",
+  "description": "전위·중위·후위 순회는 재귀 구조에서 현재 노드(node)를 방문하는 시점만 왼쪽·오른쪽 서브트리 호출의 앞, 중간, 뒤로 달라집니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "전위 순회 (Preorder)",
+        "badge": "Root 먼저",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "순서",
+            "value": "visit(node) → left → right"
+          },
+          {
+            "label": "특징",
+            "value": "트리 복제·구조 직렬화에 활용"
+          }
+        ]
+      },
+      {
+        "title": "중위 순회 (Inorder)",
+        "badge": "Root 중간",
+        "tone": "success",
+        "items": [
+          {
+            "label": "순서",
+            "value": "left → visit(node) → right"
+          },
+          {
+            "label": "특징",
+            "value": "BST에서 오름차순 정렬 결과 도출"
+          }
+        ]
+      },
+      {
+        "title": "후위 순회 (Postorder)",
+        "badge": "Root 마지막",
+        "tone": "warning",
+        "items": [
+          {
+            "label": "순서",
+            "value": "left → right → visit(node)"
+          },
+          {
+            "label": "특징",
+            "value": "자식 결과 집계·트리 해제에 활용"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 Preorder는 parent를 먼저 처리해야 할 때, postorder는 자식 결과를 모두 얻은 뒤 parent를 처리해야 할 때 자연스럽다. Inorder는 일반 binary tree를 자동으로 정렬하는 방식이 아니라, **BST ordering 불변식이 있을 때** key를 정렬된 순서로 방문한다.

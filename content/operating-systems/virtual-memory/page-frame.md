@@ -21,11 +21,79 @@ references:
 
 페이징(paging)은 가상 주소 공간을 고정 크기의 **페이지(page)**로 나누고, 물리 메모리를 같은 크기의 **프레임(frame)**으로 나눈 뒤 둘을 매핑하는 방식이다. 이 구조 덕분에 프로세스의 연속된 가상 페이지가 물리 메모리에서도 연속된 위치에 놓일 필요는 없다.
 
-```text
-Virtual pages           Physical frames
-P0 ───────────────────> F8
-P1 ───────────────────> F2
-P2 ───────────────────> F15
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "연속된 가상 페이지가 비연속 물리 프레임에 매핑되는 구조이다",
+  "description": "가상 주소 공간에서는 P0, P1, P2가 연속되어 있지만 실제 물리 메모리에서는 F8, F2, F15처럼 흩어진 프레임에 독립적으로 매핑된다.",
+  "params": {
+    "layers": [
+      {
+        "id": "vp",
+        "title": "가상 페이지(Virtual Pages)",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "p0",
+            "label": "P0",
+            "tone": "primary"
+          },
+          {
+            "id": "p1",
+            "label": "P1",
+            "tone": "primary"
+          },
+          {
+            "id": "p2",
+            "label": "P2",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "id": "pf",
+        "title": "물리 프레임(Physical Frames)",
+        "tone": "success",
+        "nodes": [
+          {
+            "id": "f8",
+            "label": "F8",
+            "tone": "success"
+          },
+          {
+            "id": "f2",
+            "label": "F2",
+            "tone": "success"
+          },
+          {
+            "id": "f15",
+            "label": "F15",
+            "tone": "success"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "p0",
+        "to": "f8",
+        "label": "매핑"
+      },
+      {
+        "from": "p1",
+        "to": "f2",
+        "label": "매핑"
+      },
+      {
+        "from": "p2",
+        "to": "f15",
+        "label": "매핑"
+      }
+    ]
+  }
+}
 ```
 
 프로세스는 `P0 → P1 → P2`를 연속된 주소처럼 사용하지만 실제 프레임은 물리 메모리 곳곳에 흩어져 있을 수 있다.

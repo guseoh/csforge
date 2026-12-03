@@ -4,7 +4,7 @@
     "contentKey": "performance.core.observability.signals-context.q1",
     "promptMarkdown": "메트릭, 로그, 분산 추적의 강점을 올바르게 연결한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.observability.signals-context"
@@ -43,7 +43,7 @@
     "contentKey": "performance.core.observability.signals-context.q2",
     "promptMarkdown": "다음 두 관측 결과가 서로 다르다.\n\n- 오류율 메트릭: 정상\n- 고객 경험: 시간 초과 발생\n\n분산 추적과 로그를 연결하기 위해 어떤 문맥과 측정 경계를 확인해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.observability.signals-context"
@@ -56,7 +56,7 @@
     "contentKey": "performance.core.observability.signals-context.q3",
     "promptMarkdown": "모든 요청 본문을 로그로 남기는 대신 메트릭·추적·로그를 조합해 오류 분석 가능성을 유지하는 관측 설계를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.observability.signals-context"
@@ -69,7 +69,7 @@
     "contentKey": "performance.core.observability.sli-slo-error-budget.q1",
     "promptMarkdown": "사용자에게 보이는 서비스 품질을 실제로 측정하는 지표의 약어를 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.observability.sli-slo-error-budget"
@@ -84,7 +84,7 @@
     "contentKey": "performance.core.observability.sli-slo-error-budget.q2",
     "promptMarkdown": "최근 배포 뒤 관측 결과는 다음과 같다.\n\n| 신호 | 변화 |\n| --- | --- |\n| SLO 오류 예산 소진율 | 빠르게 증가 |\n| 평균 지연 시간 | 거의 변화 없음 |\n\n어떤 SLI 정의·분모·배포 정책을 점검해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.observability.sli-slo-error-budget"
@@ -97,7 +97,7 @@
     "contentKey": "performance.core.observability.sli-slo-error-budget.q3",
     "promptMarkdown": "가용성 SLO를 만들 때 다음 측정 계약을 명시해야 하는 이유를 설명하라.\n\n- 분자와 분모\n- 시간 초과\n- 계획된 점검\n\n또한 오류 예산을 엔지니어링 의사결정에 연결하는 방법을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.observability.sli-slo-error-budget"
@@ -110,7 +110,7 @@
     "contentKey": "performance.core.observability.metric-cardinality.q1",
     "promptMarkdown": "Prometheus 메트릭 레이블로 피해야 할 차원은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.observability.metric-cardinality"
@@ -149,7 +149,7 @@
     "contentKey": "performance.core.observability.metric-cardinality.q2",
     "promptMarkdown": "다음 순서로 관측 문제가 발생했다.\n\n1. 요청 ID를 메트릭 레이블에 추가한다.\n2. 수집 계층의 메모리가 급증한다.\n3. 질의 지연 시간이 급증한다.\n\n원인을 어떻게 확인하고 상세 상관관계는 어떻게 보존할 것인가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.observability.metric-cardinality"
@@ -162,7 +162,7 @@
     "contentKey": "performance.core.observability.metric-cardinality.q3",
     "promptMarkdown": "다음 레이블을 모두 포함한 메트릭 스키마를 검토하고 있다.\n\n- `service`\n- `version`\n- `instance`\n- `region`\n- `route`\n- `status`\n\n시계열 수, 실제 운영 질문, 저장·질의 비용을 어떻게 평가할지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.observability.metric-cardinality"
@@ -175,7 +175,7 @@
     "contentKey": "performance.core.observability.signals-context.q4",
     "promptMarkdown": "Spring Boot + Micrometer Tracing 환경에서 API Gateway → Order Service → Payment Service로 이어지는 하나의 요청 로그를 중앙 로그 저장소(Loki 등)에서 한 번에 묶어 추적하기 위해 HTTP 헤더로 전파해야 하는 표준 컨텍스트는?\n```http\nPOST /api/payments HTTP/1.1\ntraceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.observability.signals-context"
@@ -214,7 +214,7 @@
     "contentKey": "performance.core.observability.signals-context.q5",
     "promptMarkdown": "운영 장애 분석을 위해 다음 세 가지 질문에 각각 가장 먼저 열어 보아야 할 관측 신호를 올바르게 연결한 것은?\n1) 지난 1시간 동안 결제 API 오류율이 0.1% → 4.5%로 급등했는가?\n2) 특정 실패 요청이 5개 마이크로서비스 중 어느 구간에서 2.8초를 소비했는가?\n3) 그 실패 직전 SQL 제약 위반의 구체적인 파라미터·오류 코드와 스택 트레이스는 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.observability.signals-context"
@@ -253,7 +253,7 @@
     "contentKey": "performance.core.observability.sli-slo-error-budget.q4",
     "promptMarkdown": "월간(30일) API 가용성 SLO가 `99.9%`이고, 30일간 총 유효 요청이 `10,000,000건`이다. 이 기간에 허용되는 최대 오류 예산(Error Budget)은 몇 건인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.observability.sli-slo-error-budget"
@@ -292,7 +292,7 @@
     "contentKey": "performance.core.observability.sli-slo-error-budget.q5",
     "promptMarkdown": "다음 PromQL로 5분/1시간 다중 윈도우(Multi-Window) 오류 예산 소진율(Burn Rate) 알림을 설계하는 가장 중요한 이유는?\n```promql\n(\n  sum(rate(http_server_requests_seconds_count{status=~\"5..\"}[1h]))\n  /\n  sum(rate(http_server_requests_seconds_count[1h]))\n) > (14.4 * 0.001)\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.observability.sli-slo-error-budget",
@@ -332,7 +332,7 @@
     "contentKey": "performance.core.observability.metric-cardinality.q4",
     "promptMarkdown": "다음 메트릭 레이블 조합의 이론상 최대 시계열(active series) 카디널리티 곱과 가장 먼저 제거·정규화해야 할 레이블은?\n```text\nenv (2) × instance (20) × method (5) × uri (/api/orders/10001 ... 500,000개) × status (5)\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.observability.metric-cardinality"
@@ -371,7 +371,7 @@
     "contentKey": "performance.core.observability.metric-cardinality.q5",
     "promptMarkdown": "Spring Boot Actuator + Micrometer에서 봇/스캐너가 존재하지 않는 무작위 URL(`/wp-login.php`, `/random-12345`, ...)을 대량 요청할 때 `http.server.requests` 메트릭 카디널리티 폭발을 막기 위한 기본 동작과 확인 포인트는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.observability.metric-cardinality"

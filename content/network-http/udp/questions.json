@@ -4,7 +4,7 @@
     "contentKey": "network-http.core.udp.udp-datagram.q1",
     "promptMarkdown": "송신 측이 UDP 데이터그램 두 개를 전송했을 때 UDP가 애플리케이션에 제공하는 계약을 설명한 것으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.udp-datagram"
@@ -43,7 +43,7 @@
     "contentKey": "network-http.core.udp.udp-datagram.q2",
     "promptMarkdown": "UDP 데이터그램과 TCP 바이트 스트림의 차이를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.udp-datagram"
@@ -56,7 +56,7 @@
     "contentKey": "network-http.core.udp.udp-datagram.q3",
     "promptMarkdown": "UDP 데이터그램 하나에 데이터를 너무 많이 넣어 특정 경로에서만 사라진다. 경로 MTU(Path MTU)와 IP 단편화를 고려해 해결 방향을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.udp-datagram"
@@ -69,7 +69,7 @@
     "contentKey": "network-http.core.udp.delivery-order-guarantee.q1",
     "promptMarkdown": "UDP가 기본적으로 보장하지 않는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.delivery-order-guarantee"
@@ -108,7 +108,7 @@
     "contentKey": "network-http.core.udp.delivery-order-guarantee.q2",
     "promptMarkdown": "UDP 애플리케이션이 메시지에 순서 번호(sequence number)를 넣는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.delivery-order-guarantee"
@@ -121,7 +121,7 @@
     "contentKey": "network-http.core.udp.delivery-order-guarantee.q3",
     "promptMarkdown": "UDP 기반 계측 데이터에서 `seq=105`가 먼저 도착한 뒤 늦게 `seq=104`가 도착했는데 수신 측이 104를 최신 값으로 덮어썼다. 문제와 수정 방법을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.delivery-order-guarantee"
@@ -134,7 +134,7 @@
     "contentKey": "network-http.core.udp.checksum.q1",
     "promptMarkdown": "UDP 체크섬(checksum)의 주된 목적은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.checksum"
@@ -173,7 +173,7 @@
     "contentKey": "network-http.core.udp.checksum.q2",
     "promptMarkdown": "UDP 체크섬과 전달 신뢰성의 역할을 구분하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.checksum"
@@ -186,7 +186,7 @@
     "contentKey": "network-http.core.udp.checksum.q3",
     "promptMarkdown": "IPv4에서 UDP 체크섬을 0으로 보내고 수집 서버도 별도 무결성 검증 없이 데이터를 저장한다. 위험과 개선 방향을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.checksum"
@@ -199,7 +199,7 @@
     "contentKey": "network-http.core.udp.udp-use-case.q1",
     "promptMarkdown": "UDP를 선택할 수 있는 상황을 가장 잘 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.udp-use-case"
@@ -238,7 +238,7 @@
     "contentKey": "network-http.core.udp.udp-use-case.q2",
     "promptMarkdown": "UDP가 TCP보다 항상 빠르다고 일반화하면 안 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.udp-use-case"
@@ -251,7 +251,7 @@
     "contentKey": "network-http.core.udp.udp-use-case.q3",
     "promptMarkdown": "UDP 기반 게임 상태 전송에서 일부 데이터그램이 유실되어 화면에 오래된 상태가 남는다. 모든 패킷을 재전송하지 않고 최신성을 우선하는 설계를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.udp-use-case"
@@ -264,7 +264,7 @@
     "contentKey": "network-http.core.udp.application-reliability.q1",
     "promptMarkdown": "UDP 위에 애플리케이션 신뢰성을 추가할 때 필요한 상태로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.application-reliability"
@@ -303,7 +303,7 @@
     "contentKey": "network-http.core.udp.application-reliability.q2",
     "promptMarkdown": "UDP 재시도에서 요청 식별자와 중복 제거(deduplication)가 필요한 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.application-reliability"
@@ -316,7 +316,7 @@
     "contentKey": "network-http.core.udp.application-reliability.q3",
     "promptMarkdown": "UDP 기반 결제 명령에서 서버는 결제를 데이터베이스에 확정했지만 확인 응답(ACK)이 유실됐다. 클라이언트가 타임아웃마다 같은 결제를 새 명령으로 다시 실행해 중복 결제가 발생한다. 안전한 재시도 흐름을 설계하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.application-reliability"
@@ -329,7 +329,7 @@
     "contentKey": "network-http.core.udp.application-reliability.q5",
     "promptMarkdown": "DNS 조회·실시간 음성/영상(WebRTC)·온라인 게임·QUIC(HTTP/3)이 TCP 대신 UDP를 전송 계층으로 선택하는 공통 기술적 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.application-reliability"
@@ -368,7 +368,7 @@
     "contentKey": "network-http.core.udp.application-reliability.q6",
     "promptMarkdown": "UDP 기반의 커스텀 프로토콜이나 QUIC을 구현할 때, TCP가 커널에서 자동으로 해 주던 기능 중 애플리케이션/전송 프로토콜 계층이 **직접 책임져야** 하는 핵심 항목은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.udp.application-reliability"

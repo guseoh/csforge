@@ -4,7 +4,7 @@
     "contentKey": "dsa.core.graph.graph-model.q1",
     "promptMarkdown": "`B를 먼저 알아야 A를 배울 수 있다`는 선행 관계를 `B -> A`로 모델링했다. 이 간선의 의미에 맞는 설명은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.graph-model"
@@ -43,7 +43,7 @@
     "contentKey": "dsa.core.graph.graph-model.q2",
     "promptMarkdown": "도로 그래프에서 정점, 간선, 가중치를 각각 무엇으로 모델링할 수 있는지 한 예를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.graph-model"
@@ -56,7 +56,7 @@
     "contentKey": "dsa.core.graph.graph-model.q3",
     "promptMarkdown": "서비스 의존성을 어떤 팀은 `consumer -> dependency`, 다른 팀은 `dependency -> consumer`로 저장했다. 같은 위상 정렬 코드를 적용했을 때 잘못된 배포 순서가 나올 수 있는 이유와 수정 원칙을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.graph-model"
@@ -69,7 +69,7 @@
     "contentKey": "dsa.core.graph.adjacency-list-matrix.q1",
     "promptMarkdown": "V=100,000, E=200,000인 희소 그래프에서 각 정점의 모든 이웃을 자주 순회한다. 일반적으로 더 적합한 기본 표현은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.adjacency-list-matrix"
@@ -108,7 +108,7 @@
     "contentKey": "dsa.core.graph.adjacency-list-matrix.q2",
     "promptMarkdown": "인접 리스트와 인접 행렬에서 정점 `u`의 모든 이웃을 순회하는 비용이 어떻게 다른지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.adjacency-list-matrix"
@@ -121,7 +121,7 @@
     "contentKey": "dsa.core.graph.adjacency-list-matrix.q3",
     "promptMarkdown": "정점 수가 200으로 작고 그래프가 매우 조밀하며 한 요청에서 `edge(u,v)가 존재하는가?`를 수백만 번 조회한다. 표현 방식을 선택할 때 무엇을 비교해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.adjacency-list-matrix"
@@ -134,7 +134,7 @@
     "contentKey": "dsa.core.graph.bfs.q1",
     "promptMarkdown": "BFS에서 정점을 일반적으로 방문 처리하는 시점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.bfs"
@@ -173,7 +173,7 @@
     "contentKey": "dsa.core.graph.bfs.q2",
     "promptMarkdown": "A의 이웃이 B,C이고 B와 C 모두 D를 가리킨다. 방문 표시를 큐에서 꺼내는 시점에만 하면 D가 큐에 두 번 들어갈 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.bfs"
@@ -186,7 +186,7 @@
     "contentKey": "dsa.core.graph.bfs.q3",
     "promptMarkdown": "A-B, A-C, B-D, C-E, D-F인 비가중치 그래프에서 A부터 BFS를 수행한다. D와 F까지의 최소 간선 수를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.bfs"
@@ -199,7 +199,7 @@
     "contentKey": "dsa.core.graph.bfs.q4",
     "promptMarkdown": "A→B 비용 100, A→C 비용 1, C→B 비용 1인 가중치 그래프에서 간선 수 기준 BFS가 B를 간선 1개 거리로 먼저 찾는다. 이것이 최소 비용 경로가 아닌 이유와 필요한 알고리즘 조건을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.bfs"
@@ -212,7 +212,7 @@
     "contentKey": "dsa.core.graph.dfs.q1",
     "promptMarkdown": "DFS에서 현재 탐색 경로를 자연스럽게 표현하는 자료구조는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.dfs"
@@ -251,7 +251,7 @@
     "contentKey": "dsa.core.graph.dfs.q2",
     "promptMarkdown": "방향 그래프 DFS에서 `UNVISITED`, `IN_PROGRESS`, `FINISHED`를 나누는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.dfs"
@@ -264,7 +264,7 @@
     "contentKey": "dsa.core.graph.dfs.q3",
     "promptMarkdown": "1→2→3→...→1,000,000 형태의 긴 방향 체인을 재귀 DFS로 처리한다. O(V+E) 시간 복잡도만 보고 안전하다고 할 수 없는 이유와 대응을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.dfs"
@@ -277,7 +277,7 @@
     "contentKey": "dsa.core.graph.connected-components.q1",
     "promptMarkdown": "간선이 하나도 없는 고립 정점 하나는 무방향 그래프에서 연결 요소인가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.connected-components"
@@ -295,7 +295,7 @@
     "contentKey": "dsa.core.graph.connected-components.q2",
     "promptMarkdown": "A-B-C, D-E, F 세 묶음이 서로 연결되지 않은 무방향 그래프가 있다. 전체 연결 요소 수와 각 묶음을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.connected-components"
@@ -308,7 +308,7 @@
     "contentKey": "dsa.core.graph.connected-components.q3",
     "promptMarkdown": "정적 그래프에서 각 정점에 연결 요소 ID를 미리 기록해 반복 연결성 질의를 빠르게 처리한다. 그런데 간선을 동적으로 삭제한 뒤 기존 ID를 그대로 사용하면 왜 잘못될 수 있는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.connected-components"
@@ -321,7 +321,7 @@
     "contentKey": "dsa.core.graph.cycle-detection.q1",
     "promptMarkdown": "단순 무방향 그래프의 DFS에서 현재 정점 v의 이미 방문한 이웃 u가 부모 정점이라면 이것만으로 사이클이라고 할 수 있는가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.cycle-detection"
@@ -338,7 +338,7 @@
     "contentKey": "dsa.core.graph.cycle-detection.q2",
     "promptMarkdown": "방향 그래프 A→B, A→C, B→D, C→D에서 DFS 중 C가 이미 `FINISHED` 상태인 D를 가리킨다고 하자. D를 방문했다는 이유만으로 사이클이라고 판단하면 안 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.cycle-detection"
@@ -351,7 +351,7 @@
     "contentKey": "dsa.core.graph.cycle-detection.q3",
     "promptMarkdown": "A→B→C→A를 DFS로 탐색할 때 C→A를 발견하는 순간 A의 상태는 무엇이어야 사이클이라고 판정할 수 있는가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.cycle-detection"
@@ -368,7 +368,7 @@
     "contentKey": "dsa.core.graph.cycle-detection.q4",
     "promptMarkdown": "선행 관계 콘텐츠를 가져오는 과정에서 사이클이 발견되자 가져오기 로직이 임의로 마지막 간선 하나를 삭제하고 적용했다. 왜 이 처리가 검증 관점에서 위험한지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.cycle-detection"
@@ -381,7 +381,7 @@
     "contentKey": "dsa.core.graph.topological-sort.q1",
     "promptMarkdown": "위상 순서가 존재하기 위한 그래프 조건은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.topological-sort"
@@ -420,7 +420,7 @@
     "contentKey": "dsa.core.graph.topological-sort.q2",
     "promptMarkdown": "A→C, B→C, C→D에서 초기 진입 차수가 0인 정점과 C가 큐에 들어가는 시점을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.topological-sort"
@@ -433,7 +433,7 @@
     "contentKey": "dsa.core.graph.topological-sort.q3",
     "promptMarkdown": "Kahn 알고리즘이 V=8 그래프에서 5개 정점만 출력한 뒤 큐가 비었다. 남은 정점이 있다는 사실이 의미하는 핵심 그래프 상태는?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.topological-sort"
@@ -451,7 +451,7 @@
     "contentKey": "dsa.core.graph.topological-sort.q4",
     "promptMarkdown": "같은 DAG에서 진입 차수가 0인 정점이 여러 개라 실행마다 위상 순서가 달라진다. 모든 결과가 의존 관계상 올바른데 API 스냅샷 테스트가 흔들린다. 정확성과 결과의 결정성을 분리해 해결하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.topological-sort"
@@ -464,7 +464,7 @@
     "contentKey": "dsa.core.graph.adjacency-list-matrix.q5",
     "promptMarkdown": "정점 `V = 100,000`, 간선 `E = 200,000`인 희소 그래프에서 인접 리스트(Adjacency List)와 인접 행렬(Adjacency Matrix)을 비교할 때 가장 옳은 판단은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.adjacency-list-matrix"
@@ -503,7 +503,7 @@
     "contentKey": "dsa.core.graph.connected-components.q5",
     "promptMarkdown": "무방향 그래프에서 연결 요소(Connected Components)의 개수를 구하기 위해 모든 정점 `0..V-1`에 대해 미방문 정점에서 BFS/DFS를 1회씩 시작할 때 전체 시간 복잡도는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.connected-components"
@@ -542,7 +542,7 @@
     "contentKey": "dsa.core.graph.cycle-detection.q5",
     "promptMarkdown": "방향 그래프(Directed Graph)에서 DFS로 사이클을 검출할 때, 단순 `boolean[] visited` 1개만 쓰면 안 되고 3가지 상태(`0: 미방문, 1: 현재 DFS 스택 진행 중, 2: 탐색 완료`)로 구분해야 하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.cycle-detection"
@@ -581,7 +581,7 @@
     "contentKey": "dsa.core.graph.dfs.q5",
     "promptMarkdown": "정점 `V = 200,000`인 일직선 체인 형태 그래프에서 재귀 DFS를 Java 기본 스레드 스택으로 실행할 때의 위험과 안전한 대안은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.dfs"
@@ -620,7 +620,7 @@
     "contentKey": "dsa.core.graph.graph-model.q5",
     "promptMarkdown": "상태 전이 퍼즐(예: 자물쇠 4자리 숫자를 한 칸씩 돌려 목표 번호까지 최소 횟수 찾기)을 그래프 모델로 추상화할 때 정점(Vertex)과 간선(Edge)의 올바른 매핑은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.graph.graph-model"

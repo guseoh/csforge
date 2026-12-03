@@ -30,14 +30,60 @@ references:
 
 같은 토픽을 여러 목적에서 독립적으로 읽고 싶다면 컨슈머 그룹(Consumer Group)을 분리할 수 있습니다. 반대로 같은 목적의 컨슈머 여러 개는 하나의 그룹 안에서 파티션을 나눠 처리합니다.
 
-```text
-order-events
-  ├─ group: search-indexer
-  │    ├─ Consumer A → P0
-  │    └─ Consumer B → P1
-  │
-  └─ group: analytics
-       └─ 같은 event stream을 별도로 소비
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "토픽과 컨슈머 그룹별 파티션 소비 구조",
+  "description": "서로 다른 컨슈머 그룹은 같은 이벤트 스트림을 독립적으로 소비하고, 같은 그룹 내 컨슈머는 파티션을 나눠 처리합니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "topic-layer",
+        "title": "토픽",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "order-events",
+            "label": "order-events",
+            "detail": "파티션 P0, P1으로 구성된 이벤트 스트림",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "id": "group-search",
+        "title": "group: search-indexer",
+        "subtitle": "같은 목적의 컨슈머가 파티션을 분담",
+        "tone": "success",
+        "nodes": [
+          { "id": "consumer-a", "label": "Consumer A", "badge": "P0 담당", "tone": "success" },
+          { "id": "consumer-b", "label": "Consumer B", "badge": "P1 담당", "tone": "success" }
+        ]
+      },
+      {
+        "id": "group-analytics",
+        "title": "group: analytics",
+        "subtitle": "독립 오프셋으로 별도 소비",
+        "tone": "warning",
+        "nodes": [
+          {
+            "id": "analytics-c",
+            "label": "Analytics Consumer",
+            "detail": "같은 event stream을 search-indexer와 무관하게 소비합니다.",
+            "tone": "warning"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "order-events", "to": "consumer-a", "label": "P0 할당", "tone": "success" },
+      { "from": "order-events", "to": "consumer-b", "label": "P1 할당", "tone": "success" },
+      { "from": "order-events", "to": "analytics-c", "label": "독립 소비", "tone": "warning" }
+    ]
+  }
+}
 ```
 
 ### 오프셋이라는 말 안에도 서로 다른 상태가 있다
@@ -56,14 +102,23 @@ order-events
 
 컨슈머가 DB 변경을 먼저 커밋한 뒤 프로세스가 종료되고, 오프셋은 아직 확정하지 못했다고 해 보겠습니다.
 
-```text
-M42 읽음
-  │
-  ├─ 업무 DB 변경 commit
-  │
-  X 프로세스 종료
-  │
-  └─ committed position은 M42 이전
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "DB 커밋과 오프셋 확정 사이의 실패 구간",
+  "description": "업무 DB 커밋 직후 프로세스가 종료되면 committed position은 M42 이전에 머물러 재전달이 발생합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      { "id": "read", "label": "M42 읽음", "detail": "컨슈머가 레코드 M42를 가져옵니다.", "tone": "primary" },
+      { "id": "db", "label": "업무 DB 변경 commit", "detail": "업무 데이터가 먼저 DB에 확정됩니다.", "tone": "success" },
+      { "id": "crash", "label": "프로세스 종료", "badge": "실패 구간", "detail": "오프셋 확정 전에 컨슈머가 중단됩니다.", "tone": "danger" },
+      { "id": "offset", "label": "committed position은 M42 이전", "detail": "복구 시 M42를 다시 읽어 중복 처리가 발생할 수 있습니다.", "tone": "warning" }
+    ]
+  }
+}
 ```
 
 재시작하면 M42가 다시 전달될 수 있습니다. 반대로 오프셋을 먼저 확정한 뒤 실제 업무 변경 전에 프로세스가 종료되면 해당 작업을 다시 읽지 못할 수 있습니다. 전달 보장이 이 순서와 연결되는 이유입니다.

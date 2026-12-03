@@ -24,9 +24,24 @@ CPU가 명령어 하나를 완전히 끝낸 뒤 다음 명령어를 시작한다
 
 고전적인 RISC 설명에서는 다음 다섯 단계를 자주 사용한다.
 
-```text
-IF  →  ID  →  EX  →  MEM  →  WB
-fetch decode execute memory write-back
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "고전적 RISC 5단계 파이프라인 (IF → ID → EX → MEM → WB)",
+  "description": "명령어 실행을 인출·해독·실행·메모리·쓰기 되돌리기의 5단계로 나누어 서로 다른 명령어가 각 단계를 동시에 점유하게 만든다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "if", "label": "IF (Fetch)", "detail": "PC가 가리키는 명령어를 메모리에서 인출한다.", "tone": "primary" },
+      { "id": "id", "label": "ID (Decode)", "detail": "명령어를 해독하고 소스 레지스터를 읽는다.", "tone": "primary" },
+      { "id": "ex", "label": "EX (Execute)", "detail": "ALU 연산이나 메모리 유효 주소를 계산한다.", "tone": "warning" },
+      { "id": "mem", "label": "MEM (Memory)", "detail": "필요 시 데이터 메모리를 읽거나 쓴다.", "tone": "warning" },
+      { "id": "wb", "label": "WB (Write-Back)", "detail": "최종 결과를 목적지 레지스터에 기록한다.", "tone": "success" }
+    ]
+  }
+}
 ```
 
 이 다섯 단계는 이해를 위한 대표 모델이다. 실제 CPU가 반드시 같은 단계 수와 경계를 사용한다는 뜻은 아니다.

@@ -10,6 +10,7 @@ import com.guseoh.csforge.wrongnote.application.WrongNoteDetailView;
 import com.guseoh.csforge.wrongnote.application.WrongNoteListItemView;
 import com.guseoh.csforge.wrongnote.application.WrongNoteNoteView;
 import com.guseoh.csforge.wrongnote.application.WrongNotePageView;
+import com.guseoh.csforge.wrongnote.application.WrongNoteReasonView;
 
 /**
  * 오답 노트 애플리케이션 모델을 HTTP 응답으로 변환하는 mapper이다.
@@ -58,7 +59,7 @@ public class WrongNoteApiMapper {
                                 .map(item -> new WrongNoteRubricItemResponse(
                                         item.key(), item.pointMarkdown(), item.required()))
                                 .toList()),
-                new WrongNoteStateResponse(view.state().status(), view.state().wrongCount(), view.state().firstWrongAt(), view.state().lastWrongAt(), view.state().causeNote(), view.state().reviewStatus(), view.state().reviewStage(), view.state().dueAt()));
+                new WrongNoteStateResponse(view.state().status(), view.state().wrongCount(), view.state().firstWrongAt(), view.state().lastWrongAt(), view.state().causeNote(), view.state().reasonCategory(), view.state().reviewStatus(), view.state().reviewStage(), view.state().dueAt()));
     }
 
     public WrongNoteAttemptPageResponse toResponse(WrongNoteAttemptPageView view) {
@@ -69,10 +70,14 @@ public class WrongNoteApiMapper {
         return new WrongNoteNoteResponse(view.content(), view.updatedAt());
     }
 
+    public WrongNoteReasonResponse toResponse(WrongNoteReasonView view) {
+        return new WrongNoteReasonResponse(view.reasonCategory(), view.updatedAt());
+    }
+
     private WrongNoteListItemResponse toItem(WrongNoteListItemView item) {
         return new WrongNoteListItemResponse(item.questionId(), item.promptMarkdown(), item.questionType(), item.difficulty(),
                 item.concepts().stream().map(concept -> new WrongNoteConceptResponse(concept.id(), concept.slug(), concept.title(), concept.areaSlug(), concept.areaName(), concept.level())).toList(),
-                item.wrongCount(), item.lastWrongAt(), item.status(),
+                item.wrongCount(), item.lastWrongAt(), item.status(), item.reasonCategory(),
                 item.aiAnalysisStatus() == null ? WrongAnswerAnalysisStatusResponse.NOT_REQUESTED : WrongAnswerAnalysisStatusResponse.valueOf(item.aiAnalysisStatus().name()),
                 item.reviewStatus(), item.reviewStage(), item.dueAt());
     }

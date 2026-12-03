@@ -44,10 +44,28 @@ references:
 
 오래된 캐시 채우기를 막으려면 삭제 이후에도 “현재 세대(generation)가 무엇인지” 판단할 기준이 필요합니다. 예를 들어 별도의 세대 메타데이터를 유지하고, Redis 안에서 현재 세대 확인과 값 게시를 같은 원자적 연산으로 묶을 수 있습니다. 단순히 DB 버전을 SET 직전에 조회하면 확인과 게시 사이에 작성자가 v2를 커밋하고 DEL한 후 조회자가 v1을 SET하는 새 경쟁이 남습니다.
 
-```text
-R: 최신 DB 버전 v1 확인
-W: v2 COMMIT + DEL
-R: SET v1 → 다시 오래된 값
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "버전 확인과 SET 사이에 끼어든 쓰기(경쟁 상태)",
+  "description": "단계별 보기로 Reader(R)와 Writer(W)의 완료 순서가 뒤집히며 오래된 값 v1이 캐시에 다시 남는 과정을 추적한다.",
+  "params": {
+    "participants": [
+      { "id": "reader", "label": "Reader (R)", "role": "조회 요청", "tone": "primary" },
+      { "id": "db", "label": "PostgreSQL", "role": "원본 DB", "tone": "neutral" },
+      { "id": "writer", "label": "Writer (W)", "role": "수정 요청", "tone": "warning" },
+      { "id": "redis", "label": "Redis", "role": "캐시", "tone": "danger" }
+    ],
+    "steps": [
+      { "from": "reader", "to": "db", "label": "최신 버전 v1 조회", "detail": "R이 아직 커밋되지 않은 시점의 v1을 읽는다.", "kind": "request", "tone": "primary" },
+      { "from": "writer", "to": "db", "label": "v2 UPDATE + COMMIT", "detail": "W가 원본 데이터를 v2로 갱신하고 커밋한다.", "kind": "request", "tone": "success" },
+      { "from": "writer", "to": "redis", "label": "DEL key (무효화)", "detail": "W가 기존 캐시 키를 정상 삭제한다.", "kind": "request", "tone": "warning" },
+      { "from": "reader", "to": "redis", "label": "SET key = v1 (뒤늦은 게시)", "detail": "R의 늦은 캐시 채우기가 실행되어 DB는 v2인데 캐시에 v1이 다시 남는다.", "kind": "request", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 Redis의 현재 세대가 42이고 늦은 조회가 41이면, 같은 Redis 원자 경계(예: 관련 키를 같은 슬롯에 둔 Lua 스크립트)에서 비교와 게시를 수행해 41의 저장을 거부할 수 있습니다. 버전별 네임스페이스를 쓸 때는 읽기 경로도 현재 세대를 사용해야 이전 세대에 늦게 게시된 값을 읽지 않습니다. DB 커밋과 Redis 세대 전파는 여전히 별개입니다. 전파 실패·지연·세대 메타데이터 유실에 대한 복구와 허용 가능한 오래됨, 중요 읽기의 원본 우회 정책이 필요합니다.

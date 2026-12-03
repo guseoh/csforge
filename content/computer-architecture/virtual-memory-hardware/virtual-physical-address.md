@@ -24,9 +24,40 @@ references:
 
 OS는 프로세스마다 별도의 가상 주소 공간과 매핑을 만들 수 있다. 그래서 서로 다른 두 프로세스가 같은 가상 주소 값을 사용하더라도 서로 다른 물리 프레임을 가리킬 수 있다.
 
-```text
-Process A VA 0x4000 ──> Physical Frame X
-Process B VA 0x4000 ──> Physical Frame Y
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "서로 다른 프로세스의 동일 가상 주소(0x4000) 분리 매핑",
+  "description": "프로세스마다 독립된 페이지 테이블 매핑을 가지므로 Process A와 B가 같은 가상 주소 0x4000을 써도 서로 다른 물리 프레임 X와 Y로 변환된다.",
+  "params": {
+    "layers": [
+      {
+        "id": "va",
+        "title": "프로세스별 가상 주소 공간",
+        "tone": "primary",
+        "nodes": [
+          { "id": "pa", "label": "Process A: VA 0x4000", "badge": "독립 매핑", "tone": "primary" },
+          { "id": "pb", "label": "Process B: VA 0x4000", "badge": "독립 매핑", "tone": "warning" }
+        ]
+      },
+      {
+        "id": "phys",
+        "title": "물리 메모리 프레임 (DRAM)",
+        "tone": "success",
+        "nodes": [
+          { "id": "fx", "label": "Physical Frame X", "tone": "primary" },
+          { "id": "fy", "label": "Physical Frame Y", "tone": "warning" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "pa", "to": "fx", "label": "Process A 페이지 테이블", "tone": "primary" },
+      { "from": "pb", "to": "fy", "label": "Process B 페이지 테이블", "tone": "warning" }
+    ]
+  }
+}
 ```
 
 반대로 공유 메모리처럼 여러 가상 주소가 같은 물리 프레임을 가리키도록 만들 수도 있다.
@@ -35,8 +66,26 @@ Process B VA 0x4000 ──> Physical Frame Y
 
 페이징에서는 가상 주소를 가상 페이지 번호와 페이지 오프셋으로 나눈다.
 
-```text
-virtual address = [ virtual page number | page offset ]
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "가상 주소의 가상 페이지 번호(VPN)와 페이지 오프셋 분할",
+  "description": "페이징 주소 변환에서 상위 가상 페이지 번호는 물리 프레임 번호로 바뀌고, 4KiB 페이지 기준 하위 12비트 오프셋은 그대로 유지된다.",
+  "params": {
+    "rows": [
+      {
+        "label": "가상 주소 (VA)",
+        "annotation": "4KiB 페이지 기준 하위 12비트 = 오프셋",
+        "cells": [
+          { "value": "VPN", "sublabel": "물리 프레임으로 변환", "span": 3, "tone": "primary" },
+          { "value": "Page Offset", "sublabel": "페이지 내 위치 유지", "span": 2, "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 페이지 테이블은 가상 페이지가 어느 물리 프레임에 대응하는지 기록한다. 변환에 성공하면 가상 페이지 번호를 물리 프레임 번호로 바꾸고, 같은 페이지 안의 위치를 나타내는 오프셋은 그대로 붙인다.

@@ -20,12 +20,33 @@ references:
 
 개별 외부 호출에 timeout이 있어도 전체 사용자 요청이 언제 끝날지는 자동으로 정해지지 않습니다. 호출 하나당 1초 timeout을 두고 세 번 재시도하면 backoff와 local work까지 포함해 상위 API의 허용 시간을 쉽게 넘길 수 있습니다.
 
-```text
-remote timeout 1s × 최대 3회
-backoff 200ms + 400ms
-local work
-
-→ 사용자 SLA가 2초라면 애초에 맞지 않는 정책
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "개별 Timeout과 Retry 합산이 상위 SLA를 초과하는 예",
+  "description": "호출당 1초 timeout을 최대 3회 시도하고 backoff와 로컬 처리까지 더하면 3.6초 이상이 되어 2초 사용자 SLA를 초과합니다.",
+  "params": {
+    "rows": [
+      {
+        "label": "총 소요 시간 구성",
+        "annotation": "합계 3.6초+ (사용자 SLA 2초 초과)",
+        "cells": [
+          { "value": "Attempt 1", "sublabel": "timeout 1s", "span": 2, "tone": "primary" },
+          { "value": "Backoff", "sublabel": "200ms", "span": 1, "tone": "neutral" },
+          { "value": "Attempt 2", "sublabel": "timeout 1s", "span": 2, "tone": "warning" },
+          { "value": "Backoff", "sublabel": "400ms", "span": 1, "tone": "neutral" },
+          { "value": "Attempt 3", "sublabel": "timeout 1s", "span": 2, "tone": "danger" },
+          { "value": "Local Work", "sublabel": "직렬화·처리", "span": 1, "tone": "danger" }
+        ],
+        "groups": [
+          { "label": "SLA 2초 초과 구간", "start": 2, "span": 4, "tone": "danger" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 Deadline은 **이 유스케이스가 언제까지 완료되어야 결과에 의미가 있는지**를 나타내는 상위 시간 예산입니다.
@@ -44,13 +65,36 @@ Deadline은 **이 유스케이스가 언제까지 완료되어야 결과에 의�
 
 클라이언트가 더 이상 기다리지 않더라도 상대 시스템은 이미 side effect를 수행했을 수 있습니다.
 
-```text
-client deadline 초과
-       │
-       └─ 기다리기 중단
-
-remote
-       └─ 작업은 이미 commit했을 수도 있음
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "Client Deadline 초과 시 양쪽 시스템의 상태 차이",
+  "description": "클라이언트가 deadline 초과로 대기를 중단하더라도 원격 서버의 작업이 자동으로 취소되지는 않습니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Client (호출자)",
+        "badge": "대기 중단",
+        "tone": "warning",
+        "items": [
+          { "label": "발생 이벤트", "value": "overall deadline 초과", "tone": "warning" },
+          { "label": "실제 동작", "value": "응답 기다리기를 중단하고 실패/시간초과 반환", "tone": "neutral" }
+        ]
+      },
+      {
+        "title": "Remote (원격 서버)",
+        "badge": "취소 미보장",
+        "tone": "danger",
+        "items": [
+          { "label": "실제 상태", "value": "이미 요청을 받아 작업을 commit했을 수도 있음", "tone": "danger" },
+          { "label": "설계 시사점", "value": "멱등성 키·상태 조회·대사 전략이 함께 필요", "tone": "primary" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 그래서 결제·주문 생성 같은 non-idempotent 작업은 deadline과 별도로 idempotency와 결과 조회·reconciliation 정책이 필요합니다.
@@ -61,13 +105,32 @@ remote
 
 ### Retry 정책은 deadline 안의 일부다
 
-```text
-overall deadline
-  ├─ local processing
-  ├─ attempt 1 timeout
-  ├─ backoff
-  ├─ attempt 2 timeout
-  └─ 최종 응답을 만들 여유
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "Overall Deadline 내부의 시간 예산 배분",
+  "description": "Retry 정책은 독립 설정이 아니라 전체 deadline 안에서 로컬 처리, 시도별 timeout, backoff, 최종 응답 여유를 나눠 쓰는 구조입니다.",
+  "params": {
+    "rows": [
+      {
+        "label": "Overall Deadline",
+        "annotation": "전체 허용 시간 예산",
+        "cells": [
+          { "value": "Local 처리", "sublabel": "전처리", "span": 1, "tone": "neutral" },
+          { "value": "Attempt 1", "sublabel": "timeout", "span": 2, "tone": "primary" },
+          { "value": "Backoff", "sublabel": "대기", "span": 1, "tone": "warning" },
+          { "value": "Attempt 2", "sublabel": "timeout", "span": 2, "tone": "primary" },
+          { "value": "응답 여유", "sublabel": "최종 응답 생성", "span": 1, "tone": "success" }
+        ],
+        "groups": [
+          { "label": "Retry 예산 구간", "start": 1, "span": 3, "tone": "primary" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 `maxAttempts=3`을 먼저 정하고 deadline을 맞추는 것이 아니라, 상위 시간 예산 안에서 몇 번의 시도가 실제로 가능한지 역으로 계산하는 편이 자연스럽습니다.

@@ -10,6 +10,19 @@ import type {
 
 export type WrongNoteStatus = 'ACTIVE' | 'MASTERED'
 export type ReviewScheduleStatus = 'SCHEDULED' | 'MASTERED'
+export type WrongReasonCategory = 'CONCEPT_GAP' | 'TERM_CONFUSION' | 'MISSED_CONDITION' | 'MISTAKE'
+
+export const WRONG_REASON_OPTIONS: readonly { value: WrongReasonCategory; label: string; hint: string }[] = [
+  { value: 'CONCEPT_GAP', label: '개념 모름', hint: '핵심 원리·개념을 다시 읽어야 함' },
+  { value: 'TERM_CONFUSION', label: '용어 혼동', hint: '비슷한 개념·용어를 서로 헷갈림' },
+  { value: 'MISSED_CONDITION', label: '조건 놓침', hint: '문제의 제약 조건·예외를 놓침' },
+  { value: 'MISTAKE', label: '단순 실수', hint: '알고 있었으나 읽기·계산 실수' },
+]
+
+export function formatWrongReason(reason: WrongReasonCategory | null | undefined): string | null {
+  if (!reason) return null
+  return WRONG_REASON_OPTIONS.find((item) => item.value === reason)?.label ?? null
+}
 
 export interface WrongNoteListItem {
   questionId: number
@@ -20,6 +33,7 @@ export interface WrongNoteListItem {
   wrongCount: number
   lastWrongAt: string
   status: WrongNoteStatus
+  reasonCategory?: WrongReasonCategory | null
   aiAnalysisStatus: Exclude<WrongAnswerAnalysisStatus, 'PROVIDER_NOT_CONFIGURED'>
   reviewStatus: ReviewScheduleStatus | null
   reviewStage: number | null
@@ -67,6 +81,7 @@ export interface WrongNoteDetail {
     firstWrongAt: string
     lastWrongAt: string
     causeNote: string | null
+    reasonCategory?: WrongReasonCategory | null
     reviewStatus: ReviewScheduleStatus | null
     reviewStage: number | null
     dueAt: string | null
@@ -135,6 +150,7 @@ export function getWrongNotes(filters: {
   level?: number
   difficulty?: QuestionDifficulty
   status?: WrongNoteStatus
+  reason?: WrongReasonCategory
   review?: string
   analysis?: Exclude<WrongAnswerAnalysisStatus, 'PROVIDER_NOT_CONFIGURED'>
   sort?: string
@@ -153,6 +169,7 @@ export function getWrongNotes(filters: {
   if (filters.level) params.set('level', String(filters.level))
   if (filters.difficulty) params.set('difficulty', filters.difficulty)
   if (filters.status) params.set('status', filters.status)
+  if (filters.reason) params.set('reason', filters.reason)
   return request<WrongNotePage>(`/api/wrong-notes?${params.toString()}`)
 }
 
@@ -172,6 +189,14 @@ export function saveWrongNote(questionId: number, content: string, options?: { k
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ content }),
     keepalive: options?.keepalive,
+  })
+}
+
+export function saveWrongNoteReason(questionId: number, reasonCategory: WrongReasonCategory | null): Promise<{ reasonCategory: WrongReasonCategory | null; updatedAt: string }> {
+  return request(`/api/wrong-notes/${questionId}/reason`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ reasonCategory }),
   })
 }
 

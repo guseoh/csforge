@@ -9,9 +9,11 @@ import java.util.regex.Pattern;
 final class SimulationV2Validator {
 
     private static final Pattern UNSAFE_TEXT = Pattern.compile("[<>\\x00-\\x1f]|javascript:|data:", Pattern.CASE_INSENSITIVE);
+    private static final Pattern HEX_4_OR_8 = Pattern.compile("^[0-9A-Fa-f]{4}([0-9A-Fa-f]{4})?$");
     private static final Set<String> TOP_LEVEL_REQUIRED = Set.of("version", "family", "preset", "title", "description", "params");
     private static final Set<String> TOP_LEVEL_ALLOWED = Set.of("version", "family", "preset", "title", "description", "params", "checkpoint");
     private static final Set<String> CPU_POLICIES = Set.of("FCFS", "SJF", "RR", "PRIORITY");
+    private static final Set<String> CACHE_POLICIES = Set.of("LRU", "FIFO", "LFU");
     private static final Set<String> ISOLATION_SCENARIOS = Set.of("non-repeatable-read", "phantom-read", "lost-update");
     private static final Set<String> ISOLATION_LEVELS = Set.of("READ_COMMITTED", "REPEATABLE_READ", "SERIALIZABLE");
 
@@ -34,9 +36,15 @@ final class SimulationV2Validator {
         if (data.containsKey("checkpoint") && !validCheckpoint(data.get("checkpoint"))) {
             return false;
         }
+        if ("diagram".equals(family)) {
+            return DeclarativeDiagramV2Validator.isValid(preset, params);
+        }
         return switch (family + ":" + preset) {
             case "timeline:cpu-scheduling" -> validCpuScheduling(params);
             case "bits-memory:twos-complement" -> validTwosComplement(params);
+            case "bits-memory:binary-hex" -> validBinaryHex(params);
+            case "bits-memory:endianness" -> validEndianness(params);
+            case "structure:cache-eviction" -> validCacheEviction(params);
             case "structure:dp-table" -> validDpTable(params);
             case "compare:isolation-levels" -> validIsolationLevels(params);
             default -> false;
@@ -120,6 +128,111 @@ final class SimulationV2Validator {
         return !params.containsKey("initialB") || integer(params.get("initialB"), -128, 127);
     }
 
+    private static boolean validBinaryHex(Map<?, ?> params) {
+        Set<String> required = Set.of("width", "initialValue");
+        Set<String> allowed = Set.of("width", "initialValue", "presets");
+        if (!params.keySet().containsAll(required) || !allowed.containsAll(params.keySet())) {
+            return false;
+        }
+        if (!validBitWidth(params.get("width"))) {
+            return false;
+        }
+        long width = ((Number) params.get("width")).longValue();
+        long maxVal = width == 8 ? 255 : 65535;
+        if (!integer(params.get("initialValue"), 0, maxVal)) {
+            return false;
+        }
+        if (params.containsKey("presets")) {
+            if (!(params.get("presets") instanceof List<?> presets) || presets.isEmpty() || presets.size() > 4) {
+                return false;
+            }
+            Set<String> presetAllowed = Set.of("label", "value", "width");
+            for (Object item : presets) {
+                if (!(item instanceof Map<?, ?> preset)
+                        || !preset.keySet().containsAll(Set.of("label", "value"))
+                        || !presetAllowed.containsAll(preset.keySet())) {
+                    return false;
+                }
+                if (!text(preset.get("label"), 24)) {
+                    return false;
+                }
+                long presetWidth = width;
+                if (preset.containsKey("width")) {
+                    if (!validBitWidth(preset.get("width"))) {
+                        return false;
+                    }
+                    presetWidth = ((Number) preset.get("width")).longValue();
+                }
+                long presetMax = presetWidth == 8 ? 255 : 65535;
+                if (!integer(preset.get("value"), 0, presetMax)) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private static boolean validBitWidth(Object value) {
+        return integer(value, 8, 8) || integer(value, 16, 16);
+    }
+
+    private static boolean validEndianness(Map<?, ?> params) {
+        Set<String> required = Set.of("valueHex");
+        Set<String> allowed = Set.of("valueHex", "baseAddress", "presets");
+        if (!params.keySet().containsAll(required) || !allowed.containsAll(params.keySet())) {
+            return false;
+        }
+        if (!(params.get("valueHex") instanceof String hex) || !HEX_4_OR_8.matcher(hex).matches()) {
+            return false;
+        }
+        if (params.containsKey("baseAddress") && !integer(params.get("baseAddress"), 0, 65535)) {
+            return false;
+        }
+        if (params.containsKey("presets")) {
+            if (!(params.get("presets") instanceof List<?> presets) || presets.isEmpty() || presets.size() > 4) {
+                return false;
+            }
+            for (Object item : presets) {
+                if (!(item instanceof Map<?, ?> preset) || !preset.keySet().equals(Set.of("label", "valueHex"))) {
+                    return false;
+                }
+                if (!text(preset.get("label"), 24)
+                        || !(preset.get("valueHex") instanceof String pHex)
+                        || !HEX_4_OR_8.matcher(pHex).matches()) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private static boolean validCacheEviction(Map<?, ?> params) {
+        Set<String> required = Set.of("capacity", "policies", "sequence");
+        Set<String> allowed = Set.of("capacity", "policies", "defaultPolicy", "sequence");
+        if (!params.keySet().containsAll(required) || !allowed.containsAll(params.keySet())) {
+            return false;
+        }
+        if (!integer(params.get("capacity"), 2, 6)) {
+            return false;
+        }
+        if (!(params.get("policies") instanceof List<?> policies) || policies.isEmpty() || policies.size() > 3) {
+            return false;
+        }
+        if (!policies.stream().allMatch(p -> p instanceof String s && CACHE_POLICIES.contains(s))) {
+            return false;
+        }
+        if (params.containsKey("defaultPolicy")) {
+            Object dp = params.get("defaultPolicy");
+            if (!(dp instanceof String s) || !CACHE_POLICIES.contains(s) || !policies.contains(s)) {
+                return false;
+            }
+        }
+        if (!(params.get("sequence") instanceof List<?> seq) || seq.size() < 3 || seq.size() > 16) {
+            return false;
+        }
+        return seq.stream().allMatch(item -> text(item, 8));
+    }
+
     private static boolean validDpTable(Map<?, ?> params) {
         if (!params.keySet().equals(Set.of("capacity", "items"))) {
             return false;
@@ -156,12 +269,12 @@ final class SimulationV2Validator {
         return levels.stream().allMatch(l -> l instanceof String s && ISOLATION_LEVELS.contains(s));
     }
 
-    private static boolean text(Object value, int maxLength) {
+    static boolean text(Object value, int maxLength) {
         return value instanceof String text && !text.isBlank() && text.length() <= maxLength
                 && !UNSAFE_TEXT.matcher(text).find();
     }
 
-    private static boolean integer(Object value, long min, long max) {
+    static boolean integer(Object value, long min, long max) {
         if (!(value instanceof Number number)) return false;
         double numeric = number.doubleValue();
         return Double.isFinite(numeric) && numeric == Math.rint(numeric) && numeric >= min && numeric <= max;

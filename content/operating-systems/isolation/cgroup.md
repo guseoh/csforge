@@ -47,12 +47,97 @@ CPU 할당량에 도달하면 실행 가능한 태스크가 있어도 일정 기
 
 네임스페이스는 PID, 마운트, 네트워크처럼 프로세스가 보는 자원의 이름 공간을 분리하고, cgroup은 CPU·메모리·I/O 사용량을 측정하고 제한한다. 컨테이너 환경에서는 두 메커니즘이 함께 사용될 수 있지만 **보이는 범위의 격리와 자원 제어는 서로 다른 책임**이다.
 
-```text
-프로세스 A ─┐
-프로세스 B ─┴──→ cgroup
-                  ├─ CPU 컨트롤러: quota / weight
-                  ├─ 메모리 컨트롤러: 사용량 계측 / 상한
-                  └─ I/O 컨트롤러: 자원 정책
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "cgroup이 프로세스 그룹에 CPU·메모리·I/O 자원 정책을 적용하는 구조이다",
+  "description": "여러 프로세스가 하나의 cgroup에 속하면 CPU·메모리·I/O 컨트롤러가 그룹 단위로 자원 사용량을 계측하고 제한한다.",
+  "params": {
+    "layers": [
+      {
+        "id": "procs",
+        "title": "소속 프로세스 그룹",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "pa",
+            "label": "프로세스 A",
+            "detail": "동일 cgroup에 배치됨"
+          },
+          {
+            "id": "pb",
+            "label": "프로세스 B",
+            "detail": "동일 cgroup에 배치됨"
+          }
+        ]
+      },
+      {
+        "id": "cg",
+        "title": "cgroup 계층",
+        "tone": "warning",
+        "nodes": [
+          {
+            "id": "cgroup",
+            "label": "cgroup",
+            "detail": "프로세스 집합의 자원 회계와 제한 단위",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "id": "ctrl",
+        "title": "자원 컨트롤러",
+        "tone": "success",
+        "nodes": [
+          {
+            "id": "cpu",
+            "label": "CPU 컨트롤러",
+            "detail": "quota / weight 제어"
+          },
+          {
+            "id": "mem",
+            "label": "메모리 컨트롤러",
+            "detail": "사용량 계측 및 상한 제한"
+          },
+          {
+            "id": "io",
+            "label": "I/O 컨트롤러",
+            "detail": "블록 입출력 자원 정책 적용"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "pa",
+        "to": "cgroup",
+        "label": "소속"
+      },
+      {
+        "from": "pb",
+        "to": "cgroup",
+        "label": "소속"
+      },
+      {
+        "from": "cgroup",
+        "to": "cpu",
+        "label": "CPU 정책"
+      },
+      {
+        "from": "cgroup",
+        "to": "mem",
+        "label": "메모리 정책"
+      },
+      {
+        "from": "cgroup",
+        "to": "io",
+        "label": "I/O 정책"
+      }
+    ]
+  }
+}
 ```
 
 네임스페이스는 프로세스가 보는 이름과 자원 관점을 나누고, cgroup은 묶인 프로세스들의 자원 사용을 측정·제어한다.

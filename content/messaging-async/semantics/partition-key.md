@@ -40,11 +40,23 @@ Kafka가 보장하는 순서는 **토픽 전체가 아니라 각 파티션 안�
 
 한 주문의 상태 변화가 순서대로 처리되어야 한다면 `orderId` 같은 업무 식별자를 메시지 키로 사용할 수 있습니다.
 
-```text
-key=order-42
-Placed → Paid → Shipped
-       │
-       └─ 같은 partition으로 routing
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "동일 메시지 키의 단일 파티션 라우팅",
+  "description": "같은 orderId를 메시지 키로 지정하면 해당 주문의 상태 변화 이벤트가 모두 같은 파티션으로 라우팅됩니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "placed", "label": "Placed", "badge": "key=order-42", "detail": "주문 생성 이벤트 발행", "tone": "primary" },
+      { "id": "paid", "label": "Paid", "badge": "key=order-42", "detail": "결제 완료 이벤트 발행", "tone": "primary" },
+      { "id": "shipped", "label": "Shipped", "badge": "key=order-42", "detail": "배송 시작 이벤트 발행", "tone": "primary" },
+      { "id": "partition", "label": "동일 파티션으로 라우팅", "detail": "같은 키 해시로 동일 파티션에 순서대로 적재됩니다.", "tone": "success" }
+    ]
+  }
+}
 ```
 
 같은 키가 같은 파티션으로 가는 프로듀서 설정을 사용하면 같은 업무 단위의 이벤트를 한 파티션에 모으기 쉽습니다. 다만 사용자 지정 파티셔너나 파티션 수 변경처럼 라우팅 규칙이 바뀌면 키와 파티션의 대응도 달라질 수 있으므로 “같은 키는 영원히 같은 물리 파티션”이라고 일반화하면 안 됩니다.
@@ -53,12 +65,45 @@ Placed → Paid → Shipped
 
 일반적인 컨슈머 그룹에서는 한 파티션이 한 시점에 한 그룹 구성원에게 할당됩니다.
 
-```text
-3 partitions
-P0 → Consumer A
-P1 → Consumer B
-P2 → Consumer C
-Consumer D → 할당받을 partition 없음
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "파티션 수와 컨슈머 그룹 병렬 처리 한계",
+  "description": "파티션이 3개일 때 같은 그룹에 컨슈머가 4개 있으면 3개만 파티션을 할당받고 나머지 1개는 유휴 상태가 됩니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "partitions",
+        "title": "토픽 파티션 (3개)",
+        "tone": "primary",
+        "nodes": [
+          { "id": "p0", "label": "Partition P0", "tone": "primary" },
+          { "id": "p1", "label": "Partition P1", "tone": "primary" },
+          { "id": "p2", "label": "Partition P2", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "consumers",
+        "title": "컨슈머 그룹 (4개 인스턴스)",
+        "subtitle": "한 파티션은 그룹 내 한 컨슈머에만 할당",
+        "tone": "neutral",
+        "nodes": [
+          { "id": "ca", "label": "Consumer A", "badge": "활성", "tone": "success" },
+          { "id": "cb", "label": "Consumer B", "badge": "활성", "tone": "success" },
+          { "id": "cc", "label": "Consumer C", "badge": "활성", "tone": "success" },
+          { "id": "cd", "label": "Consumer D", "badge": "유휴", "detail": "할당받을 partition 없음", "tone": "warning" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "p0", "to": "ca", "label": "할당", "tone": "success" },
+      { "from": "p1", "to": "cb", "label": "할당", "tone": "success" },
+      { "from": "p2", "to": "cc", "label": "할당", "tone": "success" }
+    ]
+  }
+}
 ```
 
 파티션을 늘리면 동시에 처리할 수 있는 범위를 키울 수 있지만, 순서가 필요한 단위도 더 세분화됩니다. 컨슈머 수만 늘린다고 파티션 수를 넘어 처리량이 계속 증가하지도 않습니다.

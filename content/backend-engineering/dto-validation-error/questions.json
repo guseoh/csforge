@@ -4,7 +4,7 @@
     "contentKey": "backend.core.dto-validation-error.dto-boundary.q1",
     "promptMarkdown": "API DTO를 두는 이유로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.dto-validation-error.dto-boundary"
@@ -43,7 +43,7 @@
     "contentKey": "backend.core.dto-validation-error.dto-boundary.q2",
     "promptMarkdown": "응답 DTO와 query projection이 Domain Entity graph와 달라도 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.dto-validation-error.dto-boundary"
@@ -56,7 +56,7 @@
     "contentKey": "backend.core.dto-validation-error.dto-boundary.q3",
     "promptMarkdown": "요청 DTO에 `role`, `status`, `createdAt`까지 Entity field를 그대로 넣었다. 어떤 공격/설계 문제가 생길 수 있는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.dto-validation-error.dto-boundary"
@@ -69,7 +69,7 @@
     "contentKey": "backend.core.dto-validation-error.validation-layers.q1",
     "promptMarkdown": "동일 email 중복을 `existsByEmail()`로 먼저 검사하면 DB UNIQUE가 필요 없는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.dto-validation-error.validation-layers"
@@ -108,7 +108,7 @@
     "contentKey": "backend.core.dto-validation-error.validation-layers.q2",
     "promptMarkdown": "요청 검증과 domain invariant가 같은 검증이 아닌 이유를 예시와 함께 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.dto-validation-error.validation-layers"
@@ -121,7 +121,7 @@
     "contentKey": "backend.core.dto-validation-error.validation-layers.q3",
     "promptMarkdown": "두 요청이 동시에 같은 email 가입을 통과해 한쪽이 unique violation으로 실패했다. client에 SQL 메시지를 그대로 보여줘야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.dto-validation-error.validation-layers"
@@ -134,7 +134,7 @@
     "contentKey": "backend.core.dto-validation-error.error-contract.q1",
     "promptMarkdown": "machine-readable error contract에서 안정적으로 유지해야 할 값은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.dto-validation-error.error-contract"
@@ -173,7 +173,7 @@
     "contentKey": "backend.core.dto-validation-error.error-contract.q2",
     "promptMarkdown": "HTTP 상태와 제품 오류 코드를 함께 쓰는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.dto-validation-error.error-contract"
@@ -186,7 +186,7 @@
     "contentKey": "backend.core.dto-validation-error.error-contract.q3",
     "promptMarkdown": "5xx면 모두 자동 retry하는 client가 중복 결제를 만들었다. error contract와 operation contract에서 무엇이 부족했는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.dto-validation-error.error-contract"
@@ -199,7 +199,7 @@
     "contentKey": "backend.core.dto-validation-error.dto-boundary.q4",
     "promptMarkdown": "아래 Spring MVC 컨트롤러 코드가 가진 가장 심각한 보안·유지보수 위험은?\n\n```java\n@PostMapping(\"/api/members\")\npublic MemberEntity createMember(@RequestBody MemberEntity member) {\n    return memberRepository.save(member);\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.dto-validation-error.dto-boundary"
@@ -238,7 +238,7 @@
     "contentKey": "backend.core.dto-validation-error.error-contract.q4",
     "promptMarkdown": "REST API 오류 응답 계약(예: RFC 9457 Problem Details 또는 일관된 Error Envelope)을 설계할 때, 클라이언트가 안정적으로 분기 처리하고 운영자가 빠르게 추적할 수 있는 조합은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.dto-validation-error.error-contract"
@@ -277,7 +277,7 @@
     "contentKey": "backend.core.dto-validation-error.validation-layers.q4",
     "promptMarkdown": "주문 생성 시 발생하는 3가지 검증을 가장 적절한 계층에 배치한 조합은?\n1) `quantity`가 null이 아니고 1 이상인지 형식 확인\n2) 해당 쿠폰이 현재 사용자 소유이며 만료되지 않았는지 DB/도메인 규칙 확인\n3) 동일 주문 번호(`order_no`) 중복 저장 방지",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.dto-validation-error.validation-layers"

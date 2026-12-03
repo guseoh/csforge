@@ -4,7 +4,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.pipeline-stages.q1",
     "promptMarkdown": "5단계 파이프라인이 충분히 채워지고 해저드가 없다고 가정할 때 가장 정확한 설명은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.pipeline-stages"
@@ -43,7 +43,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.pipeline-stages.q2",
     "promptMarkdown": "파이프라인이 명령어 처리량을 높일 수 있어도 명령어 하나의 지연 시간을 반드시 줄이는 것은 아닌 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.pipeline-stages"
@@ -56,7 +56,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.pipeline-stages.q3",
     "promptMarkdown": "어떤 CPU의 단계별 조합 논리 지연이 90ps, 170ps, 110ps, 140ps이고 각 파이프라인 레지스터 오버헤드가 20ps라고 하자. 다른 조건이 같다면 현재 클록 주기를 제한하는 핵심 요소와, 가장 긴 단계를 둘로 나눌 때도 성능이 무조건 2배가 되지 않는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.pipeline-stages"
@@ -69,7 +69,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.pipeline-hazards.q1",
     "promptMarkdown": "`add r1, r2, r3` 바로 뒤에 `sub r4, r1, r5`가 실행될 때 두 번째 명령어가 첫 번째 명령어의 결과를 필요로 한다. 이 의존성은 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.pipeline-hazards"
@@ -108,7 +108,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.pipeline-hazards.q2",
     "promptMarkdown": "구조적 해저드, 데이터 해저드, 제어 해저드가 각각 무엇이 준비되지 않아서 발생하는지와 대표 대응 방법을 하나씩 연결해 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.pipeline-hazards"
@@ -121,7 +121,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.pipeline-hazards.q3",
     "promptMarkdown": "비순차 실행 CPU에서 앞 명령어가 `r1`을 읽기 전에 뒤 명령어가 같은 아키텍처 레지스터 `r1`에 값을 쓰려 한다. 이 관계를 RAW와 구분하고 레지스터 이름 변경(register renaming)이 왜 도움이 되는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.pipeline-hazards"
@@ -134,7 +134,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.forwarding-and-stall.q1",
     "promptMarkdown": "앞 명령어의 ALU 결과가 이미 계산되었지만 아직 레지스터 파일에 write-back되지 않았고, 바로 뒤 명령어가 그 결과를 ALU 피연산자로 필요로 한다. 가장 적절한 대응은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.forwarding-and-stall"
@@ -173,7 +173,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.forwarding-and-stall.q2",
     "promptMarkdown": "고전적인 5단계 파이프라인에서 load 직후의 명령어가 그 load 결과를 사용하는 load-use 해저드는 포워딩 경로가 있어도 스톨이 필요할 수 있다. 그 이유를 값이 준비되는 시점과 소비자 명령어가 필요한 시점을 기준으로 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.forwarding-and-stall"
@@ -186,7 +186,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.forwarding-and-stall.q3",
     "promptMarkdown": "한 명령어가 캐시 미스로 오래 기다리고 있다. 뒤에는 이 load 결과에 의존하는 명령어 2개와, 전혀 독립적인 정수 연산 3개가 있다. 포워딩과 비순차 실행이 각각 무엇을 할 수 있고 무엇은 해결하지 못하는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.forwarding-and-stall"
@@ -199,7 +199,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.branch-prediction.q1",
     "promptMarkdown": "조건부 분기 뒤 명령어를 빠르게 인출하기 위해 방향 예측기와 분기 대상 정보가 각각 해결하는 문제의 조합으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.branch-prediction"
@@ -238,7 +238,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.branch-prediction.q2",
     "promptMarkdown": "분기 예측이 추측 실행(speculative execution)을 가능하게 하는 흐름과, 예측이 틀렸을 때 아키텍처 상태를 보존하기 위한 복구 과정을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.branch-prediction"
@@ -251,7 +251,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.branch-prediction.q3",
     "promptMarkdown": "다음은 **방향(direction)**과 **목적지(target)**를 별도로 예측하는 교육용 분기 예측기다. 조건부 분기 B의 실제 실행 결과는 `taken`, 실제 목적지는 `0x2400`이다. 예측기는 B가 `taken`이라고 **방향은 정확히 예측**했지만, 잘못된 이전 목적지 `0x1800`을 다음 인출 주소로 선택했다. 분기 B의 실행 결과가 확인되기 전 `0x1800`에서 인출·추측 실행한 명령어가 있다면, 올바른 다음 PC와 해당 추측 명령어의 처리는 어떻게 되어야 하는가? 단순히 '방향 예측 성공이므로 복구 비용 없음'이라고 하면 안 되는 이유도 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.branch-prediction"
@@ -264,7 +264,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.superscalar-out-of-order.q1",
     "promptMarkdown": "슈퍼스칼라와 비순차 실행(out-of-order execution)에 대한 설명으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.superscalar-out-of-order"
@@ -303,7 +303,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.superscalar-out-of-order.q2",
     "promptMarkdown": "비순차 실행 CPU에서 레지스터 이름 변경이 WAR/WAW 의존성에는 도움이 되지만 RAW 의존성을 제거할 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.superscalar-out-of-order"
@@ -316,7 +316,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.superscalar-out-of-order.q3",
     "promptMarkdown": "프로그램 순서상 앞선 명령어 A가 긴 지연 시간의 캐시 미스를 겪고, 뒤의 B와 C는 A와 독립적이며, 더 뒤의 D는 A의 결과에 의존한다고 하자. 비순차 실행 CPU가 B/C/D를 어떻게 다르게 다룰 수 있는지와, A에서 예외가 발생했을 때 정밀한 아키텍처 상태를 유지해야 하는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.superscalar-out-of-order"
@@ -329,7 +329,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.branch-prediction.q5",
     "promptMarkdown": "현대 CPU의 동적 분기 예측기(Dynamic Branch Predictor)가 투기적 실행(Speculative Execution)을 수행하다가 분기 예측이 틀렸음이 뒤늦게 밝혀졌을 때의 처리 방식은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.branch-prediction"
@@ -368,7 +368,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.forwarding-and-stall.q5",
     "promptMarkdown": "5단계 파이프라인(`IF-ID-EX-MEM-WB`)에서 데이터 포워딩(Data Forwarding / Bypassing)으로 해결할 수 있는 해저드와, 포워딩이 있어도 최소 1사이클 스톨(Bubble)이 불가피한 대표 경우는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.forwarding-and-stall"
@@ -407,7 +407,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.pipeline-hazards.q5",
     "promptMarkdown": "CPU 파이프라인의 3대 해저드(구조적·데이터·제어 해저드)를 원인별로 올바르게 짝지은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.pipeline-hazards"
@@ -446,7 +446,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.pipeline-stages.q5",
     "promptMarkdown": "이상적인 5단계 파이프라인 CPU가 충분히 많은 독립 명령어를 연속 실행할 때, 정상 상태(Steady State)에서의 이상적 CPI와 처리량(Throughput) 변화는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.pipeline-stages"
@@ -485,7 +485,7 @@
     "contentKey": "computer-architecture.core.pipeline-ilp.superscalar-out-of-order.q5",
     "promptMarkdown": "현대 슈퍼스칼라 비순차 실행(Superscalar Out-of-Order) CPU가 레지스터 리네이밍(Register Renaming)과 ROB(Reorder Buffer)를 함께 사용하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.pipeline-ilp.superscalar-out-of-order"

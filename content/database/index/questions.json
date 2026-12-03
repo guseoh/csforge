@@ -4,7 +4,7 @@
     "contentKey": "database.core.index.btree.q1",
     "promptMarkdown": "`active=true`인 행이 전체의 99%인데 `WHERE active=true` 쿼리가 인덱스 대신 Sequential Scan을 선택했다. 이것만으로 옵티마이저가 잘못됐다고 볼 수 없는 이유는?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.index.btree"
@@ -17,7 +17,7 @@
     "contentKey": "database.core.index.btree.q2",
     "promptMarkdown": "B-tree가 범위 스캔과 `ORDER BY` 활용에 유리한 핵심 구조적 성질을 한 구절로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.index.btree"
@@ -40,7 +40,7 @@
     "contentKey": "database.core.index.composite-index.q1",
     "promptMarkdown": "대표 쿼리가 `WHERE member_id=? AND created_at>=? ORDER BY created_at`이다. `(member_id, created_at)`가 `(created_at, member_id)`보다 자연스러운 후보인 이유를 B-tree 탐색 범위 관점에서 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.index.composite-index"
@@ -53,7 +53,7 @@
     "contentKey": "database.core.index.composite-index.q2",
     "promptMarkdown": "`(tenant_id, status, created_at)` 인덱스가 있을 때 `WHERE tenant_id=? AND status=? ORDER BY created_at DESC` 쿼리가 인덱스 순서를 활용할 수 있는 경로를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.index.composite-index"
@@ -66,7 +66,7 @@
     "contentKey": "database.core.index.covering-index.q1",
     "promptMarkdown": "PostgreSQL에서 커버링 인덱스인데도 힙 접근이 발생하는 대표적인 MVCC 가시성 원인을 짧게 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.index.covering-index"
@@ -86,7 +86,7 @@
     "contentKey": "database.core.index.covering-index.q2",
     "promptMarkdown": "PostgreSQL에서 자주 실행되는 `SELECT member_id, created_at, total FROM orders WHERE member_id=? ORDER BY created_at`를 위해 `(member_id, created_at) INCLUDE (total)` 인덱스를 고민하고 있다. 드물게 조회하는 매우 큰 `detail_text`까지 INCLUDE하면 어떤 읽기 이득과 인덱스 크기·쓰기 비용의 상충 관계가 생기는가? `total`과 `detail_text`를 같은 방식으로 포함해야 하는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.index.covering-index"
@@ -99,7 +99,7 @@
     "contentKey": "database.core.index.partial-index.q1",
     "promptMarkdown": "전체 주문 중 PENDING이 0.1%이고 운영 화면은 PENDING만 반복 조회한다. 부분 인덱스(Partial index)가 유리할 수 있는 이유와 주의점을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.index.partial-index"
@@ -112,7 +112,7 @@
     "contentKey": "database.core.index.partial-index.q2",
     "promptMarkdown": "`member_id`가 NOT NULL인 PostgreSQL 테이블에서 `CREATE UNIQUE INDEX ... ON subscription(member_id) WHERE ended_at IS NULL`이 표현하는 불변 조건은 무엇인가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.index.partial-index"
@@ -130,7 +130,7 @@
     "contentKey": "database.core.index.btree.q3",
     "promptMarkdown": "다음 쿼리에 대해 `orders(created_at)` B-tree 인덱스가 존재하지만 `EXPLAIN ANALYZE`에서 `Seq Scan`이 선택되었다. 가장 타당한 원인은?\n```sql\nSELECT id, total_amount\nFROM orders\nWHERE DATE(created_at) = '2026-09-01';\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.index.btree"
@@ -169,7 +169,7 @@
     "contentKey": "database.core.index.btree.q4",
     "promptMarkdown": "다음 `EXPLAIN (ANALYZE, BUFFERS)` 출력에서 옵티마이저가 인덱스를 두고 `Seq Scan`을 선택한 이유에 대한 가장 정확한 해석은?\n```text\nSeq Scan on orders  (cost=0.00..1850.00 rows=92000 width=48) (actual time=0.02..24.50 rows=91800 loops=1)\n  Filter: (status = 'PAID')\n  Rows Removed by Filter: 8200\n  Buffers: shared hit=850\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.index.btree",
@@ -209,7 +209,7 @@
     "contentKey": "database.core.index.composite-index.q3",
     "promptMarkdown": "테이블에 `CREATE INDEX idx_orders_m_s_c ON orders (member_id, status, created_at DESC);` 복합 인덱스가 있다. 다음 중 이 인덱스의 정렬과 선두 컬럼 구조를 가장 효과적으로 활용하는 쿼리는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.index.composite-index"
@@ -248,7 +248,7 @@
     "contentKey": "database.core.index.composite-index.q4",
     "promptMarkdown": "다음 쿼리가 자주 실행된다. `(created_at, member_id)`와 `(member_id, created_at)` 중 더 유리한 복합 인덱스 순서와 이유는?\n```sql\nSELECT id, total_amount\nFROM orders\nWHERE member_id = $1\n  AND created_at >= $2\nORDER BY created_at DESC\nLIMIT 20;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.index.composite-index"
@@ -287,7 +287,7 @@
     "contentKey": "database.core.index.covering-index.q3",
     "promptMarkdown": "다음 PostgreSQL `EXPLAIN (ANALYZE, BUFFERS)` 출력에서 `Index Only Scan`인데도 `Heap Fetches: 1200`이 기록되었다. 가장 정확한 원인과 운영 조치는?\n```text\nIndex Only Scan using idx_orders_cover on orders (actual time=0.05..6.80 rows=1200 loops=1)\n  Index Cond: (member_id = 42)\n  Heap Fetches: 1200\n  Buffers: shared hit=1215\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.index.covering-index",
@@ -327,7 +327,7 @@
     "contentKey": "database.core.index.covering-index.q4",
     "promptMarkdown": "PostgreSQL에서 `WHERE member_id = $1 ORDER BY created_at DESC` 조회에 `total_amount`까지 커버링하고 싶을 때 `CREATE INDEX ... ON orders (member_id, created_at DESC) INCLUDE (total_amount);`가 `(member_id, created_at DESC, total_amount)`보다 유리할 수 있는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.index.covering-index"
@@ -366,7 +366,7 @@
     "contentKey": "database.core.index.partial-index.q3",
     "promptMarkdown": "다음 부분 인덱스가 생성되어 있을 때 옵티마이저가 이 인덱스를 **사용할 수 없는** 쿼리는?\n```sql\nCREATE INDEX idx_jobs_queued\nON background_jobs (scheduled_at, id)\nWHERE status = 'QUEUED';\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.index.partial-index"
@@ -405,7 +405,7 @@
     "contentKey": "database.core.index.partial-index.q4",
     "promptMarkdown": "PostgreSQL에서 소프트 삭제 테이블(`deleted_at TIMESTAMPTZ NULL`)에 대해 “삭제되지 않은 활성 사용자만 이메일이 유일해야 한다”는 규칙을 DB 수준에서 보장하는 가장 정확한 DDL은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.index.partial-index",

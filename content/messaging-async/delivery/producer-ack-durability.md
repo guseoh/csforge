@@ -30,16 +30,78 @@ references:
 
 주문 이벤트를 Kafka에 보냈을 때 Producer가 성공 콜백을 받았다고 해서 주문의 후속 처리까지 끝난 것은 아닙니다. 브로커 응답을 기다리는 `acks=1` 또는 `acks=all` 구성에서 성공 콜백은 **Kafka가 해당 레코드 쓰기 요청을 설정된 수준으로 확인했다**는 뜻입니다. `acks=0`은 브로커 확인을 받지 않으므로 성공 콜백만으로 브로커 기록을 증명할 수 없습니다. 어느 설정이든 Consumer가 이를 읽어 업무 DB를 변경했다거나 외부 결제를 실행했다는 뜻이 아닙니다. 발행 성공의 의미를 이해하려면 Producer, 파티션 리더와 복제본 사이의 확인 흐름부터 구분해야 합니다.
 
-```text
-주문 서비스 Producer
-        │ record send
-        ▼
-Kafka partition leader
-        │       ├─ follower A (ISR)
-        │       └─ follower B (ISR)
-        │
-        └─ 설정된 acks 조건 만족 → Producer 성공 응답
-                                         ≠ Consumer DB commit
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "Producer 발행과 파티션 리더·ISR 확인 흐름",
+  "description": "Producer 성공 응답은 설정된 acks 조건에 따른 브로커 기록 확인을 뜻하며 Consumer의 DB 커밋을 의미하지 않습니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "producer-layer",
+        "title": "발행 계층",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "producer",
+            "label": "주문 서비스 Producer",
+            "detail": "레코드를 전송하고 acks 조건 충족 응답을 대기합니다.",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "id": "broker-layer",
+        "title": "Kafka 파티션 복제 집합",
+        "subtitle": "리더 기록 및 ISR 동기화 확인",
+        "tone": "success",
+        "nodes": [
+          {
+            "id": "leader",
+            "label": "Kafka partition leader",
+            "detail": "레코드를 로그에 기록하고 ISR 복제본에 전파합니다.",
+            "badge": "Leader",
+            "tone": "primary"
+          },
+          {
+            "id": "follower-a",
+            "label": "follower A",
+            "badge": "ISR",
+            "tone": "success"
+          },
+          {
+            "id": "follower-b",
+            "label": "follower B",
+            "badge": "ISR",
+            "tone": "success"
+          }
+        ]
+      },
+      {
+        "id": "ack-boundary",
+        "title": "확인 경계",
+        "tone": "warning",
+        "nodes": [
+          {
+            "id": "ack-meaning",
+            "label": "Producer 성공 응답",
+            "detail": "브로커 기록 확인 완료 (Consumer DB commit과 별개)",
+            "badge": "≠ Consumer",
+            "tone": "warning"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "producer", "to": "leader", "label": "record send", "tone": "primary" },
+      { "from": "leader", "to": "follower-a", "label": "ISR 복제", "tone": "success" },
+      { "from": "leader", "to": "follower-b", "label": "ISR 복제", "tone": "success" },
+      { "from": "leader", "to": "ack-meaning", "label": "acks 조건 만족 → 성공 응답", "tone": "warning" }
+    ]
+  }
+}
 ```
 
 ISR(in-sync replicas)은 해당 파티션에서 복제 진행 상태를 기준으로 동기화된 것으로 관리되는 복제본 집합입니다. 리더도 이 집합에 포함됩니다. `replication.factor=3`처럼 복제본 수를 설정하더라도 현재 ISR 크기는 네트워크·복제 지연·장애 상태에 따라 작아질 수 있으므로, **구성한 복제본 수와 지금 확인에 참여하는 ISR 수를 같은 값으로 생각하면 안 됩니다.**
@@ -64,11 +126,46 @@ Kafka 4.2의 ELR 미사용 조건과 각 행에서 ISR이 안정적인 동안의
 
 Producer가 발행 요청을 보낸 뒤 타임아웃을 받았다면 브로커가 아예 수신하지 못했을 수도 있지만, **기록과 확인이 끝난 뒤 응답만 유실**됐을 수도 있습니다. 따라서 사용자 코드가 같은 업무 이벤트를 새 레코드로 무조건 다시 만들면 중복 이벤트가 생길 수 있습니다.
 
-```text
-Producer ─ record M ─▶ Kafka 리더: M 기록
-Producer ◀────── X ── 성공 응답 유실
-     │
-     └─ 결과 불명: 로그 기록 여부를 응답 하나로 확정 불가
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "응답 유실 시 발행 결과 불확정",
+  "description": "Kafka 리더가 레코드를 정상 기록한 뒤 응답만 유실되면 Producer는 기록 여부를 응답 하나로 확정할 수 없습니다.",
+  "params": {
+    "participants": [
+      { "id": "producer", "label": "Producer", "role": "발행자", "tone": "primary" },
+      { "id": "leader", "label": "Kafka 리더", "role": "파티션 브로커", "tone": "success" }
+    ],
+    "steps": [
+      {
+        "from": "producer",
+        "to": "leader",
+        "label": "record M 전송",
+        "detail": "리더 브로커가 레코드 M을 파티션 로그에 기록합니다.",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "leader",
+        "to": "producer",
+        "label": "성공 응답 유실 (타임아웃)",
+        "detail": "네트워크 단절이나 지연으로 확인 응답이 Producer에 도달하지 못합니다.",
+        "kind": "response",
+        "tone": "danger"
+      },
+      {
+        "from": "producer",
+        "to": "producer",
+        "label": "결과 불명 상태",
+        "detail": "로그 기록 여부를 응답만으로 확정할 수 없어 무조건 새 이벤트로 재발행하면 중복이 발생합니다.",
+        "kind": "self",
+        "tone": "warning"
+      }
+    ]
+  }
+}
 ```
 
 Kafka Producer의 `retries`는 일시적인 전송 실패에 대응하며 `delivery.timeout.ms`는 전송 대기·재시도·확인 구간 전체의 실패 보고 상한을 제어합니다. `enable.idempotence=true`는 호환되는 `acks=all`, `retries>0`, `max.in.flight.requests.per.connection<=5` 설정과 함께 **같은 Producer 세션이 내부적으로 재시도한 레코드가 Kafka 로그에 중복 기록되지 않도록** 돕습니다. 이는 애플리케이션이 새 Producer나 새 업무 요청으로 같은 이벤트를 또 발행했을 때까지 자동으로 중복 제거한다는 뜻이 아닙니다. Producer 재시도 순서와 업무 이벤트의 실제 발생 순서 역시 별개의 문제입니다.
@@ -79,17 +176,47 @@ Kafka Producer의 `retries`는 일시적인 전송 실패에 대응하며 `deliv
 
 발행 확인, Consumer 처리 완료, 원본 DB 이벤트 발행 의도는 각각 별도로 추적해야 합니다.
 
-```text
-[원본 주문 DB commit + outbox 기록]  ← 업무 상태 / 발행 의도
-                    │ relay
-                    ▼
-[Kafka Producer acks=all 성공]        ← 브로커 기록 확인
-                    │ consume
-                    ▼
-[Consumer 업무 DB commit]            ← 외부 업무 효과
-                    │
-                    ▼
-[Consumer offset commit]             ← 다음 재시작 시 복구 기준
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Outbox부터 Consumer 오프셋 확정까지 4단계 경계",
+  "description": "원본 DB 커밋, 브로커 기록 확인, Consumer 업무 DB 반영, 오프셋 확정은 각각 독립된 실패 틈을 보호합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "outbox",
+        "label": "원본 주문 DB commit + outbox 기록",
+        "detail": "업무 상태 변경과 이벤트 발행 의도를 같은 트랜잭션으로 확정합니다.",
+        "badge": "업무 상태·발행 의도",
+        "tone": "primary"
+      },
+      {
+        "id": "broker-ack",
+        "label": "Kafka Producer acks=all 성공",
+        "detail": "relay가 아웃박스를 읽어 브로커 ISR 기록 확인을 받습니다.",
+        "badge": "브로커 기록 확인",
+        "tone": "primary"
+      },
+      {
+        "id": "consumer-db",
+        "label": "Consumer 업무 DB commit",
+        "detail": "컨슈머가 이벤트를 소비해 외부 업무 효과를 반영합니다.",
+        "badge": "외부 업무 효과",
+        "tone": "success"
+      },
+      {
+        "id": "offset",
+        "label": "Consumer offset commit",
+        "detail": "다음 재시작 시 복구 기준 위치를 기록합니다.",
+        "badge": "복구 기준점",
+        "tone": "warning"
+      }
+    ]
+  }
+}
 ```
 
 트랜잭셔널 아웃박스는 원본 DB 상태 변경과 발행 의도를 같은 로컬 트랜잭션에 저장하는 방식입니다. Producer의 `acks`는 그 의도가 Kafka 로그에 얼마나 안전하게 도달했는지를 다루며, Consumer 오프셋 확정은 **읽고 처리한 작업의 재개 위치**를 다룹니다. 어느 하나도 나머지 단계를 자동으로 커밋하지 않습니다. 특히 outbox relay가 브로커 기록 성공 후 응답을 잃으면 같은 이벤트를 다시 발행할 수 있으므로 `eventId` 기반 멱등 소비자·결과 대사 같은 보호가 필요합니다.

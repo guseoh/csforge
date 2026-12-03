@@ -23,9 +23,44 @@ references:
 
 예를 들어 두 값이 항상 함께 바뀌어야 한다고 하자.
 
-```text
-balance = 100
-version = 7
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "여러 필드가 불변 조건으로 묶인 공유 가변 상태이다",
+  "description": "balance와 version처럼 함께 갱신되어야 하는 공유 필드는 개별 변수 하나가 아니라 묶인 불변 조건 단위로 보호해야 한다.",
+  "params": {
+    "rows": [
+      {
+        "label": "공유 객체 상태",
+        "annotation": "두 필드가 항상 같은 시점의 정합성을 유지해야 함",
+        "cells": [
+          {
+            "value": "balance = 100",
+            "sublabel": "잔액 필드",
+            "span": 2,
+            "tone": "primary"
+          },
+          {
+            "value": "version = 7",
+            "sublabel": "버전 필드",
+            "span": 2,
+            "tone": "warning"
+          }
+        ],
+        "groups": [
+          {
+            "label": "함께 보호할 불변 조건",
+            "start": 0,
+            "span": 2,
+            "tone": "primary"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 스레드 A가 `balance`를 먼저 바꾸고 `version`을 나중에 갱신하는 중간 순간에 스레드 B가 두 값을 읽으면 서로 다른 시점의 값을 조합해서 볼 수 있다. 따라서 보호해야 하는 대상은 변수 하나가 아니라 **여러 값이 함께 만족해야 하는 불변 조건(invariant)**일 수 있다.

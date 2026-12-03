@@ -23,13 +23,52 @@ references:
 
 같은 우선순위 안에서는 FIFO나 라운드 로빈 같은 다른 규칙을 함께 사용할 수 있다. 또한 우선순위가 항상 고정될 필요도 없다. 스케줄러가 대기 시간이나 최근 CPU 사용량 같은 정보를 반영해 실효 우선순위(effective priority)를 바꾸는 설계도 가능하다.
 
-```text
-실행 가능한 작업
-A: 높음
-B: 중간
-C: 낮음
-
-→ A가 먼저 선택될 가능성이 높음
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "실행 가능한 작업 중 우선순위가 높은 작업이 먼저 선택되는 흐름이다",
+  "description": "우선순위가 각각 높음·중간·낮음인 A, B, C가 함께 준비 상태일 때 스케줄러는 우선순위가 가장 높은 A를 먼저 선택할 가능성이 높다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "ready",
+        "label": "실행 가능한 작업 집합",
+        "detail": "우선순위가 서로 다른 작업들이 CPU 배정을 기다린다.",
+        "tone": "neutral",
+        "branches": [
+          {
+            "condition": "높음",
+            "label": "작업 A",
+            "detail": "가장 높은 우선순위 보유",
+            "tone": "success"
+          },
+          {
+            "condition": "중간",
+            "label": "작업 B",
+            "detail": "A 다음 순서로 대기",
+            "tone": "primary"
+          },
+          {
+            "condition": "낮음",
+            "label": "작업 C",
+            "detail": "상위 작업이 있으면 계속 밀릴 수 있음",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "id": "pick",
+        "label": "작업 A 우선 선택",
+        "badge": "디스패치",
+        "detail": "우선순위 기준에 따라 A가 CPU를 먼저 배정받는다.",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 ### 높은 우선순위를 먼저 선택하면 낮은 우선순위의 대기가 늘 수 있다

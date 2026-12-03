@@ -42,11 +42,44 @@ chain.doFilter(request, response);
 
 서블릿의 요청 본문은 공유되는 입력 스트림입니다. 인증·감사 로깅 필터가 `request.getInputStream()`을 읽어 버리면 뒤의 MVC 메시지 변환기(`@RequestBody` 파싱)가 기대한 본문을 받지 못할 수 있습니다.
 
-```text
-POST /orders {"itemId":17}
-  → Filter에서 InputStream 끝까지 읽기
-  → chain.doFilter(...)
-  → MVC에서 @RequestBody 읽기 시 empty stream / 역직렬화 오류
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "서블릿 필터에서 요청 본문 스트림을 소비했을 때의 오류",
+  "description": "서블릿의 InputStream은 일회성 공유 스트림이므로, 앞선 필터가 본문을 끝까지 읽어 버리면 뒤의 MVC @RequestBody 파싱이 빈 스트림 오류를 만나게 됩니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "req",
+        "label": "POST /orders 본문 수신",
+        "detail": "{\"itemId\":17} JSON 요청 도착",
+        "tone": "neutral"
+      },
+      {
+        "id": "filter",
+        "label": "Filter에서 InputStream 소비",
+        "detail": "로깅·검증 필터가 request.getInputStream()을 끝까지 읽음",
+        "tone": "warning"
+      },
+      {
+        "id": "chain",
+        "label": "chain.doFilter(...) 전달",
+        "detail": "이미 소진된 스트림 상태 그대로 다음 단계로 이동",
+        "tone": "neutral"
+      },
+      {
+        "id": "mvc",
+        "label": "MVC @RequestBody 파싱 실패",
+        "badge": "오류 발생",
+        "detail": "empty stream 또는 JSON 역직렬화 오류 발생",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 본문을 반드시 검사해야 한다면 먼저 헤더나 식별자만으로 처리할 수 있는지 확인하고, 필요한 경우에는 **전체 용량 상한이 있는 요청 래퍼**로 바이트를 복사하고 downstream에 재생 가능한 스트림을 제공하는 명시적 설계를 사용해야 합니다. Spring의 `ContentCachingRequestWrapper`는 읽힌 내용을 캐시하는 데 도움을 주지만 **다운스트림 요청 본문을 자동으로 되감아 재생해 주는 래퍼는 아닙니다.** 로그에서는 비밀번호·토큰·개인정보를 제거하고, 큰 본문을 무제한 버퍼링하지 않습니다.
@@ -55,14 +88,66 @@ POST /orders {"itemId":17}
 
 Spring Security는 `DelegatingFilterProxy`와 `FilterChainProxy`로 서블릿 컨테이너의 필터와 Spring이 관리하는 보안 필터를 연결합니다.
 
-```text
-서블릿 컨테이너
-   │
-DelegatingFilterProxy
-   │
-Spring 빈: FilterChainProxy
-   │
-보안 필터들...
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "서블릿 컨테이너와 Spring Security 필터 체인의 연결 구조",
+  "description": "서블릿 컨테이너에 등록된 DelegatingFilterProxy가 Spring 빈인 FilterChainProxy로 요청을 위임하고, 그 내부에서 Spring Security 보안 필터들이 실행됩니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "servlet",
+        "title": "서블릿 컨테이너 계층",
+        "nodes": [
+          {
+            "id": "dfp",
+            "label": "DelegatingFilterProxy",
+            "detail": "서블릿 필터 표준과 Spring 컨텍스트를 연결",
+            "tone": "neutral"
+          }
+        ]
+      },
+      {
+        "id": "spring",
+        "title": "Spring 애플리케이션 컨텍스트",
+        "nodes": [
+          {
+            "id": "fcp",
+            "label": "FilterChainProxy (Spring 빈)",
+            "detail": "요청에 맞는 SecurityFilterChain을 선택해 위임",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "id": "sec",
+        "title": "보안 필터 체인",
+        "nodes": [
+          {
+            "id": "filters",
+            "label": "보안 필터들",
+            "detail": "인증·인가·CSRF·예외 변환 등 Spring 관리 필터 실행",
+            "tone": "success"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "dfp",
+        "to": "fcp",
+        "label": "Spring 빈으로 위임"
+      },
+      {
+        "from": "fcp",
+        "to": "filters",
+        "label": "매칭된 체인 실행"
+      }
+    ]
+  }
+}
 ```
 
 이 구조 덕분에 보안 필터도 Spring의 의존성 주입과 수명주기 관리를 사용할 수 있습니다.

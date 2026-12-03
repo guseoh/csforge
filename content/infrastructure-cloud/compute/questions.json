@@ -4,7 +4,7 @@
     "contentKey": "infrastructure.core.compute.execution-models.q1",
     "promptMarkdown": "VM·컨테이너·서버리스를 비교할 때 직접 관리할 범위와 플랫폼에 위임할 범위를 구분하는 기준을 본문에서는 무엇이라고 부르는가? (운영 책임에 관한 용어)",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.compute.execution-models"
@@ -22,7 +22,7 @@
     "contentKey": "infrastructure.core.compute.execution-models.q2",
     "promptMarkdown": "다음 순서로 장애가 발생했다.\n\n1. 애플리케이션이 임시 파일을 컨테이너 쓰기 계층에만 저장한다.\n2. 컨테이너가 삭제·재생성된다.\n3. 임시 파일이 사라진다.\n\n이를 정상적인 실패 경로로 보고 설계해야 하는 이유와 필요한 조치는?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.compute.execution-models"
@@ -35,7 +35,7 @@
     "contentKey": "infrastructure.core.compute.execution-models.q3",
     "promptMarkdown": "트래픽이 순간적으로 크게 증가하는 API의 실행 모델을 다음 두 후보 중 선택하려 한다.\n\n- 관리형 컨테이너\n- 서버리스\n\n비용, 시작 지연 시간, 권한, 운영 책임을 비교하는 판단 기준을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.compute.execution-models"
@@ -48,7 +48,7 @@
     "contentKey": "infrastructure.core.compute.resource-boundaries.q1",
     "promptMarkdown": "Kubernetes 컨테이너의 CPU 요청(request)과 제한(limit)에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.compute.resource-boundaries"
@@ -87,7 +87,7 @@
     "contentKey": "infrastructure.core.compute.resource-boundaries.q2",
     "promptMarkdown": "트래픽 증가 시 다음 증상이 함께 발생한다.\n\n| 자원 | 관측된 상태 |\n| --- | --- |\n| CPU | 사용률이 제한 근처에서 throttling됨 |\n| 메모리 | 제한 초과 뒤 컨테이너가 종료됨 |\n\n두 증상을 같은 방식으로 조정하면 안 되는 이유는?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.compute.resource-boundaries"
@@ -100,7 +100,7 @@
     "contentKey": "infrastructure.core.compute.resource-boundaries.q3",
     "promptMarkdown": "JVM 서비스의 컨테이너 메모리 제한을 정할 때 힙만 보고 결정하면 어떤 장애가 생길 수 있는지, 하위 시스템 처리 용량과 함께 어떤 식으로 산정할지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.compute.resource-boundaries"
@@ -113,7 +113,7 @@
     "contentKey": "infrastructure.core.compute.configuration-secrets.q1",
     "promptMarkdown": "환경별 설정과 Secret을 컨테이너 이미지에 넣지 않고 실행 시 주입하는 주된 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.compute.configuration-secrets"
@@ -152,7 +152,7 @@
     "contentKey": "infrastructure.core.compute.configuration-secrets.q2",
     "promptMarkdown": "Secret 교체 뒤 Pod와 연결 상태가 다음처럼 다르다.\n\n1. 새 Pod는 새 자격 증명을 사용한다.\n2. 기존 Pod의 DB 연결은 이전 자격 증명으로 계속 살아 있다.\n\n완전한 교체를 위해 무엇을 확인해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.compute.configuration-secrets"
@@ -165,7 +165,7 @@
     "contentKey": "infrastructure.core.compute.configuration-secrets.q3",
     "promptMarkdown": "설정과 Secret이 거치는 다음 전체 흐름에서 Secret 유출을 줄이고 최소 권한을 유지하는 설계를 설명하라.\n\n- 빌드\n- 배포\n- 실행\n- 로그와 추적 정보\n- 교체와 폐기",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.compute.configuration-secrets"
@@ -178,7 +178,7 @@
     "contentKey": "infrastructure.core.compute.execution-models.q4",
     "promptMarkdown": "컨테이너 기반 Spring Boot 애플리케이션이 업로드된 임시 PDF 파일을 컨테이너 내부 로컬 경로 `/app/tmp/report.pdf`에 저장한 뒤 비동기 워커가 읽도록 구현했다. Kubernetes 멀티 Pod 환경에서 이 구조가 실패하는 직접 원인은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.compute.execution-models",
@@ -218,7 +218,7 @@
     "contentKey": "infrastructure.core.compute.execution-models.q5",
     "promptMarkdown": "상시 트래픽이 일정하게 흐르고 DB 커넥션 풀(HikariCP)과 낮은 p99 지연이 중요한 Java/Spring Boot 백엔드 API에 서버리스(FaaS)보다 관리형 컨테이너(ECS/Kubernetes)가 일반적으로 더 유리한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.compute.execution-models"
@@ -257,7 +257,7 @@
     "contentKey": "infrastructure.core.compute.resource-boundaries.q4",
     "promptMarkdown": "다음 Kubernetes Deployment 스펙에서 JVM 컨테이너가 힙을 `1024Mi`로 설정(`-Xmx1024m`)했을 때 `OOMKilled (Exit Code 137)`가 반복 발생하는 가장 직접적인 이유는?\n```yaml\nresources:\n  requests:\n    memory: 1024Mi\n    cpu: 500m\n  limits:\n    memory: 1024Mi\n    cpu: 1000m\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.compute.resource-boundaries"
@@ -296,7 +296,7 @@
     "contentKey": "infrastructure.core.compute.resource-boundaries.q5",
     "promptMarkdown": "Kubernetes에서 CPU `limits`를 매우 타이트하게(예: `200m`) 설정한 Spring Boot Pod에서 전체 노드 CPU는 30%로 여유로운데도 API p99 지연이 주기적으로 100ms 이상 튀고 있다. 가장 유력한 원인은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.compute.resource-boundaries"
@@ -335,7 +335,7 @@
     "contentKey": "infrastructure.core.compute.configuration-secrets.q4",
     "promptMarkdown": "Docker 이미지 빌드 시 `Dockerfile`에 `ENV DB_PASSWORD=prod-secret` 또는 `ARG API_KEY=...`를 넣고 빌드한 이미지를 레지스트리에 푸시했을 때의 보안 위험은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.compute.configuration-secrets"
@@ -374,7 +374,7 @@
     "contentKey": "infrastructure.core.compute.configuration-secrets.q5",
     "promptMarkdown": "운영 DB 비밀번호를 무중단으로 교체(Secret Rotation)하려 할 때, 새 비밀번호로 즉시 덮어쓰고 기존 비밀번호를 바로 폐기하면 기존 실행 중인 Pod에서 인증 오류가 터진다. 안전한 무중단 로테이션 절차는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.compute.configuration-secrets"

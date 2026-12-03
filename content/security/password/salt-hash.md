@@ -20,9 +20,50 @@ references:
 
 두 사용자가 같은 `password123`을 사용한다고 해 봅시다. 솔트 없이 같은 해시 함수만 적용하면 저장 값도 같습니다.
 
-```text
-password123 ─ 해시 ─► ABC...
-password123 ─ 해시 ─► ABC...
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "솔트 없이 동일 비밀번호를 해시했을 때의 문제",
+  "description": "솔트를 섞지 않으면 서로 다른 사용자가 같은 비밀번호(password123)를 쓸 때 저장되는 해시값도 동일해져 동일 비밀번호 사용 여부가 노출됩니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "사용자 A",
+        "badge": "솔트 없음",
+        "tone": "warning",
+        "items": [
+          {
+            "label": "입력 비밀번호",
+            "value": "password123"
+          },
+          {
+            "label": "저장 해시",
+            "value": "ABC... (동일 값)",
+            "tone": "danger"
+          }
+        ]
+      },
+      {
+        "title": "사용자 B",
+        "badge": "솔트 없음",
+        "tone": "warning",
+        "items": [
+          {
+            "label": "입력 비밀번호",
+            "value": "password123"
+          },
+          {
+            "label": "저장 해시",
+            "value": "ABC... (동일 값)",
+            "tone": "danger"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 공격자는 유출된 DB만 보고 두 계정이 같은 비밀번호를 쓴다는 사실을 알 수 있고, 미리 계산한 해시 목록을 여러 사용자에게 재사용할 수 있습니다.

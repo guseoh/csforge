@@ -23,15 +23,56 @@ references:
 
 가장 단순한 경우는 명령어 안의 상수를 바로 사용하는 immediate와 레지스터 값을 피연산자로 사용하는 방식이다.
 
-```text
-immediate → instruction 내부 상수
-register  → register file의 값
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "Immediate와 Register 피연산자 지정 방식 비교",
+  "description": "명령어 비트 안에 직접 담긴 상수(immediate)와 레지스터 파일에서 읽어오는 값(register)은 피연산자를 얻는 출처가 다르다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Immediate 지정",
+        "badge": "명령어 내부 상수",
+        "tone": "primary",
+        "items": [
+          { "label": "값의 위치", "value": "명령어 비트 필드 안에 직접 인코딩된 작은 상수" },
+          { "label": "특징", "value": "별도 레지스터·메모리 조회 없이 즉시 사용 가능", "tone": "success" }
+        ]
+      },
+      {
+        "title": "Register 지정",
+        "badge": "레지스터 파일",
+        "tone": "success",
+        "items": [
+          { "label": "값의 위치", "value": "명령어의 레지스터 번호가 가리키는 레지스터 파일 항목" },
+          { "label": "특징", "value": "실행 중 동적으로 변하는 값을 빠르게 읽고 연산에 사용", "tone": "primary" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 메모리에 접근할 때는 레지스터와 작은 오프셋을 조합하는 방식이 자주 사용된다. RISC-V RV32I의 load/store를 예로 들면 유효 주소는 base register와 부호 확장한 immediate를 더해 계산한다.
 
-```text
-effective address = register[rs1] + offset
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Base + Offset 방식의 유효 주소 계산",
+  "description": "베이스 레지스터 값(예: 0x1000)에 부호 확장된 즉시값 오프셋(예: 12)을 더해 실제 접근할 유효 주소(0x100C)를 계산한다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "base", "label": "register[rs1]", "badge": "예: 0x1000", "detail": "구조체나 객체의 시작 기준 주소를 제공한다.", "tone": "primary" },
+      { "id": "off", "label": "+ offset (부호 확장)", "badge": "예: +12", "detail": "명령어 내부 즉시값 오프셋을 더한다.", "tone": "warning" },
+      { "id": "ea", "label": "유효 주소 (Effective Address)", "badge": "결과: 0x100C", "detail": "메모리 load/store가 접근할 최종 주소다.", "tone": "success" }
+    ]
+  }
+}
 ```
 
 예를 들어 base register가 `0x1000`, offset이 12라면 접근할 주소는 `0x100C`다. 객체나 구조체의 시작 주소에서 고정된 필드 위치로 이동하는 상황을 이런 형태로 표현할 수 있다.

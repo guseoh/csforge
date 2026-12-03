@@ -75,9 +75,48 @@ Java 접근 제어자와 모듈의 패키지 경계를 모두 만족해야 합�
 
 `exports`는 다른 모듈이 공개·보호 API를 일반 코드에서 사용하는 경계를 정하고, `opens`는 실행 시점의 심층 리플렉션을 허용하는 경계를 정합니다.
 
-```text
-exports -> 일반적인 컴파일·실행 시점 접근
-opens   -> 실행 시점 심층 리플렉션 허용
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "JPMS 모듈 지시자 exports와 opens의 경계 비교",
+  "description": "exports는 다른 모듈이 공개 API를 컴파일·실행 시점에 일반 코드로 접근하도록 허용하고, opens는 실행 시점의 심층 리플렉션 접근 경계를 엽니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "exports",
+        "badge": "일반 API 공개",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "허용 범위",
+            "value": "컴파일·실행 시점의 일반 코드 접근"
+          },
+          {
+            "label": "용도",
+            "value": "모듈의 공식 공개 패키지 노출"
+          }
+        ]
+      },
+      {
+        "title": "opens",
+        "badge": "심층 리플렉션",
+        "tone": "warning",
+        "items": [
+          {
+            "label": "허용 범위",
+            "value": "실행 시점의 심층 리플렉션(private 멤버 등) 허용"
+          },
+          {
+            "label": "용도",
+            "value": "JPA·Jackson·Spring 등 프레임워크 연동"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 따라서 리플렉션 코드에서 `setAccessible(true)`를 호출해도 JPMS의 강한 캡슐화를 항상 무시할 수는 없습니다. 프레임워크가 비공개 생성자나 필드를 리플렉션으로 사용한다면 해당 패키지가 필요한 모듈에 열려 있는지 확인해야 합니다.

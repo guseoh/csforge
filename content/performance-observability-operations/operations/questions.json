@@ -4,7 +4,7 @@
     "contentKey": "performance.core.operations.alert-runbook.q1",
     "promptMarkdown": "조치 가능한 알림이 직접 연결해야 하는 대표 운영 문서는?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.operations.alert-runbook"
@@ -21,7 +21,7 @@
     "contentKey": "performance.core.operations.alert-runbook.q2",
     "promptMarkdown": "현재 알림 상태는 다음과 같다.\n\n| 신호 | 관측 결과 |\n| --- | --- |\n| CPU 90% | 매일 짧게 발생해 당직자가 무시하기 시작함 |\n| 간헐적 SLO 예산 빠른 소진 | 담당자 호출이 발생하지 않음 |\n\n어떤 개선을 우선해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.operations.alert-runbook"
@@ -34,7 +34,7 @@
     "contentKey": "performance.core.operations.alert-runbook.q3",
     "promptMarkdown": "SLO 오류 예산 소진 알림과 자원 추세 알림을 하나의 담당자 호출 규칙으로 합치지 않고 서로 다른 운영 경로로 두는 설계를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.operations.alert-runbook"
@@ -47,7 +47,7 @@
     "contentKey": "performance.core.operations.incident-response.q1",
     "promptMarkdown": "장애 지휘관(Incident Commander)의 주된 책임은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.operations.incident-response"
@@ -86,7 +86,7 @@
     "contentKey": "performance.core.operations.incident-response.q2",
     "promptMarkdown": "다음 상태에서 장애가 발생했다.\n\n1. 잘못된 배포로 지연 시간이 악화된다.\n2. 데이터베이스 마이그레이션은 이미 적용되었다.\n3. 애플리케이션 버전 되돌리기를 검토한다.\n\n버전만 되돌리면 위험할 수 있는 이유와 대응 순서는?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.operations.incident-response"
@@ -99,7 +99,7 @@
     "contentKey": "performance.core.operations.incident-response.q3",
     "promptMarkdown": "장애 시간순 기록과 비난 없는 사후 분석이 재발 방지에 기여하도록 다음 두 범주의 기록을 설명하라.\n\n- 보존해야 할 근거\n- 후속 조치의 완료·검증 계약",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.operations.incident-response"
@@ -112,7 +112,7 @@
     "contentKey": "performance.core.operations.capacity-autoscaling.q1",
     "promptMarkdown": "자동 확장을 설계할 때 CPU 하나만 보고 결정하면 놓칠 수 있는 신호는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.operations.capacity-autoscaling"
@@ -151,7 +151,7 @@
     "contentKey": "performance.core.operations.capacity-autoscaling.q2",
     "promptMarkdown": "자동 확장 뒤 다음 변화가 관측되었다.\n\n1. 외부 메트릭 어댑터를 통해 대기 작업 수를 HPA의 확장 신호로 사용한다.\n2. DB 연결 고갈이 발생한다.\n3. 시간 초과가 더 증가한다.\n\n수평 확장이 문제를 해결하지 못한 이유와 필요한 보호 장치는?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.operations.capacity-autoscaling"
@@ -164,7 +164,7 @@
     "contentKey": "performance.core.operations.capacity-autoscaling.q3",
     "promptMarkdown": "최대 부하·순간 급증·가용 영역 장애를 견디는 처리 용량과 자동 확장 정책을 다음 관점에서 설계하라.\n\n- 수요와 메트릭 지연\n- 시작과 준비 시간\n- 장애를 견딜 여유 용량\n- 하위 시스템 처리 용량\n- 비용",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.operations.capacity-autoscaling"
@@ -177,7 +177,7 @@
     "contentKey": "performance.core.operations.alert-runbook.q4",
     "promptMarkdown": "다음 두 Alertmanager 규칙 중 새벽 3시 당직자 즉시 호출(PagerDuty/전화) 대상으로 더 적합한 것과 이유는?\n```yaml\n# 규칙 A\nexpr: node_cpu_seconds_usage_ratio > 0.85\nfor: 1m\n\n# 규칙 B\nexpr: api_5xx_burn_rate_5m > 14.4 and api_5xx_burn_rate_1h > 14.4\nfor: 2m\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.operations.alert-runbook",
@@ -217,7 +217,7 @@
     "contentKey": "performance.core.operations.alert-runbook.q5",
     "promptMarkdown": "운영 장애 대응용 런북(Runbook)에 반드시 포함되어야 할 구성 요소로 가장 적절한 조합은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.operations.alert-runbook"
@@ -256,7 +256,7 @@
     "contentKey": "performance.core.operations.incident-response.q4",
     "promptMarkdown": "배포 직후 API 5xx가 급증했다. 방금 배포에는 새 컬럼 `status_v2`를 추가하고 기존 컬럼 `status`를 `DROP`한 파괴적 DB 마이그레이션이 포함되어 있다. 즉시 이전 앱 버전으로만 롤백(Rollback)하려 할 때 발생하는 문제와 예방 설계는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.operations.incident-response"
@@ -295,7 +295,7 @@
     "contentKey": "performance.core.operations.incident-response.q5",
     "promptMarkdown": "장애 복구 후 진행하는 비난 없는 사후 분석(Blameless Postmortem)에서 가장 가치 있는 후속 액션 아이템(Action Item)의 예는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.operations.incident-response"
@@ -334,7 +334,7 @@
     "contentKey": "performance.core.operations.capacity-autoscaling.q4",
     "promptMarkdown": "Spring Boot API Pod에 HPA(Horizontal Pod Autoscaler)를 적용해 트래픽 급증 시 Pod를 `4개 → 32개`로 자동 확장했다. 각 Pod의 `HikariCP maximum-pool-size`가 `20`이고 PostgreSQL `max_connections`가 `300`일 때 발생하는 연쇄 장애는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.operations.capacity-autoscaling"
@@ -373,7 +373,7 @@
     "contentKey": "performance.core.operations.capacity-autoscaling.q5",
     "promptMarkdown": "마케팅 푸시 발송으로 10초 만에 트래픽이 10배 급증하는 이벤트가 예정되어 있다. 일반 CPU 기반 HPA만 믿고 대응하면 실패할 수 있는 가장 직접적인 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.operations.capacity-autoscaling"

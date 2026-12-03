@@ -22,18 +22,58 @@ references:
 
 서버와 모든 client를 같은 순간에 바꿀 수 없는 경우가 많습니다.
 
-```text
-시간 ─────────────────────────────────────►
-
-old server/client
-        │
-        ├─ server가 old + new 계약을 함께 지원
-        │        ├─ old client 계속 사용
-        │        └─ new client 점진 전환
-        │
-        └─ old 계약 사용량 0 확인
-                 │
-                 └─ 제거
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "하위 호환을 유지하는 API 계약 점진 전환 단계",
+  "description": "서버가 구계약과 신계약을 함께 지원하는 기간을 두어 소비자를 점진적으로 전환하고, 구계약 트래픽이 0이 된 뒤 안전하게 제거합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "legacy",
+        "label": "Old Server / Old Client 운영",
+        "detail": "기존 계약으로만 통신하는 초기 배포 상태",
+        "tone": "neutral"
+      },
+      {
+        "id": "dual",
+        "label": "서버가 Old + New 계약 동시 지원",
+        "detail": "배포 시점이 다른 소비자를 위해 두 계약을 병행 제공",
+        "badge": "Expand",
+        "tone": "primary",
+        "branches": [
+          {
+            "label": "Old Client 계속 사용",
+            "detail": "기존 소비자는 중단 없이 구계약으로 동작",
+            "tone": "neutral"
+          },
+          {
+            "label": "New Client 점진 전환",
+            "detail": "신규 배포된 소비자가 새 계약으로 이동",
+            "tone": "success"
+          }
+        ]
+      },
+      {
+        "id": "verify",
+        "label": "Old 계약 사용량 0 확인",
+        "detail": "메트릭과 로그로 구버전 소비자 트래픽 소멸 검증",
+        "badge": "Observe",
+        "tone": "warning"
+      },
+      {
+        "id": "remove",
+        "label": "Old 계약 제거",
+        "detail": "호환 코드와 구 엔드포인트/필드를 안전하게 정리",
+        "badge": "Contract",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 ### 추가보다 제거가 더 어렵다

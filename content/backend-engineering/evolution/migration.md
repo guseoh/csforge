@@ -32,12 +32,55 @@ migration은 SQL 파일을 순서대로 실행하는 기능만의 문제가 아�
 
 ### 구버전 쓰기와 backfill이 겹치면 생기는 문제
 
-```text
-시각   구버전 서버(name 사용)           backfill / 신버전 서버
-t1     id=42 name="김철수"              first_name=NULL, last_name=NULL
-t2                                     backfill → "김", "철수"
-t3     id=42 name="박영희" 로 수정      first_name="김", last_name="철수" (낡음)
-t4                                     신버전이 first/last로 읽으면 불일치
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "구버전 쓰기와 Backfill이 겹칠 때 발생하는 데이터 불일치",
+  "description": "t2에서 backfill이 완료된 뒤 t3에 구버전 서버가 기존 name 컬럼만 수정하면, 신버전 컬럼(first_name/last_name)이 낡은 값으로 남게 됩니다.",
+  "params": {
+    "participants": [
+      { "id": "old", "label": "구버전 서버", "role": "name 컬럼 사용", "tone": "warning" },
+      { "id": "db", "label": "데이터베이스", "role": "id=42 Row", "tone": "neutral" },
+      { "id": "new", "label": "Backfill / 신버전", "role": "first/last 사용", "tone": "primary" }
+    ],
+    "steps": [
+      {
+        "from": "old",
+        "to": "db",
+        "label": "t1: name='김철수' 저장 상태",
+        "detail": "신규 컬럼 first_name, last_name은 NULL",
+        "kind": "request",
+        "tone": "neutral"
+      },
+      {
+        "from": "new",
+        "to": "db",
+        "label": "t2: Backfill 실행 → '김', '철수'",
+        "detail": "기존 name을 분리해 first_name='김', last_name='철수' 채움",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "old",
+        "to": "db",
+        "label": "t3: name='박영희'로 수정",
+        "detail": "구버전은 신규 컬럼을 모르므로 first/last는 '김', '철수'로 낡음",
+        "kind": "request",
+        "tone": "danger"
+      },
+      {
+        "from": "new",
+        "to": "db",
+        "label": "t4: first_name / last_name 조회",
+        "detail": "구버전 수정이 반영되지 않은 '김', '철수'를 읽어 불일치 발생",
+        "kind": "request",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 위 사례에서 backfill의 완료 표시만 믿고 새 column으로 읽기를 바꾸면 **같은 row의 두 표현이 달라질 수 있습니다.** 공존 기간에는 어느 표현이 authoritative한지 명확히 정해야 합니다. 가능한 방식으로는 구버전 쓰기를 중단할 수 있는 시점까지 기존 column을 기준으로 읽고 새 column을 반복 catch-up하는 방법, 모든 활성 writer가 호환되게 두 표현을 원자적으로 갱신하도록 배포하는 방법 등이 있습니다. 어느 방식을 선택하든 이전 데이터를 다시 적용해도 안전한 backfill과 **동시 쓰기 경합 시 갱신 손실을 막는 규칙**이 필요합니다.

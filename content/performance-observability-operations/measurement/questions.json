@@ -4,7 +4,7 @@
     "contentKey": "performance.core.measurement.latency-throughput.q1",
     "promptMarkdown": "요청 지연 시간의 95번째 백분위수를 나타내는 표기를 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.latency-throughput"
@@ -19,7 +19,7 @@
     "contentKey": "performance.core.measurement.latency-throughput.q2",
     "promptMarkdown": "관측 결과는 다음과 같다.\n\n| 신호 | 변화 |\n| --- | --- |\n| 평균 지연 시간 | 100ms로 유지 |\n| p99 지연 시간 | 2초로 증가 |\n| 시간 초과 | 증가 |\n\n어떤 현상을 의심하고 어떤 추가 지표를 확인해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.latency-throughput"
@@ -32,7 +32,7 @@
     "contentKey": "performance.core.measurement.latency-throughput.q3",
     "promptMarkdown": "부하를 높인 뒤 다음 변화가 관측되었다.\n\n- 전체 요청률(RPS): 증가\n- p99 지연 시간: 악화\n- 오류율: 악화\n\n이를 성능 개선이라고 단정하면 안 되는 이유와 판단 기준을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.latency-throughput"
@@ -45,7 +45,7 @@
     "contentKey": "performance.core.measurement.saturation-queueing.q1",
     "promptMarkdown": "크기가 제한된 작업자 풀 앞의 대기열이 계속 증가한다면 가장 직접적으로 의미하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.saturation-queueing"
@@ -84,7 +84,7 @@
     "contentKey": "performance.core.measurement.saturation-queueing.q2",
     "promptMarkdown": "DB 연결 풀 앞에서 대기 시간이 길어져 API p99가 나빠지고 있다. 같은 요청 처리 경계를 안정된 구간으로 관측했더니 평균 120건이 대기 또는 실행 중이고 평균 완료율은 초당 40건이다. DB 연결 풀 이용률은 70%다.\n\n리틀의 법칙(Little's Law)으로 평균 체류 시간을 추정하고, 이용률 70%만으로 서비스가 정상이라고 할 수 없는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.saturation-queueing"
@@ -97,7 +97,7 @@
     "contentKey": "performance.core.measurement.saturation-queueing.q3",
     "promptMarkdown": "무제한 대기열을 두면 순간적인 과부하를 흡수할 수 있다는 설계의 위험과 크기 제한 대기열·부하 차단의 운영 계약을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.saturation-queueing"
@@ -110,7 +110,7 @@
     "contentKey": "performance.core.measurement.profiling-load-testing.q1",
     "promptMarkdown": "프로파일러와 부하 테스트의 주된 질문을 바르게 연결한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.profiling-load-testing"
@@ -149,7 +149,7 @@
     "contentKey": "performance.core.measurement.profiling-load-testing.q2",
     "promptMarkdown": "변경 전후 부하 테스트에서 다음 결과를 얻었다.\n\n- 변경 버전의 p99 지연 시간은 개선되었다.\n- 변경 버전만 캐시가 충분히 준비된 상태에서 측정되었다.\n\n결과를 신뢰하기 전에 무엇을 보완해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.profiling-load-testing"
@@ -162,7 +162,7 @@
     "contentKey": "performance.core.measurement.profiling-load-testing.q3",
     "promptMarkdown": "운영 환경의 JFR 기록과 별도 부하 테스트를 함께 사용할 때 다음 조건을 어떻게 관리할지 설명하라.\n\n- 기록 자체의 부하\n- 민감 데이터\n- 실험 재현성\n- 원인 검증",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.profiling-load-testing"
@@ -175,7 +175,7 @@
     "contentKey": "performance.core.measurement.latency-attribution.q1",
     "promptMarkdown": "한 API 요청에서 HikariCP 연결 획득 대기는 170ms, 실제 SQL 실행은 12ms로 각각 계측됐다. 가장 적절한 첫 번째 판단은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.latency-attribution"
@@ -214,7 +214,7 @@
     "contentKey": "performance.core.measurement.latency-attribution.q2",
     "promptMarkdown": "하나의 요청 Trace에서 부모 HTTP Span은 200ms, 그 안에 완전히 포함된 DB 자식 Span은 150ms이다.\n\n'전체 요청이 350ms'라는 계산이 왜 틀렸는지 설명하고, 자식 Span들이 일부 병렬로 겹치는 경우와 trace sampling이 있는 경우 주의점을 말하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.latency-attribution"
@@ -227,7 +227,7 @@
     "contentKey": "performance.core.measurement.latency-attribution.q3",
     "promptMarkdown": "Spring Boot API의 p99가 180ms에서 420ms로 나빠졌고 DB 연결 풀 대기 건수도 증가했다. 개발팀은 SQL 인덱스를 추가하거나 HikariCP 최대 연결 수부터 늘리려 한다. 계측·가설·조치·검증 순서를 설계하라.\n\n- 서버/LB/클라이언트 측 측정 경계\n- pool 획득 대기와 SQL 실행·락 대기, 외부 HTTP의 구분\n- 풀 확대가 만들 수 있는 하위 DB 포화\n- 변경 전후 동일 부하에서 p99·오류율·성공 처리량 확인",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.latency-attribution"
@@ -240,7 +240,7 @@
     "contentKey": "performance.core.measurement.latency-throughput.q4",
     "promptMarkdown": "3대의 API 인스턴스 A, B, C가 각각 독립적으로 계산한 p99 지연 시간이 `120ms`, `140ms`, `850ms`다. 전체 서비스의 통합 p99 지연 시간을 구하는 올바른 방법은?\n```promql\n# 잘못된 예시\navg(http_request_duration_seconds{quantile=\"0.99\"})\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.latency-throughput"
@@ -279,7 +279,7 @@
     "contentKey": "performance.core.measurement.latency-throughput.q5",
     "promptMarkdown": "마이크로서비스 진입 API가 응답 1건을 만들기 위해 내부적으로 10개의 하위 서비스를 병렬 호출(fan-out)한다. 각 하위 서비스의 p99 지연 시간이 100ms이고 독립적이라면, 10개 응답을 모두 기다리는 상위 API에서 100ms를 넘는 요청 비율에 대한 해석으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.latency-throughput"
@@ -318,7 +318,7 @@
     "contentKey": "performance.core.measurement.saturation-queueing.q4",
     "promptMarkdown": "Spring Boot API의 스레드 풀 설정이 다음과 같을 때 트래픽이 처리 용량을 초과하여 5분간 지속되면 어떤 현상이 발생하는가?\n```yaml\nserver:\n  tomcat:\n    threads:\n      max: 200\n    accept-count: 100000\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.saturation-queueing"
@@ -357,7 +357,7 @@
     "contentKey": "performance.core.measurement.saturation-queueing.q5",
     "promptMarkdown": "안정 구간에서 결제 워커 시스템의 평균 처리율(λ)이 `50 req/s`이고 시스템 내부(대기+실행) 평균 동시 요청 수(L)가 `150건`이다. Little의 법칙(`L = λ * W`)으로 계산한 평균 체류 시간(W)은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.saturation-queueing"
@@ -396,7 +396,7 @@
     "contentKey": "performance.core.measurement.profiling-load-testing.q4",
     "promptMarkdown": "다음과 같이 순수 `System.nanoTime()` 루프로 Java 직렬화 코드의 성능을 측정했다. 이 측정이 JMH 없이 신뢰하기 어려운 가장 대표적인 JVM 이유는?\n```java\nlong start = System.nanoTime();\nfor (int i = 0; i < 100_000; i++) {\n    parser.parse(sampleJson); // 반환값 미사용\n}\nSystem.out.println(System.nanoTime() - start);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.profiling-load-testing"
@@ -435,7 +435,7 @@
     "contentKey": "performance.core.measurement.profiling-load-testing.q5",
     "promptMarkdown": "운영 중인 Java 25 Spring Boot 서비스의 CPU·GC·락 경합 원인을 최소 오버헤드로 파악하기 위해 JFR(Java Flight Recorder)을 60초간 기록하려 한다. 가장 적절한 실행 명령과 운영 주의점은?\n```bash\njcmd <pid> JFR.start name=prod-check settings=profile duration=60s filename=/tmp/prod.jfr\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.profiling-load-testing"
@@ -474,7 +474,7 @@
     "contentKey": "performance.core.measurement.latency-attribution.q4",
     "promptMarkdown": "분산 트레이스 워터폴에서 한 API 요청(`GET /api/orders/1`, 총 `320ms`)의 구간 분해가 다음과 같다. 가장 먼저 조사해야 할 병목 구간은?\n```text\nHTTP GET /api/orders/1          [0ms ─────────────────────────── 320ms]\n  ├─ HikariCP.getConnection     [5ms ───────────────── 245ms] (240ms)\n  ├─ SQL SELECT orders          [245ms ─ 253ms]               (8ms)\n  └─ JSON serialize             [255ms ─ 260ms]               (5ms)\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.latency-attribution",
@@ -514,7 +514,7 @@
     "contentKey": "performance.core.measurement.latency-attribution.q5",
     "promptMarkdown": "분산 트레이스에서 부모 Span `OrderController.create`의 총 소요 시간이 `200ms`이고, 그 내부에 순차 실행된 자식 Span 두 개가 각각 `SQL INSERT` `40ms`, `PaymentClient.pay` `140ms`다. `OrderController.create` 자체의 self-time(순수 자기 실행 시간)은 얼마인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "performance.core.measurement.latency-attribution"

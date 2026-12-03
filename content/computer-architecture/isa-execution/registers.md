@@ -23,17 +23,23 @@ references:
 
 레지스터와 메모리는 역할이 다르다. 메모리는 훨씬 큰 데이터를 저장할 수 있지만 산술 명령어가 메모리 전체를 직접 다루는 것은 아니다. Load/store 아키텍처를 단순화해서 보면 필요한 값을 메모리에서 레지스터로 가져온 뒤 계산하고, 결과를 다시 메모리에 저장한다.
 
-```text
-memory[address]
-      │ load
-      ▼
-   register
-      │ arithmetic
-      ▼
-   register
-      │ store
-      ▼
-memory[address2]
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Load/Store 아키텍처의 메모리·레지스터 연산 흐름",
+  "description": "메모리의 값을 load로 레지스터에 가져온 뒤 레지스터 간 산술 연산을 수행하고, 결과를 store로 다시 메모리에 저장한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      { "id": "m1", "label": "memory[address]", "badge": "원본 데이터", "detail": "메인 메모리에 저장된 값을 load 명령으로 읽어온다.", "tone": "neutral" },
+      { "id": "r1", "label": "레지스터 적재 (Load)", "badge": "아키텍처 상태", "detail": "명령어가 직접 다룰 수 있는 CPU 레지스터에 값을 올린다.", "tone": "primary" },
+      { "id": "r2", "label": "레지스터 산술 연산", "badge": "Arithmetic", "detail": "레지스터 피연산자로 계산을 수행해 결과를 레지스터에 담는다.", "tone": "warning" },
+      { "id": "m2", "label": "memory[address2] 저장 (Store)", "badge": "결과 반영", "detail": "연산이 끝난 레지스터 값을 store 명령으로 메모리에 기록한다.", "tone": "success" }
+    ]
+  }
+}
 ```
 
 레지스터는 캐시와도 같은 개념이 아니다. 캐시는 메모리 블록의 복사본을 하드웨어가 자동으로 관리하는 계층이고, 아키텍처 레지스터는 명령어 의미에 직접 등장하는 프로그램에서 관찰 가능한 상태다.

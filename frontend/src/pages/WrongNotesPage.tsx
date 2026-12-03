@@ -3,7 +3,14 @@ import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { ErrorState, PageSkeleton } from '../components/AsyncStates'
 import { getAuthSession } from '../lib/auth-api'
-import { getWrongNotes, type WrongAnswerAnalysisStatus, type WrongNoteStatus } from '../lib/wrong-note-api'
+import {
+  WRONG_REASON_OPTIONS,
+  formatWrongReason,
+  getWrongNotes,
+  type WrongAnswerAnalysisStatus,
+  type WrongNoteStatus,
+  type WrongReasonCategory,
+} from '../lib/wrong-note-api'
 import type { QuestionDifficulty } from '../lib/quiz-api'
 import { getLearningArea, getLearningAreas } from '../lib/learning-api'
 import {
@@ -28,7 +35,7 @@ const analysisLabels: Record<Exclude<WrongAnswerAnalysisStatus, 'PROVIDER_NOT_CO
 
 const wrongNoteStatusLabels: Record<WrongNoteStatus, string> = { ACTIVE: '진행 중', MASTERED: '정리 완료' }
 const sortLabels = { RECENT: '최근 오답', WRONG_COUNT: '오답 많은 순', REVIEW_DUE: '복습 임박 순' }
-const difficultyLabels = { EASY: '쉬움', MEDIUM: '보통', HARD: '어려움' }
+import { QUESTION_DIFFICULTIES, formatQuestionDifficulty } from '../lib/question-difficulty'
 const questionTypeLabels = { MULTIPLE_CHOICE: '객관식', SHORT_ANSWER: '단답형', DESCRIPTIVE: '서술형', SCENARIO: '시나리오' }
 
 type WrongNoteSegment = 'DUE' | 'SCHEDULED' | 'MASTERED' | 'ALL'
@@ -87,6 +94,7 @@ export function WrongNotesPage() {
       level: search.level ? Number(search.level) : undefined,
       difficulty: (search.difficulty || undefined) as QuestionDifficulty | undefined,
       status: (search.status || undefined) as WrongNoteStatus | undefined,
+      reason: (search.reason || undefined) as WrongReasonCategory | undefined,
       review: search.review,
       analysis: effectiveAnalysis as Exclude<WrongAnswerAnalysisStatus, 'PROVIDER_NOT_CONFIGURED'>,
       sort: search.sort,
@@ -176,7 +184,14 @@ export function WrongNotesPage() {
             </label>
             <label>난이도
               <select value={search.difficulty} onChange={(event) => updateFilter('difficulty', event.target.value)}>
-                <option value="">모든 난이도</option><option value="EASY">쉬움</option><option value="MEDIUM">보통</option><option value="HARD">어려움</option>
+                <option value="">모든 난이도</option>
+                {QUESTION_DIFFICULTIES.map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}
+              </select>
+            </label>
+            <label>오답 원인
+              <select value={search.reason ?? ''} onChange={(event) => updateFilter('reason', event.target.value)}>
+                <option value="">모든 원인</option>
+                {WRONG_REASON_OPTIONS.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
               </select>
             </label>
             {aiAvailable && <label>AI 분석
@@ -187,7 +202,7 @@ export function WrongNotesPage() {
       </div>}
       {query.data.items.length === 0 ? <div className="state-card wrong-note-empty"><span className="empty-state-icon" aria-hidden="true">↺</span><strong>{hasFilterSelection ? '조건에 맞는 오답 노트가 없습니다.' : '아직 오답 노트가 없습니다.'}</strong><span>{hasFilterSelection ? '필터를 조정하거나 전체 오답으로 돌아가 보세요.' : '문제를 제출하면 틀린 문제가 이곳에 쌓이고, 다음 복습 시점까지 이어집니다.'}</span>{hasFilterSelection
   ? <Link className="secondary-button" to="/wrong-notes" search={defaultWrongNoteSearch}>전체 오답 보기</Link>
-  : <Link className="primary-button" to="/quiz" search={defaultQuizSearch}>문제 풀러 가기 <span aria-hidden="true">→</span></Link>}</div> : <div className="concept-list">{query.data.items.map((item) => <article className="concept-list-item wrong-note-list-item" key={item.questionId}><div className="concept-list-main"><h3><Link className="wrong-note-question-link" to="/wrong-notes/$questionId" params={{ questionId: String(item.questionId) }}>{compactMarkdownPreview(item.promptMarkdown)}</Link></h3><ConceptContext concepts={item.concepts} /><div className="wrong-note-row-meta"><span>{questionTypeLabels[item.questionType]} · {difficultyLabels[item.difficulty]}</span><span className={`state-badge state-${item.status.toLowerCase()}`}>{wrongNoteStatusLabels[item.status]}</span>{aiAvailable && item.aiAnalysisStatus !== 'NOT_REQUESTED' && <span className={`state-badge ai-state-${item.aiAnalysisStatus.toLowerCase()}`}>{analysisLabels[item.aiAnalysisStatus]}</span>}</div></div><div className="wrong-note-metrics"><strong>오답 {item.wrongCount}회</strong><span>{wrongNoteReviewLabel(item.reviewStatus, item.dueAt)}</span><span>최근 오답 {new Date(item.lastWrongAt).toLocaleDateString('ko-KR')}</span><Link className="wrong-note-row-action" to="/wrong-notes/$questionId" params={{ questionId: String(item.questionId) }}>오답 기록 열기 →</Link></div></article>)}</div>}
+  : <Link className="primary-button" to="/quiz" search={defaultQuizSearch}>문제 풀러 가기 <span aria-hidden="true">→</span></Link>}</div> : <div className="concept-list">{query.data.items.map((item) => <article className="concept-list-item wrong-note-list-item" key={item.questionId}><div className="concept-list-main"><h3><Link className="wrong-note-question-link" to="/wrong-notes/$questionId" params={{ questionId: String(item.questionId) }}>{compactMarkdownPreview(item.promptMarkdown)}</Link></h3><ConceptContext concepts={item.concepts} /><div className="wrong-note-row-meta"><span>{questionTypeLabels[item.questionType]} · {formatQuestionDifficulty(item.difficulty)}</span><span className={`state-badge state-${item.status.toLowerCase()}`}>{wrongNoteStatusLabels[item.status]}</span>{item.reasonCategory && <span className="state-badge wrong-reason-badge">{formatWrongReason(item.reasonCategory)}</span>}{aiAvailable && item.aiAnalysisStatus !== 'NOT_REQUESTED' && <span className={`state-badge ai-state-${item.aiAnalysisStatus.toLowerCase()}`}>{analysisLabels[item.aiAnalysisStatus]}</span>}</div></div><div className="wrong-note-metrics"><strong>오답 {item.wrongCount}회</strong><span>{wrongNoteReviewLabel(item.reviewStatus, item.dueAt)}</span><span>최근 오답 {new Date(item.lastWrongAt).toLocaleDateString('ko-KR')}</span><Link className="wrong-note-row-action" to="/wrong-notes/$questionId" params={{ questionId: String(item.questionId) }}>오답 기록 열기 →</Link></div></article>)}</div>}
       {query.data.page.totalPages > 1 && <div className="pagination"><button className="secondary-button" type="button" disabled={!query.data.page.hasPrevious} onClick={() => updatePage(Math.max(0, search.page - 1))}>이전</button><span>{search.page + 1} / {query.data.page.totalPages}</span><button className="secondary-button" type="button" disabled={!query.data.page.hasNext} onClick={() => updatePage(search.page + 1)}>다음</button></div>}
     </section>
   )

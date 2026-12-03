@@ -20,14 +20,45 @@ references:
 
 `ROLE_USER`인 사용자끼리 서로의 주문을 보면 안 되는 서비스에서 역할 검사만 통과시키면 인가가 부족합니다. 같은 역할 안에서도 **이 리소스가 누구 소유인지**를 확인해야 합니다.
 
-```text
-principal.memberId = 42
-order.id = 900
-order.memberId = 77
-
-ROLE_USER ✓
-소유권  ✗
-→ 거부
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "역할 검사와 리소스 소유권 검사의 분리",
+  "description": "요청자(memberId=42)가 ROLE_USER 역할을 통과하더라도 대상 주문(orderId=900)의 소유자(memberId=77)와 일치하지 않으면 인가를 거부해야 합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "ctx",
+        "label": "요청 컨텍스트 확인",
+        "detail": "principal.memberId = 42, 대상 order.id = 900 (order.memberId = 77)",
+        "tone": "neutral"
+      },
+      {
+        "id": "role",
+        "label": "역할 검사: ROLE_USER",
+        "badge": "통과",
+        "detail": "일반 사용자 역할 조건은 만족한다",
+        "tone": "success"
+      },
+      {
+        "id": "owner",
+        "label": "소유권 검사: 42 == 77?",
+        "badge": "불일치",
+        "detail": "요청자와 주문 소유자가 다르다",
+        "tone": "danger"
+      },
+      {
+        "id": "deny",
+        "label": "접근 거부 (403 Forbidden)",
+        "detail": "역할과 무관하게 타인 리소스 접근을 차단한다",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 ### ID를 숨기는 것은 소유권 검사가 아니다

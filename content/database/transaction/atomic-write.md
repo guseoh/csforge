@@ -43,16 +43,27 @@ WHERE sku_id = :skuId
 
 PostgreSQL의 `READ COMMITTED`에서 동시에 실행된 `UPDATE`가 같은 행을 만나면 뒤의 UPDATE는 먼저 실행 중인 트랜잭션의 종료를 기다릴 수 있습니다. 앞 트랜잭션이 커밋해 행 버전이 바뀌었다면 PostgreSQL은 그 **갱신된 행 버전에 `WHERE` 조건을 다시 평가**하고, 여전히 조건을 만족할 때만 UPDATE를 적용합니다. 그래서 단순한 카운터·한도·재고처럼 “현재 DB 값이 조건을 만족할 때 한 번 변경한다”는 작은 상태 전이는 애플리케이션의 읽기-수정-쓰기보다 경쟁 구간을 줄일 수 있습니다.
 
-```text
-요청 A ─┐
-        ├─ 같은 행에서 DB 동시성 제어
-요청 B ─┘
-
-quantity 1
-  │ A UPDATE → 0, commit
-  │ B가 최신 행 버전에 quantity > 0 재평가 → false
-  ▼
-최종 0
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "조건부 UPDATE의 행 잠금과 최신 버전 WHERE 재평가",
+  "description": "재고가 1인 행에 두 요청이 동시에 조건부 UPDATE를 보내면, 요청 A가 커밋한 뒤 대기하던 요청 B가 최신 행(quantity=0)에 조건을 재평가해 false로 안전하게 차단된다.",
+  "params": {
+    "participants": [
+      { "id": "reqa", "label": "요청 A", "role": "선행 UPDATE", "tone": "primary" },
+      { "id": "db", "label": "DB (inventory)", "role": "초기 quantity = 1", "tone": "neutral" },
+      { "id": "reqb", "label": "요청 B", "role": "후행 UPDATE", "tone": "warning" }
+    ],
+    "steps": [
+      { "from": "reqa", "to": "db", "label": "조건부 UPDATE (quantity 양수일 때 -1)", "detail": "행 잠금을 먼저 획득해 quantity를 1 → 0으로 갱신", "kind": "request", "tone": "primary" },
+      { "from": "reqb", "to": "db", "label": "동일 행 조건부 UPDATE (대기)", "detail": "요청 A의 트랜잭션 종료까지 행 잠금 대기", "kind": "request", "tone": "warning" },
+      { "from": "reqa", "to": "db", "label": "COMMIT (quantity = 0 확정)", "kind": "request", "tone": "success" },
+      { "from": "db", "to": "reqb", "label": "최신 행에 조건 재평가 → false (0행 갱신)", "detail": "quantity=0이므로 조건 불충족, 최종 재고 0 유지", "kind": "response", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 ### 영향받은 행 수의 의미를 과장하지 않는다

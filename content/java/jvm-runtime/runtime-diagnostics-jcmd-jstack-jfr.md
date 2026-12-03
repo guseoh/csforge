@@ -68,10 +68,40 @@ worker-2
 
 스레드 덤프는 기본적으로 특정 시점의 관찰 결과입니다.
 
-```text
-16:00:00 worker-1 -> Service.call
-16:00:05 worker-1 -> Service.call
-16:00:10 worker-1 -> Service.call
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "연속 스레드 덤프 스냅샷으로 정체 지점 확인",
+  "description": "단일 스레드 덤프는 순간 스냅샷일 뿐이므로 5초 간격으로 여러 번 수집해 같은 스레드가 계속 동일 지점(Service.call)에 머무르는지 확인합니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "t1",
+        "label": "16:00:00 스냅샷",
+        "badge": "worker-1",
+        "detail": "Service.call 지점 관찰",
+        "tone": "neutral"
+      },
+      {
+        "id": "t2",
+        "label": "16:00:05 스냅샷",
+        "badge": "worker-1",
+        "detail": "동일 Service.call 정체 지속",
+        "tone": "warning"
+      },
+      {
+        "id": "t3",
+        "label": "16:00:10 스냅샷",
+        "badge": "worker-1",
+        "detail": "10초 이상 블로킹·병목 의심",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 같은 스레드와 스택이 여러 시점에 반복되면 우연한 순간보다 강한 단서가 됩니다. 반대로 덤프 한 건에서 특정 메서드가 보였다는 사실만으로 해당 메서드가 병목이라고 결론내리지는 않습니다.

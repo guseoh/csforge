@@ -30,9 +30,29 @@ references:
 
 32-bit 값 `0x12345678`을 주소 1000부터 저장한다고 해 보자.
 
-![동일한 정수를 낮은 주소부터 배치한 예입니다.](/learning/computer-architecture/byte-order.svg)
-
-*동일한 정수를 낮은 주소부터 배치한 예입니다.*
+```csforge-viz
+{
+  "version": 2,
+  "family": "bits-memory",
+  "preset": "endianness",
+  "title": "Big-Endian vs Little-Endian 메모리 주소 배치",
+  "description": "바이트를 클릭하거나 프리셋을 바꿔 같은 정수가 낮은 주소(1000)부터 어떻게 다르게 배치되는지 비교한다.",
+  "params": {
+    "valueHex": "12345678",
+    "baseAddress": 1000,
+    "presets": [
+      { "label": "0x12345678", "valueHex": "12345678" },
+      { "label": "0x00000001", "valueHex": "00000001" },
+      { "label": "0xCAFEBABE", "valueHex": "CAFEBABE" },
+      { "label": "0x1A2B (16-bit)", "valueHex": "1A2B" }
+    ]
+  },
+  "checkpoint": {
+    "prompt": "0x12345678을 Little-Endian 호스트의 주소 1000부터 저장하면 주소 1000에 놓이는 바이트는 무엇인가?",
+    "answer": "0x78(LSB, 최하위 바이트)이 가장 낮은 주소 1000에 저장된다."
+  }
+}
+```
 
 두 경우가 표현하는 수치 값은 같다. 차이는 그 값을 여러 바이트로 분해해 메모리에 놓는 순서다. CPU가 레지스터 안의 정수를 연산할 때 숫자가 매번 앞뒤로 뒤집히는 것이 아니다.
 

@@ -50,17 +50,47 @@ class OrderController {
 }
 ```
 
-```text
-HTTP 요청
-   │ 파싱 / 요청 형태 검증 / 변환
-   ▼
-Controller
-   │ Command
-   ▼
-애플리케이션 서비스
-   │ Repository·도메인·외부 경계 조정
-   ▼
-도메인 동작
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "HTTP 경계에서 도메인 동작으로 이어지는 책임 흐름",
+  "description": "Controller는 HTTP 파싱·검증·변환을 맡고, 애플리케이션 서비스는 Command를 받아 유스케이스 흐름과 도메인 협력을 조율한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "http",
+        "label": "HTTP 요청 진입",
+        "detail": "URI, 경로 변수, 헤더, JSON 본문 수신 및 요청 형태 검증",
+        "badge": "HTTP",
+        "tone": "neutral"
+      },
+      {
+        "id": "controller",
+        "label": "Controller",
+        "detail": "요청 DTO를 Command로 변환하고 응답 상태 코드·DTO 구성",
+        "badge": "API 경계",
+        "tone": "primary"
+      },
+      {
+        "id": "service",
+        "label": "애플리케이션 서비스",
+        "detail": "트랜잭션 경계, Repository·외부 경계 협력 및 흐름 조정",
+        "badge": "Use Case",
+        "tone": "primary"
+      },
+      {
+        "id": "domain",
+        "label": "도메인 동작",
+        "detail": "Entity와 값 객체가 핵심 상태 전이와 불변식을 직접 수행",
+        "badge": "Domain",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 이제 Controller는 HTTP 표현을 애플리케이션 명령과 결과로 변환하고, 애플리케이션 서비스는 기능 실행 흐름을 담당합니다.
@@ -69,11 +99,55 @@ Controller
 
 `@NotBlank email`, JSON 형식, page size 상한처럼 **외부 요청 모양**에 가까운 검증은 요청 DTO나 Controller 경계에서 처리할 수 있습니다. 반면 “이미 취소된 주문은 결제할 수 없다” 같은 불변식은 요청이 REST인지 배치인지와 무관하므로 도메인·애플리케이션 경계에서 보호해야 합니다.
 
-```text
-HTTP 형식 오류       -> API 검증
-현재 사용자의 권한   -> Security·애플리케이션 경계
-주문의 상태 전이 규칙 -> 도메인
-UNIQUE 제약          -> DB
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "계층별 검증 책임 분리",
+  "description": "요청 형식, 권한, 도메인 불변식, 데이터 무결성 제약은 각각 가장 자연스러운 경계에서 검증해야 변경 이유가 섞이지 않는다.",
+  "params": {
+    "layers": [
+      {
+        "id": "api_layer",
+        "title": "API 검증 경계",
+        "tone": "primary",
+        "nodes": [
+          { "id": "api_val", "label": "HTTP 형식 오류 검증", "detail": "@NotBlank, JSON 구조, page size 상한 등 외부 요청 형태 검사", "badge": "Controller" }
+        ]
+      },
+      {
+        "id": "app_layer",
+        "title": "Security · 애플리케이션 경계",
+        "tone": "warning",
+        "nodes": [
+          { "id": "auth_val", "label": "현재 사용자의 권한 검증", "detail": "요청 주체가 해당 기능·리소스에 접근 가능한지 인가 확인", "badge": "Security" }
+        ]
+      },
+      {
+        "id": "domain_layer",
+        "title": "도메인 경계",
+        "tone": "success",
+        "nodes": [
+          { "id": "dom_val", "label": "주문 상태 전이 규칙 검증", "detail": "취소된 주문 결제 금지 등 채널과 무관한 핵심 불변식 보호", "badge": "Domain" }
+        ]
+      },
+      {
+        "id": "db_layer",
+        "title": "데이터베이스 경계",
+        "tone": "neutral",
+        "nodes": [
+          { "id": "db_val", "label": "UNIQUE · FK 제약 검증", "detail": "동시성 환경에서도 최종 데이터 무결성을 스키마 제약으로 보장", "badge": "DB" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "api_val", "to": "auth_val", "label": "유효한 요청 전달" },
+      { "from": "auth_val", "to": "dom_val", "label": "인가된 명령 실행" },
+      { "from": "dom_val", "to": "db_val", "label": "영속성 저장 확정" }
+    ]
+  }
+}
 ```
 
 ### 애플리케이션 서비스가 모든 업무 규칙을 가져야 하는 것도 아니다

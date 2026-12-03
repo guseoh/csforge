@@ -40,10 +40,26 @@ references:
 
 Lamport 논리 시계는 실제 초·밀리초 대신 정수 카운터를 사용합니다. 각 프로세스가 로컬 사건을 기록하거나 메시지를 전송할 때 카운터를 증가시키고, 전송 메시지에 그 값을 포함합니다. 수신자는 자신의 현재 카운터와 메시지의 시각 중 큰 값을 선택한 뒤 1을 더합니다.
 
-```text
-A: 전송 직전 C=1 → M 전송 시 C=2
-B: 수신 직전 C=4 → M 수신 시 max(4,2)+1 = 5
-B: 이후 로컬 사건 → C=6
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "Lamport 논리 시계 전파와 갱신 규칙",
+  "description": "송신 시 카운터를 1 증가시켜 메시지에 싣고, 수신자는 자신의 카운터와 메시지 시각 중 큰 값에 1을 더해 인과 순서를 반영합니다.",
+  "params": {
+    "participants": [
+      { "id": "proc-a", "label": "프로세스 A", "role": "송신자", "tone": "primary" },
+      { "id": "proc-b", "label": "프로세스 B", "role": "수신자", "tone": "success" }
+    ],
+    "steps": [
+      { "from": "proc-a", "to": "proc-a", "label": "전송 직전 C=1", "detail": "프로세스 A의 현재 논리 시계는 1입니다.", "kind": "self", "tone": "neutral" },
+      { "from": "proc-a", "to": "proc-b", "label": "메시지 M 전송 (C=2 포함)", "detail": "전송 시 카운터를 1 증가시켜 C=2를 메시지에 함께 보냅니다.", "kind": "async", "tone": "primary" },
+      { "from": "proc-b", "to": "proc-b", "label": "M 수신: max(4, 2) + 1 = 5", "detail": "수신 직전 C=4였으므로 max(4, 2) + 1 규칙으로 C=5가 됩니다.", "kind": "self", "tone": "success" },
+      { "from": "proc-b", "to": "proc-b", "label": "이후 로컬 사건 → C=6", "detail": "다음 로컬 사건이 발생하면 카운터를 1 증가시켜 C=6을 기록합니다.", "kind": "self", "tone": "primary" }
+    ]
+  }
+}
 ```
 
 따라서 사건 x가 y에 인과적으로 선행하면 **C(x) < C(y)** 입니다. 반대로 **C(x) < C(y)라는 숫자만으로 x → y를 증명할 수는 없습니다.** 독립 프로세스에서 서로 통신하지 않았더라도 카운터가 다르게 증가할 수 있기 때문입니다. 같은 논리 시각의 사건을 프로세스 ID로 추가 정렬해 전체 순서를 만들 수는 있지만, 그렇게 생긴 순서는 일부 동시 사건 사이의 *임의의 정렬*이지 실제 인과관계를 새로 만드는 것이 아닙니다.

@@ -45,17 +45,61 @@ List<Order> findByMemberIdAndStatusOrderByCreatedAtDesc(
 
 메서드 이름에서 쿼리를 유도할 수 있지만 결국 DB 쿼리가 실행됩니다. 반환 결과의 크기, 정렬, 인덱스, N+1, 트랜잭션 범위는 여전히 고려해야 합니다.
 
-```text
-Repository 메서드
-      │ Spring Data proxy/구현체
-      ▼
-JPA query / EntityManager
-      ▼
-Hibernate 등 JPA provider
-      ▼
-JDBC
-      ▼
-Database
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Spring Data Repository 호출의 실제 실행 계층",
+  "description": "Repository 인터페이스는 반복적인 영속성 코드를 추상화할 뿐이며, 실제 실행은 Proxy → EntityManager → JPA Provider → JDBC → DB 계층을 그대로 거친다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "repo",
+        "label": "Repository 메서드 호출",
+        "detail": "findByOrderNumber(...) 등 인터페이스 메서드 실행",
+        "badge": "Interface",
+        "tone": "primary"
+      },
+      {
+        "id": "proxy",
+        "label": "Spring Data Proxy / 구현체",
+        "detail": "메서드 이름 파싱 또는 @Query 기반 실행 위임",
+        "badge": "Proxy",
+        "tone": "neutral"
+      },
+      {
+        "id": "em",
+        "label": "JPA Query / EntityManager",
+        "detail": "영속성 컨텍스트와 JPQL/Criteria 쿼리 생성",
+        "badge": "JPA",
+        "tone": "neutral"
+      },
+      {
+        "id": "provider",
+        "label": "Hibernate 등 JPA Provider",
+        "detail": "SQL 생성, 변경 감지, 엔티티 매핑 수행",
+        "badge": "ORM",
+        "tone": "warning"
+      },
+      {
+        "id": "jdbc",
+        "label": "JDBC",
+        "detail": "커넥션 획득 및 SQL 바인딩·전송",
+        "badge": "Driver",
+        "tone": "neutral"
+      },
+      {
+        "id": "db",
+        "label": "Database",
+        "detail": "실제 인덱스 탐색, 정렬, 쿼리 실행 및 결과 반환",
+        "badge": "Storage",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 Spring Data Repository는 이 실행 계층을 없애는 것이 아니라 **상위 애플리케이션 코드에서 반복적인 영속성 API 사용을 추상화**합니다.

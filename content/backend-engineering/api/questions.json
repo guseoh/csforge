@@ -4,7 +4,7 @@
     "contentKey": "backend.core.api.resource-endpoint.q1",
     "promptMarkdown": "Resource-oriented endpoint 설계에 대한 설명으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.api.resource-endpoint"
@@ -43,7 +43,7 @@
     "contentKey": "backend.core.api.resource-endpoint.q2",
     "promptMarkdown": "`/orders/{id}/cancel`과 `/orders/{id}/cancellations` 중 하나가 무조건 옳지 않은 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.api.resource-endpoint"
@@ -56,7 +56,7 @@
     "contentKey": "backend.core.api.resource-endpoint.q3",
     "promptMarkdown": "`/members/7/orders/42/items/3`처럼 중첩이 계속 깊어지고 동일 item에 여러 URI가 생긴다. 무엇을 기준으로 단순화하겠는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.api.resource-endpoint"
@@ -69,7 +69,7 @@
     "contentKey": "backend.core.api.methods-status.q1",
     "promptMarkdown": "HTTP idempotence에 대한 설명으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.api.methods-status"
@@ -108,7 +108,7 @@
     "contentKey": "backend.core.api.methods-status.q2",
     "promptMarkdown": "`201 Created`, `202 Accepted`, `409 Conflict`가 각각 어떤 계약을 표현하는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.api.methods-status"
@@ -121,7 +121,7 @@
     "contentKey": "backend.core.api.methods-status.q3",
     "promptMarkdown": "결제 요청을 모든 실패 포함 `200 {success:false}`로 반환한다. 어떤 상호운용성·계약 문제가 생기는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.api.methods-status"
@@ -134,7 +134,7 @@
     "contentKey": "backend.core.api.compatibility.q1",
     "promptMarkdown": "API compatibility에 대해 가장 위험한 변경은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.api.compatibility"
@@ -173,7 +173,7 @@
     "contentKey": "backend.core.api.compatibility.q2",
     "promptMarkdown": "enum 값 추가가 왜 일부 client에게 breaking change가 될 수 있는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.api.compatibility"
@@ -186,7 +186,7 @@
     "contentKey": "backend.core.api.compatibility.q3",
     "promptMarkdown": "old/new client가 한 달간 공존해야 하는 필드를 교체하려 한다. 안전한 rollout 순서를 제시하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.api.compatibility"
@@ -199,7 +199,7 @@
     "contentKey": "backend.core.api.compatibility.q4",
     "promptMarkdown": "운영 중인 주문 조회 API의 JSON 응답을 아래와 같이 변경하려 한다. 기존 클라이언트와 하위 호환성(Backward Compatibility)을 깨뜨리지 않는 변경은?\n\n```json\n// 기존 응답 (v1)\n{\n  \"orderId\": 1042,\n  \"status\": \"PAID\",\n  \"totalAmount\": 35000\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.api.compatibility"
@@ -238,7 +238,7 @@
     "contentKey": "backend.core.api.methods-status.q4",
     "promptMarkdown": "아래와 같은 HTTP API 설계 중 RFC 9110의 메서드 안전성(Safe)·멱등성(Idempotent) 및 상태 코드 의미 계약을 **가장 잘 지킨** 것은?\n\n```http\n1) GET /api/orders/42?action=cancel  -> 200 OK (주문 취소 실행)\n2) DELETE /api/orders/42             -> 1회차 204 No Content, 2회차 404 Not Found\n3) POST /api/orders                  -> 재고 부족 시 200 OK {\"error\": \"OUT_OF_STOCK\"}\n4) PUT /api/orders/42/items          -> 호출할 때마다 항목을 리스트 끝에 계속 append\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.api.methods-status"
@@ -277,7 +277,7 @@
     "contentKey": "backend.core.api.resource-endpoint.q4",
     "promptMarkdown": "주문(`orders`)에 속한 취소 요청을 모델링할 때, 리소스 경계와 URI 일관성 관점에서 가장 적절한 설계 판단은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.api.resource-endpoint"

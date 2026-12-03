@@ -30,11 +30,81 @@ Unix 계열에서 파일 디스크립터(file descriptor, fd)는 프로세스가
 
 ![프로세스별 파일 디스크립터가 커널의 열린 상태를 가리키는 구조](/learning/operating-systems/file-descriptor-open-state.svg)
 
-```text
-process fd table
-fd 0 → ...
-fd 1 → ...
-fd 3 → kernel open state → file/socket/pipe ...
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "프로세스 파일 디스크립터 테이블과 커널 열린 상태의 연결 구조이다",
+  "description": "프로세스별 정수 번호(fd)가 커널의 열린 파일 상태를 거쳐 실제 파일·소켓·파이프 객체를 참조하는 계층 구조이다.",
+  "params": {
+    "layers": [
+      {
+        "id": "fdt",
+        "title": "프로세스 FD 테이블",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "fd0",
+            "label": "fd 0",
+            "detail": "표준 입력(stdin)"
+          },
+          {
+            "id": "fd1",
+            "label": "fd 1",
+            "detail": "표준 출력(stdout)"
+          },
+          {
+            "id": "fd3",
+            "label": "fd 3",
+            "detail": "open()으로 할당된 새 디스크립터",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "id": "open",
+        "title": "커널 열린 파일 상태",
+        "tone": "warning",
+        "nodes": [
+          {
+            "id": "kstate",
+            "label": "kernel open state",
+            "detail": "파일 오프셋과 접근 모드 플래그 보관",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "id": "target",
+        "title": "커널 I/O 대상 객체",
+        "tone": "success",
+        "nodes": [
+          {
+            "id": "obj",
+            "label": "file / socket / pipe",
+            "detail": "실제 입출력 연산이 수행되는 대상",
+            "tone": "success"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "fd3",
+        "to": "kstate",
+        "label": "참조",
+        "tone": "primary"
+      },
+      {
+        "from": "kstate",
+        "to": "obj",
+        "label": "대상 연결",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 ### fd 숫자 자체는 객체의 정체성이 아니다

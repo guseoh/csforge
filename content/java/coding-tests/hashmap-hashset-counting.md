@@ -56,9 +56,43 @@ for (String word : words) {
 
 의미는 다음처럼 생각할 수 있습니다.
 
-```text
-key 없음 -> 1 저장
-key 있음 -> 기존 count와 1을 합쳐 새 값 저장
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Map.merge(key, 1, Integer::sum) 빈도 누적 분기",
+  "description": "빈도 집계에서 키가 아직 없으면 초기값 1을 저장하고, 이미 존재하면 기존 count에 1을 더해 새 값으로 갱신합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "lookup",
+        "label": "Map에서 key 존재 여부 확인",
+        "tone": "primary",
+        "branches": [
+          {
+            "label": "1 저장",
+            "condition": "key 없음",
+            "detail": "최초 등장이므로 카운트 1로 초기화",
+            "tone": "neutral"
+          },
+          {
+            "label": "기존 count + 1 저장",
+            "condition": "key 있음",
+            "detail": "기존 값과 1을 합쳐 새 값으로 갱신",
+            "tone": "success"
+          }
+        ]
+      },
+      {
+        "id": "done",
+        "label": "갱신된 빈도 Map 유지",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 이 코드는 count에 null을 저장하지 않는다는 전제입니다. 기존 값이 null이면 merge는 1을 그대로 저장하고, 일반 병합 함수가 null을 반환하면 해당 매핑을 삭제합니다. 반면 getOrDefault는 키가 존재하면서 값이 null이면 기본값 0을 대신 주지 않아 int로 받을 때 언박싱 예외가 날 수 있습니다. 빈도 Map에는 null이 들어오지 않는 정책을 유지하고 최대 개수에 맞는 숫자 타입을 선택합니다.
@@ -86,18 +120,56 @@ Set에 이미 같은 값이 있다면 `add`는 false를 반환합니다. "처음
 
 ### Map이 필요한지 Set이면 충분한지 구분한다
 
-```text
-key만 필요
-- 방문 여부
-- 중복 제거
-- membership
-=> Set
-
-key에 값이 따라감
-- 빈도
-- 점수
-- 마지막 위치
-=> Map
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "Set과 Map 선택 기준 비교",
+  "description": "원소의 존재 여부나 중복 제거만 필요하면 Set으로 충분하고, 각 키에 빈도·점수·위치 같은 부가 값을 연결해야 할 때 Map을 선택합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Set 선택",
+        "badge": "key만 필요",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "방문 여부",
+            "value": "visited 상태 기록"
+          },
+          {
+            "label": "중복 제거",
+            "value": "고유 원소 집합 유지"
+          },
+          {
+            "label": "소속 검사",
+            "value": "membership 확인"
+          }
+        ]
+      },
+      {
+        "title": "Map 선택",
+        "badge": "key + value 필요",
+        "tone": "success",
+        "items": [
+          {
+            "label": "빈도 집계",
+            "value": "원소별 등장 횟수 저장"
+          },
+          {
+            "label": "점수 매핑",
+            "value": "키별 누적 점수 관리"
+          },
+          {
+            "label": "위치 추적",
+            "value": "키의 마지막 인덱스 기록"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 모든 문제를 `Map<K, Boolean>`로 구현할 수는 있지만 값이 단순 포함 여부라면 Set이 의미를 더 잘 보여 줍니다.

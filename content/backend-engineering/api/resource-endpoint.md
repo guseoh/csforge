@@ -58,15 +58,39 @@ API는 **외부 소비자가 이해하는 제품 리소스와 동작**을 기준
 
 ### 컬렉션과 개별 리소스의 역할을 일관되게 만든다
 
-```text
-/orders
-  ├─ POST : 새 주문 생성
-  └─ GET  : 주문 목록 조회
-
-/orders/{orderId}
-  ├─ GET    : 특정 주문 조회
-  ├─ PATCH  : 계약이 허용하는 일부 상태 변경
-  └─ DELETE : 제품에서 삭제 의미가 있을 때
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "컬렉션과 개별 리소스 엔드포인트 역할 비교",
+  "description": "주문 리소스를 컬렉션(/orders)과 개별 리소스(/orders/{orderId})로 나누어 HTTP 메서드별 역할을 일관되게 배치한 구조입니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "컬렉션 (/orders)",
+        "badge": "Collection",
+        "tone": "primary",
+        "summary": "리소스 집합에 대한 생성과 목록 조회를 담당합니다.",
+        "items": [
+          { "label": "POST", "value": "새 주문 생성", "tone": "success" },
+          { "label": "GET", "value": "주문 목록 조회", "tone": "primary" }
+        ]
+      },
+      {
+        "title": "개별 리소스 (/orders/{orderId})",
+        "badge": "Item",
+        "tone": "neutral",
+        "summary": "특정 식별자로 지정된 단일 리소스의 조회·변경·삭제를 담당합니다.",
+        "items": [
+          { "label": "GET", "value": "특정 주문 조회", "tone": "primary" },
+          { "label": "PATCH", "value": "계약이 허용하는 일부 상태 변경", "tone": "warning" },
+          { "label": "DELETE", "value": "제품에서 삭제 의미가 있을 때 사용", "tone": "danger" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 모든 API가 이 모양이어야 한다는 규칙은 아닙니다. 중요한 것은 같은 제품 안에서 비슷한 동작이 서로 다른 방식으로 표현되지 않아 클라이언트가 계약을 예측할 수 있게 하는 것입니다.

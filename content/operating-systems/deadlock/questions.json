@@ -4,7 +4,7 @@
     "contentKey": "operating-systems.core.deadlock.deadlock.q1",
     "promptMarkdown": "다음 대기 관계 중 **교착 순환을 직접 나타내는 것**은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.deadlock"
@@ -43,7 +43,7 @@
     "contentKey": "operating-systems.core.deadlock.deadlock.q2",
     "promptMarkdown": "긴 락 대기와 교착 상태를 구분하려면 어떤 의존 관계를 확인해야 하는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.deadlock"
@@ -56,7 +56,7 @@
     "contentKey": "operating-systems.core.deadlock.deadlock.q3",
     "promptMarkdown": "다음처럼 JVM 락과 DB 락이 계층을 가로질러 얽힌 상태를 생각하자.\n\n```text\nT1: JVM mutex A 보유 → DB row R 대기\nT2: DB row R 보유   → A가 필요한 callback 대기\n```\n\n교착 의존 관계를 표현하고, 구조적으로 어떤 해결 방향을 검토해야 하는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.deadlock"
@@ -69,7 +69,7 @@
     "contentKey": "operating-systems.core.deadlock.deadlock.q4",
     "promptMarkdown": "락 타임아웃을 3초로 추가했더니 요청이 영원히 멈추지는 않지만 같은 충돌이 반복된다. 왜 타임아웃만으로 교착 설계를 해결했다고 볼 수 없는가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.deadlock"
@@ -82,7 +82,7 @@
     "contentKey": "operating-systems.core.deadlock.coffman-conditions.q1",
     "promptMarkdown": "코프먼(Coffman)의 네 필요 조건 조합으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.coffman-conditions"
@@ -121,7 +121,7 @@
     "contentKey": "operating-systems.core.deadlock.coffman-conditions.q2",
     "promptMarkdown": "모든 코드 경로가 같은 전역 락 획득 순서를 따르도록 제한하면 코프먼 조건 중 무엇을 구조적으로 깨는가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.coffman-conditions"
@@ -137,7 +137,7 @@
     "contentKey": "operating-systems.core.deadlock.coffman-conditions.q3",
     "promptMarkdown": "다음 상태에서 네 코프먼 조건이 각각 어떻게 성립하는지 설명하라.\n\n```text\nT1: A 보유 → B 대기\nT2: B 보유 → A 대기\n```\n\nA와 B는 한 번에 한 스레드만 소유할 수 있고 다른 스레드가 소유자에게서 강제로 회수할 수 없다고 가정한다.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.coffman-conditions"
@@ -150,7 +150,7 @@
     "contentKey": "operating-systems.core.deadlock.resource-allocation-graph.q1",
     "promptMarkdown": "자원 할당 그래프(Resource Allocation Graph)에서 `P → R` 간선은 일반적으로 무엇을 뜻하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.resource-allocation-graph"
@@ -189,7 +189,7 @@
     "contentKey": "operating-systems.core.deadlock.resource-allocation-graph.q2",
     "promptMarkdown": "`R1 → P1 → R2 → P2 → R1`이고 R1, R2가 각각 **인스턴스 하나뿐**이라면 이 상태를 무엇이라 하는가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.resource-allocation-graph"
@@ -206,7 +206,7 @@
     "contentKey": "operating-systems.core.deadlock.resource-allocation-graph.q3",
     "promptMarkdown": "같은 자원 종류에 여러 인스턴스가 있을 때 그래프의 순환만으로 교착 상태를 확정하면 안 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.resource-allocation-graph"
@@ -219,7 +219,7 @@
     "contentKey": "operating-systems.core.deadlock.resource-allocation-graph.q4",
     "promptMarkdown": "다음 두 관측 결과만 얻었다.\n\n- JVM 스레드 덤프: T1이 모니터 A를 기다린다.\n- DB 락 정보: T2의 트랜잭션이 행 R을 보유한다.\n\n계층을 가로지르는 교착 그래프를 확정하려면 어떤 관계를 더 연결해야 하는가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.resource-allocation-graph"
@@ -232,7 +232,7 @@
     "contentKey": "operating-systems.core.deadlock.deadlock-prevention.q1",
     "promptMarkdown": "교착 예방을 가장 정확히 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.deadlock-prevention"
@@ -271,7 +271,7 @@
     "contentKey": "operating-systems.core.deadlock.deadlock-prevention.q2",
     "promptMarkdown": "모든 코드 경로가 `L1 < L2 < L3` 순서로만 락을 획득하면 순환 대기가 생길 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.deadlock-prevention"
@@ -284,7 +284,7 @@
     "contentKey": "operating-systems.core.deadlock.deadlock-prevention.q3",
     "promptMarkdown": "서비스 코드는 `L1 → L2` 순서를 지킨다. 그런데 L2를 보유한 채 호출한 콜백이 다시 L1을 획득한다. 이때 예방 규칙이 왜 깨지는지와 대응 방향을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.deadlock-prevention"
@@ -297,7 +297,7 @@
     "contentKey": "operating-systems.core.deadlock.deadlock-prevention.q4",
     "promptMarkdown": "`모든 락 획득에 5초 타임아웃을 두었으므로 교착 예방을 구현했다`는 주장에 어떤 문제가 있는가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.deadlock-prevention"
@@ -310,7 +310,7 @@
     "contentKey": "operating-systems.core.deadlock.deadlock-avoidance.q1",
     "promptMarkdown": "교착 회피가 자원 요청 승인 전에 확인하려는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.deadlock-avoidance"
@@ -349,7 +349,7 @@
     "contentKey": "operating-systems.core.deadlock.deadlock-avoidance.q2",
     "promptMarkdown": "안전하지 않은 상태(unsafe state)와 현재 교착 상태가 같은 개념이 아닌 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.deadlock-avoidance"
@@ -362,7 +362,7 @@
     "contentKey": "operating-systems.core.deadlock.deadlock-avoidance.q3",
     "promptMarkdown": "자원 한 종류가 총 10개이고 현재 상태가 다음과 같다.\n\n| Process | Allocation | Max |\n| --- | ---: | ---: |\n| P1 | 3 | 7 |\n| P2 | 2 | 4 |\n| P3 | 2 | 5 |\n\n`Available = 3`이다. 각 `Need = Max - Allocation`을 계산하고 가능한 안전 순서(safe sequence) 하나를 제시하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.deadlock-avoidance"
@@ -375,7 +375,7 @@
     "contentKey": "operating-systems.core.deadlock.deadlock-avoidance.q4",
     "promptMarkdown": "일반적인 백엔드 요청 처리에 은행원 알고리즘(Banker's algorithm) 방식의 회피를 그대로 적용하기 어려운 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.deadlock-avoidance"
@@ -388,7 +388,7 @@
     "contentKey": "operating-systems.core.deadlock.deadlock-detection-recovery.q1",
     "promptMarkdown": "교착 탐지·복구 전략의 특징으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.deadlock-detection-recovery"
@@ -427,7 +427,7 @@
     "contentKey": "operating-systems.core.deadlock.deadlock-detection-recovery.q2",
     "promptMarkdown": "교착 탐지를 너무 자주 수행하는 것과 너무 드물게 수행하는 것의 절충을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.deadlock-detection-recovery"
@@ -440,7 +440,7 @@
     "contentKey": "operating-systems.core.deadlock.deadlock-detection-recovery.q3",
     "promptMarkdown": "교착 순환을 발견한 뒤 뮤텍스를 소유자에게서 강제로 빼앗아 다른 스레드에 주는 방식이 위험한 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.deadlock-detection-recovery"
@@ -453,7 +453,7 @@
     "contentKey": "operating-systems.core.deadlock.deadlock-detection-recovery.q4",
     "promptMarkdown": "매번 같은 장기 실행 트랜잭션을 교착 희생 대상으로 선택했더니 해당 작업이 반복해서 롤백되어 완료되지 않는다. 어떤 진행성 문제가 생겼고 희생 대상 선택 정책을 어떻게 개선할 수 있는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.deadlock-detection-recovery"
@@ -466,7 +466,7 @@
     "contentKey": "operating-systems.core.deadlock.livelock.q1",
     "promptMarkdown": "라이브락(livelock)을 가장 잘 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.livelock"
@@ -505,7 +505,7 @@
     "contentKey": "operating-systems.core.deadlock.livelock.q2",
     "promptMarkdown": "교착 상태와 라이브락을 **활동 여부와 유효한 진행** 관점에서 비교하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.livelock"
@@ -518,7 +518,7 @@
     "contentKey": "operating-systems.core.deadlock.livelock.q3",
     "promptMarkdown": "두 워커가 충돌할 때마다 즉시 롤백하고 지연 없이 같은 시점에 재시도한다.\n\n```text\nW1: conflict → rollback → retry → conflict → ...\nW2: conflict → rollback → retry → conflict → ...\n```\n\n초당 재시도는 수천 회인데 성공은 거의 없다. 개선책과 그 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.livelock"
@@ -531,7 +531,7 @@
     "contentKey": "operating-systems.core.deadlock.starvation.q1",
     "promptMarkdown": "기아(starvation)와 교착 상태의 차이로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.starvation"
@@ -570,7 +570,7 @@
     "contentKey": "operating-systems.core.deadlock.starvation.q2",
     "promptMarkdown": "읽기 우선(read-preference) 읽기-쓰기 락에서 쓰기 작업의 기아가 생길 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.starvation"
@@ -583,7 +583,7 @@
     "contentKey": "operating-systems.core.deadlock.starvation.q3",
     "promptMarkdown": "낮은 우선순위 배치 작업 L이 1시간째 준비 상태인데 높은 우선순위 요청은 계속 정상 처리되고 있다.\n\n이 상태는 교착 상태, 라이브락, 기아 중 무엇에 가장 가깝고 어떤 지표와 완화책을 검토해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.starvation"
@@ -596,7 +596,7 @@
     "contentKey": "operating-systems.core.deadlock.starvation.q4",
     "promptMarkdown": "우선순위 상속(priority inheritance)이 일반적인 스케줄링 기아의 직접 해결책이라고 보기 어려운 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.starvation"
@@ -609,7 +609,7 @@
     "contentKey": "operating-systems.core.deadlock.coffman-conditions.q5",
     "promptMarkdown": "교착 상태(Deadlock)의 4가지 코프먼 조건(상호 배제·점유 대기·비선점·순환 대기) 중, 계좌 이체 코드에서 두 스레드가 항상 `min(fromId, toId)` 계좌 락을 먼저 획득하고 `max(fromId, toId)` 락을 나중에 획득하도록 강제하는 방식이 깨뜨리는 조건은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.coffman-conditions"
@@ -648,7 +648,7 @@
     "contentKey": "operating-systems.core.deadlock.livelock.q5",
     "promptMarkdown": "교착 상태(Deadlock)와 라이브락(Livelock)의 실행 상태 차이와 라이브락을 해소하는 표준 기법은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.deadlock.livelock"

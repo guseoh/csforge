@@ -48,13 +48,47 @@ references:
 
 현재 `Available = 3`이다. 먼저 남은 필요량이 2인 P2를 완료할 수 있고, P2가 보유한 2개를 반환하면 사용 가능 자원은 5개가 된다. 그러면 P1을 완료해 3개를 반환한 뒤 P3도 완료할 수 있다.
 
-```text
-Available 3
-→ P2 완료, 2 반환 → 5
-→ P1 완료, 3 반환 → 8
-→ P3 완료, 2 반환 → 10
-
-safe sequence: P2 → P1 → P3
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "은행원 알고리즘의 안전 순서 탐색 과정이다",
+  "description": "현재 가용 자원 3에서 시작해 각 프로세스가 완료되며 보유 자원을 반환할 때마다 다음 프로세스가 실행 가능해지는 안전 순서(P2 → P1 → P3)이다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "init",
+        "label": "초기 가용 자원",
+        "badge": "Available = 3",
+        "detail": "남은 필요량이 3 이하인 프로세스를 탐색한다.",
+        "tone": "neutral"
+      },
+      {
+        "id": "p2",
+        "label": "P2 완료 및 자원 반환",
+        "badge": "+2 → 5",
+        "detail": "필요량 2를 충족해 완료하고 보유 자원 2를 반환한다.",
+        "tone": "primary"
+      },
+      {
+        "id": "p1",
+        "label": "P1 완료 및 자원 반환",
+        "badge": "+3 → 8",
+        "detail": "가용 자원 5로 P1을 완료하고 보유 자원 3을 반환한다.",
+        "tone": "primary"
+      },
+      {
+        "id": "p3",
+        "label": "P3 완료 및 안전 순서 확정",
+        "badge": "+2 → 10",
+        "detail": "모든 프로세스가 완료되어 안전 순서 P2 → P1 → P3가 성립한다.",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 이 순서를 실제 스케줄러가 그대로 실행해야 한다는 뜻은 아니다. **적어도 하나의 완료 가능한 순서가 존재함을 확인하는 안전성 검사**다.

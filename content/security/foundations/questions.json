@@ -4,7 +4,7 @@
     "contentKey": "security.core.foundations.assets-threats.q1",
     "promptMarkdown": "`GET /orders/{id}`가 로그인만 확인하고 주문 소유권을 확인하지 않는다. 이 문제를 자산·위협·취약점으로 나눠 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.foundations.assets-threats"
@@ -17,7 +17,7 @@
     "contentKey": "security.core.foundations.trust-boundary.q1",
     "promptMarkdown": "프런트엔드 검증 뒤에도 백엔드 검증이 필요한 핵심 신뢰 경계 원칙을 한 구절로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.foundations.trust-boundary"
@@ -34,7 +34,7 @@
     "contentKey": "security.core.foundations.cia-least.q1",
     "promptMarkdown": "애플리케이션 DB 계정이 실제로는 CRUD만 필요하지만 최고 관리자 권한을 갖고 있다. 최소 권한 관점의 위험을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.foundations.cia-least"
@@ -47,7 +47,7 @@
     "contentKey": "security.core.foundations.assets-threats.q2",
     "promptMarkdown": "고객 주문 데이터가 공개 객체 저장소에 노출되었다. 이 사건을 자산·위협·취약점으로 나누어 설명하고 첫 방어 검토 지점을 제시하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.foundations.assets-threats"
@@ -60,7 +60,7 @@
     "contentKey": "security.core.foundations.trust-boundary.q2",
     "promptMarkdown": "브라우저가 `quantity`를 1~10으로 검증했지만 공격자가 직접 `quantity=100000` 요청을 보냈다. 어느 경계에서 무엇을 다시 검증해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.foundations.trust-boundary"
@@ -73,7 +73,7 @@
     "contentKey": "security.core.foundations.cia-least.q2",
     "promptMarkdown": "주문 DB의 금액이 공격자에 의해 바뀌었고, 이어서 장애로 주문 조회가 중단됐다. 차례로 손상된 보안 목표는 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.foundations.cia-least"
@@ -112,7 +112,7 @@
     "contentKey": "security.core.foundations.assets-threats.q4",
     "promptMarkdown": "보안 위협 모델링에서 '자산(Asset)', '취약점(Vulnerability)', '위협(Threat)', '위험(Risk)'의 구분이 가장 올바르게 짝지어진 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.foundations.assets-threats"
@@ -151,7 +151,7 @@
     "contentKey": "security.core.foundations.assets-threats.q5",
     "promptMarkdown": "신규 파일 업로드·공유 기능을 설계할 때 위협 모델링의 출발점으로 가장 효과적인 질문 순서는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.foundations.assets-threats"
@@ -190,7 +190,7 @@
     "contentKey": "security.core.foundations.cia-least.q4",
     "promptMarkdown": "운영 백엔드 애플리케이션이 사용하는 PostgreSQL DB 계정에 `SUPERUSER` 권한 대신 최소 권한 원칙(Principle of Least Privilege)을 적용하는 가장 올바른 구성은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.foundations.cia-least"
@@ -229,7 +229,7 @@
     "contentKey": "security.core.foundations.cia-least.q5",
     "promptMarkdown": "보안의 3대 속성 CIA(기밀성·무결성·가용성) 중, '공격자가 네트워크 패킷을 변조해 송금 금액을 10,000원에서 1,000,000원으로 바꾼 사건'이 직접적으로 침해한 속성과 이를 방어하는 메커니즘은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.foundations.cia-least"
@@ -268,7 +268,7 @@
     "contentKey": "security.core.foundations.trust-boundary.q4",
     "promptMarkdown": "쇼핑몰 결제 요청 API에서 클라이언트가 전송한 `totalPrice`를 그대로 결제 승인 금액으로 사용했다가 공격자가 100,000원 상품을 100원에 결제했다. 어떤 보안 원칙을 위반했는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.foundations.trust-boundary"
@@ -307,7 +307,7 @@
     "contentKey": "security.core.foundations.trust-boundary.q5",
     "promptMarkdown": "외부 결제사(PG)가 결제 완료를 알리기 위해 우리 서버의 Webhook 엔드포인트(`POST /webhooks/pg`)를 호출한다. 이 신뢰 경계에서 반드시 수행해야 할 검증은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.foundations.trust-boundary"

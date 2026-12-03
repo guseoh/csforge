@@ -28,17 +28,44 @@ references:
 
 다음 식은 분기 예측 실패가 작업 부하에 어느 정도 영향을 줄지 추정하는 간단한 모델이다.
 
-```text
-branch penalty contribution
-≈ branches per instruction
-  × misprediction rate
-  × penalty cycles
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "분기 예측 실패가 평균 CPI에 추가하는 비용 모델",
+  "description": "분기 페널티의 평균 CPI 기여분은 명령어당 분기 비율, 예측 실패율, 1회 실패 시 복구 주기의 세 항목을 곱해 추정한다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "freq", "label": "명령어당 분기 비율", "badge": "branches / inst", "tone": "primary" },
+      { "id": "mis", "label": "× 예측 실패율", "badge": "misprediction rate", "tone": "warning" },
+      { "id": "pen", "label": "× 복구 주기 수", "badge": "penalty cycles", "tone": "danger" },
+      { "id": "cpi", "label": "≈ 추가 CPI 기여분", "badge": "branch penalty CPI", "tone": "neutral" }
+    ]
+  }
+}
 ```
 
 명령어의 20%가 분기이고, 그중 5%가 예측 실패이며, 한 번 틀릴 때 12주기가 필요하다고 하자.
 
-```text
-0.20 × 0.05 × 12 = 0.12 cycles/instruction
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "분기 비율 20%·실패율 5%·복구 12주기의 추가 CPI 계산 예시",
+  "description": "0.20 × 0.05 × 12 = 0.12 cycles/instruction이 추가되어 기본 CPI 1.0인 모델의 평균 CPI가 약 1.12로 올라간다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "f", "label": "분기 비율 0.20", "badge": "명령어의 20%", "tone": "primary" },
+      { "id": "m", "label": "× 실패율 0.05", "badge": "분기의 5%", "tone": "warning" },
+      { "id": "p", "label": "× 복구 12 cycles", "badge": "실패당 12주기", "tone": "danger" },
+      { "id": "r", "label": "= +0.12 CPI", "badge": "평균 CPI 1.0 → 1.12", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 기본 CPI가 1.0인 단순 모델이라면 분기 예측 실패가 평균 CPI를 약 1.12까지 올리는 요인이 될 수 있다.

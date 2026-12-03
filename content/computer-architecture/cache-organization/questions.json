@@ -4,7 +4,7 @@
     "contentKey": "computer-architecture.core.cache-organization.direct-mapped-cache.q1",
     "promptMarkdown": "직접 사상 캐시(direct-mapped cache)에서 메모리 블록의 배치에 대한 설명으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.direct-mapped-cache"
@@ -43,7 +43,7 @@
     "contentKey": "computer-architecture.core.cache-organization.direct-mapped-cache.q2",
     "promptMarkdown": "캐시 전체 용량에는 여유가 있어도 직접 사상 캐시에서 충돌 미스가 반복될 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.direct-mapped-cache"
@@ -56,7 +56,7 @@
     "contentKey": "computer-architecture.core.cache-organization.direct-mapped-cache.q3",
     "promptMarkdown": "단순 modulo 인덱싱을 사용하는 32KiB 직접 사상 캐시가 64바이트 라인을 사용한다. 두 주소가 정확히 32KiB 간격이고 같은 오프셋을 가진다고 할 때 두 블록이 같은 캐시 인덱스를 사용할 수 있는 이유를 계산해서 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.direct-mapped-cache"
@@ -69,7 +69,7 @@
     "contentKey": "computer-architecture.core.cache-organization.set-associative-cache.q1",
     "promptMarkdown": "4-way 집합 연관 캐시(set-associative cache)의 의미로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.set-associative-cache"
@@ -108,7 +108,7 @@
     "contentKey": "computer-architecture.core.cache-organization.set-associative-cache.q2",
     "promptMarkdown": "32KiB 캐시, 64바이트 라인, 4-way 연관도라면 전체 라인 수와 집합 수는 각각 몇 개인지 계산하고, 32비트 바이트 주소에서 오프셋/인덱스가 몇 비트인지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.set-associative-cache"
@@ -121,7 +121,7 @@
     "contentKey": "computer-architecture.core.cache-organization.set-associative-cache.q3",
     "promptMarkdown": "2-way 집합 연관 캐시에서 세 블록 A, B, C가 모두 같은 집합으로 매핑되고 `A → B → C → A → B → C` 패턴이 반복된다. 직접 사상보다 연관도가 높아졌는데도 미스가 계속될 수 있는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.set-associative-cache"
@@ -134,7 +134,7 @@
     "contentKey": "computer-architecture.core.cache-organization.fully-associative-cache.q1",
     "promptMarkdown": "완전 연관 캐시(fully-associative cache)의 배치 특성으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.fully-associative-cache"
@@ -173,7 +173,7 @@
     "contentKey": "computer-architecture.core.cache-organization.fully-associative-cache.q2",
     "promptMarkdown": "완전 연관 캐시가 충돌 미스를 줄이는 대신 큰 일반 데이터 캐시에서 비용이 커질 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.fully-associative-cache"
@@ -186,7 +186,7 @@
     "contentKey": "computer-architecture.core.cache-organization.fully-associative-cache.q3",
     "promptMarkdown": "완전 연관 캐시의 라인이 32개인데 활성 작업 집합이 서로 다른 40개 블록으로 유지된다. 충돌 미스를 피할 수 있어도 미스가 계속될 수 있는 이유와 미스 종류를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.fully-associative-cache"
@@ -199,7 +199,7 @@
     "contentKey": "computer-architecture.core.cache-organization.index-tag-offset.q1",
     "promptMarkdown": "캐시 주소에서 오프셋(offset)의 역할은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.index-tag-offset"
@@ -238,7 +238,7 @@
     "contentKey": "computer-architecture.core.cache-organization.index-tag-offset.q2",
     "promptMarkdown": "64바이트 라인을 사용하는 캐시에서 오프셋이 6비트가 되는 이유와, 집합 수가 256개라면 인덱스가 8비트가 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.index-tag-offset"
@@ -251,7 +251,7 @@
     "contentKey": "computer-architecture.core.cache-organization.index-tag-offset.q3",
     "promptMarkdown": "캐시 용량과 라인 크기를 고정한 채 연관도를 2-way에서 4-way로 높였다. 집합 수, 인덱스 비트 수, 태그 비트가 어떤 방향으로 변하는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.index-tag-offset"
@@ -264,7 +264,7 @@
     "contentKey": "computer-architecture.core.cache-organization.replacement-policy.q1",
     "promptMarkdown": "집합 연관 캐시에서 교체 정책이 필요한 경우는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.replacement-policy"
@@ -303,7 +303,7 @@
     "contentKey": "computer-architecture.core.cache-organization.replacement-policy.q2",
     "promptMarkdown": "LRU 계열 교체 정책이 시간적 지역성을 이용하려는 방식과, 완전한 LRU가 연관도가 높을수록 구현 비용이 커질 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.replacement-policy"
@@ -316,7 +316,7 @@
     "contentKey": "computer-architecture.core.cache-organization.replacement-policy.q3",
     "promptMarkdown": "순차로 한 번만 읽는 큰 스트리밍 작업 부하에서 LRU가 항상 이상적인 교체 대상 선택이라고 말하기 어려운 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.replacement-policy"
@@ -329,7 +329,7 @@
     "contentKey": "computer-architecture.core.cache-organization.write-through-write-back.q1",
     "promptMarkdown": "write-back 캐시의 특징으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.write-through-write-back"
@@ -368,7 +368,7 @@
     "contentKey": "computer-architecture.core.cache-organization.write-through-write-back.q2",
     "promptMarkdown": "write-through와 write-back을 하위 계층 쓰기 트래픽과 dirty 라인 교체 관점에서 비교하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.write-through-write-back"
@@ -381,7 +381,7 @@
     "contentKey": "computer-architecture.core.cache-organization.write-through-write-back.q3",
     "promptMarkdown": "CPU의 write-back 캐시에 값이 수정되어 있다는 사실만으로 DB 트랜잭션이 장애 후에도 영속적이라고 결론 내릴 수 없는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.write-through-write-back"
@@ -394,7 +394,7 @@
     "contentKey": "computer-architecture.core.cache-organization.write-allocate.q1",
     "promptMarkdown": "write-allocate 정책에서 쓰기 미스가 발생하면 일반적으로 어떻게 처리하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.write-allocate"
@@ -433,7 +433,7 @@
     "contentKey": "computer-architecture.core.cache-organization.write-allocate.q2",
     "promptMarkdown": "write-allocate와 no-write-allocate가 쓰기 미스를 처리하는 흐름을 비교하고, 각각 어떤 지역성에서 유리할 수 있는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.write-allocate"
@@ -446,7 +446,7 @@
     "contentKey": "computer-architecture.core.cache-organization.write-allocate.q3",
     "promptMarkdown": "아주 큰 버퍼를 한 번 순차적으로 채운 뒤 다시 읽지 않는 작업 부하와, 작은 버퍼의 같은 라인을 여러 번 수정하고 곧 읽는 작업 부하가 있다. write-allocate 선택이 두 작업 부하에서 왜 다를 수 있는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.write-allocate"
@@ -459,7 +459,7 @@
     "contentKey": "computer-architecture.core.cache-organization.cache-friendly-access.q1",
     "promptMarkdown": "캐시 친화적 접근 패턴으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.cache-friendly-access"
@@ -498,7 +498,7 @@
     "contentKey": "computer-architecture.core.cache-organization.cache-friendly-access.q2",
     "promptMarkdown": "반복문 타일링/블로킹(loop tiling/blocking)이 큰 배열·행렬 처리에서 캐시 지역성을 개선할 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.cache-friendly-access"
@@ -511,7 +511,7 @@
     "contentKey": "computer-architecture.core.cache-organization.cache-friendly-access.q3",
     "promptMarkdown": "자료구조를 연결된 객체 그래프에서 밀집 배열로 바꾼 뒤 마이크로벤치마크는 빨라졌지만 운영 요청 지연 시간은 거의 변하지 않았다. 가능한 이유와 다음 측정 항목을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.cache-friendly-access"
@@ -524,7 +524,7 @@
     "contentKey": "computer-architecture.core.cache-organization.cache-friendly-access.q5",
     "promptMarkdown": "2차원 정수 배열 `int[4096][4096] a`의 전체 합을 구할 때, 행 우선(`a[i][j]`) 순회가 열 우선(`a[j][i]`) 순회보다 CPU에서 훨씬 빠른 이유는?\n\n```java\n// A: 행 우선(Row-Major)\nfor (int i = 0; i < N; i++)\n    for (int j = 0; j < N; j++) sum += a[i][j];\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.cache-friendly-access"
@@ -563,7 +563,7 @@
     "contentKey": "computer-architecture.core.cache-organization.direct-mapped-cache.q5",
     "promptMarkdown": "직접 사상 캐시(Direct-Mapped Cache)에서 전체 캐시 공간이 대부분 비어 있는데도 두 메모리 주소가 번갈아 접근될 때마다 계속 미스가 나는 현상의 이름과 원인은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.direct-mapped-cache"
@@ -602,7 +602,7 @@
     "contentKey": "computer-architecture.core.cache-organization.fully-associative-cache.q5",
     "promptMarkdown": "완전 연관 캐시(Fully-Associative Cache)가 충돌 미스를 사실상 없애는데도 대용량 L1/L2/L3 데이터 캐시에 그대로 쓰이지 않고 소형 TLB 등에만 제한적으로 쓰이는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.fully-associative-cache"
@@ -641,7 +641,7 @@
     "contentKey": "computer-architecture.core.cache-organization.index-tag-offset.q5",
     "promptMarkdown": "캐시 라인 크기가 `64 바이트(2^6)`이고, `64개 집합(2^6)`을 가진 8-way 집합 연관 캐시에서 32비트 메모리 주소가 `[Tag | Index | Block Offset]`으로 분할될 때 각 필드의 비트 폭은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.index-tag-offset"
@@ -680,7 +680,7 @@
     "contentKey": "computer-architecture.core.cache-organization.replacement-policy.q5",
     "promptMarkdown": "8-way 집합 연관 CPU 캐시에서 정확한 LRU(True LRU) 대신 Pseudo-LRU(Tree-PLRU) 같은 근사 교체 정책을 하드웨어에 자주 구현하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.replacement-policy"
@@ -719,7 +719,7 @@
     "contentKey": "computer-architecture.core.cache-organization.set-associative-cache.q5",
     "promptMarkdown": "현대 CPU의 L1/L2/L3 캐시가 대부분 `4-way ~ 16-way` 집합 연관 캐시(Set-Associative Cache)를 채택하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.set-associative-cache"
@@ -758,7 +758,7 @@
     "contentKey": "computer-architecture.core.cache-organization.write-allocate.q5",
     "promptMarkdown": "캐시 쓰기 미스(Write Miss) 발생 시 'Write-Allocate(쓰기 할당)' 정책과 'No-Write-Allocate(비할당)' 정책의 차이와 일반적인 조합은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.write-allocate"
@@ -797,7 +797,7 @@
     "contentKey": "computer-architecture.core.cache-organization.write-through-write-back.q5",
     "promptMarkdown": "Write-Back 캐시가 Write-Through 캐시 대비 메모리 버스 대역폭을 크게 절약하는 원리와, 그 대신 추가로 관리해야 하는 상태 비트는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.cache-organization.write-through-write-back"

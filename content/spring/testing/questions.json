@@ -4,7 +4,7 @@
     "contentKey": "spring.core.testing.slice-test.q1",
     "promptMarkdown": "`@WebMvcTest`가 주문 기능 전체를 검증하지 못하는 직접적인 범위 한계를 짧게 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.testing.slice-test"
@@ -21,7 +21,7 @@
     "contentKey": "spring.core.testing.slice-test.q2",
     "promptMarkdown": "PostgreSQL의 UNIQUE 제약·잠금·쿼리 동작이 중요한 Repository인데 H2 기반 `@DataJpaTest`만 있다. 어떤 위험이 남고 어떤 테스트를 추가할 수 있는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.testing.slice-test"
@@ -34,7 +34,7 @@
     "contentKey": "spring.core.testing.mock-boundary.q1",
     "promptMarkdown": "다음 중 mock 사용이 가장 자연스러운 경우는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.testing.mock-boundary"
@@ -73,7 +73,7 @@
     "contentKey": "spring.core.testing.mock-boundary.q2",
     "promptMarkdown": "Service 테스트가 12개 mock과 세밀한 호출 순서 설정을 요구한다. 단순히 Mockito 설정을 더 추가하기 전에 검토할 설계 신호를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.testing.mock-boundary"
@@ -86,7 +86,7 @@
     "contentKey": "spring.core.testing.test-transaction.q1",
     "promptMarkdown": "`@Transactional` Spring 테스트에서 Service가 조회한 지연 로딩 컬렉션에 테스트 메서드가 성공적으로 접근했다. 운영 환경의 Controller에서도 반드시 성공한다고 결론 내릴 수 없는 이유는?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.testing.test-transaction"
@@ -99,7 +99,7 @@
     "contentKey": "spring.core.testing.test-transaction.q2",
     "promptMarkdown": "테스트 rollback이 운영 commit 경로를 가릴 수 있는 두 가지 예를 적어라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.testing.test-transaction"
@@ -112,7 +112,7 @@
     "contentKey": "spring.core.testing.slice-test.q3",
     "promptMarkdown": "다음 테스트 코드에서 `OrderController`를 검증할 때 `@WebMvcTest(OrderController.class)`가 검증할 수 있는 것과 검증할 수 **없는** 것을 올바르게 구분한 것은?\n```java\n@WebMvcTest(OrderController.class)\nclass OrderControllerTest {\n    @Autowired MockMvc mockMvc;\n    @MockitoBean OrderCommandService orderService;\n    ...\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.testing.slice-test"
@@ -151,7 +151,7 @@
     "contentKey": "spring.core.testing.slice-test.q4",
     "promptMarkdown": "PostgreSQL 전용 기능(`ILIKE`, `CREATE VIEW`, `array_agg`, `ON CONFLICT` 또는 Flyway 마이그레이션)을 사용하는 Repository를 검증할 때 H2 인메모리 DB 기반 `@DataJpaTest`만 유지할 때의 한계와 가장 효과적인 보완책은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.testing.slice-test"
@@ -190,7 +190,7 @@
     "contentKey": "spring.core.testing.mock-boundary.q3",
     "promptMarkdown": "다음 테스트 방식 중 변경에 가장 취약하고(brittle) 행동 신뢰도가 낮은 안티패턴은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.testing.mock-boundary"
@@ -229,7 +229,7 @@
     "contentKey": "spring.core.testing.mock-boundary.q4",
     "promptMarkdown": "결제 서비스 테스트에서 `PaymentGateway`를 `@MockitoBean`으로 대체했을 때 반드시 기억해야 할 테스트 컨텍스트 비용과 주의점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.testing.mock-boundary",
@@ -269,7 +269,7 @@
     "contentKey": "spring.core.testing.test-transaction.q3",
     "promptMarkdown": "다음 통합 테스트는 통과했지만, 실제 운영 API에서는 `LazyInitializationException`이 발생했다. 가장 정확한 원인은?\n```java\n@SpringBootTest\n@Transactional\nclass OrderQueryTest {\n    @Autowired OrderQueryService queryService;\n\n    @Test\n    void readsOrderItems() {\n        Order order = queryService.findOrder(1L);\n        assertThat(order.getItems()).hasSize(2);\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.testing.test-transaction",
@@ -309,7 +309,7 @@
     "contentKey": "spring.core.testing.test-transaction.q4",
     "promptMarkdown": "`@SpringBootTest(webEnvironment = RANDOM_PORT)`에서 `TestRestTemplate`으로 HTTP 요청을 보내는 통합 테스트 메서드에 `@Transactional`을 붙였을 때 테스트가 기대한 자동 롤백이 동작하지 않는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.testing.test-transaction"

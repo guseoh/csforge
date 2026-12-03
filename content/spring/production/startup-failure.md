@@ -30,29 +30,75 @@ references:
 
 단순화하면 흐름은 다음과 같습니다.
 
-```text
-main()
-  │
-  ▼
-Environment 구성
-  │  application.yml / profile / env var / command line
-  ▼
-ApplicationContext 생성
-  │
-  ▼
-Bean definition 등록
-  │
-  ▼
-Bean 생성 + 의존성 주입
-  │
-  ▼
-@PostConstruct / InitializingBean / initMethod
-  │
-  ▼
-ApplicationReadyEvent
-  │
-  ▼
-요청 수신 가능
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Spring Boot 시작 파이프라인과 실패 감지 단계",
+  "description": "main() 실행부터 요청 수신 가능 상태까지 설정 바인딩, BeanDefinition 등록, 의존성 주입, 초기화 콜백 단계를 순차적으로 검증한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "main",
+        "label": "main() 진입",
+        "detail": "SpringApplication.run()으로 부트스트랩 시작",
+        "badge": "Boot",
+        "tone": "neutral"
+      },
+      {
+        "id": "env",
+        "label": "Environment 구성",
+        "detail": "application.yml, profile, 환경 변수, 커맨드라인 인자 로드 및 바인딩",
+        "badge": "Config",
+        "tone": "primary"
+      },
+      {
+        "id": "ctx",
+        "label": "ApplicationContext 생성",
+        "detail": "웹·비웹 환경에 맞는 컨테이너 인스턴스 준비",
+        "badge": "Context",
+        "tone": "neutral"
+      },
+      {
+        "id": "bdef",
+        "label": "BeanDefinition 등록",
+        "detail": "컴포넌트 스캔, @Configuration, 자동 구성으로 메타데이터 수집",
+        "badge": "Scan",
+        "tone": "primary"
+      },
+      {
+        "id": "bean",
+        "label": "Bean 생성 및 의존성 주입",
+        "detail": "생성자 호출, 의존성 해결, 순환·충돌 검증 수행",
+        "badge": "DI",
+        "tone": "warning"
+      },
+      {
+        "id": "init",
+        "label": "초기화 콜백 실행",
+        "detail": "@PostConstruct, InitializingBean, initMethod 실행",
+        "badge": "Lifecycle",
+        "tone": "warning"
+      },
+      {
+        "id": "ready",
+        "label": "ApplicationReadyEvent 발행",
+        "detail": "컨텍스트 초기화와 내장 서버 기동 완료 통지",
+        "badge": "Event",
+        "tone": "primary"
+      },
+      {
+        "id": "serve",
+        "label": "요청 수신 가능",
+        "detail": "모든 시작 검증을 통과해 외부 트래픽 처리 시작",
+        "badge": "Ready",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 예를 들어 필수 설정을 문자열로만 받아 두면 오타가 있어도 실제 사용 시점까지 문제가 숨어 있을 수 있습니다.

@@ -28,14 +28,56 @@ references:
 
 ### 단순한 교차 출처 GET의 흐름
 
-```text
-브라우저 ── GET /orders ──► API
-Origin: https://app.example.com
-
-API ── 응답 ──► 브라우저
-Access-Control-Allow-Origin: https://app.example.com
-
-브라우저가 응답을 스크립트에 노출
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "단순 교차 출처 GET 요청의 CORS 흐름",
+  "description": "브라우저가 Origin 헤더를 포함해 GET 요청을 보내면, API가 Access-Control-Allow-Origin으로 해당 출처를 허용했을 때만 브라우저가 응답을 스크립트에 노출합니다.",
+  "params": {
+    "participants": [
+      {
+        "id": "browser",
+        "label": "브라우저",
+        "role": "app.example.com",
+        "tone": "primary"
+      },
+      {
+        "id": "api",
+        "label": "API 서버",
+        "role": "api.example.com",
+        "tone": "neutral"
+      }
+    ],
+    "steps": [
+      {
+        "from": "browser",
+        "to": "api",
+        "label": "GET /orders",
+        "detail": "Origin: https://app.example.com",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "api",
+        "to": "browser",
+        "label": "200 OK 응답",
+        "detail": "Access-Control-Allow-Origin: https://app.example.com",
+        "kind": "response",
+        "tone": "success"
+      },
+      {
+        "from": "browser",
+        "to": "browser",
+        "label": "출처 일치 검증 후 스크립트에 노출",
+        "detail": "허용 출처가 일치하면 JS 코드가 응답 본문을 읽을 수 있다",
+        "kind": "self",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 CORS 헤더가 없거나 허용 출처가 맞지 않으면 브라우저가 스크립트의 응답 읽기를 차단할 수 있습니다. **서버가 요청을 전혀 받지 않았다는 뜻은 아닙니다.**

@@ -21,11 +21,39 @@ references:
 
 큐는 rear에 원소를 추가하고 front에서 원소를 제거하는 FIFO(First In, First Out) 자료구조다. 먼저 들어온 원소가 먼저 나온다.
 
-```text
-enqueue A → enqueue B → enqueue C
-front [A][B][C] rear
-
-dequeue → A
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "큐(Queue)의 FIFO 입출력 구조",
+  "description": "A, B, C 순서로 rear에 enqueue하면 가장 먼저 들어온 A가 front에 위치하며, dequeue 시 A가 가장 먼저 제거됩니다.",
+  "params": {
+    "rows": [
+      {
+        "label": "Queue (FIFO)",
+        "annotation": "enqueue: rear 삽입 / dequeue: front(A) 제거",
+        "cells": [
+          {
+            "value": "A",
+            "sublabel": "front (dequeue)",
+            "tone": "success"
+          },
+          {
+            "value": "B",
+            "sublabel": "대기 중",
+            "tone": "primary"
+          },
+          {
+            "value": "C",
+            "sublabel": "rear (enqueue)",
+            "tone": "warning"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 핵심 불변식은 현재 큐에서 **가장 먼저 enqueue된 아직 남아 있는 원소가 다음 dequeue 대상**이라는 것이다. 이 순서 때문에 BFS처럼 먼저 발견한 정점을 먼저 확장해야 하는 알고리즘에 자연스럽게 사용된다.

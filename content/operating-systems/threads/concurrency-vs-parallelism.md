@@ -25,13 +25,116 @@ references:
 
 **병렬성**은 같은 시각에 둘 이상의 작업이 서로 다른 실행 자원에서 실제로 동시에 실행되는 상태다. CPU 계산을 실제로 동시에 수행하려면 여러 CPU 코어처럼 동시에 실행할 수 있는 하드웨어 자원이 필요하다.
 
-```text
-1코어 동시성
-A A | B B | A A | B B
-
-2코어 병렬성
-core0: A A A A
-core1: B B B B
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "1코어 시분할 동시성과 2코어 동시 실행 병렬성의 비교이다",
+  "description": "1코어 동시성은 작업 A와 B를 번갈아 교차 실행하며, 2코어 병렬성은 core0과 core1에서 A와 B를 같은 시각에 동시에 실행한다.",
+  "params": {
+    "rows": [
+      {
+        "label": "1코어 동시성",
+        "annotation": "단일 코어에서 A와 B를 교차 실행",
+        "cells": [
+          {
+            "value": "A",
+            "span": 1,
+            "tone": "primary"
+          },
+          {
+            "value": "A",
+            "span": 1,
+            "tone": "primary"
+          },
+          {
+            "value": "B",
+            "span": 1,
+            "tone": "success"
+          },
+          {
+            "value": "B",
+            "span": 1,
+            "tone": "success"
+          },
+          {
+            "value": "A",
+            "span": 1,
+            "tone": "primary"
+          },
+          {
+            "value": "A",
+            "span": 1,
+            "tone": "primary"
+          },
+          {
+            "value": "B",
+            "span": 1,
+            "tone": "success"
+          },
+          {
+            "value": "B",
+            "span": 1,
+            "tone": "success"
+          }
+        ]
+      },
+      {
+        "label": "2코어 병렬성 (core0)",
+        "annotation": "core0에서 A를 연속 실행",
+        "cells": [
+          {
+            "value": "A",
+            "span": 2,
+            "tone": "primary"
+          },
+          {
+            "value": "A",
+            "span": 2,
+            "tone": "primary"
+          },
+          {
+            "value": "A",
+            "span": 2,
+            "tone": "primary"
+          },
+          {
+            "value": "A",
+            "span": 2,
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "label": "2코어 병렬성 (core1)",
+        "annotation": "같은 시각 core1에서 B를 동시 실행",
+        "cells": [
+          {
+            "value": "B",
+            "span": 2,
+            "tone": "success"
+          },
+          {
+            "value": "B",
+            "span": 2,
+            "tone": "success"
+          },
+          {
+            "value": "B",
+            "span": 2,
+            "tone": "success"
+          },
+          {
+            "value": "B",
+            "span": 2,
+            "tone": "success"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### 대기를 겹치는 것과 계산을 동시에 하는 것은 다르다

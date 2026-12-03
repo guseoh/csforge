@@ -23,10 +23,37 @@ references:
 
 최적해 `OPT`의 첫 선택이 `o`, 탐욕 선택이 `g`라고 하자. `o`를 `g`로 교체한 뒤에도 모든 제약 조건을 만족하고 목적값이 같거나 더 좋다면 `g`를 포함하는 최적해가 존재한다.
 
-```text
-OPT  = [o, ...]
-         ↓ 교환
-OPT' = [g, ...]
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "교환 논증(Exchange Argument) 증명 구조",
+  "description": "임의의 최적해 OPT의 첫 선택 o를 탐욕 선택 g로 교체해도 제약 조건을 만족하고 해의 품질이 나빠지지 않는다면, g를 포함하는 최적해 OPT'가 존재함을 보일 수 있습니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "opt",
+        "label": "기존 최적해 OPT = [o, ...]",
+        "detail": "임의의 최적해에서 첫 선택이 o라고 가정한다",
+        "tone": "neutral"
+      },
+      {
+        "id": "swap",
+        "label": "첫 선택을 탐욕 선택 g로 교환",
+        "detail": "o를 g로 치환해도 모든 제약 조건과 목적값의 최적성이 유지됨을 검증",
+        "tone": "primary"
+      },
+      {
+        "id": "opt2",
+        "label": "새 최적해 OPT' = [g, ...]",
+        "detail": "탐욕 선택 g를 포함한 최적해가 존재함이 증명된다",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 ![교환 논증 · 첫 구간만 교체해도 가능한 해](/learning/dsa/interval-exchange-proof.svg)

@@ -46,14 +46,44 @@ M42의 오프셋이 42이고 로그가 보존되어 있으며 정상적인 수�
 
 ### 업무 처리를 먼저 끝내면 메시지가 다시 올 수 있다
 
-```text
-M42 읽음
-  │
-  ├─ 업무 DB 변경 commit
-  │
-  X 프로세스 종료
-  │
-  └─ offset commit 미완료
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "업무 커밋 후 오프셋 확정 전 장애",
+  "description": "컨슈머가 업무 DB 변경을 먼저 커밋한 뒤 오프셋을 확정하기 전에 종료되면 재시작 시 같은 메시지가 다시 전달됩니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "read",
+        "label": "메시지 M42 읽음",
+        "detail": "컨슈머가 파티션에서 레코드 M42를 가져옵니다.",
+        "tone": "primary"
+      },
+      {
+        "id": "db-commit",
+        "label": "업무 DB 변경 commit",
+        "detail": "주문·결제 등 실제 업무 상태 변경이 DB에 확정됩니다.",
+        "tone": "success"
+      },
+      {
+        "id": "crash",
+        "label": "프로세스 종료",
+        "detail": "오프셋을 브로커에 확정하기 전에 컨슈머가 중단됩니다.",
+        "badge": "장애 지점",
+        "tone": "danger"
+      },
+      {
+        "id": "no-offset",
+        "label": "offset commit 미완료",
+        "detail": "재시작 시 이전 확정 위치부터 다시 읽어 M42가 재전달됩니다.",
+        "tone": "warning"
+      }
+    ]
+  }
+}
 ```
 
 재시작하면 M42가 다시 전달될 수 있습니다. 최소 1회(at-least-once) 환경에서는 이런 중복을 예외 상황이 아니라 정상적인 실패 모델로 봐야 합니다.
@@ -62,12 +92,51 @@ M42 읽음
 
 `messageId`나 업무 작업 키를 처리 기록으로 남기면 같은 메시지가 다시 와도 동일한 업무 효과를 반복하지 않게 만들 수 있습니다.
 
-```text
-BEGIN
-  processed_message에 messageId INSERT
-    ├─ 새 id → 업무 상태 변경 수행
-    └─ 이미 존재 → 중복 처리로 종료
-COMMIT
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "트랜잭션 내 멱등 처리 기록 분기",
+  "description": "단일 DB 트랜잭션 안에서 처리 기록 테이블에 messageId를 삽입해 신규 메시지만 업무 상태 변경을 수행합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "begin",
+        "label": "트랜잭션 시작 (BEGIN)",
+        "detail": "처리 기록과 업무 상태 변경을 하나의 원자적 경계로 묶습니다.",
+        "tone": "primary"
+      },
+      {
+        "id": "insert",
+        "label": "processed_message INSERT",
+        "detail": "messageId 고유 제약으로 중복 수신 여부를 판별합니다.",
+        "tone": "primary",
+        "branches": [
+          {
+            "label": "업무 상태 변경 수행",
+            "condition": "새 messageId",
+            "detail": "최초 처리이므로 업무 테이블을 갱신합니다.",
+            "tone": "success"
+          },
+          {
+            "label": "중복 처리로 종료",
+            "condition": "이미 존재",
+            "detail": "추가 부수 효과 없이 중복 전달을 안전하게 흡수합니다.",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "id": "commit",
+        "label": "트랜잭션 확정 (COMMIT)",
+        "detail": "처리 기록과 업무 변경이 함께 확정되어 중복 실행을 방지합니다.",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 처리 기록에는 메시지 또는 논리 작업 식별자에 대한 유일 제약을 두고, 원자적으로 처리 소유권을 확보한 요청만 업무 상태를 바꾸어야 합니다. 단순 사전 조회 후 INSERT는 동시 중복 전달을 안전하게 막지 못합니다. PostgreSQL에서는 `INSERT ... ON CONFLICT DO NOTHING`의 영향받은 행 수를 판단하는 방식이 한 가지 예입니다. 처리 기록과 같은 DB 안의 업무 상태 변경을 하나의 트랜잭션에 넣어야 “처리했다고 기록했지만 실제 상태는 안 바뀐” 틈을 줄일 수 있습니다.

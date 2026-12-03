@@ -36,16 +36,28 @@ references:
 
 문제는 이전 소유자가 자신의 임대 만료를 즉시 알지 못할 수 있다는 점입니다. 긴 GC 일시 정지나 네트워크 분할 뒤에 다시 실행된 주체는 여전히 자신이 소유자라고 믿고 늦은 부수 효과를 보낼 수 있습니다.
 
-```text
-A: 임대 획득
-   │
-   ├─ 긴 일시 정지
-   │
-   └─ 임대 만료
-
-B: 새 임대 획득 → 현재 소유자
-
-A: 뒤늦게 깨어나 쓰기 시도
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "임대(Lease) 만료 후 이전 소유자의 지연 쓰기 충돌",
+  "description": "긴 일시 정지로 임대가 만료되어 B가 새 소유자가 된 뒤, 깨어난 A가 자신이 여전히 소유자라고 믿고 늦은 쓰기를 시도할 수 있습니다.",
+  "params": {
+    "participants": [
+      { "id": "node-a", "label": "노드 A", "role": "이전 소유자", "tone": "warning" },
+      { "id": "coord", "label": "임대 조정자", "role": "Lease 관리", "tone": "primary" },
+      { "id": "node-b", "label": "노드 B", "role": "새 소유자", "tone": "success" },
+      { "id": "store", "label": "공유 저장소", "role": "대상 자원", "tone": "neutral" }
+    ],
+    "steps": [
+      { "from": "node-a", "to": "coord", "label": "임대 획득", "kind": "request", "tone": "primary" },
+      { "from": "node-a", "to": "node-a", "label": "긴 GC 일시 정지 / 분할", "detail": "갱신하지 못한 채 임대 유효 시간이 만료됩니다.", "kind": "self", "tone": "danger" },
+      { "from": "node-b", "to": "coord", "label": "새 임대 획득 → 현재 소유자", "detail": "만료된 자원의 소유권을 노드 B가 정당하게 넘겨받습니다.", "kind": "request", "tone": "success" },
+      { "from": "node-a", "to": "store", "label": "뒤늦게 깨어나 쓰기 시도", "detail": "펜싱 토큰 검증이 없으면 오래된 소유자 A의 쓰기가 B의 작업을 덮어쓸 수 있습니다.", "kind": "request", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 임대의 시간 초과만으로는 이 오래된 실행 주체의 쓰기를 항상 막을 수 없습니다. 그래서 실제 자원이 비교할 수 있는 **펜싱 토큰(fencing token) 또는 세대(generation)**를 함께 사용할 수 있습니다.

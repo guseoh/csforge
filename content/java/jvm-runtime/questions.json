@@ -4,7 +4,7 @@
     "contentKey": "java.core.jvm-runtime.jdk-jvm-classfile.q1",
     "promptMarkdown": "javac의 일반적인 산출물은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jdk-jvm-classfile"
@@ -43,7 +43,7 @@
     "contentKey": "java.core.jvm-runtime.jdk-jvm-classfile.q2",
     "promptMarkdown": "JDK와 JVM의 관계로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jdk-jvm-classfile"
@@ -82,7 +82,7 @@
     "contentKey": "java.core.jvm-runtime.jdk-jvm-classfile.q3",
     "promptMarkdown": "클래스 파일에 포함될 수 있는 것으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jdk-jvm-classfile"
@@ -121,7 +121,7 @@
     "contentKey": "java.core.jvm-runtime.jdk-jvm-classfile.q4",
     "promptMarkdown": "바이트코드와 네이티브 기계어 코드의 관계로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jdk-jvm-classfile"
@@ -160,7 +160,7 @@
     "contentKey": "java.core.jvm-runtime.jdk-jvm-classfile.q5",
     "promptMarkdown": "동일한 클래스 파일을 두 OS에서 실행했을 때 소스를 다시 컴파일하지 않아도 될 수 있는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jdk-jvm-classfile"
@@ -199,7 +199,7 @@
     "contentKey": "java.core.jvm-runtime.jdk-jvm-classfile.q6",
     "promptMarkdown": "JDK 실행 도구로 클래스를 실행했지만 특정 JIT 최적화 결과가 OS마다 달랐다. 이를 가장 정확히 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jdk-jvm-classfile"
@@ -238,7 +238,7 @@
     "contentKey": "java.core.jvm-runtime.bytecode-javap.q1",
     "promptMarkdown": "javap -c의 주된 용도는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.bytecode-javap"
@@ -277,7 +277,7 @@
     "contentKey": "java.core.jvm-runtime.bytecode-javap.q2",
     "promptMarkdown": "javap -v를 사용하면 더 자세히 볼 수 있는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.bytecode-javap"
@@ -316,7 +316,7 @@
     "contentKey": "java.core.jvm-runtime.bytecode-javap.q3",
     "promptMarkdown": "javap 출력이 소스 줄과 일대일로 맞지 않을 수 있는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.bytecode-javap"
@@ -355,7 +355,7 @@
     "contentKey": "java.core.jvm-runtime.bytecode-javap.q4",
     "promptMarkdown": "디버그 정보 없이 컴파일된 클래스 파일을 `javap -c`로 확인해 소스 줄과 지역 변수 이름을 완전히 복원하려 합니다. 가장 정확한 결론은 무엇인가요?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.bytecode-javap"
@@ -394,7 +394,7 @@
     "contentKey": "java.core.jvm-runtime.class-loading-linking-initialization.q1",
     "promptMarkdown": "클래스 생명주기에서 준비 단계(preparation)를 올바르게 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.class-loading-linking-initialization"
@@ -433,7 +433,7 @@
     "contentKey": "java.core.jvm-runtime.class-loading-linking-initialization.q2",
     "promptMarkdown": "링킹(linking)에 포함되는 단계는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.class-loading-linking-initialization"
@@ -472,7 +472,7 @@
     "contentKey": "java.core.jvm-runtime.class-loading-linking-initialization.q3",
     "promptMarkdown": "정적 초기화 블록과 필드 초기화식의 실행 시점은 일반적으로 언제인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.class-loading-linking-initialization"
@@ -511,7 +511,7 @@
     "contentKey": "java.core.jvm-runtime.class-loading-linking-initialization.q4",
     "promptMarkdown": "해석(resolution)에 대한 설명으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.class-loading-linking-initialization"
@@ -550,7 +550,7 @@
     "contentKey": "java.core.jvm-runtime.class-loading-linking-initialization.q5",
     "promptMarkdown": "`static final int x = 42`가 상수 변수 조건을 만족해 컴파일 시점 상수로 사용되고, 같은 클래스에 다른 정적 초기화 블록도 있다. 가장 주의할 결론은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.class-loading-linking-initialization"
@@ -589,7 +589,7 @@
     "contentKey": "java.core.jvm-runtime.class-loading-linking-initialization.q6",
     "promptMarkdown": "클래스 초기화 중 예외가 발생한 뒤 다른 코드가 같은 클래스를 다시 사용한다. 가능한 관찰은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.class-loading-linking-initialization"
@@ -628,7 +628,7 @@
     "contentKey": "java.core.jvm-runtime.classloader-delegation-type-identity.q1",
     "promptMarkdown": "런타임 타입 동일성에 포함되는 핵심 조합은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.classloader-delegation-type-identity"
@@ -667,7 +667,7 @@
     "contentKey": "java.core.jvm-runtime.classloader-delegation-type-identity.q2",
     "promptMarkdown": "부모 위임(parent delegation)의 일반적인 목적은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.classloader-delegation-type-identity"
@@ -706,7 +706,7 @@
     "contentKey": "java.core.jvm-runtime.classloader-delegation-type-identity.q3",
     "promptMarkdown": "두 로더가 같은 바이너리 이름의 클래스를 각각 정의하면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.classloader-delegation-type-identity"
@@ -745,7 +745,7 @@
     "contentKey": "java.core.jvm-runtime.classloader-delegation-type-identity.q4",
     "promptMarkdown": "`Class.getClassLoader()`를 진단에 사용하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.classloader-delegation-type-identity"
@@ -784,7 +784,7 @@
     "contentKey": "java.core.jvm-runtime.classloader-delegation-type-identity.q5",
     "promptMarkdown": "플러그인 로더 L1이 만든 `com.example.Service` 객체를 애플리케이션 로더 L2가 같은 바이너리 이름의 `com.example.Service`로 캐스팅하려 한다. 예상되는 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.classloader-delegation-type-identity"
@@ -823,7 +823,7 @@
     "contentKey": "java.core.jvm-runtime.classloader-delegation-type-identity.q6",
     "promptMarkdown": "사용자 정의 로더의 부모 우선 위임과 자식 우선 정의 방식을 바꿨다. 결과를 분석할 때 가장 중요한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.classloader-delegation-type-identity"
@@ -862,7 +862,7 @@
     "contentKey": "java.core.jvm-runtime.jvm-runtime-data-areas-frames.q1",
     "promptMarkdown": "메서드 invocation마다 생성되어 메서드 완료 시 사라지는 JVMS 구조는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jvm-runtime-data-areas-frames"
@@ -901,7 +901,7 @@
     "contentKey": "java.core.jvm-runtime.jvm-runtime-data-areas-frames.q2",
     "promptMarkdown": "JVM 스택의 프레임에 포함되는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jvm-runtime-data-areas-frames"
@@ -940,7 +940,7 @@
     "contentKey": "java.core.jvm-runtime.jvm-runtime-data-areas-frames.q3",
     "promptMarkdown": "JVM 힙에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jvm-runtime-data-areas-frames"
@@ -979,7 +979,7 @@
     "contentKey": "java.core.jvm-runtime.jvm-runtime-data-areas-frames.q4",
     "promptMarkdown": "피연산자 스택을 이해하는 실용적 방법은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jvm-runtime-data-areas-frames"
@@ -1018,7 +1018,7 @@
     "contentKey": "java.core.jvm-runtime.jvm-runtime-data-areas-frames.q5",
     "promptMarkdown": "재귀 메서드가 깊어져 StackOverflowError가 발생했다. JVMS 관점의 1차 추론은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jvm-runtime-data-areas-frames"
@@ -1057,7 +1057,7 @@
     "contentKey": "java.core.jvm-runtime.jvm-runtime-data-areas-frames.q6",
     "promptMarkdown": "지역 변수 int x가 javap의 지역 변수 슬롯에 보였다는 사실에서 물리 메모리 위치를 단정하면 안 되는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jvm-runtime-data-areas-frames"
@@ -1096,7 +1096,7 @@
     "contentKey": "java.core.jvm-runtime.gc-reachability-roots.q1",
     "promptMarkdown": "GC가 회수 후보로 보는 객체는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.gc-reachability-roots"
@@ -1135,7 +1135,7 @@
     "contentKey": "java.core.jvm-runtime.gc-reachability-roots.q2",
     "promptMarkdown": "메서드가 끝났을 때 지역 객체에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.gc-reachability-roots"
@@ -1174,7 +1174,7 @@
     "contentKey": "java.core.jvm-runtime.gc-reachability-roots.q3",
     "promptMarkdown": "static 캐시가 객체 A를 가리키고 A가 B를 가리킬 때, 지역 변수만 사라져도?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.gc-reachability-roots"
@@ -1213,7 +1213,7 @@
     "contentKey": "java.core.jvm-runtime.gc-reachability-roots.q4",
     "promptMarkdown": "객체가 도달 불가능한 상태라는 것과 메모리가 즉시 회수된다는 것의 차이는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.gc-reachability-roots"
@@ -1252,7 +1252,7 @@
     "contentKey": "java.core.jvm-runtime.gc-reachability-roots.q5",
     "promptMarkdown": "긴 loop에서 더 이상 사용하지 않는 큰 지역 참조를 명시적으로 끊었다. 가능한 효과는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.gc-reachability-roots"
@@ -1291,7 +1291,7 @@
     "contentKey": "java.core.jvm-runtime.gc-reachability-roots.q6",
     "promptMarkdown": "System.gc()를 호출한 직후 특정 객체가 사라졌다고 검증하려는 테스트가 불안정한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.gc-reachability-roots"
@@ -1330,7 +1330,7 @@
     "contentKey": "java.core.jvm-runtime.reference-strengths.q1",
     "promptMarkdown": "일반 지역 변수가 객체를 직접 참조하고 있을 때, 이 참조는 어떤 종류의 참조인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.reference-strengths"
@@ -1369,7 +1369,7 @@
     "contentKey": "java.core.jvm-runtime.reference-strengths.q2",
     "promptMarkdown": "`PhantomReference.get()`의 동작을 바르게 설명한 것은 무엇인가요?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.reference-strengths"
@@ -1408,7 +1408,7 @@
     "contentKey": "java.core.jvm-runtime.reference-strengths.q3",
     "promptMarkdown": "약한 참조를 제한적으로 활용하기에 적절한 경우는 무엇인가요?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.reference-strengths"
@@ -1447,7 +1447,7 @@
     "contentKey": "java.core.jvm-runtime.reference-strengths.q4",
     "promptMarkdown": "`SoftReference`에 대한 Java API 계약과 애플리케이션 캐시 정책의 관계를 가장 정확하게 설명한 것은 무엇인가요?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.reference-strengths"
@@ -1486,7 +1486,7 @@
     "contentKey": "java.core.jvm-runtime.gc-fundamentals-collectors.q1",
     "promptMarkdown": "GC의 기본 목적은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.gc-fundamentals-collectors"
@@ -1525,7 +1525,7 @@
     "contentKey": "java.core.jvm-runtime.gc-fundamentals-collectors.q2",
     "promptMarkdown": "처리량과 지연 시간의 관계를 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.gc-fundamentals-collectors"
@@ -1564,7 +1564,7 @@
     "contentKey": "java.core.jvm-runtime.gc-fundamentals-collectors.q3",
     "promptMarkdown": "G1/ZGC에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.gc-fundamentals-collectors"
@@ -1603,7 +1603,7 @@
     "contentKey": "java.core.jvm-runtime.gc-fundamentals-collectors.q4",
     "promptMarkdown": "GC가 실행되었는데 힙이 크게 줄지 않을 수 있는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.gc-fundamentals-collectors"
@@ -1642,7 +1642,7 @@
     "contentKey": "java.core.jvm-runtime.gc-fundamentals-collectors.q5",
     "promptMarkdown": "높은 할당 rate와 큰 실행 중인 집합, 짧은 일시 중지 시간 목표가 동시에 관찰된다. 가장 타당한 판단은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.gc-fundamentals-collectors"
@@ -1681,7 +1681,7 @@
     "contentKey": "java.core.jvm-runtime.gc-fundamentals-collectors.q6",
     "promptMarkdown": "GC 시점이나 참조 큐 알림에 의존하지 않는 동일한 결정적 계산에서, G1과 ZGC가 임의로 다른 계산 결과를 내도 된다는 설명의 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.gc-fundamentals-collectors"
@@ -1720,7 +1720,7 @@
     "contentKey": "java.core.jvm-runtime.java-memory-leaks.q1",
     "promptMarkdown": "Java 메모리 누수의 핵심은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.java-memory-leaks"
@@ -1759,7 +1759,7 @@
     "contentKey": "java.core.jvm-runtime.java-memory-leaks.q2",
     "promptMarkdown": "누수 원인이 될 수 있는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.java-memory-leaks"
@@ -1798,7 +1798,7 @@
     "contentKey": "java.core.jvm-runtime.java-memory-leaks.q3",
     "promptMarkdown": "풀 작업에서 ThreadLocal.remove()를 빠뜨리면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.java-memory-leaks"
@@ -1837,7 +1837,7 @@
     "contentKey": "java.core.jvm-runtime.java-memory-leaks.q4",
     "promptMarkdown": "힙 덤프에서 누수를 찾을 때 유지 경로(retained path)를 보는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.java-memory-leaks"
@@ -1876,7 +1876,7 @@
     "contentKey": "java.core.jvm-runtime.java-memory-leaks.q5",
     "promptMarkdown": "리스너 목록(listener registry)에 등록된 리스너를 해제하지 않았다. 요청 객체가 요청 처리가 끝난 뒤에도 남는 경로는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.java-memory-leaks"
@@ -1915,7 +1915,7 @@
     "contentKey": "java.core.jvm-runtime.java-memory-leaks.q6",
     "promptMarkdown": "GC log상 도달 불가능한 객체는 잘 회수되지만 old 세대 사용량이 계속 커진다. 가능한 진단은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.java-memory-leaks"
@@ -1954,7 +1954,7 @@
     "contentKey": "java.core.jvm-runtime.heap-metaspace-native-thread-memory.q1",
     "promptMarkdown": "Xmx가 직접 제한하는 대표 영역은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.heap-metaspace-native-thread-memory"
@@ -1993,7 +1993,7 @@
     "contentKey": "java.core.jvm-runtime.heap-metaspace-native-thread-memory.q2",
     "promptMarkdown": "metaspace를 이 Concept에서 어떻게 다루는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.heap-metaspace-native-thread-memory"
@@ -2032,7 +2032,7 @@
     "contentKey": "java.core.jvm-runtime.heap-metaspace-native-thread-memory.q3",
     "promptMarkdown": "많은 플랫폼 스레드가 프로세스 메모리를 늘릴 수 있는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.heap-metaspace-native-thread-memory"
@@ -2071,7 +2071,7 @@
     "contentKey": "java.core.jvm-runtime.heap-metaspace-native-thread-memory.q4",
     "promptMarkdown": "direct ByteBuffer를 나타내는 Java 래퍼 객체와 그 참조값, 실제 데이터 저장 공간을 구분하려 한다. 래퍼가 논리적인 Java 힙 객체라는 사실만으로 결론낼 수 없는 설명은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.heap-metaspace-native-thread-memory"
@@ -2110,7 +2110,7 @@
     "contentKey": "java.core.jvm-runtime.heap-metaspace-native-thread-memory.q5",
     "promptMarkdown": "프로세스 메모리에서 다음 결과가 함께 관측된다.\n\n| 관측 대상 | 변화 |\n| --- | --- |\n| RSS | 증가 |\n| 힙 덤프(heap dump) | 안정적 |\n| 스레드 수 | 급증 |\n\n가장 먼저 세울 가설은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.heap-metaspace-native-thread-memory"
@@ -2149,7 +2149,7 @@
     "contentKey": "java.core.jvm-runtime.heap-metaspace-native-thread-memory.q6",
     "promptMarkdown": "동적 클래스 loading이 반복되고 metaspace 사용이 증가하며 로더가 해제되지 않는다. 가장 타당한 연결은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.heap-metaspace-native-thread-memory"
@@ -2188,7 +2188,7 @@
     "contentKey": "java.core.jvm-runtime.jit-hotspot-warmup.q1",
     "promptMarkdown": "JIT 컴파일은 어느 계층의 현상인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jit-hotspot-warmup"
@@ -2227,7 +2227,7 @@
     "contentKey": "java.core.jvm-runtime.jit-hotspot-warmup.q2",
     "promptMarkdown": "워밍업(warm-up)이란?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jit-hotspot-warmup"
@@ -2266,7 +2266,7 @@
     "contentKey": "java.core.jvm-runtime.jit-hotspot-warmup.q3",
     "promptMarkdown": "계층형 컴파일(tiered compilation)의 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jit-hotspot-warmup"
@@ -2305,7 +2305,7 @@
     "contentKey": "java.core.jvm-runtime.jit-hotspot-warmup.q4",
     "promptMarkdown": "짧은 마이크로벤치마크가 실제보다 느리거나 빠르게 보일 수 있는 요인은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jit-hotspot-warmup"
@@ -2344,7 +2344,7 @@
     "contentKey": "java.core.jvm-runtime.jit-hotspot-warmup.q5",
     "promptMarkdown": "메서드가 처음에는 인터프리터(interpreter)로 실행되다가 프로파일 정보를 수집한 뒤 최적화된 코드로 바뀌었다. 초기 결과와 이후 결과를 비교할 때 무엇을 기록해야 하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jit-hotspot-warmup"
@@ -2383,7 +2383,7 @@
     "contentKey": "java.core.jvm-runtime.jit-hotspot-warmup.q6",
     "promptMarkdown": "HotSpot이 추측 기반 최적화(speculative optimization)를 적용했다가 가정이 깨져 최적화 해제(deoptimization)를 했다. 이 사실만으로 보장할 수 없는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jit-hotspot-warmup"
@@ -2422,7 +2422,7 @@
     "contentKey": "java.core.jvm-runtime.runtime-diagnostics-jcmd-jstack-jfr.q1",
     "promptMarkdown": "jstack이 주로 제공하는 근거는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.runtime-diagnostics-jcmd-jstack-jfr"
@@ -2461,7 +2461,7 @@
     "contentKey": "java.core.jvm-runtime.runtime-diagnostics-jcmd-jstack-jfr.q2",
     "promptMarkdown": "JFR의 주된 강점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.runtime-diagnostics-jcmd-jstack-jfr"
@@ -2500,7 +2500,7 @@
     "contentKey": "java.core.jvm-runtime.runtime-diagnostics-jcmd-jstack-jfr.q3",
     "promptMarkdown": "jcmd를 선택하기 좋은 상황은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.runtime-diagnostics-jcmd-jstack-jfr"
@@ -2539,7 +2539,7 @@
     "contentKey": "java.core.jvm-runtime.runtime-diagnostics-jcmd-jstack-jfr.q4",
     "promptMarkdown": "스레드가 BLOCKED 상태로 응답하지 않는 증상에서 첫 근거로 유용한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.runtime-diagnostics-jcmd-jstack-jfr"
@@ -2578,7 +2578,7 @@
     "contentKey": "java.core.jvm-runtime.runtime-diagnostics-jcmd-jstack-jfr.q5",
     "promptMarkdown": "장시간 지연 시간 spike와 GC 일시 중지 시간, CPU 변동의 시간 관계를 비교하려면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.runtime-diagnostics-jcmd-jstack-jfr"
@@ -2617,7 +2617,7 @@
     "contentKey": "java.core.jvm-runtime.runtime-diagnostics-jcmd-jstack-jfr.q6",
     "promptMarkdown": "힙 사용량 증가와 스레드 대기를 동시에 조사할 때 가장 정확한 도구 조합은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.runtime-diagnostics-jcmd-jstack-jfr"
@@ -2656,7 +2656,7 @@
     "contentKey": "java.core.jvm-runtime.runtime-diagnostics-jcmd-jstack-jfr.q7",
     "promptMarkdown": "API 지연 시간이 상승했지만 CPU는 낮다. `jstack`에서는 다수의 요청 스레드가 같은 외부 호출을 기다린다.\n\n어떤 가설을 세울 수 있으며, 한 번의 스레드 덤프만으로 결론 내리지 않기 위해 무엇을 추가로 관찰해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.runtime-diagnostics-jcmd-jstack-jfr"
@@ -2669,7 +2669,7 @@
     "contentKey": "java.core.jvm-runtime.jdk-jvm-classfile.q7",
     "promptMarkdown": "같은 `.class` 파일을 서로 다른 OS의 JVM에서 실행했는데 관찰되는 Java 동작은 같지만 실제 생성된 machine 코드와 최적화 결과는 다를 수 있다. Java 소스, 클래스 파일 바이트코드, JVM 구현, 네이티브 코드의 경계를 나눠 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jdk-jvm-classfile"
@@ -2682,7 +2682,7 @@
     "contentKey": "java.core.jvm-runtime.class-loading-linking-initialization.q7",
     "promptMarkdown": "어떤 클래스에 `static int value = loadValue();`가 선언되어 있습니다. 이 클래스를 처음 능동적으로 사용할 때 로딩, 링킹의 준비 단계, 초기화 단계에서 `value`가 각각 어떤 상태인지 설명하세요?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.class-loading-linking-initialization"
@@ -2695,7 +2695,7 @@
     "contentKey": "java.core.jvm-runtime.classloader-delegation-type-identity.q7",
     "promptMarkdown": "플러그인 클래스 로더가 부모 위임(parent delegation)을 우회해 애플리케이션과 같은 바이너리 이름의 `com.example.Plugin` 인터페이스까지 별도로 정의했다. 플러그인 구현 객체를 애플리케이션 쪽 `com.example.Plugin`으로 캐스팅할 때 실패할 수 있는 이유와 로더 경계 설계 방법을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.classloader-delegation-type-identity"
@@ -2708,7 +2708,7 @@
     "contentKey": "java.core.jvm-runtime.jvm-runtime-data-areas-frames.q7",
     "promptMarkdown": "재귀 메서드가 호출될 때마다 작은 객체 하나를 힙에 만들고 다시 자신을 호출한다. 힙 여유가 충분한데도 깊은 재귀에서 `StackOverflowError`가 발생할 수 있는 이유를 스택 프레임과 힙 객체의 수명 관점에서 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jvm-runtime-data-areas-frames"
@@ -2721,7 +2721,7 @@
     "contentKey": "java.core.jvm-runtime.heap-metaspace-native-thread-memory.q7",
     "promptMarkdown": "JVM 옵션은 `-Xmx512m`인데 OS에서 본 Java 프로세스 RSS가 약 900MB까지 올라갔다. 많은 스레드와 direct 버퍼를 사용하는 서비스라면 이 현상을 어떻게 설명하고 어떤 메모리 영역을 추가로 확인해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.heap-metaspace-native-thread-memory"
@@ -2734,7 +2734,7 @@
     "contentKey": "java.core.jvm-runtime.jit-hotspot-warmup.q7",
     "promptMarkdown": "새 JVM을 띄운 직후 첫 수백 요청은 느리지만 이후 동일 요청의 지연 시간이 낮아졌다. 이 현상을 무조건 ‘JIT 덕분’이라고 단정하지 말아야 하는 이유와 성능 측정에서 워밍업(warm-up)을 어떻게 다뤄야 하는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.jit-hotspot-warmup"
@@ -2747,7 +2747,7 @@
     "contentKey": "java.core.jvm-runtime.gc-fundamentals-collectors.q8",
     "promptMarkdown": "운영 Spring Boot 서비스에서 매 분마다 2초씩 응답이 멈추는 Full GC 스파이크가 관측되었다. GC 로그(`-Xlog:gc*`)와 힙 덤프 분석으로 원인을 좁히고 G1GC/ZGC 선택 기준을 제시하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.jvm-runtime.gc-fundamentals-collectors"

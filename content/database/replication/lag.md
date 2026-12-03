@@ -26,13 +26,28 @@ references:
 
 ### 복제 지연은 사용자 증상으로 나타난다
 
-```text
-1. POST /orders/42/cancel
-   → primary에서 CANCELLED commit
-
-2. 즉시 GET /orders/42
-   → replica routing
-   → 아직 PAID 반환
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "복제 지연으로 인한 쓰기 직후 읽기 불일치",
+  "description": "주문 취소가 프라이머리에서 커밋된 직후 같은 주문을 리플리카로 조회하면, WAL이 아직 재생되지 않아 이전 상태(PAID)가 반환될 수 있다.",
+  "params": {
+    "participants": [
+      { "id": "client", "label": "Client", "role": "사용자 요청", "tone": "primary" },
+      { "id": "primary", "label": "Primary", "role": "쓰기 원본", "tone": "success" },
+      { "id": "replica", "label": "Replica", "role": "읽기 복제본", "tone": "warning" }
+    ],
+    "steps": [
+      { "from": "client", "to": "primary", "label": "1. POST /orders/42/cancel", "detail": "주문 취소 요청을 프라이머리로 전송", "kind": "request", "tone": "primary" },
+      { "from": "primary", "to": "client", "label": "CANCELLED 커밋 성공 응답", "kind": "response", "tone": "success" },
+      { "from": "primary", "to": "replica", "label": "WAL 비동기 전송·재생 중", "detail": "아직 CANCELLED 변경이 리플리카에 미반영", "kind": "async", "tone": "warning" },
+      { "from": "client", "to": "replica", "label": "2. 즉시 GET /orders/42 (replica 라우팅)", "kind": "request", "tone": "primary" },
+      { "from": "replica", "to": "client", "label": "아직 PAID 상태 반환", "detail": "사용자가 취소가 실패했다고 오해할 수 있음", "kind": "response", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 사용자는 “취소가 실패했다”고 오해할 수 있습니다. 백엔드가 리플리카를 도입할 때는 **어떤 API가 몇 초 정도의 오래된 읽기를 허용할 수 있는지** 먼저 정해야 합니다.

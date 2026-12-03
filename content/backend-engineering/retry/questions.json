@@ -4,7 +4,7 @@
     "contentKey": "backend.core.retry.transient-permanent.q1",
     "promptMarkdown": "재시도가 적합한 실패를 판단할 때 가장 중요한 두 축은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.retry.transient-permanent"
@@ -43,7 +43,7 @@
     "contentKey": "backend.core.retry.transient-permanent.q2",
     "promptMarkdown": "`429 Too Many Requests`가 무조건 영구적인 4xx 실패가 아닌 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.retry.transient-permanent"
@@ -56,7 +56,7 @@
     "contentKey": "backend.core.retry.transient-permanent.q3",
     "promptMarkdown": "잘못된 API 자격 증명으로 5회 재시도하고 있다. 어떤 문제가 있으며 어떻게 바꾸겠는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.retry.transient-permanent"
@@ -69,7 +69,7 @@
     "contentKey": "backend.core.retry.backoff-jitter.q1",
     "promptMarkdown": "Backoff에 Jitter를 추가하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.retry.backoff-jitter"
@@ -108,7 +108,7 @@
     "contentKey": "backend.core.retry.backoff-jitter.q2",
     "promptMarkdown": "상위 호출 계층과 하위 호출 계층이 각각 최대 3회씩 재시도하면 실제 호출 수가 왜 폭증할 수 있는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.retry.backoff-jitter"
@@ -121,7 +121,7 @@
     "contentKey": "backend.core.retry.backoff-jitter.q3",
     "promptMarkdown": "1000개 클라이언트가 정확히 1초 간격으로 재시도해 시스템이 회복한 직후 다시 과부하된다. 어떤 정책을 제안하겠는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.retry.backoff-jitter"
@@ -134,7 +134,7 @@
     "contentKey": "backend.core.retry.deadline.q1",
     "promptMarkdown": "Deadline과 개별 timeout의 차이로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.retry.deadline"
@@ -173,7 +173,7 @@
     "contentKey": "backend.core.retry.deadline.q2",
     "promptMarkdown": "최대 3회 재시도 정책의 최악 시간을 상위 SLA와 함께 계산해야 하는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.retry.deadline"
@@ -186,7 +186,7 @@
     "contentKey": "backend.core.retry.deadline.q3",
     "promptMarkdown": "Deadline이 지나 클라이언트는 요청을 취소했지만 공급자의 작업은 계속 실행 중이다. 어떤 오해를 피해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.retry.deadline"
@@ -199,7 +199,7 @@
     "contentKey": "backend.core.retry.backoff-jitter.q4",
     "promptMarkdown": "외부 API 장애로 동시에 실패한 5,000개 클라이언트가 모두 고정 지연 `1s -> 2s -> 4s` 지수 백오프(Jitter 없음)로 재시도할 때 발생하는 현상과 해결책은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.retry.backoff-jitter"
@@ -238,7 +238,7 @@
     "contentKey": "backend.core.retry.deadline.q4",
     "promptMarkdown": "마이크로서비스 호출 체인 `Gateway -> Service A -> Service B -> Service C`에서 각 구간이 모두 독립적으로 `maxRetries = 3`을 설정했을 때 발생하는 위험과 방어 기법은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.retry.deadline"
@@ -277,7 +277,7 @@
     "contentKey": "backend.core.retry.transient-permanent.q4",
     "promptMarkdown": "외부 API 호출 실패 결과 중 자동 재시도(Retry) 대상으로 **적합한** 것과 **즉시 중단(Permanent Failure)**해야 하는 것을 올바르게 짝지은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.retry.transient-permanent"

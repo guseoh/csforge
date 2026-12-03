@@ -47,16 +47,65 @@ order.completePayment(
 );
 ```
 
-```text
-Application / Domain
-        │
-        │ PaymentGateway contract
-        ▼
-Infrastructure Adapter
-        │
-        ├─ HTTP / vendor SDK
-        ├─ vendor status / error code
-        └─ vendor response body
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "인프라 어댑터를 통한 외부 SDK 격리 구조",
+  "description": "Application/Domain은 PaymentGateway 계약에만 의존하고, 벤더 SDK·오류 코드·응답 본문 같은 외부 세부는 Infrastructure Adapter 뒤에 격리합니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "core",
+        "title": "Application / Domain",
+        "subtitle": "내부 계약(PaymentGateway)에만 의존",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "usecase",
+            "label": "결제 유스케이스 · 도메인",
+            "detail": "외부 SDK 타입 없이 내부 계약으로만 통신",
+            "badge": "Core",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "id": "adapter_layer",
+        "title": "Infrastructure Adapter",
+        "subtitle": "외부 프로토콜과 내부 계약 사이의 번역 경계",
+        "tone": "success",
+        "nodes": [
+          {
+            "id": "adapter",
+            "label": "PaymentGateway 구현 어댑터",
+            "detail": "외부 응답 검증·예외 번역을 담당",
+            "badge": "Adapter",
+            "tone": "success"
+          }
+        ]
+      },
+      {
+        "id": "vendor_layer",
+        "title": "외부 공급자 세부 구현",
+        "subtitle": "도메인 안으로 유출되면 안 되는 외부 의존성",
+        "tone": "warning",
+        "nodes": [
+          { "id": "sdk", "label": "HTTP / Vendor SDK", "tone": "warning" },
+          { "id": "err", "label": "Vendor Status / Error Code", "tone": "warning" },
+          { "id": "body", "label": "Vendor Response Body", "tone": "warning" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "usecase", "to": "adapter", "label": "PaymentGateway contract", "tone": "primary" },
+      { "from": "adapter", "to": "sdk", "tone": "neutral" },
+      { "from": "adapter", "to": "err", "tone": "neutral" },
+      { "from": "adapter", "to": "body", "tone": "neutral" }
+    ]
+  }
+}
 ```
 
 이렇게 하면 안쪽 코드는 "결제가 성공했는가", "결제 식별자와 금액이 무엇인가"를 다루고, 공급자별 상태 코드와 응답 구조는 어댑터에 남습니다.

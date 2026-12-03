@@ -35,16 +35,40 @@ class AuditService {
 
 ### 문제를 시간 순서로 보면 명확하다
 
-```text
-애플리케이션 시작
-  └─ singleton AuditService 생성
-       └─ 어느 RequestContext를 넣지?
-
-요청 A
-  └─ RequestContext #A 필요
-
-요청 B
-  └─ RequestContext #B 필요
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "singleton 생성 시점과 request-scoped 객체 수명의 불일치",
+  "description": "singleton AuditService는 애플리케이션 시작 시점에 한 번 생성되지만, request-scoped RequestContext는 각 HTTP 요청이 도착해야 비로소 존재한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "startup",
+        "label": "애플리케이션 시작 (singleton 생성)",
+        "detail": "AuditService 생성 시점에 아직 활성 HTTP 요청이 없어 주입할 RequestContext 불명확",
+        "badge": "수명 충돌",
+        "tone": "danger"
+      },
+      {
+        "id": "req_a",
+        "label": "요청 A 처리 시점",
+        "detail": "요청 A 전용 RequestContext #A 인스턴스 필요",
+        "badge": "Request A",
+        "tone": "primary"
+      },
+      {
+        "id": "req_b",
+        "label": "요청 B 처리 시점",
+        "detail": "요청 A와 격리된 RequestContext #B 인스턴스 필요",
+        "badge": "Request B",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 singleton이 한 `RequestContext` 객체를 계속 들고 있다면 요청 A와 B가 같은 요청 상태를 보거나, 요청이 없는 시작 시점에 객체를 만들지 못해 실패할 수 있습니다.
@@ -90,14 +114,48 @@ class AuditService {
 
 request scope는 한 HTTP 요청 안에서 같은 대상 객체를 다시 찾는 반면, `prototype`은 **Bean을 조회할 때마다 새 인스턴스를 만드는 범위**입니다. singleton 생성자의 인자로 prototype 객체를 직접 주입하면 생성 시점에 받은 객체 하나가 계속 유지되므로, 이후 메서드를 호출할 때마다 새 인스턴스로 바뀌지 않습니다.
 
-```text
-singleton 생성 시 prototype 직접 주입 -> WorkUnit #1 고정
-ObjectProvider.getObject()를 작업 시작에 1회 호출
-                                   -> 그 작업에서 WorkUnit #2 유지
-prototype scoped proxy             -> 첫 method 호출: WorkUnit #3
-                                   -> 다음 method 호출: WorkUnit #4
-request scoped proxy               -> 같은 요청의 두 method 호출: RequestContext #A 유지
-                                   -> 다음 요청의 method 호출: RequestContext #B
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "prototype과 request scope의 주입 방식별 인스턴스 동작 비교",
+  "description": "같은 scoped proxy라도 prototype은 메서드 호출마다 새 인스턴스가 생성될 수 있는 반면, request scope는 한 HTTP 요청 동안 같은 인스턴스를 유지한다.",
+  "params": {
+    "columns": [
+      {
+        "title": "직접 주입 vs ObjectProvider",
+        "badge": "명시적 조회",
+        "tone": "primary",
+        "summary": "prototype을 작업 단위로 유지하려면 직접 주입 대신 ObjectProvider로 1회 조회한다.",
+        "items": [
+          { "label": "singleton에 prototype 직접 주입", "value": "생성 시 받은 WorkUnit #1이 영구 고정됨", "tone": "danger" },
+          { "label": "ObjectProvider.getObject() 1회 호출", "value": "해당 작업 동안 WorkUnit #2를 일관되게 유지", "tone": "success" }
+        ]
+      },
+      {
+        "title": "prototype scoped proxy",
+        "badge": "호출마다 새 객체",
+        "tone": "warning",
+        "summary": "프록시 메서드를 호출할 때마다 컨테이너에서 새 prototype 인스턴스를 조회한다.",
+        "items": [
+          { "label": "첫 번째 메서드 호출 (begin)", "value": "WorkUnit #3 생성 및 위임", "tone": "warning" },
+          { "label": "두 번째 메서드 호출 (finish)", "value": "WorkUnit #4 생성 — 이전 상태가 이어지지 않음", "tone": "danger" }
+        ]
+      },
+      {
+        "title": "request scoped proxy",
+        "badge": "요청 단위 유지",
+        "tone": "success",
+        "summary": "같은 HTTP 요청 안에서는 동일한 대상을 유지하고, 다음 요청에서 새 대상으로 바뀐다.",
+        "items": [
+          { "label": "같은 요청의 두 메서드 호출", "value": "RequestContext #A 동일 인스턴스 유지", "tone": "success" },
+          { "label": "다음 HTTP 요청의 호출", "value": "새 요청의 RequestContext #B로 위임", "tone": "primary" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 예를 들어 `WorkUnit.begin()`이 대상 객체 안에 진행 상태를 저장하고 `WorkUnit.finish()`가 그 상태를 읽는다면, **prototype scoped proxy의 각 메서드 호출은 서로 다른 대상**에 위임될 수 있습니다. 이 경우 작업 시작 때 `ObjectProvider<WorkUnit>.getObject()`를 한 번 호출하고 해당 작업 동안 그 객체를 사용하는 편이 의도에 맞습니다. 단순히 “짧은 수명을 가진 Bean은 모두 request scoped proxy와 같은 방식으로 동작한다”고 일반화하면 안 됩니다.

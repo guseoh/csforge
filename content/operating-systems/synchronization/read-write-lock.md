@@ -21,11 +21,53 @@ references:
 
 모든 접근을 하나의 뮤텍스로 직렬화하면 단순하지만, 상태를 바꾸지 않는 읽기끼리도 서로 기다리게 된다. 읽기-쓰기 잠금은 **여러 읽기 작업의 동시 접근은 허용하고, 쓰기 작업은 다른 읽기와 쓰기 모두에 대해 배타적으로 실행되도록 하는 동기화 도구**다.
 
-```text
-R1 ───── read ─────┐
-R2 ───── read ─────┼─ 동시에 진행 가능
-R3 ───── read ─────┘
-W  ───── wait ─────── write ─────
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "읽기-쓰기 잠금에서 다중 읽기와 배타적 쓰기의 동작 차이이다",
+  "description": "읽기 스레드 R1·R2·R3는 동시에 읽기 잠금을 공유할 수 있지만, 쓰기 스레드 W는 기존 읽기가 모두 끝날 때까지 대기한 뒤 단독으로 쓴다.",
+  "params": {
+    "columns": [
+      {
+        "title": "공유 읽기(R1, R2, R3)",
+        "badge": "동시 진행 가능",
+        "tone": "success",
+        "summary": "읽기 작업끼리는 서로 상태를 변경하지 않으므로 함께 진입한다.",
+        "items": [
+          {
+            "label": "R1 / R2 / R3",
+            "value": "공유 잠금을 동시에 획득해 병렬로 읽기를 수행한다.",
+            "tone": "success"
+          },
+          {
+            "label": "조건",
+            "value": "현재 활성 쓰기 잠금이 없어야 한다."
+          }
+        ]
+      },
+      {
+        "title": "배타 쓰기(W)",
+        "badge": "단독 점유 필요",
+        "tone": "warning",
+        "summary": "읽기 스레드들이 모두 잠금을 반납할 때까지 대기한 뒤 단독 실행한다.",
+        "items": [
+          {
+            "label": "대기 구간",
+            "value": "R1~R3의 읽기가 진행되는 동안 W는 대기한다.",
+            "tone": "warning"
+          },
+          {
+            "label": "쓰기 구간",
+            "value": "배타 잠금을 얻어 다른 읽기·쓰기를 모두 차단하고 기록한다.",
+            "tone": "primary"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ![Read-write lock의 reader 동시 실행과 writer 대기 흐름](/learning/operating-systems/read-write-lock.svg)

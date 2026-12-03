@@ -40,30 +40,56 @@ references:
 
 새 버전이 생겼다고 이전 버전이 즉시 모든 트랜잭션에 쓸모없어지는 것은 아닙니다. 이미 오래된 스냅샷을 가진 트랜잭션은 이전 버전을 계속 볼 수 있습니다. 따라서 여기서는 상태를 다음처럼 구분하는 편이 안전합니다.
 
-```text
-UPDATE 발생
-  │
-  ├─ new/current version
-  │
-  └─ old version ── 오래된 snapshot에는 여전히 visible할 수 있음
-                       │
-                       └─ 어떤 relevant snapshot에서도 더 이상 필요 없음
-                              ↓
-                         dead/reclaimable tuple
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "state-machine",
+  "title": "MVCC 행 버전의 생명주기 (current → old → dead)",
+  "description": "UPDATE로 새 버전이 생겨도 이전 버전은 활성 스냅샷이 참조하는 동안 유지되며, 더 이상 어떤 관련 스냅샷에도 필요 없어졌을 때 비로소 회수 가능한 dead tuple이 된다.",
+  "params": {
+    "states": [
+      { "id": "current", "label": "current version", "description": "최신 커밋 상태를 나타내는 현재 행 버전", "initial": true, "tone": "success" },
+      { "id": "old", "label": "old version", "description": "최신은 아니지만 오래된 스냅샷에는 여전히 보일 수 있는 버전", "tone": "warning" },
+      { "id": "dead", "label": "dead tuple", "description": "어떤 관련 스냅샷에서도 더 이상 보이지 않아 회수 가능한 상태", "tone": "danger" },
+      { "id": "reclaimed", "label": "재사용 공간 (free)", "description": "VACUUM 또는 HOT pruning으로 회수된 슬롯", "terminal": true, "tone": "primary" }
+    ],
+    "transitions": [
+      { "from": "current", "to": "old", "trigger": "UPDATE 발생", "detail": "새 current 버전 생성, 기존 버전은 old 상태로 전환", "tone": "primary" },
+      { "from": "old", "to": "dead", "trigger": "관련 스냅샷 모두 종료", "detail": "가시성 horizon을 지나 어떤 트랜잭션도 참조 불가", "tone": "warning" },
+      { "from": "dead", "to": "reclaimed", "trigger": "VACUUM / HOT pruning", "detail": "내부 저장 공간을 향후 쓰기용으로 회수", "tone": "success" }
+    ]
+  }
+}
 ```
 
 즉 “최신 버전이 아니다”와 “VACUUM이 안전하게 회수할 수 있다”는 같은 판단이 아닙니다. 정리 가능 여부는 활성 스냅샷과 트랜잭션 가시성 범위까지 봐야 합니다.
 
 ### 읽기와 쓰기 트랜잭션이 서로 다른 버전을 볼 수 있다
 
-```text
-T1 snapshot S1                     T2
-──────────────────────────────     ─────────────────────
-SELECT balance → 100
-                                   UPDATE balance=200
-                                   COMMIT
-T1의 기존 snapshot에서는
-여전히 100을 볼 수 있음
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "MVCC에서 읽기와 쓰기가 서로 다른 버전을 보는 과정",
+  "description": "T2가 balance를 200으로 수정하고 커밋해도, 기존 스냅샷 S1을 사용하는 T1은 이전 버전인 100을 일관되게 읽을 수 있다.",
+  "params": {
+    "participants": [
+      { "id": "t1", "label": "T1 (snapshot S1)", "role": "읽기 트랜잭션", "tone": "primary" },
+      { "id": "db", "label": "DB (balance 버전)", "role": "다중 버전 행", "tone": "neutral" },
+      { "id": "t2", "label": "T2", "role": "쓰기 트랜잭션", "tone": "warning" }
+    ],
+    "steps": [
+      { "from": "t1", "to": "db", "label": "SELECT balance (스냅샷 S1)", "detail": "S1 기준 가시 버전 조회", "kind": "request", "tone": "primary" },
+      { "from": "db", "to": "t1", "label": "100 반환 (v1)", "kind": "response", "tone": "primary" },
+      { "from": "t2", "to": "db", "label": "UPDATE balance = 200", "detail": "기존 v1을 유지한 채 새 버전 v2 생성", "kind": "request", "tone": "warning" },
+      { "from": "t2", "to": "db", "label": "COMMIT", "detail": "v2가 새 스냅샷에 가시 상태가 됨", "kind": "request", "tone": "warning" },
+      { "from": "t1", "to": "db", "label": "기존 스냅샷 S1 기준 읽기", "detail": "S1 시점에는 v1(100)이 여전히 가시 버전", "kind": "request", "tone": "success" },
+      { "from": "db", "to": "t1", "label": "100 반환 (v1 유지)", "kind": "response", "tone": "success" }
+    ]
+  }
+}
 ```
 
 어떤 격리 수준을 사용하느냐에 따라 T1의 다음 SQL 문이 새 스냅샷을 얻을 수도 있습니다. MVCC는 격리 정책을 구현하는 기반이고, 격리 수준 자체와 같은 개념은 아닙니다.
@@ -72,16 +98,43 @@ T1의 기존 snapshot에서는
 
 UPDATE가 반복되면 새 튜플 버전과 경우에 따라 새 인덱스 엔트리가 생기고, 더 이상 어떤 관련 스냅샷에도 필요하지 않은 버전은 나중에 정리되어야 합니다. 오래 열린 트랜잭션이 오래된 스냅샷 범위를 유지하면 그 정리가 지연될 수 있습니다.
 
-```text
-UPDATE 반복
-   │
-   ├─ current version
-   ├─ old version (아직 visible 가능)
-   ├─ dead tuple (회수 가능)
-   └─ ...
-        │
-        ▼
-VACUUM/HOT pruning 등이 불필요한 version 비용을 정리
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "반복 UPDATE에 따른 버전 누적과 정리 비용",
+  "description": "UPDATE가 반복될수록 current·old·dead 버전이 테이블에 공존하게 되며, VACUUM과 HOT pruning이 불필요한 버전 비용을 주기적으로 정리한다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "updates",
+        "label": "UPDATE 반복 수행",
+        "detail": "매 갱신마다 새 튜플 버전과 필요 시 인덱스 엔트리 생성",
+        "tone": "primary"
+      },
+      {
+        "id": "coexist",
+        "label": "다중 버전 공존",
+        "detail": "한 논리 행에 대해 여러 상태의 물리 버전이 쌓임",
+        "tone": "warning",
+        "branches": [
+          { "label": "current version", "detail": "최신 커밋 버전", "tone": "success" },
+          { "label": "old version", "detail": "기존 스냅샷에 아직 가시 가능", "tone": "warning" },
+          { "label": "dead tuple", "detail": "더 이상 불필요한 회수 대상", "tone": "danger" }
+        ]
+      },
+      {
+        "id": "cleanup",
+        "label": "VACUUM / HOT pruning",
+        "detail": "불필요한 dead tuple을 정리해 내부 공간을 재사용 가능하게 복구",
+        "badge": "비용 회수",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 그래서 MVCC를 “잠금 없는 동시성”이라고 부르면 부정확합니다. PostgreSQL은 여전히 행·테이블 잠금을 사용하고, MVCC는 주로 **버전 가시성을 통해 읽기와 쓰기의 충돌을 줄이는 방식**입니다.

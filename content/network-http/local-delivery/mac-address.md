@@ -23,9 +23,33 @@ references:
 
 원격 서버에 접속하는 경우 첫 프레임의 목적지 MAC은 보통 게이트웨이의 MAC입니다. 반면 IP 헤더에는 최종 서버의 주소가 들어 있습니다.
 
-```text
-첫 링크: 클라이언트 MAC → 게이트웨이 MAC
-다음 링크: 라우터 출력 MAC → 다음 홉 MAC
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "홉마다 재작성되는 링크 계층 MAC 주소",
+  "description": "IP 헤더의 최종 목적지는 유지되지만 이더넷 프레임의 출발지·목적지 MAC 주소는 각 링크 구간마다 다음 홉 기준으로 바뀝니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "link1",
+        "label": "첫 링크 구간",
+        "badge": "L2 프레임 1",
+        "detail": "클라이언트 MAC → 게이트웨이 MAC으로 프레임을 전달합니다.",
+        "tone": "primary"
+      },
+      {
+        "id": "link2",
+        "label": "다음 링크 구간",
+        "badge": "L2 프레임 2",
+        "detail": "라우터 출력 MAC → 다음 홉 MAC으로 헤더를 새로 구성해 전달합니다.",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 라우터는 다음 링크에 맞는 새 프레임을 만듭니다. 따라서 일반적인 IP 전달에서는 최종 IP 목적지가 유지되더라도 링크 주소는 홉마다 바뀔 수 있습니다.

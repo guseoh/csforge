@@ -4,7 +4,7 @@
     "contentKey": "java.core.functional.functional-interface.q1",
     "promptMarkdown": "함수형 인터페이스의 핵심 조건은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.functional-interface"
@@ -43,7 +43,7 @@
     "contentKey": "java.core.functional.functional-interface.q2",
     "promptMarkdown": "`@FunctionalInterface`의 주된 역할은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.functional-interface"
@@ -82,7 +82,7 @@
     "contentKey": "java.core.functional.functional-interface.q3",
     "promptMarkdown": "문자열을 받아 boolean을 반환하는 동작에 가장 자연스러운 표준 타입은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.functional-interface"
@@ -121,7 +121,7 @@
     "contentKey": "java.core.functional.functional-interface.q4",
     "promptMarkdown": "다음 인터페이스에 대해 옳은 것은?\n\n```java\ninterface Action {\n    void run();\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.functional-interface"
@@ -160,7 +160,7 @@
     "contentKey": "java.core.functional.functional-interface.q5",
     "promptMarkdown": "다음 조건에서 `use(x -> x.trim())`을 호출한다.\n\n- `Transform`과 `Normalizer`는 모두 `String`을 받아 `String`을 반환하는 하나의 추상 `apply`를 제공한다.\n- `use`는 두 인터페이스 타입으로 오버로드되어 있다.\n\n어떤 문제가 생길 수 있으며 어떻게 해결해야 하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.functional-interface"
@@ -199,7 +199,7 @@
     "contentKey": "java.core.functional.behavior-parameterization.q1",
     "promptMarkdown": "동작 매개변수화의 핵심 효과는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.behavior-parameterization"
@@ -238,7 +238,7 @@
     "contentKey": "java.core.functional.behavior-parameterization.q2",
     "promptMarkdown": "`select(users, rule)`이 내부에서 각 사용자에 `rule.test(user)`를 호출한다. 여기서 `rule`의 역할은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.behavior-parameterization"
@@ -277,7 +277,7 @@
     "contentKey": "java.core.functional.behavior-parameterization.q3",
     "promptMarkdown": "`Function<User, String>`을 받은 메서드가 가장 자연스럽게 할 수 있는 일은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.behavior-parameterization"
@@ -316,7 +316,7 @@
     "contentKey": "java.core.functional.behavior-parameterization.q4",
     "promptMarkdown": "다음 중 동작 매개변수화로 가장 잘 개선되는 중복은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.behavior-parameterization"
@@ -355,7 +355,7 @@
     "contentKey": "java.core.functional.behavior-parameterization.q5",
     "promptMarkdown": "동작을 람다 하나로 넘기기보다 이름 있는 클래스가 더 적절할 수 있는 경우는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.behavior-parameterization"
@@ -394,7 +394,7 @@
     "contentKey": "java.core.functional.behavior-parameterization.q6",
     "promptMarkdown": "다음 두 호출에서 공통 부분과 변화 부분을 올바르게 설명한 것은?\n\n```java\nselect(data, x -> x > 0);\nselect(data, x -> x % 2 == 0);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.behavior-parameterization"
@@ -433,7 +433,7 @@
     "contentKey": "java.core.functional.behavior-parameterization.q7",
     "promptMarkdown": "같은 주문 목록 순회 코드에서 할인 정책만 바뀐다. 정책을 if/else 플래그로 늘리는 대신 함수형 인터페이스를 전달할 때 얻은 변화와 주의점을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.behavior-parameterization"
@@ -446,7 +446,7 @@
     "contentKey": "java.core.functional.lambda-target-typing.q1",
     "promptMarkdown": "`x -> x.length()`만 보고 x의 타입을 확정할 수 없는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.lambda-target-typing"
@@ -485,7 +485,7 @@
     "contentKey": "java.core.functional.lambda-target-typing.q2",
     "promptMarkdown": "다음 선언에서 람다의 대상 타입은?\n\n```java\nFunction<String, Integer> f = text -> text.length();\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.lambda-target-typing"
@@ -524,7 +524,7 @@
     "contentKey": "java.core.functional.lambda-target-typing.q3",
     "promptMarkdown": "다음 선언이 허용되지 않은 주된 이유는?\n\n```java\nvar f = x -> x + 1;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.lambda-target-typing"
@@ -563,7 +563,7 @@
     "contentKey": "java.core.functional.lambda-target-typing.q4",
     "promptMarkdown": "다음 오버로드가 있을 때 `use(x -> x.toString())` 호출에서 생길 수 있는 문제는?\n\n```java\nvoid use(Function<String, String> f) { }\nvoid use(UnaryOperator<Object> f) { }\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.lambda-target-typing"
@@ -602,7 +602,7 @@
     "contentKey": "java.core.functional.lambda-target-typing.q5",
     "promptMarkdown": "`Predicate<String>`과 `Function<String, Boolean>`을 구분하는 가장 정확한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.lambda-target-typing"
@@ -641,7 +641,7 @@
     "contentKey": "java.core.functional.lambda-target-typing.q6",
     "promptMarkdown": "`execute(...)`가 서로 다른 두 함수형 오버로드를 제공해 `String::length`의 대상이 모호하다. 다음 중 대상을 가장 직접적으로 고정하는 표현은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.lambda-target-typing"
@@ -680,7 +680,7 @@
     "contentKey": "java.core.functional.lambda-target-typing.q7",
     "promptMarkdown": "람다 본문에서 검사 예외를 그대로 던질 수 있는지를 무엇이 결정하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.lambda-target-typing"
@@ -719,7 +719,7 @@
     "contentKey": "java.core.functional.lambda-capture-effectively-final.q1",
     "promptMarkdown": "람다가 캡처하는 지역 변수에 요구되는 조건은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.lambda-capture-effectively-final"
@@ -758,7 +758,7 @@
     "contentKey": "java.core.functional.lambda-capture-effectively-final.q2",
     "promptMarkdown": "다음 코드가 컴파일되지 않은 이유는?\n\n```java\nint limit = 3;\nPredicate<Integer> p = n -> n < limit;\nlimit = 4;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.lambda-capture-effectively-final"
@@ -797,7 +797,7 @@
     "contentKey": "java.core.functional.lambda-capture-effectively-final.q3",
     "promptMarkdown": "다음 코드에 대해 옳은 것은?\n\n```java\nfinal List<String> names = new ArrayList<>();\nnames.add(value);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.lambda-capture-effectively-final"
@@ -836,7 +836,7 @@
     "contentKey": "java.core.functional.lambda-capture-effectively-final.q4",
     "promptMarkdown": "람다 캡처의 규칙과 스레드 안전성 관계를 가장 정확하게 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.lambda-capture-effectively-final"
@@ -875,7 +875,7 @@
     "contentKey": "java.core.functional.lambda-capture-effectively-final.q5",
     "promptMarkdown": "일반 `for`문의 반복 인덱스를 각 람다 작업에 저장하려 한다. 다음 중 안전하게 컴파일되는 방법은?\n\n```java\nfor (int i = 0; i < 3; i++) {\n    // 작업을 List<Runnable>에 저장\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.lambda-capture-effectively-final"
@@ -914,7 +914,7 @@
     "contentKey": "java.core.functional.lambda-capture-effectively-final.q6",
     "promptMarkdown": "`List<String> names`를 사실상 final 상태로 캡처한 람다가 있다. 람다 실행 전에 같은 List에 원소를 추가했다면 가능한 관찰은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.lambda-capture-effectively-final"
@@ -953,7 +953,7 @@
     "contentKey": "java.core.functional.method-reference-functional-composition.q1",
     "promptMarkdown": "`String::trim`을 람다로 풀어 쓴 것과 가장 가까운 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.method-reference-functional-composition"
@@ -992,7 +992,7 @@
     "contentKey": "java.core.functional.method-reference-functional-composition.q2",
     "promptMarkdown": "`f.andThen(g)`의 적용 순서는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.method-reference-functional-composition"
@@ -1031,7 +1031,7 @@
     "contentKey": "java.core.functional.method-reference-functional-composition.q3",
     "promptMarkdown": "메서드 참조가 람다보다 오히려 덜 명확해질 수 있는 경우는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.method-reference-functional-composition"
@@ -1070,7 +1070,7 @@
     "contentKey": "java.core.functional.method-reference-functional-composition.q4",
     "promptMarkdown": "다음 코드의 출력은?\n\n```java\nFunction<String, String> trim = String::trim;\nFunction<String, String> upper = String::toUpperCase;\nFunction<String, String> normalize = trim.andThen(upper);\nSystem.out.println(normalize.apply(\"  java  \"));\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.method-reference-functional-composition"
@@ -1109,7 +1109,7 @@
     "contentKey": "java.core.functional.functional-interface.q6",
     "promptMarkdown": "다음 API는 `Function<Path, String>`을 받는다. 구현 람다 안에서는 `Files.readString(path)`처럼 검사 `IOException`이 발생할 수 있다. 표준 `Function`의 계약과 검사 예외가 맞지 않을 때 왜 그대로 던질 수 없는지 설명하고, 예외를 감싸는 방법과 검사 예외를 선언하는 별도 함수형 인터페이스를 만드는 방법의 절충점을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.functional-interface"
@@ -1122,7 +1122,7 @@
     "contentKey": "java.core.functional.behavior-parameterization.q8",
     "promptMarkdown": "`select(users, rule)`은 모든 User를 순회하며 `rule.test(user)`를 호출한다. 새 규칙이 각 User마다 원격 권한 API를 호출하기 시작하자 1,000명의 목록 처리에서 원격 호출도 1,000번 발생했다. 동작 매개변수화 자체는 유지하면서 이 설계에서 무엇을 다시 분리해야 하는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.behavior-parameterization"
@@ -1135,7 +1135,7 @@
     "contentKey": "java.core.functional.lambda-capture-effectively-final.q7",
     "promptMarkdown": "`final List<Integer> results = new ArrayList<>();`를 여러 비동기 작업의 람다가 캡처하고 각 작업이 `results.add(value)`를 호출한다. 참조 변수가 final이므로 이 코드는 컴파일될 수 있다. 그렇다고 스레드 안전한 것은 아닌 이유와 안전한 대안을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.lambda-capture-effectively-final"
@@ -1148,7 +1148,7 @@
     "contentKey": "java.core.functional.method-reference-functional-composition.q5",
     "promptMarkdown": "`normalize = trim.andThen(parse).andThen(validate)`처럼 Function을 조합했다. `parse`가 런타임 예외를 던지면 뒤의 `validate`가 실행되지 않는다. 함수 합성이 성공 경로의 순서를 표현하는 것과 실패 처리 정책을 표현하는 것은 왜 별개인지 설명하고, 실패를 도메인 계약으로 다뤄야 한다면 어떤 선택지가 있는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.method-reference-functional-composition"
@@ -1161,7 +1161,7 @@
     "contentKey": "java.core.functional.lambda-target-typing.q8",
     "promptMarkdown": "Java 람다식 내부에서 외부 지역 변수를 참조할 때 반드시 `final` 또는 effectively final이어야 하는 이유와, 배열 `int[] sum = {0}`로 우회해 상태를 변경할 때의 위험을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.functional.lambda-target-typing"

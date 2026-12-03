@@ -4,7 +4,7 @@
     "contentKey": "network-http.core.dns.domain-hierarchy.q1",
     "promptMarkdown": "`www.api.example.com`을 조회할 때 DNS 계층과 위임(delegation)을 설명한 것으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.domain-hierarchy"
@@ -43,7 +43,7 @@
     "contentKey": "network-http.core.dns.domain-hierarchy.q2",
     "promptMarkdown": "`www.example.com`을 DNS 계층의 레이블(label)로 나누고 리졸버가 위임을 따라가는 방향을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.domain-hierarchy"
@@ -56,7 +56,7 @@
     "contentKey": "network-http.core.dns.domain-hierarchy.q3",
     "promptMarkdown": "`api.dev.example.com`과 `api.prod.example.com`이 모두 `api`라는 레이블을 사용한다. 두 이름이 충돌하지 않는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.domain-hierarchy"
@@ -69,7 +69,7 @@
     "contentKey": "network-http.core.dns.stub-recursive-resolver.q1",
     "promptMarkdown": "재귀 리졸버(recursive resolver)의 역할은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.stub-recursive-resolver"
@@ -108,7 +108,7 @@
     "contentKey": "network-http.core.dns.stub-recursive-resolver.q2",
     "promptMarkdown": "스텁 리졸버와 재귀 리졸버의 역할을 구분하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.stub-recursive-resolver"
@@ -121,7 +121,7 @@
     "contentKey": "network-http.core.dns.stub-recursive-resolver.q3",
     "promptMarkdown": "권한 서버에서는 `api.example.com`이 새 IP로 보이지만 한 서버 애플리케이션만 계속 이전 IP에 연결한다. OS 도구로 조회한 결과와 JVM 내부 조회 결과도 서로 다르다. 스텁·OS·런타임·재귀 리졸버 캐시를 구분해 진단 순서를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.stub-recursive-resolver"
@@ -134,7 +134,7 @@
     "contentKey": "network-http.core.dns.authoritative-server.q1",
     "promptMarkdown": "권한 DNS 서버(authoritative server)가 제공하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.authoritative-server"
@@ -173,7 +173,7 @@
     "contentKey": "network-http.core.dns.authoritative-server.q2",
     "promptMarkdown": "권한 응답과 캐시 응답의 차이를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.authoritative-server"
@@ -186,7 +186,7 @@
     "contentKey": "network-http.core.dns.authoritative-server.q3",
     "promptMarkdown": "권한 DNS의 api.example.com은 10:00에 203.0.113.20으로 변경됐습니다. 10:01에도 리졸버 A는 203.0.113.10(TTL 120초), 리졸버 B는 새 주소를 반환합니다. 어느 계층을 비교하고 전환 전에 어떤 조치를 해야 할까요?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.authoritative-server"
@@ -199,7 +199,7 @@
     "contentKey": "network-http.core.dns.iterative-resolution.q1",
     "promptMarkdown": "반복 DNS 질의(iterative query)에서 서버가 최종 답을 직접 가지고 있지 않을 때 반환할 수 있는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.iterative-resolution"
@@ -238,7 +238,7 @@
     "contentKey": "network-http.core.dns.iterative-resolution.q2",
     "promptMarkdown": "재귀 리졸버가 필요할 때 루트·TLD·권한 서버를 차례로 질의하는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.iterative-resolution"
@@ -251,7 +251,7 @@
     "contentKey": "network-http.core.dns.iterative-resolution.q3",
     "promptMarkdown": "TLD 서버에서는 권한 서버 위임 안내를 정상적으로 받았지만, 이어지는 권한 서버 질의는 시간 초과된다. 어디까지 정상이며 무엇을 확인해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.iterative-resolution"
@@ -264,7 +264,7 @@
     "contentKey": "network-http.core.dns.a-aaaa.q1",
     "promptMarkdown": "A와 AAAA 레코드에 대한 설명으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.a-aaaa"
@@ -303,7 +303,7 @@
     "contentKey": "network-http.core.dns.a-aaaa.q2",
     "promptMarkdown": "이중 스택(dual-stack) 클라이언트가 A와 AAAA를 함께 조회하는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.a-aaaa"
@@ -316,7 +316,7 @@
     "contentKey": "network-http.core.dns.a-aaaa.q3",
     "promptMarkdown": "AAAA 레코드는 정상인데 IPv6 경로가 없어 클라이언트가 IPv6를 먼저 시도할 때마다 지연된다. 원인과 개선 방향을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.a-aaaa"
@@ -329,7 +329,7 @@
     "contentKey": "network-http.core.dns.cname.q1",
     "promptMarkdown": "CNAME 레코드가 나타내는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.cname"
@@ -368,7 +368,7 @@
     "contentKey": "network-http.core.dns.cname.q2",
     "promptMarkdown": "CNAME 조회가 최종 A/AAAA 조회로 이어질 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.cname"
@@ -381,7 +381,7 @@
     "contentKey": "network-http.core.dns.cname.q3",
     "promptMarkdown": "CNAME 사슬이 길어 캐시가 비어 있을 때 첫 DNS 조회가 느려지고 순환 참조 위험도 커졌다. 어떻게 개선할지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.cname"
@@ -394,7 +394,7 @@
     "contentKey": "network-http.core.dns.ns-mx.q1",
     "promptMarkdown": "NS와 MX 레코드의 역할 조합으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.ns-mx"
@@ -433,7 +433,7 @@
     "contentKey": "network-http.core.dns.ns-mx.q2",
     "promptMarkdown": "MX의 우선순위(preference) 값이 메일 전달 대상 선택에 쓰이는 방식과 MX가 없을 때의 기본 규칙을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.ns-mx"
@@ -446,7 +446,7 @@
     "contentKey": "network-http.core.dns.ns-mx.q3",
     "promptMarkdown": "웹 서비스용 A/AAAA와 NS는 정상인데 메일 전달만 실패하고 MX가 없다. 암묵적 MX(implicit MX)와 Null MX를 고려해 무엇을 확인해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.ns-mx"
@@ -459,7 +459,7 @@
     "contentKey": "network-http.core.dns.dns-ttl-cache.q1",
     "promptMarkdown": "DNS TTL이 직접 제어하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.dns-ttl-cache"
@@ -498,7 +498,7 @@
     "contentKey": "network-http.core.dns.dns-ttl-cache.q2",
     "promptMarkdown": "DNS TTL을 짧게 할 때 변경 반영 속도와 질의 부하가 어떻게 바뀌는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.dns-ttl-cache"
@@ -511,7 +511,7 @@
     "contentKey": "network-http.core.dns.dns-ttl-cache.q3",
     "promptMarkdown": "서비스 전환 직전에 TTL을 5분으로 낮췄는데 일부 사용자가 하루 가까이 이전 IP를 계속 본다. 왜 그런지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.dns-ttl-cache"
@@ -524,7 +524,7 @@
     "contentKey": "network-http.core.dns.negative-cache.q1",
     "promptMarkdown": "DNS 부정 응답 캐시(negative cache)가 저장할 수 있는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.negative-cache"
@@ -563,7 +563,7 @@
     "contentKey": "network-http.core.dns.negative-cache.q2",
     "promptMarkdown": "같은 DNS 이름(`app.example.test`)의 레코드가 권한 서버에 없어서 재귀 리졸버가 NXDOMAIN(또는 해당 유형에 대한 NODATA)을 캐시했다. 관리자가 **클라이언트가 조회하는 이름은 그대로 두고** 권한 서버에 누락된 레코드를 추가했는데도 잠시 실패가 이어질 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.negative-cache"
@@ -576,7 +576,7 @@
     "contentKey": "network-http.core.dns.negative-cache.q3",
     "promptMarkdown": "새 `api.office.example.com` 레코드를 배포했는데 외부 DNS와 다른 지점에서는 정상이고 특정 사무실 사용자만 계속 NXDOMAIN을 받는다. 부정 응답 캐시를 포함해 진단 순서를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.negative-cache"
@@ -589,7 +589,7 @@
     "contentKey": "network-http.core.dns.dns-failure.q1",
     "promptMarkdown": "DNS 실패와 HTTP 애플리케이션 실패를 구분하는 방법으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.dns-failure"
@@ -628,7 +628,7 @@
     "contentKey": "network-http.core.dns.dns-failure.q2",
     "promptMarkdown": "DNS 시간 초과와 NXDOMAIN의 의미 차이를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.dns-failure"
@@ -641,7 +641,7 @@
     "contentKey": "network-http.core.dns.dns-failure.q3",
     "promptMarkdown": "재귀 리졸버의 지연이 증가하자 수백 개 애플리케이션 인스턴스가 각각 즉시 5회씩 DNS 재시도를 시작했다. 리졸버 CPU와 네트워크가 더 포화되고 요청 시간 초과도 늘어나는 상황에서 왜 장애가 증폭되는지, 재시도 정책을 어떻게 바꿔야 하는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.dns-failure"
@@ -654,7 +654,7 @@
     "contentKey": "network-http.core.dns.a-aaaa.q5",
     "promptMarkdown": "운영 서버 IP를 블루-그린 전환(DNS Cutover)할 때, 기존 DNS A 레코드의 `TTL`이 `86400`(24시간)으로 설정되어 있었다. 무중단 전환을 위해 사전에 취해야 할 가장 올바른 조치는?\n\n```text\napi.example.com.  86400  IN  A  203.0.113.10\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.a-aaaa"
@@ -693,7 +693,7 @@
     "contentKey": "network-http.core.dns.a-aaaa.q6",
     "promptMarkdown": "Java 애플리케이션이 AWS RDS/ALB처럼 IP가 수시로 바뀌는 도메인을 호출할 때 `networkaddress.cache.ttl` DNS 캐시 설정을 확인해야 하는 실무 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.dns.a-aaaa"

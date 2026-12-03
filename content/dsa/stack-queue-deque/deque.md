@@ -21,9 +21,49 @@ references:
 
 덱(deque, double-ended queue)은 앞과 뒤 양쪽 끝에서 원소를 삽입하고 삭제할 수 있는 자료구조다.
 
-```text
-앞에 추가 ← [A][B][C] → 뒤에 추가
-앞에서 제거 ←       → 뒤에서 제거
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "덱(Deque)의 양쪽 끝 삽입·삭제 구조",
+  "description": "덱(Double-Ended Queue)은 앞쪽(front)과 뒤쪽(rear) 양단 모두에서 원소 삽입과 제거를 수행할 수 있습니다.",
+  "params": {
+    "rows": [
+      {
+        "label": "Deque 양단 연산",
+        "annotation": "앞·뒤 모두 삽입 및 삭제 가능",
+        "cells": [
+          {
+            "value": "앞 삽입/제거",
+            "sublabel": "add/pollFirst",
+            "tone": "success"
+          },
+          {
+            "value": "A",
+            "sublabel": "front",
+            "tone": "primary"
+          },
+          {
+            "value": "B",
+            "sublabel": "middle",
+            "tone": "neutral"
+          },
+          {
+            "value": "C",
+            "sublabel": "rear",
+            "tone": "primary"
+          },
+          {
+            "value": "뒤 삽입/제거",
+            "sublabel": "add/pollLast",
+            "tone": "success"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 한쪽 끝에서만 넣고 빼면 스택처럼 사용할 수 있고, 뒤에 넣고 앞에서 빼면 큐처럼 사용할 수 있다. 하지만 양끝 연산을 제공한다는 것이 임의의 중간 위치 접근이나 우선순위 정렬까지 제공한다는 뜻은 아니다.

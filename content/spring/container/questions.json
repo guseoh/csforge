@@ -4,7 +4,7 @@
     "contentKey": "spring.core.container.bean-definition.q1",
     "promptMarkdown": "BeanDefinition과 실제 Bean 객체의 관계를 가장 정확히 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.container.bean-definition"
@@ -43,7 +43,7 @@
     "contentKey": "spring.core.container.bean-definition.q2",
     "promptMarkdown": "어떤 `@Lazy` singleton Bean의 생성자가 예외를 던진다. Bean 정의 등록은 성공했고 애플리케이션도 시작됐지만 첫 조회에서 실패했다. 이 현상이 가능한 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.container.bean-definition"
@@ -56,7 +56,7 @@
     "contentKey": "spring.core.container.application-context.q1",
     "promptMarkdown": "ApplicationContext를 단순한 Bean 저장소보다 더 넓은 컨테이너로 보는 이유를 두 가지 이상 적어라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.container.application-context"
@@ -69,7 +69,7 @@
     "contentKey": "spring.core.container.application-context.q2",
     "promptMarkdown": "시작 중 `NoUniqueBeanDefinitionException`이 발생했다. 다음 단계 중 어느 문제에 가장 가까운가?\n\n1. 설정 파일 파싱\n2. Bean 정의 등록\n3. 의존성 해결\n4. Bean 메서드 실행\n\n해당 단계를 고르고 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.container.application-context"
@@ -82,7 +82,7 @@
     "contentKey": "spring.core.container.singleton-identity.q1",
     "promptMarkdown": "Spring singleton scope에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.container.singleton-identity"
@@ -121,7 +121,7 @@
     "contentKey": "spring.core.container.singleton-identity.q2",
     "promptMarkdown": "singleton `PriceService`에 `private Long currentMemberId;`를 두고 요청마다 값을 저장한다. 동시에 두 요청이 들어왔을 때 어떤 문제가 생길 수 있고 왜 그런가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.container.singleton-identity"
@@ -134,7 +134,7 @@
     "contentKey": "spring.core.container.bean-definition.q3",
     "promptMarkdown": "Spring 컨테이너 기동 과정에서 `BeanDefinition`을 수정하거나 플레이스홀더(`${...}`)를 해석하는 확장 지점과, 실제 생성된 Bean 인스턴스를 AOP 프록시 등으로 감싸는 확장 지점의 올바른 짝은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.container.bean-definition",
@@ -174,7 +174,7 @@
     "contentKey": "spring.core.container.bean-definition.q4",
     "promptMarkdown": "다음 코드에서 `@Lazy`가 붙은 `HeavyReportGenerator` Bean이 있을 때 기동 시점과 런타임 동작으로 가장 정확한 것은?\n```java\n@Component\n@Lazy\npublic class HeavyReportGenerator {\n    public HeavyReportGenerator() {\n        throw new IllegalStateException(\"missing native font\");\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.container.bean-definition"
@@ -213,7 +213,7 @@
     "contentKey": "spring.core.container.application-context.q3",
     "promptMarkdown": "`ApplicationContext` 부트스트랩 과정에서 단일 Bean의 초기화 및 후처리 순서로 가장 올바른 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.container.application-context",
@@ -253,7 +253,7 @@
     "contentKey": "spring.core.container.application-context.q4",
     "promptMarkdown": "다음 중 `ApplicationContext`에 Bean으로 등록하기에 **가장 부적절한** 객체는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.container.application-context"
@@ -292,7 +292,7 @@
     "contentKey": "spring.core.container.singleton-identity.q3",
     "promptMarkdown": "다음 Spring `@Service` 코드가 다중 요청 환경에서 치명적인 동시성 버그를 일으키는 이유는?\n```java\n@Service\npublic class DiscountCalculator {\n    private int lastDiscountRate;\n\n    public int apply(Order order, int rate) {\n        this.lastDiscountRate = rate;\n        return order.totalAmount() * (100 - this.lastDiscountRate) / 100;\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.container.singleton-identity"
@@ -331,7 +331,7 @@
     "contentKey": "spring.core.container.singleton-identity.q4",
     "promptMarkdown": "Java의 고전적 `static` Singleton 패턴과 Spring 컨테이너의 `singleton` Bean scope의 핵심 차이로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.container.singleton-identity"

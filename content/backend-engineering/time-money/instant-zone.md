@@ -28,12 +28,57 @@ references:
 
 주문 생성이나 결제 승인처럼 이미 발생한 사건은 세계 어디서 보더라도 같은 순간이어야 합니다.
 
-```text
-결제 승인 시점
-2026-09-15T00:30:00Z
-        │
-        ├─ Asia/Seoul에서 표시 → 09:30
-        └─ America/New_York에서 표시 → 지역 규칙에 따른 시각
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "단일 절대 시점(UTC Instant)과 지역별 시간대 표시",
+  "description": "결제 승인처럼 이미 발생한 사건은 하나의 절대 시점(2026-09-15T00:30:00Z)으로 저장하고, 화면 표시 시점에 각 지역 시간대 규칙으로 변환합니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "instant",
+        "title": "절대 사건 시점 (Canonical Instant)",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "utc",
+            "label": "결제 승인 시점 (UTC)",
+            "detail": "2026-09-15T00:30:00Z — 세계 어디서나 동일한 순간",
+            "badge": "Instant",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "id": "zones",
+        "title": "지역 시간대별 표시 (Presentation)",
+        "tone": "success",
+        "nodes": [
+          {
+            "id": "seoul",
+            "label": "Asia/Seoul 표시",
+            "detail": "2026-09-15 09:30 (UTC+09:00)",
+            "badge": "KST",
+            "tone": "success"
+          },
+          {
+            "id": "ny",
+            "label": "America/New_York 표시",
+            "detail": "해당 시점의 서머타임 등 지역 규칙에 따른 시각",
+            "badge": "EDT / EST",
+            "tone": "neutral"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "utc", "to": "seoul", "label": "Asia/Seoul 변환", "tone": "success" },
+      { "from": "utc", "to": "ny", "label": "America/New_York 변환", "tone": "neutral" }
+    ]
+  }
+}
 ```
 
 이런 값은 서버 기본 timezone과 분리된 절대 시점으로 저장하고 API에서도 offset/UTC 의미가 드러나게 표현하는 편이 안전합니다.
@@ -44,20 +89,50 @@ references:
 
 문제는 Java type 하나를 고르는 데서 끝나지 않습니다.
 
-```text
-외부 요청
-  │  "2026-09-15T09:30:00+09:00"
-  ▼
-API parsing
-  │
-  ▼
-application의 시간 의미
-  │
-  ▼
-DB 저장 형식
-  │
-  ▼
-응답/화면의 지역 시간 변환
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "API·애플리케이션·DB·화면 전반의 시간 의미 일관성 파이프라인",
+  "description": "시간 오류를 막으려면 Java 타입 선택뿐 아니라 외부 입력 파싱부터 DB 저장, 응답 변환까지 전체 구간이 같은 시간 의미를 유지해야 합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "req",
+        "label": "외부 요청 입력",
+        "detail": "\"2026-09-15T09:30:00+09:00\" 등 오프셋이 포함된 문자열",
+        "tone": "neutral"
+      },
+      {
+        "id": "parse",
+        "label": "API Parsing",
+        "detail": "오프셋/시간대 정보를 잃지 않고 파싱",
+        "tone": "primary"
+      },
+      {
+        "id": "app",
+        "label": "Application 시간 의미 유지",
+        "detail": "사건 시점(Instant)과 지역 달력 시각(LocalDateTime+Zone)을 구분",
+        "badge": "Domain Meaning",
+        "tone": "primary"
+      },
+      {
+        "id": "db",
+        "label": "DB 저장 형식 일관화",
+        "detail": "TIMESTAMPTZ 등 의미에 맞는 컬럼 타입으로 저장",
+        "tone": "success"
+      },
+      {
+        "id": "view",
+        "label": "응답 / 화면의 지역 시간 변환",
+        "detail": "사용자 시간대(ZoneId)에 맞춰 최종 표시 시각 렌더링",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 각 단계가 같은 순간을 표현하는지 확인해야 합니다. DB나 serializer가 timezone 정보를 버리거나 서버 기본 timezone으로 다시 해석하면 개발 PC와 production에서 서로 다른 시간이 만들어질 수 있습니다.

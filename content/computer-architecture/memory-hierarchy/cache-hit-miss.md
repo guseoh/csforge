@@ -24,12 +24,26 @@ CPU가 메모리 주소를 요청하면 캐시는 해당 주소의 메모리 블
 
 적중이라면 가까운 캐시에서 바로 데이터를 사용할 수 있다. 미스라면 다음 메모리 계층에서 필요한 블록을 가져와 캐시 라인을 채운 뒤 원래 접근을 계속해야 한다.
 
-```text
-memory access
-    │
-    ├─ line found  → hit  → data 사용
-    │
-    └─ not found   → miss → lower level → line fill → 재개
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "메모리 접근 시 캐시 적중(Hit)과 미스(Miss) 처리 분기",
+  "description": "요청 블록이 캐시에 있으면 즉시 데이터를 반환(Hit)하고, 없으면 하위 계층에서 블록을 가져와 라인을 채운 뒤 접근을 재개(Miss)한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      { "id": "req", "label": "메모리 접근 요청", "detail": "CPU가 대상 주소의 블록이 현재 캐시에 유효하게 있는지 조회한다.", "tone": "primary",
+        "branches": [
+          { "label": "캐시 적중 (Hit)", "condition": "유효 라인 발견", "detail": "가까운 캐시에서 데이터를 즉시 반환해 사용한다.", "tone": "success" },
+          { "label": "캐시 미스 (Miss)", "condition": "라인 없음", "detail": "하위 계층 접근 → 필요 시 교체 → 라인 채우기 후 원래 접근을 재개한다.", "tone": "danger" }
+        ]
+      },
+      { "id": "resume", "label": "데이터 사용 및 실행 재개", "detail": "적중 데이터 또는 새로 채운 라인으로 명령어 실행을 이어간다.", "tone": "success" }
+    ]
+  }
+}
 ```
 
 ### 미스가 나면 기존 라인을 내보내야 할 수도 있다

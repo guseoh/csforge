@@ -89,6 +89,7 @@ public class WrongNoteSearchRepository {
         if (criteria.level() != null) predicates.add(builder.equal(concept.get("level"), criteria.level()));
         if (criteria.difficulty() != null) predicates.add(builder.equal(question.get("difficulty"), criteria.difficulty()));
         if (criteria.status() != null) predicates.add(builder.equal(root.get("status"), criteria.status()));
+        if (criteria.reasonCategory() != null) predicates.add(builder.equal(root.get("reasonCategory"), criteria.reasonCategory()));
         addReviewPredicate(builder, query, question, criteria, predicates);
         addAnalysisPredicate(builder, query, root, criteria, predicates);
         return predicates.toArray(Predicate[]::new);

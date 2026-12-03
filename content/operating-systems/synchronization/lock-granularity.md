@@ -32,13 +32,95 @@ references:
 
 예를 들어 해시 테이블을 버킷별 락으로 나누면 서로 다른 버킷의 갱신은 동시에 진행할 수 있다. 하지만 크기 조정(resize)처럼 여러 버킷의 매핑을 한꺼번에 변경하는 연산은 하나의 버킷 락만으로 보호할 수 없다.
 
-```text
-L0 → bucket 0
-L1 → bucket 1
-L2 → bucket 2
-
-resize → 여러 bucket을 함께 변경
-       → 추가 동기화 필요
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "버킷별 세밀한 락 분할과 다중 버킷 변경(resize)의 동기화 경계이다",
+  "description": "평상시에는 L0·L1·L2가 각 버킷을 독립 보호하지만, resize처럼 여러 버킷을 동시에 변경할 때는 추가적인 전역 동기화가 필요하다.",
+  "params": {
+    "layers": [
+      {
+        "id": "locks",
+        "title": "세밀한 버킷 락",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "l0",
+            "label": "락 L0",
+            "tone": "primary"
+          },
+          {
+            "id": "l1",
+            "label": "락 L1",
+            "tone": "primary"
+          },
+          {
+            "id": "l2",
+            "label": "락 L2",
+            "tone": "primary"
+          }
+        ]
+      },
+      {
+        "id": "buckets",
+        "title": "분할된 자료구조 버킷",
+        "tone": "success",
+        "nodes": [
+          {
+            "id": "b0",
+            "label": "bucket 0"
+          },
+          {
+            "id": "b1",
+            "label": "bucket 1"
+          },
+          {
+            "id": "b2",
+            "label": "bucket 2"
+          }
+        ]
+      },
+      {
+        "id": "global",
+        "title": "다중 버킷 변경 연산",
+        "tone": "warning",
+        "nodes": [
+          {
+            "id": "resize",
+            "label": "resize 연산",
+            "detail": "여러 bucket을 함께 변경하므로 추가 동기화 필요",
+            "tone": "warning"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "l0",
+        "to": "b0",
+        "label": "단독 보호"
+      },
+      {
+        "from": "l1",
+        "to": "b1",
+        "label": "단독 보호"
+      },
+      {
+        "from": "l2",
+        "to": "b2",
+        "label": "단독 보호"
+      },
+      {
+        "from": "resize",
+        "to": "buckets",
+        "label": "다중 버킷 조정",
+        "tone": "warning"
+      }
+    ]
+  }
+}
 ```
 
 세밀한 잠금에서 어려운 점은 락 수 자체가 아니라 **여러 락을 동시에 필요로 하는 연산의 불변 조건과 획득 순서**다. 획득 순서가 일관되지 않으면 교착 상태 가능성도 커진다.

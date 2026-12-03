@@ -4,7 +4,7 @@
     "contentKey": "java.core.streams.stream-pipeline-laziness.q1",
     "promptMarkdown": "Stream 파이프라인에서 결과 계산을 위한 평가가 보통 시작되는 계기는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-pipeline-laziness"
@@ -43,7 +43,7 @@
     "contentKey": "java.core.streams.stream-pipeline-laziness.q2",
     "promptMarkdown": "다음 코드에서 보장되는 출력 순서는?\n\n```java\nStream<Integer> s = Stream.of(1, 2);\nSystem.out.print(\"|\");\ns.forEachOrdered(System.out::print);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-pipeline-laziness"
@@ -82,7 +82,7 @@
     "contentKey": "java.core.streams.stream-pipeline-laziness.q3",
     "promptMarkdown": "다음 중 단축 평가(short-circuit) 성격을 가진 최종 연산은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-pipeline-laziness"
@@ -121,7 +121,7 @@
     "contentKey": "java.core.streams.stream-pipeline-laziness.q4",
     "promptMarkdown": "하나의 Stream에 `count()`를 실행한 뒤 같은 Stream에 다시 `toList()`를 호출하면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-pipeline-laziness"
@@ -160,7 +160,7 @@
     "contentKey": "java.core.streams.stream-pipeline-laziness.q5",
     "promptMarkdown": "`Stream.of(1, 2, 3).filter(x -> x > 1).findFirst()`의 결과는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-pipeline-laziness"
@@ -199,7 +199,7 @@
     "contentKey": "java.core.streams.stream-pipeline-laziness.q6",
     "promptMarkdown": "`filter`와 `map`을 연결했지만 최종 연산을 호출하지 않았다. `map` 내부 로그가 나오지 않는 이유로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-pipeline-laziness"
@@ -238,7 +238,7 @@
     "contentKey": "java.core.streams.stream-pipeline-laziness.q7",
     "promptMarkdown": "다음 파이프라인의 평가가 시작되려면 어떤 종류의 연산을 추가로 호출해야 하는가?\n\n```java\nStream<String> stream = names.stream()\n        .filter(name -> {\n            System.out.println(name);\n            return name.length() > 3;\n        });\n```",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-pipeline-laziness"
@@ -256,7 +256,7 @@
     "contentKey": "java.core.streams.stream-map-filter-flatmap.q1",
     "promptMarkdown": "`map`은 일반적으로 원소의 형태를 어떻게 바꾸는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-map-filter-flatmap"
@@ -295,7 +295,7 @@
     "contentKey": "java.core.streams.stream-map-filter-flatmap.q2",
     "promptMarkdown": "`filter`가 수행하는 일은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-map-filter-flatmap"
@@ -334,7 +334,7 @@
     "contentKey": "java.core.streams.stream-map-filter-flatmap.q3",
     "promptMarkdown": "`List<List<Integer>>`의 모든 Integer를 하나의 `List<Integer>`로 모으려 할 때 핵심 연산은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-map-filter-flatmap"
@@ -373,7 +373,7 @@
     "contentKey": "java.core.streams.stream-map-filter-flatmap.q4",
     "promptMarkdown": "두 원소를 가진 `first`와 한 원소를 가진 `second`를 다음처럼 펼치면 `count()` 결과는?\n\n```java\nStream.of(first, second)\n        .flatMap(List::stream)\n        .count();\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-map-filter-flatmap"
@@ -412,7 +412,7 @@
     "contentKey": "java.core.streams.stream-map-filter-flatmap.q5",
     "promptMarkdown": "매핑 함수가 빈 Stream을 반환하는 `flatMap`의 효과는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-map-filter-flatmap"
@@ -451,7 +451,7 @@
     "contentKey": "java.core.streams.stream-map-filter-flatmap.q6",
     "promptMarkdown": "다음 코드가 실패할 수 있는 이유는?\n\n```java\nlong total = nested\n        .filter(s -> s.count() > 0)\n        .mapToLong(Stream::count)\n        .sum();\n```\n\n`nested`의 타입은 `Stream<Stream<Integer>>`다.",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-map-filter-flatmap"
@@ -490,7 +490,7 @@
     "contentKey": "java.core.streams.stream-reduce.q1",
     "promptMarkdown": "정수 합계를 `reduce`할 때 자연스러운 항등원은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-reduce"
@@ -529,7 +529,7 @@
     "contentKey": "java.core.streams.stream-reduce.q2",
     "promptMarkdown": "reduce의 항등원이 만족해야 하는 성질은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-reduce"
@@ -568,7 +568,7 @@
     "contentKey": "java.core.streams.stream-reduce.q3",
     "promptMarkdown": "Stream.reduce의 계약과 명시적인 왼쪽 누적을 구분하려 한다. 다음 반복문의 result는?\n\n```java\nint result = 0;\nfor (int value : new int[] {1, 2, 3}) {\n    result = result - value;\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-reduce"
@@ -607,7 +607,7 @@
     "contentKey": "java.core.streams.stream-reduce.q4",
     "promptMarkdown": "다음 중 `reduce`보다 Collector가 의도를 더 직접적으로 표현하는 작업은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-reduce"
@@ -646,7 +646,7 @@
     "contentKey": "java.core.streams.collectors-grouping-partitioning.q1",
     "promptMarkdown": "`groupingBy(User::team)`의 대표 결과 형태는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.collectors-grouping-partitioning"
@@ -685,7 +685,7 @@
     "contentKey": "java.core.streams.collectors-grouping-partitioning.q2",
     "promptMarkdown": "`partitioningBy(user -> user.score() >= 60)`의 Map 키 타입은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.collectors-grouping-partitioning"
@@ -724,7 +724,7 @@
     "contentKey": "java.core.streams.collectors-grouping-partitioning.q3",
     "promptMarkdown": "그룹별 개수만 구하고 싶을 때 `groupingBy`의 후속 수집기로 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.collectors-grouping-partitioning"
@@ -763,7 +763,7 @@
     "contentKey": "java.core.streams.collectors-grouping-partitioning.q4",
     "promptMarkdown": "`groupingBy` 결과 Map의 키 순회 순서를 입력의 원소 순서(encounter order)라고 가정하면 안 되는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.collectors-grouping-partitioning"
@@ -802,7 +802,7 @@
     "contentKey": "java.core.streams.collectors-grouping-partitioning.q5",
     "promptMarkdown": "`groupingBy`의 후속에 `mapping(User::name, toSet())`을 사용하는 목적은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.collectors-grouping-partitioning"
@@ -841,7 +841,7 @@
     "contentKey": "java.core.streams.collectors-grouping-partitioning.q6",
     "promptMarkdown": "외부 `Map<String, List<User>>`를 만들고 Stream의 `forEach`에서 직접 수정하는 대신 `groupingBy`를 사용하면 얻는 주요 이점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.collectors-grouping-partitioning"
@@ -880,7 +880,7 @@
     "contentKey": "java.core.streams.tomap-duplicate-keys.q1",
     "promptMarkdown": "`Collectors.toMap(keyMapper, valueMapper)`에서 중복 키가 생겼을 때 기본적으로 기대할 동작은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.tomap-duplicate-keys"
@@ -919,7 +919,7 @@
     "contentKey": "java.core.streams.tomap-duplicate-keys.q2",
     "promptMarkdown": "다음 병합 함수의 정책은?\n\n```java\n(oldValue, newValue) -> newValue\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.tomap-duplicate-keys"
@@ -958,7 +958,7 @@
     "contentKey": "java.core.streams.tomap-duplicate-keys.q3",
     "promptMarkdown": "`toMap`에 병합 함수를 넣기 전에 가장 먼저 결정해야 하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.tomap-duplicate-keys"
@@ -997,7 +997,7 @@
     "contentKey": "java.core.streams.tomap-duplicate-keys.q4",
     "promptMarkdown": "records가 `(A,1)`, `(B,2)`, `(A,3)`이고 같은 키의 값은 `Integer::sum`으로 병합한다. 최종 A의 값은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.tomap-duplicate-keys"
@@ -1036,7 +1036,7 @@
     "contentKey": "java.core.streams.stream-side-effects-noninterference.q1",
     "promptMarkdown": "Stream의 비간섭(non-interference)이 요구하는 핵심과 가장 가까운 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-side-effects-noninterference"
@@ -1075,7 +1075,7 @@
     "contentKey": "java.core.streams.stream-side-effects-noninterference.q2",
     "promptMarkdown": "Stream에서 동작이 상태에 의존하지 않는 사례는 무엇인가요?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-side-effects-noninterference"
@@ -1114,7 +1114,7 @@
     "contentKey": "java.core.streams.stream-side-effects-noninterference.q3",
     "promptMarkdown": "병렬 Stream에서 외부 `ArrayList`에 `forEach(list::add)`를 실행할 때 가장 큰 문제는 무엇인가요?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-side-effects-noninterference"
@@ -1153,7 +1153,7 @@
     "contentKey": "java.core.streams.stream-side-effects-noninterference.q4",
     "promptMarkdown": "Stream 파이프라인이 처리 중인 원본 List에서 직접 `remove`를 호출하지 말아야 하는 이유는 무엇인가요?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-side-effects-noninterference"
@@ -1192,7 +1192,7 @@
     "contentKey": "java.core.streams.stream-side-effects-noninterference.q5",
     "promptMarkdown": "다음 코드를 순차 Stream에서만 실행하면 결과 List를 만들 수는 있다. 그래도 설계상 주의할 이유는?\n\n```java\nList<Integer> out = new ArrayList<>();\ninput.stream()\n        .filter(x -> x > 0)\n        .forEach(out::add);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-side-effects-noninterference"
@@ -1231,7 +1231,7 @@
     "contentKey": "java.core.streams.stream-side-effects-noninterference.q6",
     "promptMarkdown": "Stream 처리 중 각 원소마다 외부 API를 호출해야 한다. 부수 효과가 요구사항이라면 실행 순서, 재시도, 일부 요청만 성공한 경우를 어떻게 설계해야 하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-side-effects-noninterference"
@@ -1270,7 +1270,7 @@
     "contentKey": "java.core.streams.parallel-stream-tradeoffs.q1",
     "promptMarkdown": "병렬 Stream 선택 시 가장 먼저 확인할 기준은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.parallel-stream-tradeoffs"
@@ -1309,7 +1309,7 @@
     "contentKey": "java.core.streams.parallel-stream-tradeoffs.q2",
     "promptMarkdown": "병렬 Stream의 작업자 수와 실행 풀에 대해 가장 안전한 설명은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.parallel-stream-tradeoffs"
@@ -1348,7 +1348,7 @@
     "contentKey": "java.core.streams.parallel-stream-tradeoffs.q3",
     "promptMarkdown": "다음 작업을 병렬 Stream으로 처리할 때 특히 주의해야 하는 이유는?\n\n```java\nList<Response> responses = items.parallelStream()\n        .map(this::callBlockingRemote)\n        .toList();\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.parallel-stream-tradeoffs"
@@ -1387,7 +1387,7 @@
     "contentKey": "java.core.streams.parallel-stream-tradeoffs.q4",
     "promptMarkdown": "`forEachOrdered`를 사용하면 얻는 것과 잃을 수 있는 것으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.parallel-stream-tradeoffs"
@@ -1426,7 +1426,7 @@
     "contentKey": "java.core.streams.parallel-stream-tradeoffs.q5",
     "promptMarkdown": "뺄셈으로 병렬 `reduce`를 수행하면서 각 원소 처리 때 외부 카운터도 증가시킨다. 이 조합이 위험한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.parallel-stream-tradeoffs"
@@ -1465,7 +1465,7 @@
     "contentKey": "java.core.streams.parallel-stream-tradeoffs.q6",
     "promptMarkdown": "병렬 Stream 전환을 운영 환경에 적용하기 전 검증 순서로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.parallel-stream-tradeoffs"
@@ -1504,7 +1504,7 @@
     "contentKey": "java.core.streams.stream-reduce.q5",
     "promptMarkdown": "다음 축약을 검토한다. values는 null이 아닌 Integer들의 목록이다.\n\n```java\nint result = values.stream()\n        .reduce(0, (a, b) -> a - b);\n```\n\n이 호출이 순차 Stream에서도 reduce의 요구를 충족하는지, 병렬로 나누어 계산할 때 어떤 문제가 생기는지 항등원과 결합 법칙의 반례로 설명하라. 반드시 왼쪽부터 빼야 할 때의 대안도 제시하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.stream-reduce"
@@ -1517,7 +1517,7 @@
     "contentKey": "java.core.streams.tomap-duplicate-keys.q5",
     "promptMarkdown": "사용자 목록을 email을 키로 하는 Map으로 만들면서 다음 병합 함수를 사용했다.\n\n```java\nCollectors.toMap(User::email, Function.identity(), (oldValue, newValue) -> newValue)\n```\n\n나중에 같은 email의 중복 User 두 개가 입력되었지만 예외 없이 마지막 User 하나만 남았다. 이 코드가 기술적으로 동작해도 위험할 수 있는 이유와, 중복 키 정책을 어디에서 결정해야 하는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.tomap-duplicate-keys"
@@ -1530,7 +1530,7 @@
     "contentKey": "java.core.streams.parallel-stream-tradeoffs.q8",
     "promptMarkdown": "Spring Boot 웹 요청 스레드 안에서 1,000건의 외부 HTTP API 호출을 `ids.parallelStream().map(this::callExternalApi).toList()`로 병렬 처리했더니 서버 전체의 다른 요청까지 함께 멈췄다. 원인과 올바른 대안을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.streams.parallel-stream-tradeoffs"

@@ -4,7 +4,7 @@
     "contentKey": "network-http.core.ip-routing.ipv4-address.q1",
     "promptMarkdown": "한 호스트에 여러 네트워크 인터페이스가 있을 때 IPv4 주소를 이해한 것으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.ipv4-address"
@@ -43,7 +43,7 @@
     "contentKey": "network-http.core.ip-routing.ipv4-address.q2",
     "promptMarkdown": "IP 주소와 MAC 주소의 역할을 라우팅 관점에서 구분하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.ipv4-address"
@@ -56,7 +56,7 @@
     "contentKey": "network-http.core.ip-routing.ipv4-address.q3",
     "promptMarkdown": "서버에 사설 IPv4 주소 `10.0.1.10`과 별도 인터페이스의 공인 IPv4 주소가 있다. 서비스가 `10.0.1.10`에만 바인딩된 상태에서 클라이언트가 공인 주소로 접속하면 패킷은 서버까지 도착하지만 연결이 성립하지 않는다. 원인을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.ipv4-address"
@@ -69,7 +69,7 @@
     "contentKey": "network-http.core.ip-routing.prefix-subnet.q1",
     "promptMarkdown": "CIDR 프리픽스가 정하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.prefix-subnet"
@@ -108,7 +108,7 @@
     "contentKey": "network-http.core.ip-routing.prefix-subnet.q2",
     "promptMarkdown": "`/24`와 `/16` 서브넷의 주소 범위 차이를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.prefix-subnet"
@@ -121,7 +121,7 @@
     "contentKey": "network-http.core.ip-routing.prefix-subnet.q3",
     "promptMarkdown": "서비스 A는 `10.10.0.0/16`, 서비스 B는 `10.10.20.0/24`를 서로 독립된 네트워크라고 가정해 별도 환경에 배포했다. 두 환경을 VPN으로 연결하자 B로 가야 할 트래픽 일부가 A 경로로 가거나 접근 제어 규칙이 예상과 다르게 적용된다. 겹치는 프리픽스와 라우팅 관점에서 원인과 해결 순서를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.prefix-subnet"
@@ -134,7 +134,7 @@
     "contentKey": "network-http.core.ip-routing.private-public-ip.q1",
     "promptMarkdown": "사설 IPv4 주소의 일반적인 특징은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.private-public-ip"
@@ -173,7 +173,7 @@
     "contentKey": "network-http.core.ip-routing.private-public-ip.q2",
     "promptMarkdown": "사설 주소를 사용하는 호스트가 인터넷 서비스에 접근할 때 NAT/PAT를 흔히 사용하는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.private-public-ip"
@@ -186,7 +186,7 @@
     "contentKey": "network-http.core.ip-routing.private-public-ip.q3",
     "promptMarkdown": "공용 DNS api.example.com이 10.0.0.5를 반환하고 VPC 내부에서는 연결되지만 인터넷 사용자는 시간 초과됩니다. 이름 해석과 IP 경로를 구분하고 사설 백엔드를 유지하면서 어떤 진입 경계를 둘지 설명하세요.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.private-public-ip"
@@ -199,7 +199,7 @@
     "contentKey": "network-http.core.ip-routing.routing-table.q1",
     "promptMarkdown": "라우팅 테이블 항목이 직접 표현하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.routing-table"
@@ -238,7 +238,7 @@
     "contentKey": "network-http.core.ip-routing.routing-table.q2",
     "promptMarkdown": "라우팅 테이블에서 다음 홉(next hop)과 출력 인터페이스(egress interface)가 맡는 역할을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.routing-table"
@@ -251,7 +251,7 @@
     "contentKey": "network-http.core.ip-routing.routing-table.q3",
     "promptMarkdown": "목적지 `10.20.30.40`에 대한 경로는 존재하지만 패킷이 예상과 다른 인터페이스로 나간다. 같은 목적지에 `/8`, `/24`, `/32` 경로와 정책 라우팅 규칙이 있고, 선택된 다음 홉의 ARP도 간헐적으로 실패한다. 진단 순서를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.routing-table"
@@ -264,7 +264,7 @@
     "contentKey": "network-http.core.ip-routing.longest-prefix-match.q1",
     "promptMarkdown": "최장 접두사 일치(Longest-Prefix Match)는 어떤 경로를 우선하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.longest-prefix-match"
@@ -303,7 +303,7 @@
     "contentKey": "network-http.core.ip-routing.longest-prefix-match.q2",
     "promptMarkdown": "구체 경로와 기본 경로가 동시에 있을 때 경로가 선택되는 순서를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.longest-prefix-match"
@@ -316,7 +316,7 @@
     "contentKey": "network-http.core.ip-routing.longest-prefix-match.q3",
     "promptMarkdown": "새 `/32` 호스트 경로를 추가한 뒤 특정 서버 한 대만 다른 게이트웨이로 나가기 시작했다. 왜 그런지 설명하고 함께 확인할 항목을 제시하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.longest-prefix-match"
@@ -329,7 +329,7 @@
     "contentKey": "network-http.core.ip-routing.router-forwarding.q1",
     "promptMarkdown": "라우터의 기본 역할은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.router-forwarding"
@@ -368,7 +368,7 @@
     "contentKey": "network-http.core.ip-routing.router-forwarding.q2",
     "promptMarkdown": "라우터를 지날 때 목적지 IP는 유지될 수 있지만 MAC 주소는 바뀌는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.router-forwarding"
@@ -381,7 +381,7 @@
     "contentKey": "network-http.core.ip-routing.router-forwarding.q3",
     "promptMarkdown": "특정 API 호출이 중간 라우터에서 간헐적으로 사라진다. 작은 ping은 대부분 성공하지만 큰 HTTPS 요청과 특정 5-튜플(5-tuple)에서만 실패하고 ECMP 경로가 두 개다. 가능한 원인을 어떻게 나누어 확인할지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.router-forwarding"
@@ -394,7 +394,7 @@
     "contentKey": "network-http.core.ip-routing.ttl-hop-limit.q1",
     "promptMarkdown": "IPv4의 패킷 수명 제한 필드(TTL) 또는 IPv6의 홉 수 제한 필드(Hop Limit)의 목적은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.ttl-hop-limit"
@@ -433,7 +433,7 @@
     "contentKey": "network-http.core.ip-routing.ttl-hop-limit.q2",
     "promptMarkdown": "라우터를 지날 때 TTL/Hop Limit이 어떻게 바뀌며 값이 소진되면 어떤 일이 일어나는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.ttl-hop-limit"
@@ -446,7 +446,7 @@
     "contentKey": "network-http.core.ip-routing.ttl-hop-limit.q3",
     "promptMarkdown": "라우팅 루프가 있는 네트워크에서 `TTL 만료(TTL exceeded)`를 알리는 메시지가 반복해서 관찰되는 의미를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.ttl-hop-limit"
@@ -459,7 +459,7 @@
     "contentKey": "network-http.core.ip-routing.icmp.q1",
     "promptMarkdown": "ICMP가 주로 전달하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.icmp"
@@ -498,7 +498,7 @@
     "contentKey": "network-http.core.ip-routing.icmp.q2",
     "promptMarkdown": "ICMP가 TCP의 신뢰성 기능을 대신하지 않는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.icmp"
@@ -511,7 +511,7 @@
     "contentKey": "network-http.core.ip-routing.icmp.q3",
     "promptMarkdown": "방화벽이 모든 ICMP를 일괄 차단한 뒤 작은 요청은 되지만 큰 UDP·TCP 전송이 특정 경로에서 멈춘다. PMTUD와 진단 관점에서 문제를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.icmp"
@@ -524,7 +524,7 @@
     "contentKey": "network-http.core.ip-routing.ipv6-basics.q1",
     "promptMarkdown": "IPv6 주소와 로컬 이웃 탐색에 대한 설명으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.ipv6-basics"
@@ -563,7 +563,7 @@
     "contentKey": "network-http.core.ip-routing.ipv6-basics.q2",
     "promptMarkdown": "IPv6의 주소와 이웃 탐색이 IPv4와 다른 점을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.ipv6-basics"
@@ -576,7 +576,7 @@
     "contentKey": "network-http.core.ip-routing.ipv6-basics.q3",
     "promptMarkdown": "DNS는 A와 AAAA를 모두 반환하지만 IPv6 클라이언트만 API 연결에 실패한다. 백엔드 ACL이 IPv4 대역만 허용하는 상황에서 진단 순서를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.ipv6-basics"
@@ -589,7 +589,7 @@
     "contentKey": "network-http.core.ip-routing.icmp.q5",
     "promptMarkdown": "라우터의 라우팅 테이블에 `10.0.0.0/8 → NextHop A`, `10.20.0.0/16 → NextHop B`, `10.20.30.0/24 → NextHop C`, `0.0.0.0/0 → NextHop D`가 등록되어 있다. 목적지 IP `10.20.30.45` 패킷은 어디로 포워딩되는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.icmp"
@@ -628,7 +628,7 @@
     "contentKey": "network-http.core.ip-routing.icmp.q6",
     "promptMarkdown": "`traceroute` 명령어가 목적지까지의 중간 라우터 경로를 단계별로 알아내는 핵심 원리는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.ip-routing.icmp"

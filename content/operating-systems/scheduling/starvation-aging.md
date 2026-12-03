@@ -23,10 +23,66 @@ references:
 
 높은 우선순위 작업을 항상 먼저 선택한다고 하자. 낮은 우선순위 작업 L이 계속 실행 가능한 상태여도 높은 우선순위 작업이 끊임없이 도착하면 L은 계속 뒤로 밀릴 수 있다.
 
-```text
-시간 →
-H1 실행 → H2 실행 → H3 실행 → H4 ...
-L  -------------------------------- 대기
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "높은 우선순위 작업 연속 실행으로 낮은 우선순위 작업이 굶주리는 흐름이다",
+  "description": "시간이 흘러도 H1, H2, H3, H4가 계속 CPU를 선점해 L이 무기한 대기하는 기아 상황이며, 에이징으로 우선순위를 올려 해소한다.",
+  "params": {
+    "participants": [
+      {
+        "id": "cpu",
+        "label": "CPU 스케줄러",
+        "role": "우선순위 선택",
+        "tone": "primary"
+      },
+      {
+        "id": "high",
+        "label": "높은 우선순위",
+        "role": "H1, H2, H3, H4",
+        "tone": "success"
+      },
+      {
+        "id": "low",
+        "label": "낮은 우선순위 L",
+        "role": "장기 대기",
+        "tone": "danger"
+      }
+    ],
+    "steps": [
+      {
+        "from": "cpu",
+        "to": "high",
+        "label": "H1 실행",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "cpu",
+        "to": "high",
+        "label": "H2 실행",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "cpu",
+        "to": "high",
+        "label": "H3·H4 연속 실행",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "low",
+        "to": "low",
+        "label": "L은 실행 기회를 얻지 못하고 계속 대기",
+        "kind": "self",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 ![높은 우선순위 작업이 계속 도착해 낮은 우선순위 작업이 밀리고 에이징으로 실행 기회를 회복하는 흐름](/learning/operating-systems/starvation-aging.svg)

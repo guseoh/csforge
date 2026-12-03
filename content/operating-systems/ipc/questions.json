@@ -4,7 +4,7 @@
     "contentKey": "operating-systems.core.ipc.pipe.q1",
     "promptMarkdown": "파이프가 제공하는 통신 형태로 가장 알맞은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.pipe"
@@ -43,7 +43,7 @@
     "contentKey": "operating-systems.core.ipc.pipe.q2",
     "promptMarkdown": "파이프에서 읽는 쪽이 EOF를 관찰하는 조건을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.pipe"
@@ -56,7 +56,7 @@
     "contentKey": "operating-systems.core.ipc.pipe.q3",
     "promptMarkdown": "부모 프로세스가 파이프의 쓰기 끝을 닫지 않아 자식 프로세스의 `read()`가 계속 기다리는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.pipe"
@@ -69,7 +69,7 @@
     "contentKey": "operating-systems.core.ipc.signal.q1",
     "promptMarkdown": "시그널로 전달하기에 가장 적합한 내용은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.signal"
@@ -108,7 +108,7 @@
     "contentKey": "operating-systems.core.ipc.signal.q2",
     "promptMarkdown": "시그널 핸들러에서 복잡한 작업을 바로 수행하면 위험할 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.signal"
@@ -121,7 +121,7 @@
     "contentKey": "operating-systems.core.ipc.signal.q3",
     "promptMarkdown": "시그널을 메시지 큐처럼 사용해 모든 사건과 payload를 전달하려는 설계의 한계를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.signal"
@@ -134,7 +134,7 @@
     "contentKey": "operating-systems.core.ipc.shared-memory.q1",
     "promptMarkdown": "공유 메모리 IPC의 대표적인 장점으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.shared-memory"
@@ -173,7 +173,7 @@
     "contentKey": "operating-systems.core.ipc.shared-memory.q2",
     "promptMarkdown": "공유 메모리가 데이터 복사에는 유리할 수 있지만 동기화를 별도로 요구하는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.shared-memory"
@@ -186,7 +186,7 @@
     "contentKey": "operating-systems.core.ipc.shared-memory.q3",
     "promptMarkdown": "공유 링 버퍼에서 생산자가 소비자보다 빨라 아직 읽지 않은 데이터를 덮어쓰는 문제를 어떻게 막을 것인가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.shared-memory"
@@ -199,7 +199,7 @@
     "contentKey": "operating-systems.core.ipc.message-queue.q1",
     "promptMarkdown": "운영체제 메시지 큐가 파이프와 구분되는 대표적인 특성은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.message-queue"
@@ -238,7 +238,7 @@
     "contentKey": "operating-systems.core.ipc.message-queue.q2",
     "promptMarkdown": "메시지 큐와 파이프가 payload 경계를 다루는 방식의 차이를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.message-queue"
@@ -251,7 +251,7 @@
     "contentKey": "operating-systems.core.ipc.message-queue.q3",
     "promptMarkdown": "메시지 큐가 가득 찬 뒤 생산자가 무한히 블로킹되는 서비스에서 백프레셔 처리를 어떻게 개선할 수 있는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.message-queue"
@@ -264,7 +264,7 @@
     "contentKey": "operating-systems.core.ipc.unix-domain-socket.q1",
     "promptMarkdown": "유닉스 도메인 소켓의 대표적인 용도는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.unix-domain-socket"
@@ -303,7 +303,7 @@
     "contentKey": "operating-systems.core.ipc.unix-domain-socket.q2",
     "promptMarkdown": "유닉스 도메인 소켓이 TCP loopback과 비교해 가질 수 있는 이점을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.unix-domain-socket"
@@ -316,7 +316,7 @@
     "contentKey": "operating-systems.core.ipc.unix-domain-socket.q3",
     "promptMarkdown": "소켓 경로 권한을 제한하지 않은 채 로컬 관리자 서비스를 열었을 때 생길 수 있는 보안 문제를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.unix-domain-socket"
@@ -329,7 +329,7 @@
     "contentKey": "operating-systems.core.ipc.network-socket-ipc.q1",
     "promptMarkdown": "네트워크 소켓 IPC에서 프로세스·호스트 경계를 넘을 때 추가로 고려해야 할 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.network-socket-ipc"
@@ -368,7 +368,7 @@
     "contentKey": "operating-systems.core.ipc.network-socket-ipc.q2",
     "promptMarkdown": "프로세스 간 스트림 소켓 프로토콜에서 메시지 프레이밍이 필요한 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.network-socket-ipc"
@@ -381,7 +381,7 @@
     "contentKey": "operating-systems.core.ipc.network-socket-ipc.q3",
     "promptMarkdown": "클라이언트가 요청을 보낸 뒤 응답을 받기 전에 서버가 재시작될 수 있는 소켓 IPC에서 재시도 처리를 어떻게 설계해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.network-socket-ipc"
@@ -394,7 +394,7 @@
     "contentKey": "operating-systems.core.ipc.ipc-tradeoff.q1",
     "promptMarkdown": "IPC 방식을 선택할 때 함께 비교해야 할 기준으로 가장 알맞은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.ipc-tradeoff"
@@ -433,7 +433,7 @@
     "contentKey": "operating-systems.core.ipc.ipc-tradeoff.q2",
     "promptMarkdown": "공유 메모리와 소켓을 선택할 때 격리와 데이터 복사 비용의 절충을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.ipc-tradeoff"
@@ -446,7 +446,7 @@
     "contentKey": "operating-systems.core.ipc.ipc-tradeoff.q3",
     "promptMarkdown": "대용량 로컬 데이터를 빠르게 전달하려고 공유 메모리를 선택했지만 생산자 비정상 종료가 소비자 상태를 망가뜨린다. 어떤 절충을 다시 검토해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.ipc-tradeoff"
@@ -459,7 +459,7 @@
     "contentKey": "operating-systems.core.ipc.ipc-tradeoff.q5",
     "promptMarkdown": "같은 호스트 내 두 프로세스가 초당 수 GB의 대용량 영상 프레임을 최소 지연으로 교환해야 할 때, 파이프/TCP 소켓보다 공유 메모리(Shared Memory) + 세마포어/뮤텍스 조합을 선택하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.ipc-tradeoff"
@@ -498,7 +498,7 @@
     "contentKey": "operating-systems.core.ipc.message-queue.q5",
     "promptMarkdown": "POSIX/System V OS 메시지 큐가 단순 바이트 스트림 파이프(Pipe)와 구분되는 핵심 특성은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.message-queue"
@@ -537,7 +537,7 @@
     "contentKey": "operating-systems.core.ipc.network-socket-ipc.q5",
     "promptMarkdown": "동일 머신 내 서비스 간 통신에도 굳이 네트워크 소켓(`127.0.0.1` TCP/HTTP/gRPC)을 선택하는 실무적 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.network-socket-ipc"
@@ -576,7 +576,7 @@
     "contentKey": "operating-systems.core.ipc.pipe.q5",
     "promptMarkdown": "리눅스 셸에서 `cat large.log | grep ERROR | head -n 5`를 실행할 때, `head -n 5`가 5줄을 출력하고 읽기 쪽 파이프를 닫으면 앞선 `grep`이 파이프에 계속 쓰려 할 때 발생하는 일은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.pipe"
@@ -615,7 +615,7 @@
     "contentKey": "operating-systems.core.ipc.shared-memory.q5",
     "promptMarkdown": "두 프로세스가 공유 메모리(Shared Memory) 영역을 함께 읽고 쓸 때, 메모리 영역을 생성(`shm_open`/`mmap`)한 것만으로 부족하고 반드시 별도의 동기화 수단이 필요한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.shared-memory"
@@ -654,7 +654,7 @@
     "contentKey": "operating-systems.core.ipc.signal.q5",
     "promptMarkdown": "컨테이너(Kubernetes/Docker)가 Spring Boot 애플리케이션을 종료할 때 먼저 `SIGTERM(15)`을 보내고 유예 시간 뒤 `SIGKILL(9)`을 보내는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.signal"
@@ -693,7 +693,7 @@
     "contentKey": "operating-systems.core.ipc.unix-domain-socket.q5",
     "promptMarkdown": "같은 리눅스 호스트에서 Nginx와 로컬 백엔드(또는 Docker 데몬 `/var/run/docker.sock`)가 TCP `127.0.0.1` 대신 Unix Domain Socket(UDS)을 자주 사용하는 이점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.ipc.unix-domain-socket"

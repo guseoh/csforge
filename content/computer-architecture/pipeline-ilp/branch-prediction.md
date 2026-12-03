@@ -26,10 +26,27 @@ references:
 
 ### 예측이 맞으면 기다리는 시간을 숨길 수 있다
 
-```text
-predict taken ──> target에서 fetch ──> branch 결과 확인
-                                      ├─ 맞음 → 계속 진행
-                                      └─ 틀림 → 버리고 올바른 PC로 이동
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "분기 예측(Branch Prediction)의 추측 인출과 결과 검증 흐름",
+  "description": "분기를 taken으로 예측해 목적지에서 명령어를 미리 인출한 뒤, 실제 분기 결과가 맞으면 계속 진행하고 틀리면 추측 명령어를 버리고 올바른 PC로 복구한다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "pred", "label": "분기 예측 (Predict Taken)", "detail": "분기 조건이 확정되기 전에 이동할 방향과 목적지를 추측한다.", "tone": "primary" },
+      { "id": "fetch", "label": "목적지에서 추측 인출", "badge": "Speculative Fetch", "detail": "예측된 목적지 주소의 명령어를 파이프라인에 투입한다.", "tone": "warning" },
+      { "id": "check", "label": "실제 분기 결과 확인", "detail": "조건 계산이 끝나면 예측과 실제 결과를 대조한다.", "tone": "primary",
+        "branches": [
+          { "label": "계속 진행 (예측 적중)", "condition": "예측 일치", "detail": "추측 인출한 명령어를 그대로 완료해 대기 시간을 숨긴다.", "tone": "success" },
+          { "label": "폐기 후 올바른 PC로 복구", "condition": "예측 실패", "detail": "잘못된 경로의 명령어를 flush하고 복구 패널티를 감수한다.", "tone": "danger" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 예측이 틀리면 잘못된 경로의 명령어를 버리고 올바른 PC에서 파이프라인을 다시 채워야 한다. 이때 잃는 시간이 예측 실패 비용(misprediction penalty)이다.

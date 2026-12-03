@@ -28,16 +28,51 @@ Order order = Order.place(customerId, items);
 
 주문에는 최소 한 개의 주문 항목이 필요하다고 해 보겠습니다. `Order.place()`에서 빈 목록을 거부해도 이후 누구나 `setItems(emptyList())`를 호출할 수 있다면 생성 검증만으로는 규칙을 지킬 수 없습니다.
 
-```text
-생성
- │ items 비어 있음? → 거부
- ▼
-유효한 Order
- │
- ├─ pay()
- ├─ ship()
- └─ cancel()
-      각 상태 전이도 불변식을 보존해야 함
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "도메인 생성 검증과 생명주기 불변식 유지",
+  "description": "객체 생성 시점에 유효하지 않은 상태를 차단하고, 이후 pay()·ship()·cancel() 같은 상태 전이에서도 동일한 불변식을 계속 보존합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "create",
+        "label": "Order 생성 시도",
+        "detail": "생성 시점에 주문 항목 존재 등 핵심 불변식을 즉시 검사",
+        "tone": "primary",
+        "branches": [
+          {
+            "label": "생성 거부 (예외)",
+            "condition": "items 비어 있음",
+            "detail": "유효하지 않은 객체가 애초에 만들어지지 않도록 차단",
+            "tone": "danger"
+          }
+        ]
+      },
+      {
+        "id": "valid",
+        "label": "유효한 Order 인스턴스",
+        "detail": "항상 불변식을 만족하는 상태로만 존재",
+        "badge": "Invariant OK",
+        "tone": "success"
+      },
+      {
+        "id": "transition",
+        "label": "의도된 상태 전이 메서드 호출",
+        "detail": "blanket setter 대신 도메인 메서드로 전이 규칙을 강제",
+        "tone": "primary",
+        "branches": [
+          { "label": "pay()", "detail": "결제 가능 상태 검증 후 전이", "tone": "success" },
+          { "label": "ship()", "detail": "결제 완료 여부 확인 후 배송 시작", "tone": "primary" },
+          { "label": "cancel()", "detail": "배송 전 상태인지 확인 후 취소", "tone": "warning" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 즉 생성 API와 이후 동작을 함께 설계해야 합니다.
@@ -69,12 +104,38 @@ public void ship(TrackingNumber trackingNumber) {
 
 반대로 "배송이 시작된 주문은 취소할 수 없다"처럼 여러 상태와 동작의 의미를 포함하는 생명주기 규칙을 단순 DB 제약 하나로 모두 표현하기는 어렵습니다.
 
-```text
-Domain invariant
-→ 객체가 어떤 상태와 전이를 허용하는지 보호
-
-DB constraint
-→ 저장된 데이터가 최소한의 구조적 무결성을 위반하지 않게 보호
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "도메인 불변식과 DB 제약의 역할 비교",
+  "description": "도메인 불변식과 DB 제약은 서로 대체하는 관계가 아니라 서로 다른 층위에서 데이터와 행동을 보호합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Domain Invariant",
+        "badge": "애플리케이션 도메인",
+        "tone": "primary",
+        "summary": "객체가 어떤 상태와 전이를 허용하는지 비즈니스 의미로 보호합니다.",
+        "items": [
+          { "label": "보호 대상", "value": "상태 전이 규칙과 복합 비즈니스 생명주기", "tone": "primary" },
+          { "label": "예시", "value": "배송이 시작된 주문은 취소할 수 없음", "tone": "neutral" }
+        ]
+      },
+      {
+        "title": "DB Constraint",
+        "badge": "영속성 최종 방어선",
+        "tone": "success",
+        "summary": "저장된 데이터가 최소한의 구조적 무결성을 위반하지 않도록 보호합니다.",
+        "items": [
+          { "label": "보호 대상", "value": "다른 쓰기 경로나 버그로부터의 구조적 무결성", "tone": "success" },
+          { "label": "예시", "value": "CHECK (quantity ≥ 1), UNIQUE, FOREIGN KEY", "tone": "neutral" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 두 계층은 같은 규칙을 일부 중복해서 지킬 수 있지만 책임의 목적은 다릅니다.

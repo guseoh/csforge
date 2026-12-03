@@ -4,7 +4,7 @@
     "contentKey": "java.core.collections.list-set-map-contracts.q1",
     "promptMarkdown": "다음 요구에 가장 자연스러운 자료 구조 조합은?\n\n상품을 입력 순서대로 중복 포함 보관하고, 상품 번호로 가격을 찾는다.",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.list-set-map-contracts"
@@ -43,7 +43,7 @@
     "contentKey": "java.core.collections.list-set-map-contracts.q2",
     "promptMarkdown": "Set의 중복 판정은 무엇에 의존할 수 있는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.list-set-map-contracts"
@@ -82,7 +82,7 @@
     "contentKey": "java.core.collections.list-set-map-contracts.q3",
     "promptMarkdown": "다음 코드의 `put` 이후 값은?\n\n```java\nMap<String, Integer> counts = new HashMap<>();\ncounts.put(\"java\", 1);\ncounts.put(new String(\"java\"), 2);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.list-set-map-contracts"
@@ -121,7 +121,7 @@
     "contentKey": "java.core.collections.list-set-map-contracts.q4",
     "promptMarkdown": "API에서 컬렉션이 없을 때 null보다 빈 컬렉션을 반환하는 장점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.list-set-map-contracts"
@@ -160,7 +160,7 @@
     "contentKey": "java.core.collections.list-set-map-contracts.q5",
     "promptMarkdown": "다음 중 Map을 선택해야 하는 요구는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.list-set-map-contracts"
@@ -199,7 +199,7 @@
     "contentKey": "java.core.collections.list-set-map-contracts.q6",
     "promptMarkdown": "출력은? keySet은 Map에 연결된 뷰다.\n\n```java\nMap<String,Integer> map = new HashMap<>();\nmap.put(\"A\", 1); map.put(\"B\", 2);\nList<String> saved = new ArrayList<>(List.of(\"A\", \"A\", \"B\"));\nSet<String> keys = map.keySet();\nkeys.remove(\"A\");\nsaved.remove(\"A\");\nSystem.out.println(map.size() + \"/\" + saved + \"/\" + keys.contains(\"A\"));\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.list-set-map-contracts"
@@ -238,7 +238,7 @@
     "contentKey": "java.core.collections.arraylist-linkedlist-tradeoff.q1",
     "promptMarkdown": "ArrayList가 일반적인 순차 읽기와 끝 추가의 기본 선택인 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.arraylist-linkedlist-tradeoff"
@@ -277,7 +277,7 @@
     "contentKey": "java.core.collections.arraylist-linkedlist-tradeoff.q2",
     "promptMarkdown": "LinkedList의 인덱스 접근이 일반적으로 느린 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.arraylist-linkedlist-tradeoff"
@@ -316,7 +316,7 @@
     "contentKey": "java.core.collections.arraylist-linkedlist-tradeoff.q3",
     "promptMarkdown": "다음 요구에 ArrayList와 LinkedList 중 기본적으로 더 어울리는 것은?\n\n많은 원소를 인덱스로 반복 조회한다.",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.arraylist-linkedlist-tradeoff"
@@ -355,7 +355,7 @@
     "contentKey": "java.core.collections.arraylist-linkedlist-tradeoff.q4",
     "promptMarkdown": "큰 LinkedList의 중간 위치 `i`에 A, B, C를 순서대로 삽입한다. 두 방법의 결과 순서와 탐색 비용을 비교하라.\n\n```java\n// 방법 X: 매번 같은 index로 삽입\nlist.add(i, \"A\");\nlist.add(i, \"B\");\nlist.add(i, \"C\");\n\n// 방법 Y: 위치를 한 번 찾고 iterator cursor 사용\nListIterator<String> it = list.listIterator(i);\nit.add(\"A\");\nit.add(\"B\");\nit.add(\"C\");\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.arraylist-linkedlist-tradeoff"
@@ -394,7 +394,7 @@
     "contentKey": "java.core.collections.arraylist-linkedlist-tradeoff.q5",
     "promptMarkdown": "ArrayList 끝에 원소를 추가할 때 모든 연산이 항상 O(1)이라고 할 수 없는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.arraylist-linkedlist-tradeoff"
@@ -433,7 +433,7 @@
     "contentKey": "java.core.collections.arraylist-linkedlist-tradeoff.q6",
     "promptMarkdown": "null 원소, 인덱스 조회, 블로킹 대기가 필요 없고 양끝 삽입·삭제가 주된 경우 LinkedList 외에 먼저 검토할 구현은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.arraylist-linkedlist-tradeoff"
@@ -472,7 +472,7 @@
     "contentKey": "java.core.collections.hashmap-hashing-collision.q1",
     "promptMarkdown": "HashMap이 키를 조회할 때 hashCode 다음에 확인하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.hashmap-hashing-collision"
@@ -511,7 +511,7 @@
     "contentKey": "java.core.collections.hashmap-hashing-collision.q2",
     "promptMarkdown": "두 키의 hashCode가 같고 equals가 false이면 HashMap은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.hashmap-hashing-collision"
@@ -550,7 +550,7 @@
     "contentKey": "java.core.collections.hashmap-hashing-collision.q3",
     "promptMarkdown": "`id`가 `equals`와 `hashCode`에 모두 참여하는 키를 사용한다. 다음 코드에서 `remove`가 기존 매핑을 찾지 못했다. `id`를 2로 바꾸면서 값을 안전하게 새 키로 이동하려면? 새 키와 충돌하는 매핑은 없다고 가정한다.\n\n```java\nKey key = new Key(1);\nmap.put(key, \"value\");\n\nkey.setId(2);\nmap.remove(key); // 기존 mapping이 남음\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.hashmap-hashing-collision"
@@ -589,7 +589,7 @@
     "contentKey": "java.core.collections.hashmap-hashing-collision.q4",
     "promptMarkdown": "HashMap에서 get(key)가 null을 반환했다. 키 존재 여부를 정확히 알아야 한다면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.hashmap-hashing-collision"
@@ -628,7 +628,7 @@
     "contentKey": "java.core.collections.hashmap-hashing-collision.q5",
     "promptMarkdown": "좋은 해시 분포가 주로 개선하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.hashmap-hashing-collision"
@@ -667,7 +667,7 @@
     "contentKey": "java.core.collections.hashmap-hashing-collision.q6",
     "promptMarkdown": "HashMap 내부의 특정 bucket treeification을 애플리케이션 계약으로 의존하면 안 되는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.hashmap-hashing-collision"
@@ -706,7 +706,7 @@
     "contentKey": "java.core.collections.hashset-set-semantics.q1",
     "promptMarkdown": "HashSet.add가 이미 동등한 원소를 받으면 반환하는 값은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.hashset-set-semantics"
@@ -745,7 +745,7 @@
     "contentKey": "java.core.collections.hashset-set-semantics.q2",
     "promptMarkdown": "다음 결과는?\n\n```java\nSet<String> s = new HashSet<>();\ns.add(\"java\");\ns.add(new String(\"java\"));\nSystem.out.println(s.size());\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.hashset-set-semantics"
@@ -784,7 +784,7 @@
     "contentKey": "java.core.collections.hashset-set-semantics.q3",
     "promptMarkdown": "HashSet 순회 순서에 대한 올바른 설명은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.hashset-set-semantics"
@@ -823,7 +823,7 @@
     "contentKey": "java.core.collections.hashset-set-semantics.q4",
     "promptMarkdown": "출력은? retainAll은 인자로 받은 컬렉션에도 있는 원소만 남긴다.\n\n```java\nSet<String> s = new HashSet<>();\ns.add(\"java\");\nboolean added = s.add(new String(\"java\"));\ns.add(\"sql\");\nboolean changed = s.retainAll(List.of(new String(\"java\"), \"java\"));\nSystem.out.println(added + \"/\" + changed + \"/\" + s.size());\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.hashset-set-semantics"
@@ -862,7 +862,7 @@
     "contentKey": "java.core.collections.sorted-collections-tree.q1",
     "promptMarkdown": "TreeSet의 중복 판정에 영향을 주는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.sorted-collections-tree"
@@ -901,7 +901,7 @@
     "contentKey": "java.core.collections.sorted-collections-tree.q2",
     "promptMarkdown": "Comparator가 길이만 비교하는 TreeSet에 `cat`과 `dog`를 넣으면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.sorted-collections-tree"
@@ -940,7 +940,7 @@
     "contentKey": "java.core.collections.sorted-collections-tree.q3",
     "promptMarkdown": "길이만 비교하는 Comparator의 TreeSet에서 다음 코드를 실행한다. 이후 남는 원소와, 서로 다른 문자열을 길이순으로 모두 보존하기 위한 수정은?\n\n```java\nComparator<String> byLength = Comparator.comparingInt(String::length);\nSet<String> set = new TreeSet<>(byLength);\nset.add(\"cat\");\nset.add(\"dog\");\nset.add(\"ox\");\nset.remove(\"owl\");\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.sorted-collections-tree"
@@ -979,7 +979,7 @@
     "contentKey": "java.core.collections.sorted-collections-tree.q4",
     "promptMarkdown": "정렬된 결과를 한 번만 만들고 범위 조회가 없다면 TreeSet보다 단순할 수 있는 선택은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.sorted-collections-tree"
@@ -1018,7 +1018,7 @@
     "contentKey": "java.core.collections.queue-deque-arraydeque.q1",
     "promptMarkdown": "FIFO 요구에 가장 직접적인 동작은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.queue-deque-arraydeque"
@@ -1057,7 +1057,7 @@
     "contentKey": "java.core.collections.queue-deque-arraydeque.q2",
     "promptMarkdown": "`peek()`와 `element()`의 차이로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.queue-deque-arraydeque"
@@ -1096,7 +1096,7 @@
     "contentKey": "java.core.collections.queue-deque-arraydeque.q3",
     "promptMarkdown": "출력은? ArrayDeque의 push/pop은 앞쪽 끝을 사용한다.\n\n```java\nDeque<String> q = new ArrayDeque<>();\nq.offerLast(\"A\"); q.push(\"B\");\nString x = q.poll();\nq.offerLast(\"C\");\nString y = q.pop();\nString z = q.poll();\nSystem.out.println(x + \"/\" + y + \"/\" + z + \"/\" + q.poll());\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.queue-deque-arraydeque"
@@ -1135,7 +1135,7 @@
     "contentKey": "java.core.collections.queue-deque-arraydeque.q4",
     "promptMarkdown": "ArrayDeque를 스택처럼 사용하는 조합은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.queue-deque-arraydeque"
@@ -1174,7 +1174,7 @@
     "contentKey": "java.core.collections.queue-deque-arraydeque.q5",
     "promptMarkdown": "여러 스레드의 블로킹 생산자-소비자 요구에서 ArrayDeque만으로 부족한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.queue-deque-arraydeque"
@@ -1213,7 +1213,7 @@
     "contentKey": "java.core.collections.priorityqueue.q1",
     "promptMarkdown": "PriorityQueue.poll이 기본 자연 순서에서 먼저 반환하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.priorityqueue"
@@ -1252,7 +1252,7 @@
     "contentKey": "java.core.collections.priorityqueue.q2",
     "promptMarkdown": "PriorityQueue 반복자에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.priorityqueue"
@@ -1291,7 +1291,7 @@
     "contentKey": "java.core.collections.priorityqueue.q3",
     "promptMarkdown": "PriorityQueue가 top-K에 유용한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.priorityqueue"
@@ -1330,7 +1330,7 @@
     "contentKey": "java.core.collections.priorityqueue.q4",
     "promptMarkdown": "동일 우선순위 작업의 처리 순서를 제품 계약으로 보장하려면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.priorityqueue"
@@ -1369,7 +1369,7 @@
     "contentKey": "java.core.collections.priorityqueue.q5",
     "promptMarkdown": "두 작업을 우선순위 오름차순 PriorityQueue에 넣었다. B를 먼저 처리하려고 큐 안의 B 객체 우선순위만 0으로 바꿨지만 헤드가 갱신되지 않았다. 기존 Task를 중복시키지 않고 우선순위를 변경하려면? `Task.equals`는 참조 동일성이라고 가정한다.\n\n```text\nA(priority=1)\nB(priority=5)\n\nB.priority = 0   // queue에 들어간 뒤 변경\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.priorityqueue"
@@ -1408,7 +1408,7 @@
     "contentKey": "java.core.collections.iterable-iterator-foreach-modification.q1",
     "promptMarkdown": "foreach가 일반 컬렉션에서 내부적으로 주로 사용하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.iterable-iterator-foreach-modification"
@@ -1447,7 +1447,7 @@
     "contentKey": "java.core.collections.iterable-iterator-foreach-modification.q2",
     "promptMarkdown": "순회 중 현재 원소를 제거하려 한다. Iterator 계약에 맞는 판단은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.iterable-iterator-foreach-modification"
@@ -1486,7 +1486,7 @@
     "contentKey": "java.core.collections.iterable-iterator-foreach-modification.q3",
     "promptMarkdown": "ArrayList 반복자가 remove를 지원할 때 다음 출력은?\n\n```java\nList<String> names = new ArrayList<>(List.of(\"A\", \"B\", \"C\"));\nIterator<String> it = names.iterator();\nit.next(); it.remove();\nit.next(); it.remove();\ntry { it.remove(); }\ncatch (IllegalStateException e) { System.out.print(\"invalid/\"); }\nSystem.out.println(names);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.iterable-iterator-foreach-modification"
@@ -1525,7 +1525,7 @@
     "contentKey": "java.core.collections.iterable-iterator-foreach-modification.q4",
     "promptMarkdown": "fail-fast 동작에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.iterable-iterator-foreach-modification"
@@ -1564,7 +1564,7 @@
     "contentKey": "java.core.collections.iterable-iterator-foreach-modification.q5",
     "promptMarkdown": "여러 스레드가 공유 List의 구조를 수정해야 할 때 필요한 판단은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.iterable-iterator-foreach-modification"
@@ -1603,7 +1603,7 @@
     "contentKey": "java.core.collections.iterable-iterator-foreach-modification.q6",
     "promptMarkdown": "ArrayList에서 원소 객체의 필드 수정과 add/remove의 차이는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.iterable-iterator-foreach-modification"
@@ -1642,7 +1642,7 @@
     "contentKey": "java.core.collections.immutable-unmodifiable-collections.q1",
     "promptMarkdown": "unmodifiableList 뷰의 특징은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.immutable-unmodifiable-collections"
@@ -1681,7 +1681,7 @@
     "contentKey": "java.core.collections.immutable-unmodifiable-collections.q2",
     "promptMarkdown": "다음 코드에서 스냅샷의 size는?\n\n```java\nList<String> source = new ArrayList<>(List.of(\"A\"));\nList<String> snapshot = List.copyOf(source);\nsource.add(\"B\");\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.immutable-unmodifiable-collections"
@@ -1720,7 +1720,7 @@
     "contentKey": "java.core.collections.immutable-unmodifiable-collections.q3",
     "promptMarkdown": "출력은?\n\n```java\nStringBuilder item = new StringBuilder(\"A\");\nList<StringBuilder> source = new ArrayList<>();\nsource.add(item);\nList<StringBuilder> view = Collections.unmodifiableList(source);\nList<StringBuilder> snapshot = List.copyOf(source);\nitem.append(\"B\");\nsource.clear();\nSystem.out.println(view.size() + \"/\" + snapshot.size() + \"/\" + snapshot.getFirst());\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.immutable-unmodifiable-collections"
@@ -1759,7 +1759,7 @@
     "contentKey": "java.core.collections.immutable-unmodifiable-collections.q4",
     "promptMarkdown": "unmodifiable 뷰에서 `view.add(x)`를 호출하면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.immutable-unmodifiable-collections"
@@ -1798,7 +1798,7 @@
     "contentKey": "java.core.collections.immutable-unmodifiable-collections.q5",
     "promptMarkdown": "생성자 입력 컬렉션을 방어적으로 복사하는 목적은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.immutable-unmodifiable-collections"
@@ -1837,7 +1837,7 @@
     "contentKey": "java.core.collections.immutable-unmodifiable-collections.q6",
     "promptMarkdown": "소스 목록과 모든 원소는 null이 아니다. 문자열 목록을 전달 시점의 구성으로 고정해 반환하려 한다. 소스는 나중에 add/remove될 수 있다. 맞는 선택은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.immutable-unmodifiable-collections"
@@ -1876,7 +1876,7 @@
     "contentKey": "java.core.collections.arraylist-linkedlist-tradeoff.q7",
     "promptMarkdown": "목록에 100만 건이 있고 대부분 순회와 인덱스 조회다. 가끔 중간 삽입이 필요하지만 삽입 위치를 찾는 비용도 포함해야 한다면 기본 선택과 확인할 근거는?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.arraylist-linkedlist-tradeoff"
@@ -1889,7 +1889,7 @@
     "contentKey": "java.core.collections.list-set-map-contracts.q7",
     "promptMarkdown": "`List<Order>`의 `subList(0, 10)`을 별도 목록 스냅샷처럼 저장해 두었다. 이후 원본 List에 구조적 변경이 발생하자 subList 사용에서 예상치 못한 동작이나 `ConcurrentModificationException`이 발생했다. `subList`를 독립 컬렉션이 아니라 기반 리스트의 뷰로 이해해야 하는 이유와 스냅샷이 필요할 때의 설계를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.list-set-map-contracts"
@@ -1902,7 +1902,7 @@
     "contentKey": "java.core.collections.immutable-unmodifiable-collections.q7",
     "promptMarkdown": "서비스가 `Collections.unmodifiableList(source)`를 캐시해 다른 컴포넌트에 전달했다. 전달받은 쪽에서는 수정할 수 없지만 소스 소유자가 나중에 `clear()`를 호출하자 캐시 내용도 사라졌다. Unmodifiable 뷰와 불변 스냅샷의 차이를 설명하고, 외부 변경과 분리된 결과가 필요할 때 무엇을 사용해야 하는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.immutable-unmodifiable-collections"
@@ -1915,7 +1915,7 @@
     "contentKey": "java.core.collections.hashmap-hashing-collision.q8",
     "promptMarkdown": "운영 백엔드에서 커스텀 키 객체를 `HashMap`에 넣은 뒤, 그 키 객체의 가변 필드(`status`)를 수정했더니 `map.get(key)`가 `null`을 반환하며 메모리 누수까지 발생했다. 원인과 재발 방지 원칙을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.collections.hashmap-hashing-collision"

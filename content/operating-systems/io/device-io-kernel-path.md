@@ -32,18 +32,78 @@ references:
 
 단순화하면 다음 흐름으로 볼 수 있다.
 
-```text
-애플리케이션
-   ↓ 시스템 콜
-커널 I/O 객체
-   ↓
-장치 드라이버
-   ↓
-장치
-   ↓ 완료 알림
-커널
-   ↓
-애플리케이션이 다시 진행 가능
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "sequence",
+  "title": "장치 입출력 요청과 완료 알림의 커널 경로이다",
+  "description": "애플리케이션의 시스템 콜이 커널 I/O 객체와 장치 드라이버를 거쳐 물리 장치에 전달되고, 완료 알림이 역순으로 올라와 실행이 재개되는 흐름이다.",
+  "params": {
+    "participants": [
+      {
+        "id": "app",
+        "label": "애플리케이션",
+        "role": "사용자 공간",
+        "tone": "primary"
+      },
+      {
+        "id": "kernel",
+        "label": "커널 I/O 계층",
+        "role": "I/O 객체 관리",
+        "tone": "neutral"
+      },
+      {
+        "id": "drv",
+        "label": "장치 드라이버",
+        "role": "장치 제어",
+        "tone": "warning"
+      },
+      {
+        "id": "dev",
+        "label": "물리 장치",
+        "role": "하드웨어",
+        "tone": "success"
+      }
+    ],
+    "steps": [
+      {
+        "from": "app",
+        "to": "kernel",
+        "label": "시스템 콜로 I/O 요청",
+        "kind": "request",
+        "tone": "primary"
+      },
+      {
+        "from": "kernel",
+        "to": "drv",
+        "label": "드라이버에 장치 명령 전달",
+        "kind": "request"
+      },
+      {
+        "from": "drv",
+        "to": "dev",
+        "label": "하드웨어 입출력 시작",
+        "kind": "request",
+        "tone": "warning"
+      },
+      {
+        "from": "dev",
+        "to": "kernel",
+        "label": "장치 완료 알림(인터럽트)",
+        "kind": "async",
+        "tone": "success"
+      },
+      {
+        "from": "kernel",
+        "to": "app",
+        "label": "대기 해제 및 애플리케이션 진행 재개",
+        "kind": "response",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 ### 요청 제출과 하드웨어 완료는 같은 순간이 아니다

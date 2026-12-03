@@ -25,10 +25,63 @@ Best case는 가장 유리한 입력에서의 비용이고, worst case는 같은
 
 예를 들어 정렬되지 않은 배열에서 값을 순차 탐색할 때 첫 원소가 대상이면 한 번의 비교로 끝날 수 있지만, 대상이 마지막에 있거나 존재하지 않으면 모든 원소를 확인해야 한다.
 
-```text
-best   → 첫 위치에서 발견
-worst  → 끝까지 검사
-average → 입력 위치/존재 확률 분포를 가정한 기대 비용
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "선형 탐색에서의 최선·평균·최악 시간 복잡도",
+  "description": "정렬되지 않은 배열을 순차 탐색할 때 대상의 위치와 분포 가정에 따라 최선, 평균, 최악 비용이 어떻게 달라지는지 비교합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Best Case (최선)",
+        "badge": "O(1)",
+        "tone": "success",
+        "items": [
+          {
+            "label": "조건",
+            "value": "첫 번째 위치에서 바로 발견"
+          },
+          {
+            "label": "의미",
+            "value": "가장 유리한 입력 기준"
+          }
+        ]
+      },
+      {
+        "title": "Average Case (평균)",
+        "badge": "기대 비용",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "조건",
+            "value": "위치·존재 확률 분포를 가정"
+          },
+          {
+            "label": "의미",
+            "value": "입력 분포에 따른 기대 비교 횟수"
+          }
+        ]
+      },
+      {
+        "title": "Worst Case (최악)",
+        "badge": "O(n)",
+        "tone": "danger",
+        "items": [
+          {
+            "label": "조건",
+            "value": "끝까지 검사하거나 미존재"
+          },
+          {
+            "label": "의미",
+            "value": "모든 원소를 확인하는 상한"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 Worst case는 특정 입력 분포를 몰라도 지켜지는 상한을 설명하는 데 유용하고, average case는 현실적인 입력 분포가 알려져 있을 때 예상 비용을 설명하는 데 유용하다. 어느 하나가 항상 더 중요한 것이 아니라 **어떤 보장을 알고 싶은지에 따라 분석 관점이 달라진다.**

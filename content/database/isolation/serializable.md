@@ -38,12 +38,59 @@ SERIALIZABLE은 모든 transaction을 물리적으로 한 줄로 세워 실행�
 
 PostgreSQL의 SERIALIZABLE은 Serializable Snapshot Isolation을 사용해 concurrent transaction 사이의 read/write dependency를 추적합니다. 이 의존 관계가 serialization anomaly를 만들 수 있는 패턴이 되면 transaction 하나를 `serialization_failure`로 중단할 수 있습니다.
 
-```text
-T1 ──────┐
-         ├─ unsafe dependency pattern → 한 transaction abort
-T2 ──────┘
-
-retry 후 serializable한 history만 commit
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "SSI 충돌 감지와 트랜잭션 재시도 흐름",
+  "description": "PostgreSQL SERIALIZABLE은 동시 트랜잭션 간의 읽기·쓰기 의존성을 추적해 직렬화 이상 위험이 감지되면 한쪽을 중단하고, 애플리케이션의 전체 재시도를 통해 직렬 가능한 이력만 커밋한다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "concurrent",
+        "label": "T1·T2 동시 실행",
+        "detail": "각 트랜잭션이 스냅샷을 읽고 쓰기를 수행",
+        "badge": "SSI 추적",
+        "tone": "primary"
+      },
+      {
+        "id": "detect",
+        "label": "의존성 패턴 판정",
+        "detail": "rw-dependency 순환 등 위험 패턴 여부 검사",
+        "tone": "warning",
+        "branches": [
+          {
+            "label": "직렬 가능 이력",
+            "condition": "충돌 없음",
+            "detail": "정상 COMMIT",
+            "tone": "success"
+          },
+          {
+            "label": "한 트랜잭션 abort",
+            "condition": "unsafe dependency",
+            "detail": "SQLSTATE 40001 반환",
+            "tone": "danger"
+          }
+        ]
+      },
+      {
+        "id": "retry",
+        "label": "트랜잭션 전체 재시도",
+        "detail": "새 스냅샷으로 비즈니스 판단부터 재실행",
+        "badge": "App Retry",
+        "tone": "primary"
+      },
+      {
+        "id": "commit",
+        "label": "직렬 가능 이력만 커밋",
+        "detail": "어떤 직렬 실행과도 동등한 결과 보장",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 이 실패는 “DB가 망가졌다”가 아니라 **강한 isolation을 지키기 위해 의도적으로 한 작업을 되돌린 결과**입니다.

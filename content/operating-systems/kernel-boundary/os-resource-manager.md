@@ -31,14 +31,105 @@ references:
 
 운영체제는 애플리케이션과 하드웨어 사이에서 자원을 관리한다. 애플리케이션은 물리 CPU나 디스크 컨트롤러를 직접 소유하는 대신 프로세스, 가상 주소 공간, 파일, 소켓 같은 운영체제 추상화를 사용한다.
 
-```text
-애플리케이션
-    ↓
-프로세스 / 가상 메모리 / 파일 / 소켓
-    ↓
-운영체제
-    ↓
-CPU / RAM / 저장장치 / 장치
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "운영체제가 하드웨어 자원을 추상화해 애플리케이션에 제공하는 계층 구조이다",
+  "description": "애플리케이션은 운영체제가 제공하는 프로세스·가상 메모리·파일·소켓 추상화를 통해 CPU·RAM·저장장치·입출력 장치를 안전하게 사용한다.",
+  "params": {
+    "layers": [
+      {
+        "id": "app",
+        "title": "애플리케이션 계층",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "n-app",
+            "label": "애플리케이션",
+            "detail": "사용자 프로그램 실행"
+          }
+        ]
+      },
+      {
+        "id": "abs",
+        "title": "운영체제 추상화 계층",
+        "tone": "success",
+        "nodes": [
+          {
+            "id": "n-proc",
+            "label": "프로세스"
+          },
+          {
+            "id": "n-vm",
+            "label": "가상 메모리"
+          },
+          {
+            "id": "n-file",
+            "label": "파일"
+          },
+          {
+            "id": "n-sock",
+            "label": "소켓"
+          }
+        ]
+      },
+      {
+        "id": "os",
+        "title": "운영체제 커널",
+        "tone": "warning",
+        "nodes": [
+          {
+            "id": "n-os",
+            "label": "운영체제",
+            "detail": "자원 중재·격리·스케줄링 담당"
+          }
+        ]
+      },
+      {
+        "id": "hw",
+        "title": "물리 하드웨어 자원",
+        "tone": "neutral",
+        "nodes": [
+          {
+            "id": "n-cpu",
+            "label": "CPU"
+          },
+          {
+            "id": "n-ram",
+            "label": "RAM"
+          },
+          {
+            "id": "n-disk",
+            "label": "저장장치"
+          },
+          {
+            "id": "n-dev",
+            "label": "입출력 장치"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "app",
+        "to": "abs",
+        "label": "추상화 인터페이스 사용"
+      },
+      {
+        "from": "abs",
+        "to": "os",
+        "label": "커널 자원 관리 위임"
+      },
+      {
+        "from": "os",
+        "to": "hw",
+        "label": "하드웨어 직접 제어"
+      }
+    ]
+  }
+}
 ```
 
 ### 운영체제는 자원을 배분하고 보호한다

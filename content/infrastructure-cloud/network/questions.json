@@ -4,7 +4,7 @@
     "contentKey": "infrastructure.core.network.network-boundaries.q1",
     "promptMarkdown": "네트워크에서 인바운드와 아웃바운드를 구분하는 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.network.network-boundaries"
@@ -43,7 +43,7 @@
     "contentKey": "infrastructure.core.network.network-boundaries.q2",
     "promptMarkdown": "외부 공개 API가 사용자가 입력한 URL을 서버에서 대신 호출한다. 사용자 인증은 통과했지만 서버가 내부 메타데이터 주소에도 접근할 수 있다면, 왜 위험하고 인프라 계층에서 어떤 경계를 추가해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.network.network-boundaries"
@@ -56,7 +56,7 @@
     "contentKey": "infrastructure.core.network.network-boundaries.q3",
     "promptMarkdown": "NetworkPolicy 같은 네트워크 경계 통제와 애플리케이션 인증·인가를 함께 두는 이유와 각 계층의 한계를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.network.network-boundaries"
@@ -69,7 +69,7 @@
     "contentKey": "infrastructure.core.network.load-balancing-ingress.q1",
     "promptMarkdown": "readiness probe와 liveness probe의 주된 차이는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.network.load-balancing-ingress"
@@ -108,7 +108,7 @@
     "contentKey": "infrastructure.core.network.load-balancing-ingress.q2",
     "promptMarkdown": "두 인스턴스 뒤의 API가 로그인 세션을 각 인스턴스의 로컬 메모리에만 저장한다.\n\n1. 사용자가 한 인스턴스에서 로그인한다.\n2. 다음 요청이 다른 인스턴스로 전달된다.\n3. 사용자가 로그아웃된 것처럼 보인다.\n\n해결책을 선택할 때 함께 판단해야 할 조건은?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.network.load-balancing-ingress"
@@ -121,7 +121,7 @@
     "contentKey": "infrastructure.core.network.load-balancing-ingress.q3",
     "promptMarkdown": "Rolling 배포에서 새 인스턴스로 트래픽을 넘길 때 다음 요소를 함께 설계해야 하는 이유를 설명하라.\n\n- 연결 종료 유예(connection drain)\n- Readiness\n- TLS 종료 위치\n- 상태 확인(health check)",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.network.load-balancing-ingress"
@@ -134,7 +134,7 @@
     "contentKey": "infrastructure.core.network.dns-tls.q1",
     "promptMarkdown": "DNS와 TLS의 역할을 가장 잘 구분한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.network.dns-tls"
@@ -173,7 +173,7 @@
     "contentKey": "infrastructure.core.network.dns-tls.q2",
     "promptMarkdown": "인증서 교체 중 인스턴스 상태가 다음처럼 나뉘었다.\n\n- 일부 인스턴스: 새 인증서 제공\n- 일부 인스턴스: 만료 직전 인증서 제공\n\n가능한 원인과 안전한 운영 조치는?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.network.dns-tls"
@@ -186,7 +186,7 @@
     "contentKey": "infrastructure.core.network.dns-tls.q3",
     "promptMarkdown": "새 엔드포인트로 DNS 레코드를 바꾸는 배포 계획을 세우고 있다.\n\n다음 조건을 함께 고려한 전환·되돌리기 계획을 설명하라.\n\n- TTL과 resolver 캐시\n- TLS 인증서 SAN\n- 이전·새 엔드포인트의 운영 기간",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.network.dns-tls"
@@ -199,7 +199,7 @@
     "contentKey": "infrastructure.core.network.network-boundaries.q4",
     "promptMarkdown": "Kubernetes 클러스터 내부의 모든 Pod가 기본적으로 서로 통신 가능한 상태에서, `database` 네임스페이스의 PostgreSQL(5432)에는 오직 `role=backend-api` 레이블을 가진 Pod만 접근하도록 제한하는 표준 메커니즘은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.network.network-boundaries"
@@ -238,7 +238,7 @@
     "contentKey": "infrastructure.core.network.network-boundaries.q5",
     "promptMarkdown": "VPC 아키텍처에서 웹 트래픽을 받는 Reverse Proxy/ALB는 Public Subnet에 두고, Spring Boot API와 PostgreSQL은 Private Subnet에 배치하는 주된 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.network.network-boundaries"
@@ -277,7 +277,7 @@
     "contentKey": "infrastructure.core.network.load-balancing-ingress.q4",
     "promptMarkdown": "Kubernetes Rolling Update 중 Pod가 `SIGTERM`을 받자마자 Spring Boot가 즉시 소켓을 닫으면, kube-proxy/Ingress의 엔드포인트 제거가 클러스터 전체에 전파되기 전(1~3초)에 들어온 신규 요청이 `502 Bad Gateway`로 실패할 수 있다. 이를 막는 표준 조합은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.network.load-balancing-ingress"
@@ -316,7 +316,7 @@
     "contentKey": "infrastructure.core.network.load-balancing-ingress.q5",
     "promptMarkdown": "로드밸런서 뒤에 3대의 API 인스턴스가 배치되어 있다. 사용자가 인스턴스 1에서 로그인한 뒤 다음 요청이 인스턴스 2로 갔을 때 로그인이 풀리는 문제를 근본적으로 해결하는 수평 확장 설계는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.network.load-balancing-ingress"
@@ -355,7 +355,7 @@
     "contentKey": "infrastructure.core.network.dns-tls.q4",
     "promptMarkdown": "프로덕션 API 도메인 `api.example.com`의 DNS A/CNAME 레코드를 새 로드밸런서로 전환하려 한다. 현재 DNS TTL이 `86400초(24시간)`으로 설정되어 있을 때 가장 안전한 전환 절차는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.network.dns-tls"
@@ -394,7 +394,7 @@
     "contentKey": "infrastructure.core.network.dns-tls.q5",
     "promptMarkdown": "TLS 인증서 만료로 인한 전면 API 장애를 구조적으로 예방하기 위한 가장 모범적인 운영 구성은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "infrastructure.core.network.dns-tls"

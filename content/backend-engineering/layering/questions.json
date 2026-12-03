@@ -4,7 +4,7 @@
     "contentKey": "backend.core.layering.dependency-direction.q1",
     "promptMarkdown": "의존성 방향을 가장 잘 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.layering.dependency-direction"
@@ -43,7 +43,7 @@
     "contentKey": "backend.core.layering.dependency-direction.q2",
     "promptMarkdown": "API DTO, 애플리케이션 명령 객체, 도메인 객체를 분리하는 이유를 변경 이유 관점에서 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.layering.dependency-direction"
@@ -56,7 +56,7 @@
     "contentKey": "backend.core.layering.dependency-direction.q3",
     "promptMarkdown": "Controller가 JPA Entity를 요청·응답으로 직접 사용하는 API에서 `status` 필드를 외부가 수정할 수 있게 되었다. 어느 경계가 새고 있으며 어떻게 고치겠는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.layering.dependency-direction"
@@ -69,7 +69,7 @@
     "contentKey": "backend.core.layering.orchestration-rule.q1",
     "promptMarkdown": "애플리케이션의 유스케이스 조정과 도메인 규칙의 구분으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.layering.orchestration-rule"
@@ -108,7 +108,7 @@
     "contentKey": "backend.core.layering.orchestration-rule.q2",
     "promptMarkdown": "주문 취소에서 '배송 시작 후 취소 금지'와 'repository 조회 → 상태 변경 → 저장'의 책임이 왜 다른지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.layering.orchestration-rule"
@@ -121,7 +121,7 @@
     "contentKey": "backend.core.layering.orchestration-rule.q3",
     "promptMarkdown": "다음 순서로 취소 작업이 진행됐다.\n\n1. DB 트랜잭션 안에서 외부 환불 API가 성공한다.\n2. 그 뒤 로컬 DB 커밋이 실패한다.\n\n질문: 어떤 책임 문제가 드러났는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.layering.orchestration-rule"
@@ -134,7 +134,7 @@
     "contentKey": "backend.core.layering.infrastructure-boundary.q1",
     "promptMarkdown": "외부 SDK와 내부 도메인 사이에 경계를 두는 가장 중요한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.layering.infrastructure-boundary"
@@ -173,7 +173,7 @@
     "contentKey": "backend.core.layering.infrastructure-boundary.q2",
     "promptMarkdown": "HTTP 429, 공급자 오류 코드, 공급자 요청 ID를 내부에서 각각 어떻게 다루는 것이 좋은지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.layering.infrastructure-boundary"
@@ -186,7 +186,7 @@
     "contentKey": "backend.core.layering.infrastructure-boundary.q3",
     "promptMarkdown": "결제 도메인 메서드가 `StripePaymentIntent`를 직접 받는다. 결제 공급자를 교체해야 할 때 어떤 방향으로 경계를 고치겠는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.layering.infrastructure-boundary"
@@ -199,7 +199,7 @@
     "contentKey": "backend.core.layering.dependency-direction.q4",
     "promptMarkdown": "아래 `OrderService`(Application 계층) 코드에서 레이어 의존성 방향(`api -> application -> domain`)을 위반한 지점은?\n\n```java\n@Service\npublic class OrderService {\n    public OrderResponse createOrder(CreateOrderRequest request, HttpServletRequest httpReq) {\n        String ip = httpReq.getRemoteAddr();\n        ...\n        return new OrderResponse(order.getId(), \"CREATED\");\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.layering.dependency-direction"
@@ -238,7 +238,7 @@
     "contentKey": "backend.core.layering.infrastructure-boundary.q4",
     "promptMarkdown": "외부 PG사의 SDK 모델(`StripeChargeResult`, `TossPaymentResponse`)을 도메인 엔티티나 애플리케이션 서비스 곳곳에서 직접 import해 사용하면 생기는 문제와 올바른 경계 설계는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.layering.infrastructure-boundary"
@@ -277,7 +277,7 @@
     "contentKey": "backend.core.layering.orchestration-rule.q4",
     "promptMarkdown": "주문 취소 유스케이스에서 `OrderService`(Application)와 `Order`(Domain)의 책임 분배로 가장 올바른 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "backend.core.layering.orchestration-rule"

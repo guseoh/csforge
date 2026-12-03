@@ -1,7 +1,8 @@
 import { request } from './http'
+import type { QuestionDifficulty } from './question-difficulty'
 
+export type { QuestionDifficulty }
 export type QuestionType = 'MULTIPLE_CHOICE' | 'SHORT_ANSWER' | 'DESCRIPTIVE' | 'SCENARIO'
-export type QuestionDifficulty = 'EASY' | 'MEDIUM' | 'HARD'
 export type QuizQuestionState = 'ALL' | 'UNSEEN' | 'WRONG' | 'REVIEW_NEEDED'
 export type QuizSessionStatus = 'IN_PROGRESS' | 'SUBMITTED' | 'COMPLETED'
 export type AttemptGradingStatus = 'UNANSWERED' | 'GRADED' | 'SELF_CHECK_REQUIRED' | 'SELF_CHECKED'

@@ -42,14 +42,44 @@ references:
 
 레벨 트리거(level-triggered)에서는 읽기 가능 같은 조건이 계속 참이면 처리하지 않은 상태가 남아 있는 동안 다시 이벤트를 받을 수 있다. 엣지 트리거(edge-triggered)에서는 준비 상태의 변화에 맞춰 알림을 받으므로 보통 파일 디스크립터를 논블로킹으로 사용하고 현재 가능한 I/O를 `EAGAIN`이 나올 때까지 처리해야 한다.
 
-```text
-엣지 이벤트 발생
-   ↓
-읽을 수 있는 만큼 반복
-   ↓
-EAGAIN
-   ↓
-다음 준비 상태 변화 대기
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "엣지 트리거(ET) epoll의 반복 읽기와 EAGAIN 처리 흐름이다",
+  "description": "엣지 이벤트가 한 번 발생하면 커널 버퍼를 비워 EAGAIN이 반환될 때까지 반복해서 읽은 뒤 다음 상태 변화를 대기해야 한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "ev",
+        "label": "엣지 이벤트 발생",
+        "detail": "fd 상태 변화로 epoll_wait()가 깨어난다.",
+        "tone": "primary"
+      },
+      {
+        "id": "drain",
+        "label": "읽을 수 있는 만큼 반복 호출",
+        "detail": "논블로킹 read()를 루프로 계속 수행한다.",
+        "tone": "primary"
+      },
+      {
+        "id": "eagain",
+        "label": "EAGAIN 도달",
+        "badge": "버퍼 소진",
+        "detail": "현재 도착한 데이터를 모두 읽었음을 확인한다.",
+        "tone": "warning"
+      },
+      {
+        "id": "wait",
+        "label": "다음 준비 상태 변화 대기",
+        "detail": "다시 epoll_wait()로 돌아가 새 이벤트를 기다린다.",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 위 반복은 일반적인 논블로킹 스트림 읽기 예시다. 실제로는 양수 반환이면 처리하고, 0이면 EOF, EAGAIN이면 다음 준비 알림을 기다리며, 그 외 오류나 EINTR도 구분한다. 한 연결의 작업이 너무 길어 다른 연결이 굶지 않게 처리 예산을 둘 수 있지만, 남은 작업은 사용자 공간의 실행 가능 큐 등에서 다시 처리해야 한다. 일부 데이터를 남겨 둔 채 다음 엣지만 기다리면 이미 읽기 가능한 상태인 파일 디스크립터에 새로운 상태 변화가 생기지 않아 진행이 멈출 수 있다.

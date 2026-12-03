@@ -22,22 +22,82 @@ references:
 
 주문 서비스의 예를 보겠습니다.
 
-```text
-보호할 자산
-├─ 회원 계정
-├─ 결제 정보
-├─ 주문 상태
-└─ 관리자 기능
-
-공격자가 원하는 결과
-├─ 다른 회원 주문 조회
-├─ 결제 상태 위조
-└─ 관리자 권한 획득
-
-가능하게 하는 취약점
-├─ 소유권 검사 없음
-├─ 서버가 클라이언트 상태를 그대로 신뢰
-└─ 관리자 엔드포인트 권한 검사 누락
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "주문 서비스의 자산·위협 목표·취약점 대응 관계",
+  "description": "보안 설계는 막연한 방어가 아니라 보호할 자산, 공격자가 노리는 결과, 그리고 이를 허용하는 구체적 취약점을 연결해 식별하는 것에서 시작합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "보호할 자산",
+        "badge": "Assets",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "계정",
+            "value": "회원 계정"
+          },
+          {
+            "label": "결제",
+            "value": "결제 정보"
+          },
+          {
+            "label": "주문",
+            "value": "주문 상태"
+          },
+          {
+            "label": "운영",
+            "value": "관리자 기능"
+          }
+        ]
+      },
+      {
+        "title": "공격자가 원하는 결과",
+        "badge": "Threats",
+        "tone": "warning",
+        "items": [
+          {
+            "label": "정보 노출",
+            "value": "다른 회원 주문 조회"
+          },
+          {
+            "label": "무결성 훼손",
+            "value": "결제 상태 위조"
+          },
+          {
+            "label": "권한 상승",
+            "value": "관리자 권한 획득"
+          }
+        ]
+      },
+      {
+        "title": "가능하게 하는 취약점",
+        "badge": "Vulnerabilities",
+        "tone": "danger",
+        "items": [
+          {
+            "label": "BOLA/IDOR",
+            "value": "소유권 검사 없음",
+            "tone": "danger"
+          },
+          {
+            "label": "신뢰 경계 오류",
+            "value": "클라이언트 상태를 그대로 신뢰",
+            "tone": "danger"
+          },
+          {
+            "label": "수직 인가 누락",
+            "value": "관리자 엔드포인트 권한 검사 누락",
+            "tone": "danger"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### 같은 취약점도 자산에 따라 위험이 달라진다

@@ -47,10 +47,42 @@ Clock clock = Clock.fixed(
 
 "9월 1일 00:00부터 사용 불가"라면 `now == expiresAt`인 순간을 만료로 볼지 명확히 정해야 합니다. 구현이 아니라 계약의 문제입니다.
 
-```text
-now < expiresAt   → valid
-now == expiresAt  → ?  ← 정책으로 결정
-now > expiresAt   → expired
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "만료 시각 경계(now vs expiresAt)의 업무 정책 구분",
+  "description": "만료 시각 이전(valid)과 이후(expired)는 자명하지만, 정확히 경계 순간(now == expiresAt)을 유효로 볼지 만료로 볼지는 명시적 업무 계약으로 정해야 합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "now가 expiresAt 이전",
+        "badge": "Valid",
+        "tone": "success",
+        "items": [
+          { "label": "상태", "value": "유효 (사용 가능)", "tone": "success" }
+        ]
+      },
+      {
+        "title": "now == expiresAt (경계)",
+        "badge": "정책 결정 필요",
+        "tone": "warning",
+        "items": [
+          { "label": "상태", "value": "미만·이하 정책을 업무 계약으로 명시해야 함", "tone": "warning" }
+        ]
+      },
+      {
+        "title": "now가 expiresAt 이후",
+        "badge": "Expired",
+        "tone": "danger",
+        "items": [
+          { "label": "상태", "value": "만료 (사용 불가)", "tone": "danger" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### 실제 시각과 경과 시간 측정도 구분한다

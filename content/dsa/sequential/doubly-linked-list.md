@@ -22,8 +22,54 @@ references:
 
 이중 연결 리스트는 각 노드가 다음 노드를 가리키는 `next`와 이전 노드를 가리키는 `prev`를 함께 저장한다. 그래서 현재 노드를 알고 있다면 양쪽 방향으로 바로 이동할 수 있다.
 
-```text
-null ← [A] ⇄ [B] ⇄ [C] ⇄ [D] → null
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "이중 연결 리스트의 양방향 링크(prev / next) 구조",
+  "description": "각 노드가 이전 노드(prev)와 다음 노드(next) 참조를 모두 보관하므로 현재 노드에서 앞뒤 양방향으로 O(1)에 이동할 수 있습니다.",
+  "params": {
+    "rows": [
+      {
+        "label": "이중 연결 노드",
+        "annotation": "양 끝은 null로 종료",
+        "cells": [
+          {
+            "value": "null",
+            "sublabel": "head.prev",
+            "tone": "neutral"
+          },
+          {
+            "value": "A",
+            "sublabel": "prev ⇄ next",
+            "tone": "primary"
+          },
+          {
+            "value": "B",
+            "sublabel": "prev ⇄ next",
+            "tone": "primary"
+          },
+          {
+            "value": "C",
+            "sublabel": "prev ⇄ next",
+            "tone": "primary"
+          },
+          {
+            "value": "D",
+            "sublabel": "prev ⇄ next",
+            "tone": "primary"
+          },
+          {
+            "value": "null",
+            "sublabel": "tail.next",
+            "tone": "neutral"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 특정 노드 C를 이미 알고 있을 때 C를 삭제하려면 양쪽 이웃 B와 D를 직접 연결하면 된다.

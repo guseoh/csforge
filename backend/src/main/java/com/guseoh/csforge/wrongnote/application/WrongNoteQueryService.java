@@ -114,12 +114,14 @@ public class WrongNoteQueryService {
         return new WrongNoteListItemView(
                 note.getQuestion().getId(), note.getQuestion().getPromptMarkdown(), note.getQuestion().getQuestionType(), note.getQuestion().getDifficulty(),
                 links.stream().map(this::toConcept).toList(), note.getWrongCount(), note.getLastWrongAt(), note.getStatus().name(),
+                note.getReasonCategory(),
                 lastWrongAttempt == null ? null : analysisStatuses.get(lastWrongAttempt.getId()),
                 schedule == null ? null : schedule.getStatus(), schedule == null ? null : schedule.getStage(), schedule == null ? null : schedule.getDueAt());
     }
 
     private WrongNoteStateView toState(WrongNote note, ReviewSchedule schedule) {
         return new WrongNoteStateView(note.getStatus(), note.getWrongCount(), note.getFirstWrongAt(), note.getLastWrongAt(), note.getCauseNote(),
+                note.getReasonCategory(),
                 schedule == null ? null : schedule.getStatus(), schedule == null ? null : schedule.getStage(), schedule == null ? null : schedule.getDueAt());
     }
 

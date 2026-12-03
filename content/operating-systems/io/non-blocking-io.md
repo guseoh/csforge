@@ -28,14 +28,71 @@ references:
 
 논블로킹 I/O는 I/O 연산을 지금 진행할 수 없을 때 호출한 실행 흐름을 재우지 않고 **즉시 제어권을 돌려주는 방식**이다. Linux에서 `O_NONBLOCK`이 유효하게 적용되는 **소켓·파이프 등의 파일 디스크립터**는 읽기를 당장 진행할 수 없으면 `EAGAIN` 또는 `EWOULDBLOCK`으로 반환할 수 있다. 단, 스트림 소켓의 수신 버퍼가 비어도 상대가 송신 방향을 종료했다면 결과가 EOF(0)일 수 있으므로 단순히 '데이터 없음 = EAGAIN'으로 판단하면 안 된다.
 
-```text
-read(fd, buf, 양수 길이) — 논블로킹 스트림 소켓
-  > 0 : 읽은 바이트 수만큼 파서 진행
-  = 0 : 상대 송신 종료, 남은 데이터 소진(EOF)
-  = -1: errno 확인
-         ├ EAGAIN/EWOULDBLOCK → 준비 알림 대기
-         ├ EINTR → 정책에 따라 재시도
-         └ 기타 오류 → 실패 처리
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "논블로킹 스트림 소켓 read() 반환값 분기 처리이다",
+  "description": "양수 길이를 요청한 논블로킹 read()의 반환값이 양수, 0, -1일 때 각각 파서 진행·EOF 처리·errno 확인으로 분기하는 구조이다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "read",
+        "label": "read(fd, buf, 양수 길이) 호출",
+        "detail": "논블로킹 스트림 소켓에서 즉시 가능한 만큼 읽는다.",
+        "tone": "primary",
+        "branches": [
+          {
+            "condition": "반환값 양수",
+            "label": "읽은 바이트만큼 파서 진행",
+            "detail": "수신된 데이터로 프로토콜 파싱을 이어간다.",
+            "tone": "success"
+          },
+          {
+            "condition": "반환값 0",
+            "label": "상대 송신 종료(EOF)",
+            "detail": "남은 데이터를 모두 소진했으므로 연결 종료를 처리한다.",
+            "tone": "neutral"
+          },
+          {
+            "condition": "반환값 -1",
+            "label": "errno 상세 확인",
+            "detail": "오류 원인을 구분해 대기·재시도·실패를 결정한다.",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "id": "errno",
+        "label": "반환값 -1일 때 errno 분기",
+        "detail": "재시도 가능한 일시 상태와 실제 오류를 구분한다.",
+        "tone": "warning",
+        "branches": [
+          {
+            "condition": "EAGAIN/EWOULDBLOCK",
+            "label": "준비 알림 대기",
+            "detail": "지금 읽을 데이터가 없으므로 이벤트 루프로 복귀한다.",
+            "tone": "primary"
+          },
+          {
+            "condition": "EINTR",
+            "label": "정책에 따라 재시도",
+            "detail": "시그널로 중단된 경우 읽기 호출을 다시 시도한다.",
+            "tone": "warning"
+          },
+          {
+            "condition": "기타 오류",
+            "label": "실패 처리",
+            "detail": "연결 오류 등 복구 불가 상태를 처리한다.",
+            "tone": "danger"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### 호출자가 부분 진행 상태를 관리한다

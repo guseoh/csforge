@@ -22,12 +22,36 @@ references:
 
 여러 코어가 같은 물리 캐시 라인을 읽으면 각 코어별 캐시에 그 라인의 복사본이 존재할 수 있다. 이후 Core A가 값을 수정했는데 Core B가 아무 조치 없이 이전 복사본을 계속 사용한다면 같은 메모리 위치에 대해 서로 다른 값을 최신이라고 보게 된다.
 
-```text
-Core A cache: line X = 10
-Core B cache: line X = 10
-
-Core A writes X = 20
-→ B의 old copy를 그대로 두면 문제가 발생
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "멀티코어 캐시 복사본 불일치(Stale Copy) 문제",
+  "description": "Core A와 Core B가 같은 라인 X=10을 각각 캐시에 가진 상태에서 Core A가 X=20을 쓰면, 조치 없이 남은 Core B의 복사본은 오래된 값이 된다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Core A 코어별 캐시",
+        "badge": "최신 수정본",
+        "tone": "primary",
+        "items": [
+          { "label": "초기 상태", "value": "line X = 10" },
+          { "label": "쓰기 수행", "value": "line X = 20으로 갱신", "tone": "primary" }
+        ]
+      },
+      {
+        "title": "Core B 코어별 캐시",
+        "badge": "일관성 미조치 시 문제",
+        "tone": "danger",
+        "items": [
+          { "label": "초기 상태", "value": "line X = 10" },
+          { "label": "조치 없을 때", "value": "이전 복사본(old copy = 10)을 계속 읽는 불일치 발생", "tone": "danger" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 캐시 일관성은 이런 **같은 라인의 여러 복사본을 일관되게 관리하는 문제**다.
@@ -36,14 +60,23 @@ Core A writes X = 20
 
 무효화(invalidation) 기반 프로토콜을 단순화하면 한 코어가 공유 라인에 쓰기 전에 쓰기 권한을 얻고, 다른 캐시에 있는 복사본을 무효 상태로 만들 수 있다.
 
-```text
-A/B both have line X
-       ↓
-A wants to write
-       ↓
-B copy invalidated
-       ↓
-A obtains write ownership
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "무효화(Invalidation) 기반 쓰기 소유권 확보 흐름",
+  "description": "공유 중인 라인 X에 Core A가 쓰려면 먼저 Core B의 복사본을 무효화한 뒤 Core A가 단독 쓰기 소유권을 획득한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      { "id": "shared", "label": "Core A·B 모두 라인 X 보유", "badge": "공유 상태", "tone": "neutral" },
+      { "id": "req", "label": "Core A 쓰기 요청", "detail": "쓰기 권한을 얻기 위해 일관성 프로토콜 요청을 발행한다.", "tone": "primary" },
+      { "id": "inv", "label": "Core B 복사본 무효화", "badge": "Invalidated", "detail": "Core B가 오래된 값을 읽지 못하도록 복사본을 무효 상태로 전환한다.", "tone": "warning" },
+      { "id": "own", "label": "Core A 쓰기 소유권 획득", "detail": "안전하게 라인 X를 수정하고 이후 B의 읽기 요청에 최신 값을 공급한다.", "tone": "success" }
+    ]
+  }
+}
 ```
 
 이후 B가 다시 X를 읽으면 무효화된 복사본을 사용할 수 없으므로 캐시 일관성 요청을 통해 최신 데이터를 얻어야 한다.
@@ -58,10 +91,42 @@ A obtains write ownership
 
 즉 다음을 분리해야 한다.
 
-```text
-coherence  → 같은 line의 최신 copy와 permission
-atomicity  → compound operation을 하나처럼 수행
-ordering   → 여러 memory operation의 관찰 순서
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "캐시 일관성·원자성·메모리 순서의 책임 분리",
+  "description": "캐시 일관성은 단일 라인의 최신 복사본만 관리하며, 복합 연산의 원자성과 여러 주소 간의 관찰 순서는 별도 메커니즘의 책임이다.",
+  "params": {
+    "columns": [
+      {
+        "title": "일관성 (Coherence)",
+        "badge": "단일 라인 기준",
+        "tone": "primary",
+        "items": [
+          { "label": "역할", "value": "같은 캐시 라인의 최신 복사본과 읽기·쓰기 권한 관리" }
+        ]
+      },
+      {
+        "title": "원자성 (Atomicity)",
+        "badge": "복합 연산 기준",
+        "tone": "warning",
+        "items": [
+          { "label": "역할", "value": "x++ 같은 read-modify-write 복합 연산을 중단 없이 하나처럼 수행" }
+        ]
+      },
+      {
+        "title": "메모리 순서 (Ordering)",
+        "badge": "다중 주소 기준",
+        "tone": "success",
+        "items": [
+          { "label": "역할", "value": "서로 다른 주소에 대한 여러 메모리 연산의 관찰 순서 규정" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 다음 Concept에서는 실제 캐시 일관성 프로토콜이 라인마다 어떤 상태와 소유권을 추적하는지 본다.

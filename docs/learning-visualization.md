@@ -195,8 +195,19 @@ V1/V2 모두 기존 `DiagramPrimitives`와 흑백 토큰을 재사용한다. 범
 | --- | --- | --- | --- |
 | `timeline` | `cpu-scheduling` | `policies`, `defaultPolicy?`, `quantum{default,min,max}`, `jobs[{id,burst,arrival?,priority?}]` | OS 라운드 로빈 |
 | `bits-memory` | `twos-complement` | `bits: 8`, `initialA(-128..127)`, `initialB?(-128..127)` | CA 2의 보수·오버플로 |
+| `bits-memory` | `binary-hex` | `width(8\|16)`, `initialValue`, `presets?` | CA 2진수와 16진수(개념 #58) |
+| `bits-memory` | `endianness` | `valueHex(4\|8자리)`, `baseAddress?`, `presets?` | CA 바이트 순서(Endianness) |
+| `structure` | `cache-eviction` | `capacity(2..6)`, `policies`, `defaultPolicy?`, `sequence` | OS 페이지 교체 · Cache 퇴출 정책 |
 | `structure` | `dp-table` | `capacity(1..12)`, `items[{name,weight,value}]` | DSA 대표 DP 패턴(0/1 배낭) |
 | `compare` | `isolation-levels` | `scenario`, `levels[2]` | DB READ COMMITTED vs REPEATABLE READ |
+| `diagram` | `sequence` | `participants[2..6]`, `steps[2..12]` | 스텝/전체 보기 시퀀스 도식 |
+| `diagram` | `architecture` | `layers[2..6]`, `flows?[0..8]` | 계층·컴포넌트 아키텍처 도식 |
+| `diagram` | `state-machine` | `states[2..8]`, `transitions[1..14]` | 클릭 탐색형 상태 전이 도식 |
+| `diagram` | `flow` | `direction?`, `steps[2..8]`(선택 `branches`) | 파이프라인·분기 흐름 도식 |
+| `diagram` | `memory-layout` | `rows[1..6]`(`cells`, 선택 `groups`) | 비트·바이트·메모리 레이아웃 도식 |
+| `diagram` | `compare-grid` | `columns[2..3]`(`items[1..6]`) | 2~3열 구조 비교 도식 |
+
+선언형 도식(`diagram`)과 v2 시뮬레이터는 중성 베이스 + 시맨틱 4색(`primary`, `success`, `warning`, `danger`) 토큰을 라이트/다크 테마에 맞춰 사용하며, 색만으로 의미를 전달하지 않고 배지·선 스타일·텍스트를 함께 제공한다.
 
 - 서버(`SimulationV2Validator`)와 프런트엔드(`viz/contracts/v2.ts`)가 `contracts/learning-visualization-cases.json`의 v2 fixture를 동일하게 검증한다.
 - `checkpoint`는 도식 하단에서 학습자가 먼저 예측하고 답을 확인하는 비저장 마이크로 퀴즈이다.

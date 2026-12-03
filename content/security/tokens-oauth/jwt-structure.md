@@ -36,12 +36,42 @@ JWT 액세스 토큰 예제를 보면 `xxxxx.yyyyy.zzzzz` 세 부분이 보여 �
 
 리소스 서버는 토큰의 서명을 검증하고 허용한 알고리즘과 키를 사용했는지 확인합니다.
 
-```text
-수신한 header.payload.signature
-        │
-        ├─ 허용한 alg인가?
-        ├─ 신뢰하는 발급자의 키인가?
-        └─ 서명이 유효한가?
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "리소스 서버의 JWT 서명 검증 절차",
+  "description": "수신한 JWT의 헤더에 적힌 알고리즘을 무조건 신뢰하지 않고 허용된 alg, 신뢰하는 발급자 키, 서명 유효성을 순서대로 검증합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "recv",
+        "label": "header.payload.signature 수신",
+        "tone": "neutral"
+      },
+      {
+        "id": "alg",
+        "label": "허용한 alg 알고리즘 확인",
+        "detail": "서버 정책이 허용하는 서명 알고리즘인지 검증한다",
+        "tone": "warning"
+      },
+      {
+        "id": "key",
+        "label": "신뢰하는 발급자 키 조회",
+        "detail": "등록된 JWKS·공개키 중 신뢰하는 발급자의 키를 선택한다",
+        "tone": "primary"
+      },
+      {
+        "id": "sig",
+        "label": "서명 유효성 검증",
+        "detail": "선택한 키와 알고리즘으로 header.payload의 서명을 확인한다",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 페이로드를 디코딩했을 때 `role=ADMIN`이라고 쓰여 있다는 이유만으로 신뢰하면 공격자가 임의의 토큰을 만들 수 있습니다.

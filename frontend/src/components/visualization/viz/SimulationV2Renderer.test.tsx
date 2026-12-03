@@ -77,4 +77,126 @@ describe('Simulation Kit v2 renderers (T22-T26)', () => {
     expect(html).toContain('이상 현상 발생')
     expect(html).toContain('방지됨')
   })
+
+  it('renders interactive binary-hex simulator with nibbles and interpretation cards', () => {
+    const source = JSON.stringify({
+      version: 2,
+      family: 'bits-memory',
+      preset: 'binary-hex',
+      title: '2진수와 16진수 변환',
+      description: '4비트 묶음과 16진수 자릿값 대응을 확인한다.',
+      params: {
+        width: 8,
+        initialValue: 0xa7,
+        presets: [{ label: '0xA7', value: 0xa7 }, { label: '0xFF', value: 0xff }],
+      },
+    })
+    const html = renderToStaticMarkup(<LearningVisualization source={source} />)
+    expect(html).toContain('data-sim-preset="binary-hex"')
+    expect(html).toContain('0xA7')
+    expect(html).toContain('167')
+    expect(html).toContain('-89')
+    expect(html).toContain('8-bit (1 byte)')
+    expect(html).toContain('16-bit (2 byte)')
+  })
+
+  it('renders endianness and cache-eviction simulators cleanly', () => {
+    const endianSource = JSON.stringify({
+      version: 2,
+      family: 'bits-memory',
+      preset: 'endianness',
+      title: '바이트 순서 비교',
+      description: 'Big-Endian과 Little-Endian의 주소 배치를 비교한다.',
+      params: { valueHex: '12345678', baseAddress: 1000 },
+    })
+    const endianHtml = renderToStaticMarkup(<LearningVisualization source={endianSource} />)
+    expect(endianHtml).toContain('data-sim-preset="endianness"')
+    expect(endianHtml).toContain('Big-Endian')
+    expect(endianHtml).toContain('Little-Endian')
+    expect(endianHtml).toContain('0x12')
+
+    const cacheSource = JSON.stringify({
+      version: 2,
+      family: 'structure',
+      preset: 'cache-eviction',
+      title: '캐시 교체 시뮬레이터',
+      description: 'LRU/FIFO/LFU를 단계별로 비교한다.',
+      params: { capacity: 3, policies: ['LRU', 'FIFO', 'LFU'], sequence: ['A', 'B', 'C', 'A', 'D'] },
+    })
+    const cacheHtml = renderToStaticMarkup(<LearningVisualization source={cacheSource} />)
+    expect(cacheHtml).toContain('data-sim-preset="cache-eviction"')
+    expect(cacheHtml).toContain('LRU')
+    expect(cacheHtml).toContain('FIFO')
+    expect(cacheHtml).toContain('Cache MISS')
+  })
+
+  it('renders all 6 declarative diagram presets cleanly', () => {
+    const cases = [
+      {
+        preset: 'sequence',
+        params: {
+          participants: [{ id: 'c', label: 'Client' }, { id: 's', label: 'Server' }],
+          steps: [{ from: 'c', to: 's', label: '요청' }, { from: 's', to: 'c', label: '응답', kind: 'response' }],
+        },
+        expectText: '단계별 보기',
+      },
+      {
+        preset: 'architecture',
+        params: {
+          layers: [
+            { id: 'u', title: 'User Space', nodes: [{ id: 'app', label: 'App' }] },
+            { id: 'k', title: 'Kernel Space', nodes: [{ id: 'os', label: 'Kernel' }] },
+          ],
+          flows: [{ from: 'app', to: 'os', label: 'syscall' }],
+        },
+        expectText: 'User Space',
+      },
+      {
+        preset: 'state-machine',
+        params: {
+          states: [{ id: 'r', label: 'READY', initial: true }, { id: 'x', label: 'RUNNING' }],
+          transitions: [{ from: 'r', to: 'x', trigger: 'dispatch' }],
+        },
+        expectText: '현재 상태: READY',
+      },
+      {
+        preset: 'flow',
+        params: {
+          steps: [{ id: 'a', label: '조회', branches: [{ label: 'Hit', condition: '있음', tone: 'success' }] }, { id: 'b', label: '반환' }],
+        },
+        expectText: 'Hit',
+      },
+      {
+        preset: 'memory-layout',
+        params: {
+          rows: [{ label: '8-bit', annotation: '0x03', cells: [{ value: '0000' }, { value: '0011' }], groups: [{ label: '1 byte', start: 0, span: 2 }] }],
+        },
+        expectText: '1 byte',
+      },
+      {
+        preset: 'compare-grid',
+        params: {
+          columns: [
+            { title: 'Process', items: [{ label: '메모리', value: '독립' }] },
+            { title: 'Thread', items: [{ label: '메모리', value: '공유' }] },
+          ],
+        },
+        expectText: 'Process',
+      },
+    ]
+
+    for (const item of cases) {
+      const source = JSON.stringify({
+        version: 2,
+        family: 'diagram',
+        preset: item.preset,
+        title: `${item.preset} 테스트`,
+        description: '선언형 도식 테스트 설명이다.',
+        params: item.params,
+      })
+      const html = renderToStaticMarkup(<LearningVisualization source={source} />)
+      expect(html).toContain(`data-sim-preset="${item.preset}"`)
+      expect(html).toContain(item.expectText)
+    }
+  })
 })

@@ -4,7 +4,7 @@
     "contentKey": "spring.core.scope-lifecycle.scopes.q1",
     "promptMarkdown": "Spring Bean scope가 결정하는 핵심은 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.scope-lifecycle.scopes"
@@ -43,7 +43,7 @@
     "contentKey": "spring.core.scope-lifecycle.scopes.q2",
     "promptMarkdown": "prototype Bean이 `AutoCloseable` 자원을 소유한다. 컨텍스트 종료 시 Spring이 모든 prototype 객체의 `close()`를 자동 호출한다고 가정하면 위험한 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.scope-lifecycle.scopes"
@@ -56,7 +56,7 @@
     "contentKey": "spring.core.scope-lifecycle.scope-proxy.q1",
     "promptMarkdown": "singleton에 request-scoped Bean을 직접 고정 주입할 때 생기는 핵심 scope 문제를 한 구절로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.scope-lifecycle.scope-proxy"
@@ -73,7 +73,7 @@
     "contentKey": "spring.core.scope-lifecycle.scope-proxy.q2",
     "promptMarkdown": "scoped proxy를 주입한 singleton이 `@Async` 비동기 스레드에서 request-scoped 객체를 호출한다. proxy가 있으니 항상 정상이라는 판단이 왜 틀릴 수 있는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.scope-lifecycle.scope-proxy"
@@ -86,7 +86,7 @@
     "contentKey": "spring.core.scope-lifecycle.lifecycle-callback.q1",
     "promptMarkdown": "Bean 생명주기에서 `@PostConstruct`가 생성자보다 뒤에 있는 이유와 여기에 적합한 책임을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.scope-lifecycle.lifecycle-callback"
@@ -99,7 +99,7 @@
     "contentKey": "spring.core.scope-lifecycle.lifecycle-callback.q2",
     "promptMarkdown": "공유 `HttpClient`를 여러 Bean에 주입했는데 한 Bean의 `@PreDestroy`에서 그 클라이언트를 닫는다. 무엇을 먼저 확인해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.scope-lifecycle.lifecycle-callback"
@@ -112,7 +112,7 @@
     "contentKey": "spring.core.scope-lifecycle.scopes.q3",
     "promptMarkdown": "다음 코드에서 `singleton` Bean인 `JobRunner`가 `prototype` Bean인 `TaskContext`를 생성자에서 직접 주입받았다. `run()`을 3번 호출했을 때 `TaskContext` 인스턴스 수는?\n```java\n@Component @Scope(\"prototype\")\nclass TaskContext { }\n\n@Service\nclass JobRunner {\n    private final TaskContext context;\n    JobRunner(TaskContext context) { this.context = context; }\n    void run() { /* this.context 사용 */ }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.scope-lifecycle.scopes",
@@ -152,7 +152,7 @@
     "contentKey": "spring.core.scope-lifecycle.scopes.q4",
     "promptMarkdown": "`@Scope(\"prototype\")` Bean에 `@PreDestroy` 메서드를 정의했을 때 Spring 컨테이너 종료 시의 동작으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.scope-lifecycle.scopes",
@@ -192,7 +192,7 @@
     "contentKey": "spring.core.scope-lifecycle.scope-proxy.q3",
     "promptMarkdown": "HTTP 요청마다 고유한 추적 정보를 담는 `@RequestScope` Bean을 `singleton` 컨트롤러/서비스에 주입할 때 scoped proxy(`proxyMode = ScopedProxyMode.TARGET_CLASS`)가 필요한 핵심 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.scope-lifecycle.scope-proxy"
@@ -231,7 +231,7 @@
     "contentKey": "spring.core.scope-lifecycle.scope-proxy.q4",
     "promptMarkdown": "다음 코드에서 컨트롤러가 `@Async` 메서드를 호출했고, 비동기 스레드 안에서 `@RequestScope` Bean(`requestTrace`)의 `getTraceId()`를 읽으려 할 때 가장 안전한 개선 방법은?\n```java\n@Async\npublic void sendAuditAsync() {\n    String traceId = requestTrace.getTraceId(); // 비동기 스레드에서 호출\n    auditClient.send(traceId);\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.scope-lifecycle.scope-proxy"
@@ -270,7 +270,7 @@
     "contentKey": "spring.core.scope-lifecycle.lifecycle-callback.q3",
     "promptMarkdown": "다음 코드에서 `@PostConstruct` 메서드에 `@Transactional`을 붙여 초기 시드 데이터를 저장하려 했지만 트랜잭션 프록시가 적용되지 않았다. 가장 정확한 이유는?\n```java\n@Component\npublic class SeedLoader {\n    @PostConstruct\n    @Transactional\n    public void init() {\n        repository.saveAll(seeds);\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.scope-lifecycle.lifecycle-callback",
@@ -310,7 +310,7 @@
     "contentKey": "spring.core.scope-lifecycle.lifecycle-callback.q4",
     "promptMarkdown": "여러 서비스가 공유하는 `HttpClient` Bean을 한 서비스(`OrderClient`)의 `@PreDestroy`에서 `httpClient.close()`로 직접 닫으면 생길 수 있는 문제와 올바른 위치는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.scope-lifecycle.lifecycle-callback"

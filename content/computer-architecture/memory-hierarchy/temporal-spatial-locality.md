@@ -34,9 +34,33 @@ references:
 
 예를 들어 연속된 배열을 순서대로 읽으면 첫 원소에서 라인을 가져온 뒤 같은 라인에 포함된 다음 원소들을 재사용할 수 있다.
 
-```text
-memory: [A0][A1][A2][A3][A4][A5] ...
-           └──── 한 cache line ────┘
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "공간적 지역성과 인접 원소의 단일 캐시 라인 적재",
+  "description": "연속된 배열 원소 A0~A5가 하나의 캐시 라인에 함께 적재되므로, A0 접근 시 불러온 라인에서 A1~A5를 연속 재사용할 수 있다.",
+  "params": {
+    "rows": [
+      {
+        "label": "연속 메모리 배열",
+        "annotation": "한 번의 라인 적재로 인접 원소 확보",
+        "cells": [
+          { "value": "A0", "sublabel": "최초 요청", "tone": "primary" },
+          { "value": "A1", "sublabel": "함께 적재", "tone": "success" },
+          { "value": "A2", "sublabel": "함께 적재", "tone": "success" },
+          { "value": "A3", "sublabel": "함께 적재", "tone": "success" },
+          { "value": "A4", "sublabel": "함께 적재", "tone": "success" },
+          { "value": "A5", "sublabel": "함께 적재", "tone": "success" }
+        ],
+        "groups": [
+          { "label": "하나의 캐시 라인 (Cache Line)", "start": 0, "span": 6, "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 반대로 큰 간격으로 주소를 건너뛰며 접근하면 가져온 라인의 대부분을 사용하지 못할 수 있다.

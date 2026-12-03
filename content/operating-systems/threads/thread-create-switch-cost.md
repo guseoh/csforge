@@ -28,14 +28,56 @@ references:
 
 실행 가능한 스레드 수가 CPU가 동시에 실행할 수 있는 수보다 훨씬 많으면 스케줄러는 여러 스레드 사이에서 CPU를 반복해서 전환해야 한다.
 
-```text
-적은 실행 가능 스레드
-→ 각 스레드가 비교적 오래 실행
-
-너무 많은 실행 가능 스레드
-→ 실행 대기열 증가
-→ 문맥 전환 증가 가능
-→ 캐시 지역성 악화 가능
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "실행 가능 스레드 수에 따른 스케줄링·캐시 비용 비교이다",
+  "description": "실행 가능한 스레드가 적정하면 각 스레드가 오래 실행되지만, 지나치게 많아지면 대기열·문맥 전환 증가와 캐시 지역성 악화로 이어진다.",
+  "params": {
+    "columns": [
+      {
+        "title": "적은 실행 가능 스레드",
+        "badge": "안정적 실행",
+        "tone": "success",
+        "items": [
+          {
+            "label": "실행 지속성",
+            "value": "각 스레드가 비교적 오래 연속 실행된다.",
+            "tone": "success"
+          },
+          {
+            "label": "오버헤드",
+            "value": "문맥 전환 빈도가 낮고 CPU 캐시 활용이 유리하다."
+          }
+        ]
+      },
+      {
+        "title": "너무 많은 실행 가능 스레드",
+        "badge": "스케줄링 과부하",
+        "tone": "danger",
+        "items": [
+          {
+            "label": "대기열 증가",
+            "value": "실행 대기열이 길어져 작업별 대기 시간이 늘어난다.",
+            "tone": "warning"
+          },
+          {
+            "label": "문맥 전환 증가",
+            "value": "빈번한 선점으로 스케줄링 비용이 커진다.",
+            "tone": "danger"
+          },
+          {
+            "label": "캐시 지역성 악화",
+            "value": "작업 교체로 L1/L2 캐시와 TLB 적중률이 떨어진다.",
+            "tone": "danger"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ![작업당 스레드 생성과 기존 작업자 재사용의 비용 경계](/learning/operating-systems/thread-create-switch-cost.svg)

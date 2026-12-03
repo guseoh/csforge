@@ -30,9 +30,70 @@ references:
 
 서로 다른 프로세스가 같은 가상 주소 값을 사용하더라도 같은 물리 메모리를 가리킬 필요는 없다.
 
-```text
-Process A: VA 0x4000 ──> Frame 10
-Process B: VA 0x4000 ──> Frame 52
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "서로 다른 프로세스의 동일한 가상 주소가 별개 물리 프레임에 매핑되는 구조이다",
+  "description": "Process A와 Process B가 모두 같은 가상 주소 VA 0x4000을 사용해도 각자의 페이지 테이블을 통해 Frame 10과 Frame 52로 완전히 격리된다.",
+  "params": {
+    "layers": [
+      {
+        "id": "va",
+        "title": "프로세스별 가상 주소",
+        "tone": "primary",
+        "nodes": [
+          {
+            "id": "pa",
+            "label": "Process A: VA 0x4000",
+            "detail": "프로세스 A의 독립 가상 주소",
+            "tone": "primary"
+          },
+          {
+            "id": "pb",
+            "label": "Process B: VA 0x4000",
+            "detail": "프로세스 B의 독립 가상 주소",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "id": "pa-phys",
+        "title": "물리 메모리 프레임",
+        "tone": "success",
+        "nodes": [
+          {
+            "id": "f10",
+            "label": "Frame 10",
+            "detail": "Process A 전용 물리 프레임",
+            "tone": "primary"
+          },
+          {
+            "id": "f52",
+            "label": "Frame 52",
+            "detail": "Process B 전용 물리 프레임",
+            "tone": "warning"
+          }
+        ]
+      }
+    ],
+    "flows": [
+      {
+        "from": "pa",
+        "to": "f10",
+        "label": "A 페이지 테이블 변환",
+        "tone": "primary"
+      },
+      {
+        "from": "pb",
+        "to": "f52",
+        "label": "B 페이지 테이블 변환",
+        "tone": "warning"
+      }
+    ]
+  }
+}
 ```
 
 ![서로 다른 프로세스의 같은 가상 주소가 서로 다른 물리 프레임으로 매핑될 수 있는 구조](/learning/operating-systems/virtual-address-space.svg)

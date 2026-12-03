@@ -4,7 +4,7 @@
     "contentKey": "database.core.replication.primary-replica.q1",
     "promptMarkdown": "프라이머리 커밋 직후 Hot Standby에서 이전 값이 보이는 대표 원인을 한 구절로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.replication.primary-replica"
@@ -24,7 +24,7 @@
     "contentKey": "database.core.replication.primary-replica.q2",
     "promptMarkdown": "모든 읽기를 Hot Standby로 보내는 라우팅이 읽기 확장에는 도움이 되지만 주문 직후 상태를 확인하는 화면에서 문제가 될 수 있는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.replication.primary-replica"
@@ -63,7 +63,7 @@
     "contentKey": "database.core.replication.lag.q1",
     "promptMarkdown": "POST 취소 성공 직후 GET이 리플리카로 가서 이전 상태를 반환한다. 백엔드에서 검토할 수 있는 일관성 완화책 두 가지를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.replication.lag"
@@ -76,7 +76,7 @@
     "contentKey": "database.core.replication.lag.q2",
     "promptMarkdown": "리플리카 지연이 일시적으로 커졌을 때 모든 읽기를 프라이머리로 영구 전환하는 것 외에 검토할 수 있는 정책을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.replication.lag"
@@ -89,7 +89,7 @@
     "contentKey": "database.core.replication.failover.q1",
     "promptMarkdown": "비동기 스탠바이를 장애 시 승격했더니 프라이머리에서 성공 응답한 마지막 몇 트랜잭션이 사라졌다. 왜 가능한가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.replication.failover"
@@ -102,7 +102,7 @@
     "contentKey": "database.core.replication.failover.q2",
     "promptMarkdown": "동기 복제(synchronous replication)를 쓰면 무조건 더 좋은가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.replication.failover"
@@ -141,7 +141,7 @@
     "contentKey": "database.core.replication.primary-replica.q3",
     "promptMarkdown": "PostgreSQL Primary + Read Replica 구성에서 Spring의 `@Transactional(readOnly = true)` 요청을 Replica로 자동 라우팅하고 있다. 다음 중 Replica로 보내면 안 되거나 특별한 주의가 필요한 유스케이스는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.replication.primary-replica",
@@ -181,7 +181,7 @@
     "contentKey": "database.core.replication.primary-replica.q4",
     "promptMarkdown": "PostgreSQL Hot Standby(Read Replica)에서 10분 이상 걸리는 무거운 분석 쿼리를 실행했더니 `ERROR: canceling statement due to conflict with recovery` 오류가 발생했다. 주된 원인은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.replication.primary-replica",
@@ -221,7 +221,7 @@
     "contentKey": "database.core.replication.lag.q3",
     "promptMarkdown": "PostgreSQL Primary의 `pg_stat_replication` 뷰에서 `sent_lsn`과 `write_lsn`은 거의 같은데 `replay_lsn`만 크게 뒤처져 있다. 가장 유력한 병목 원인은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.replication.lag"
@@ -260,7 +260,7 @@
     "contentKey": "database.core.replication.lag.q4",
     "promptMarkdown": "사용자가 게시글을 작성(`POST`)한 직후 상세 페이지(`GET`)를 조회할 때 비동기 Replica의 복제 지연 때문에 `404 Not Found`가 간헐적으로 발생한다. 가장 실용적인 완화 전략은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.replication.lag"
@@ -299,7 +299,7 @@
     "contentKey": "database.core.replication.failover.q3",
     "promptMarkdown": "비동기 복제 환경에서 Primary 호스트가 갑자기 전원 차단되어 Standby를 새 Primary로 승격(Failover)했다. 이 과정에서 발생할 수 있는 데이터 손실(RPO > 0)의 직접 원인은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.replication.failover"
@@ -338,7 +338,7 @@
     "contentKey": "database.core.replication.failover.q4",
     "promptMarkdown": "Primary가 일시적 네트워크 단절로 격리되었는데 감시 시스템이 Standby를 새 Primary로 승격시켰다. 격리된 구 Primary가 여전히 일부 트래픽의 쓰기를 계속 수락할 때 발생하는 치명적 장애와 방지 메커니즘은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.replication.failover"

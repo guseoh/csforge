@@ -41,12 +41,40 @@ WHERE country = 'KR'
 
 두 컬럼이 강하게 연관되어 있다면 각각의 독립 선택도를 단순히 곱하면 실제보다 지나치게 작은 값을 예상할 수 있습니다.
 
-```text
-가정: country='KR' 10%
-      currency='KRW' 10%
-독립이라 추정하면 1%
-
-실제: KR 사용자는 거의 모두 KRW → 9.5%
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "컬럼 상관관계에서 독립 가정 추정과 실제 분포 비교",
+  "description": "country='KR'과 currency='KRW'가 강하게 연관되어 있으면, 두 조건을 독립으로 가정해 단순 곱셈한 추정치(1%)와 실제 비율(9.5%) 사이에 큰 오차가 생긴다.",
+  "params": {
+    "columns": [
+      {
+        "title": "독립 가정 추정 (단순 곱셈)",
+        "badge": "과소 추정 위험",
+        "tone": "warning",
+        "summary": "두 컬럼을 서로 무관하다고 보고 각 선택도를 그대로 곱한다.",
+        "items": [
+          { "label": "country = 'KR'", "value": "단독 선택도 10% 가정", "tone": "neutral" },
+          { "label": "currency = 'KRW'", "value": "단독 선택도 10% 가정", "tone": "neutral" },
+          { "label": "추정 결과", "value": "10% × 10% = 1% (실제보다 크게 작음)", "tone": "danger" }
+        ]
+      },
+      {
+        "title": "실제 데이터 상관 분포",
+        "badge": "확장 통계 대상",
+        "tone": "success",
+        "summary": "KR 사용자는 대부분 KRW를 사용하므로 결합 선택도가 훨씬 크다.",
+        "items": [
+          { "label": "컬럼 관계", "value": "country='KR'이면 거의 모두 currency='KRW'", "tone": "primary" },
+          { "label": "실제 결과", "value": "약 9.5% (추정치의 약 9.5배)", "tone": "success" },
+          { "label": "대응 수단", "value": "PostgreSQL 확장 통계(extended statistics)로 보정", "tone": "primary" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 PostgreSQL 확장 통계(extended statistics)는 이런 의존성이나 컬럼 조합을 플래너가 더 잘 추정하도록 도울 수 있습니다.
@@ -75,20 +103,72 @@ EXPLAIN (ANALYZE, BUFFERS) EXECUTE find_orders('PENDING');
 
 ### 오래된 통계를 의심할 때의 흐름
 
-```text
-느린 query
-   │
-   ▼
-EXPLAIN ANALYZE
-   │
-   ├─ estimated rows ≈ actual rows → 다른 병목 조사
-   │
-   └─ 큰 차이
-       │
-       ├─ statistics freshness
-       ├─ skew / uncommon values
-       ├─ column correlation
-       └─ expression / parameter 계획·선택도 영향
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "오래된 통계 및 추정 오차 진단 흐름",
+  "description": "느린 쿼리에서 EXPLAIN ANALYZE의 예상 행 수와 실제 행 수를 비교해 차이가 크다면 통계 신선도, 데이터 편향, 상관관계, 표현식·파라미터 영향을 순서대로 점검한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "slow",
+        "label": "느린 query 관측",
+        "detail": "예상보다 지연이 큰 SQL을 진단 대상으로 선정",
+        "tone": "warning"
+      },
+      {
+        "id": "explain",
+        "label": "EXPLAIN ANALYZE 실행",
+        "detail": "노드별 estimated rows와 actual rows를 비교",
+        "badge": "오차 확인",
+        "tone": "primary",
+        "branches": [
+          {
+            "label": "다른 병목 조사",
+            "condition": "estimated ≈ actual",
+            "detail": "인덱스 구조, I/O, 정렬, 잠금 등 다른 원인 점검",
+            "tone": "neutral"
+          },
+          {
+            "label": "통계·추정 오차 점검",
+            "condition": "큰 차이 발생",
+            "detail": "플래너의 선택도 추정이 실제 분포와 어긋남",
+            "tone": "danger"
+          }
+        ]
+      },
+      {
+        "id": "causes",
+        "label": "추정 오차 원인 후보 분해",
+        "detail": "통계 갱신 여부와 데이터 분포 특성을 세분화해 확인",
+        "tone": "danger",
+        "branches": [
+          {
+            "label": "통계 신선도 · 데이터 편향",
+            "condition": "freshness / skew",
+            "detail": "ANALYZE 지연 또는 희소·치우친 값 분포 확인",
+            "tone": "warning"
+          },
+          {
+            "label": "컬럼 상관관계",
+            "condition": "correlation",
+            "detail": "결합 조건 과소 추정 여부 및 확장 통계 검토",
+            "tone": "warning"
+          },
+          {
+            "label": "표현식 · 파라미터 계획",
+            "condition": "expression / param",
+            "detail": "함수식 조건이나 generic plan 선택 영향 확인",
+            "tone": "primary"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 `ANALYZE`를 한 번 실행하고 끝내기보다 autovacuum/analyze 설정과 테이블 변화 패턴을 함께 봅니다. 통계는 옵티마이저의 입력 데이터이므로 **실제 데이터 분포와 플래너가 알고 있는 세계가 얼마나 가까운지**가 실행 계획 품질을 좌우합니다.

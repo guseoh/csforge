@@ -60,7 +60,7 @@ describe('QuizSessionPage submit recovery', () => {
           position: 0,
           promptMarkdown: 'A question',
           questionType: 'MULTIPLE_CHOICE',
-          difficulty: 'EASY',
+          difficulty: 'LEVEL_2',
           concepts: [],
           choices: [{ choiceKey: 'A', contentMarkdown: 'Answer A' }],
           answer: null,

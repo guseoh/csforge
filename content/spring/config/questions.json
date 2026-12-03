@@ -4,7 +4,7 @@
     "contentKey": "spring.core.config.properties-yaml.q1",
     "promptMarkdown": "Spring Boot에서 `.properties`와 YAML을 선택할 때 가장 중요한 공통점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.config.properties-yaml"
@@ -43,7 +43,7 @@
     "contentKey": "spring.core.config.properties-yaml.q2",
     "promptMarkdown": "`application.yml`에 운영 API key를 넣고 Git에 커밋했다. 외부 설정을 사용했으니 안전하다는 주장이 왜 틀렸는가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.config.properties-yaml"
@@ -56,7 +56,7 @@
     "contentKey": "spring.core.config.profiles-precedence.q1",
     "promptMarkdown": "다음 설정 소스가 함께 존재한다.\n\n| 설정 소스 | `server.port` |\n| --- | ---: |\n| `application.yml` | 8080 |\n| 활성 prod 프로필 파일 | 9090 |\n| 환경 변수 `SERVER_PORT` | 10080 |\n\n실제 값이 10080이라면 무엇을 설명해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.config.profiles-precedence"
@@ -69,7 +69,7 @@
     "contentKey": "spring.core.config.profiles-precedence.q2",
     "promptMarkdown": "운영 DB URL이 설정 파일과 다르게 적용됐다. 원인을 좁힐 때 확인할 항목을 세 가지 이상 제시하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.config.profiles-precedence"
@@ -82,7 +82,7 @@
     "contentKey": "spring.core.config.configuration-binding.q1",
     "promptMarkdown": "`@ConfigurationProperties`에 `Duration`과 `URI` 같은 타입을 사용하는 이유를 가장 잘 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.config.configuration-binding"
@@ -121,7 +121,7 @@
     "contentKey": "spring.core.config.configuration-binding.q2",
     "promptMarkdown": "`WorkerProperties.concurrency`는 1~100이어야 한다. 운영 환경에서 0이 들어왔을 때 요청 처리 중까지 기다리지 않고 시작 단계에서 실패시키려는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.config.configuration-binding"
@@ -134,7 +134,7 @@
     "contentKey": "spring.core.config.properties-yaml.q3",
     "promptMarkdown": "Spring Boot에서 `application.yml`과 `application.properties`의 관계 및 동작에 대한 설명으로 가장 옳은 것은?\n```yaml\napp:\n  retry:\n    max-attempts: 3\n  timeout: 5s\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.config.properties-yaml"
@@ -173,7 +173,7 @@
     "contentKey": "spring.core.config.properties-yaml.q4",
     "promptMarkdown": "다음 YAML에서 `application-prod.yml`이 활성화되었을 때 `app.cors.allowed-origins`에 바인딩되는 결과로 가장 정확한 것은?\n```yaml\n# application.yml\napp:\n  cors:\n    allowed-origins:\n      - https://a.example\n      - https://b.example\n# application-prod.yml\napp:\n  cors:\n    allowed-origins:\n      - https://prod.example\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.config.properties-yaml",
@@ -213,7 +213,7 @@
     "contentKey": "spring.core.config.profiles-precedence.q3",
     "promptMarkdown": "운영 컨테이너가 다음과 같이 실행되었다.\n- `application.yml`: `server.port: 8080`\n- `application-prod.yml`: `server.port: 9090`\n- OS 환경 변수: `SPRING_PROFILES_ACTIVE=prod`, `SERVER_PORT=10080`\n- 실행 인자: `--server.port=11080`\n\n최종 `server.port` 값으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.config.profiles-precedence"
@@ -252,7 +252,7 @@
     "contentKey": "spring.core.config.profiles-precedence.q4",
     "promptMarkdown": "Spring Boot의 relaxed binding 규칙에 따라 다음 `@ConfigurationProperties` 필드를 OS 환경 변수로 덮어쓰려 할 때 가장 표준적인 환경 변수 이름은?\n```java\n@ConfigurationProperties(prefix = \"payment.http\")\npublic record PaymentHttpProperties(Duration connectTimeout) { }\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.config.profiles-precedence",
@@ -292,7 +292,7 @@
     "contentKey": "spring.core.config.configuration-binding.q3",
     "promptMarkdown": "다음 설정 레코드를 작성하고 `OrderService`에 생성자 주입하려 했더니 `NoSuchBeanDefinitionException: No qualifying bean of type 'PaymentProperties'`로 기동이 실패했다. 가장 직접적인 원인과 해결 방법은?\n```java\n@ConfigurationProperties(prefix = \"payment\")\npublic record PaymentProperties(URI baseUrl, Duration timeout) { }\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.config.configuration-binding"
@@ -331,7 +331,7 @@
     "contentKey": "spring.core.config.configuration-binding.q4",
     "promptMarkdown": "다음 코드에서 `application.yml`에 `worker.concurrency: 0`이 설정되어 있는데도 애플리케이션이 오류 없이 정상 기동되었다. 검증이 동작하지 않은 직접적인 원인은?\n```java\n@ConfigurationProperties(prefix = \"worker\")\npublic record WorkerProperties(\n        @Min(1) @Max(100) int concurrency,\n        @NotNull Duration timeout\n) { }\n```\n(단, `@ConfigurationPropertiesScan`과 `spring-boot-starter-validation`은 모두 적용되어 있다.)",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.config.configuration-binding"

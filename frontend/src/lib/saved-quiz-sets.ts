@@ -24,7 +24,7 @@ function safeSettings(value: unknown): value is QuizSearch {
   return textCsv(value.areas, validArea)
     && textCsv(value.concepts, validConcept)
     && textCsv(value.levels, validLevel)
-    && textCsv(value.difficulties, part => ['EASY', 'MEDIUM', 'HARD'].includes(part))
+    && textCsv(value.difficulties, part => ['LEVEL_1', 'LEVEL_2', 'LEVEL_3', 'LEVEL_4', 'LEVEL_5', 'EASY', 'MEDIUM', 'HARD'].includes(part))
     && textCsv(value.questionTypes, part => ['MULTIPLE_CHOICE', 'SHORT_ANSWER', 'DESCRIPTIVE', 'SCENARIO'].includes(part))
     && ['ALL', 'UNSEEN', 'WRONG', 'REVIEW_NEEDED'].includes(String(value.state))
     && typeof value.count === 'number' && Number.isInteger(value.count) && value.count >= 1 && value.count <= 50

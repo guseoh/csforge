@@ -48,17 +48,54 @@ class OrderService {
 
 반대로 설정 코드가 생성 정책을 소유하면 서비스는 완성된 협력 객체만 받습니다.
 
-```text
-application.yml / 환경 변수
-        │
-        ▼
-PaymentProperties
-        │
-        ▼
-@Bean factory 메서드
-        │
-        ▼
-PaymentClient ──► OrderService
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "@Bean Factory 메서드를 통한 조립 경계 분리",
+  "description": "설정 경계에서 외부 환경 값을 바인딩해 PaymentClient를 조립하면, OrderService는 인프라 생성 세부 없이 완성된 협력 객체만 주입받는다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "env",
+        "label": "application.yml / 환경 변수",
+        "detail": "baseUrl, apiKey 등 외부 실행 환경 설정값 제공",
+        "badge": "External",
+        "tone": "neutral"
+      },
+      {
+        "id": "props",
+        "label": "PaymentProperties",
+        "detail": "관련 설정값을 타입 안전한 프로퍼티 객체로 바인딩",
+        "badge": "Binding",
+        "tone": "primary"
+      },
+      {
+        "id": "factory",
+        "label": "@Bean factory 메서드",
+        "detail": "@Configuration 클래스에서 생성 정책과 의존성을 명시적으로 조립",
+        "badge": "Assembly",
+        "tone": "primary"
+      },
+      {
+        "id": "client",
+        "label": "PaymentClient Bean",
+        "detail": "컨테이너가 관리하는 완성된 외부 클라이언트 객체",
+        "badge": "Adapter",
+        "tone": "success"
+      },
+      {
+        "id": "service",
+        "label": "OrderService 주입",
+        "detail": "업무 서비스는 생성 방법을 모른 채 협력 객체만 사용",
+        "badge": "Domain",
+        "tone": "neutral"
+      }
+    ]
+  }
+}
 ```
 
 여기서 설정 코드는 업무 규칙을 담는 곳이 아니라 **객체 조립과 실행 환경 연결을 담당하는 코드**입니다.

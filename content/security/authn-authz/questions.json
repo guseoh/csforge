@@ -4,7 +4,7 @@
     "contentKey": "security.core.authn-authz.identity-principal.q1",
     "promptMarkdown": "이메일이 바뀔 수 있을 때 감사 기록과 리소스 소유권의 기준으로 사용할 안정적인 사용자 식별자는 무엇인가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.authn-authz.identity-principal"
@@ -23,7 +23,7 @@
     "contentKey": "security.core.authn-authz.authentication.q1",
     "promptMarkdown": "로그인에 성공했다는 사실만으로 다른 회원의 주문 조회까지 허용되는가? 인증과 인가를 나눠 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.authn-authz.authentication",
@@ -37,7 +37,7 @@
     "contentKey": "security.core.authn-authz.authorization.q1",
     "promptMarkdown": "ROLE_USER 확인만 있는 `GET /orders/{id}`에 추가해야 할 핵심 권한 검사는?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.authn-authz.authorization"
@@ -55,7 +55,7 @@
     "contentKey": "security.core.authn-authz.identity-principal.q2",
     "promptMarkdown": "사용자 ID가 42인 사람이 로그인했고, 현재 요청의 `Authentication.getPrincipal()`에는 ID와 이메일이 담겨 있다. 나중에 이메일이 바뀌면 사용자 신원과 요청의 인증 주체 표현을 어떻게 구분해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.authn-authz.identity-principal"
@@ -68,7 +68,7 @@
     "contentKey": "security.core.authn-authz.authentication.q2",
     "promptMarkdown": "잘못된 비밀번호 로그인에 대해 서버가 ‘이메일은 존재하지만 비밀번호가 틀렸다’고 응답하려 한다. 인증 실패 응답에서 고려할 보안 이유는?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.authn-authz.authentication"
@@ -81,7 +81,7 @@
     "contentKey": "security.core.authn-authz.authentication.q3",
     "promptMarkdown": "로그인 필터가 이메일과 원문 비밀번호로 인증 전 토큰을 만들어 `AuthenticationManager`에 전달했고 사용자 조회는 성공했다. `PasswordEncoder.matches`가 `true` 또는 `false`를 반환했을 때, 계정 잠금·비활성화·만료와 자격 증명 만료 등 **나머지 필수 검사가 모두 통과하거나 실패할 수 있다는 점**을 고려해 최종 `Authentication`과 `SecurityContext`의 상태를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.authn-authz.authentication"
@@ -94,7 +94,7 @@
     "contentKey": "security.core.authn-authz.authentication.q4",
     "promptMarkdown": "로그인 실패 시 서버가 '존재하지 않는 이메일입니다'와 '비밀번호가 틀렸습니다'를 구분해 내려주면 발생하는 보안 위험과 표준 대응은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.authn-authz.authentication"
@@ -133,7 +133,7 @@
     "contentKey": "security.core.authn-authz.authentication.q5",
     "promptMarkdown": "인증(Authentication)과 인가(Authorization)의 실패를 HTTP 상태 코드로 구분할 때 가장 올바른 매핑은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.authn-authz.authentication"
@@ -172,7 +172,7 @@
     "contentKey": "security.core.authn-authz.authorization.q4",
     "promptMarkdown": "보안 설계에서 '기본 거부(Default Deny / Fail-Closed)' 인가 정책이 중요한 이유와 Spring Security에서의 올바른 표현은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.authn-authz.authorization"
@@ -211,7 +211,7 @@
     "contentKey": "security.core.authn-authz.authorization.q5",
     "promptMarkdown": "RBAC(역할 기반 접근 제어)만으로 해결하기 어렵고 ABAC/리소스 소유권 기반 인가가 추가로 필요한 대표 상황은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.authn-authz.authorization"
@@ -250,7 +250,7 @@
     "contentKey": "security.core.authn-authz.identity-principal.q4",
     "promptMarkdown": "인증된 사용자의 신원 식별자로 이메일(`email`) 대신 불변 내부 식별자(`memberId` / `sub`)를 Principal의 핵심 키로 사용해야 하는 가장 큰 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.authn-authz.identity-principal"
@@ -289,7 +289,7 @@
     "contentKey": "security.core.authn-authz.identity-principal.q5",
     "promptMarkdown": "컨트롤러에서 현재 로그인한 사용자의 ID를 안전하게 획득하는 방법으로 가장 올바른 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.authn-authz.identity-principal"

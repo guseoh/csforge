@@ -30,12 +30,48 @@ references:
 
 두 작업자가 충돌할 때마다 둘 다 즉시 물러났다가 같은 시점에 다시 시도한다고 하자.
 
-```text
-time →
-W1: conflict → retry → conflict → retry → ...
-W2: conflict → retry → conflict → retry → ...
-
-useful completion = 0
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "교착 상태 · 라이브락 · 지터 재시도 비교",
+  "description": "라이브락은 CPU와 상태 전이가 계속 일어나지만 대칭적인 재시도로 인해 유효한 완료가 0에 머무른다는 점에서 교착 상태와 다르다.",
+  "params": {
+    "columns": [
+      {
+        "title": "교착 상태 (Deadlock)",
+        "badge": "활동 멈춤",
+        "tone": "danger",
+        "summary": "서로가 가진 자원을 기다리며 블로킹 상태로 완전히 정지한다.",
+        "items": [
+          { "label": "CPU / 상태 변화", "value": "없음 (대기 큐에 묶임)", "tone": "danger" },
+          { "label": "유효한 진행", "value": "0 (외부 개입 전까지 영구 정지)", "tone": "danger" }
+        ]
+      },
+      {
+        "title": "라이브락 (Livelock)",
+        "badge": "대칭 재시도 반복",
+        "tone": "warning",
+        "summary": "W1·W2가 충돌 → 양보 → 동시 재시도를 끝없이 반복한다.",
+        "items": [
+          { "label": "CPU / 상태 변화", "value": "높음 (계속 재시도·상태 변경)", "tone": "warning" },
+          { "label": "유효한 진행", "value": "0 또는 극도로 낮음", "tone": "danger" }
+        ]
+      },
+      {
+        "title": "지수 백오프 + 지터",
+        "badge": "대칭성 깨기",
+        "tone": "success",
+        "summary": "무작위 지연(jitter)으로 재시도 시점을 어긋나게 만들어 한쪽이 먼저 통과한다.",
+        "items": [
+          { "label": "CPU / 상태 변화", "value": "충돌 직후 일시적 재시도", "tone": "primary" },
+          { "label": "유효한 진행", "value": "충돌 해소 후 정상 완료", "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 CPU 활동과 상태 변화는 계속 보이지만 유효한 진행은 없다.

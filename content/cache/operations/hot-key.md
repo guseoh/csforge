@@ -40,11 +40,42 @@ references:
 
 아주 자주 읽고 조금 오래되어도 괜찮은 값이라면 애플리케이션 로컬 캐시, 읽기 복제본(read replica), 의도적으로 복제한 캐시 키를 검토할 수 있습니다.
 
-```text
-인기 값
-   ├─ 로컬 캐시 A
-   ├─ 로컬 캐시 B
-   └─ 공유 Redis
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "인기 키 복제를 통한 읽기 부하 분산",
+  "description": "자주 읽히는 인기 값을 여러 로컬 캐시와 공유 Redis에 복제하면 단일 지점 집중을 완화할 수 있습니다.",
+  "params": {
+    "layers": [
+      {
+        "id": "source",
+        "title": "인기 데이터 원본",
+        "tone": "primary",
+        "nodes": [
+          { "id": "hot-val", "label": "인기 값 (Hot Key)", "detail": "읽기 트래픽이 집중되는 핵심 항목", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "replicas",
+        "title": "복제된 읽기 계층",
+        "subtitle": "읽기는 분산되지만 최신성 동기화 비용 발생",
+        "tone": "success",
+        "nodes": [
+          { "id": "local-a", "label": "로컬 캐시 A", "badge": "L1", "tone": "success" },
+          { "id": "local-b", "label": "로컬 캐시 B", "badge": "L1", "tone": "success" },
+          { "id": "shared-redis", "label": "공유 Redis", "badge": "L2", "tone": "primary" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "hot-val", "to": "local-a", "label": "복제", "tone": "success" },
+      { "from": "hot-val", "to": "local-b", "label": "복제", "tone": "success" },
+      { "from": "hot-val", "to": "shared-redis", "label": "복제", "tone": "primary" }
+    ]
+  }
+}
 ```
 
 하지만 복사본이 많아질수록 쓰기와 무효화가 더 복잡해집니다. 여러 인스턴스의 로컬 캐시를 얼마나 빨리 지울 수 있는지, 복제본이 얼마나 오래된 값을 반환할 수 있는지 먼저 확인해야 합니다.
@@ -53,9 +84,38 @@ references:
 
 캐시 스탬피드는 키가 만료되어 여러 요청이 동시에 **캐시 미스**를 만나 원본 조회를 반복하는 문제입니다. 핫 키는 캐시가 정상적으로 **히트**하고 있어도 특정 저장 위치에 요청이 몰리는 문제입니다.
 
-```text
-핫 키          → 히트 트래픽 자체가 한 지점에 집중
-캐시 스탬피드 → 미스 순간 재생성 작업이 중복
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "핫 키 vs 캐시 스탬피드 원인 비교",
+  "description": "핫 키는 정상 캐시 히트가 한 지점에 몰리는 문제이고, 캐시 스탬피드는 만료 순간 미스로 원본 조회가 중복되는 문제입니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "핫 키 (Hot Key)",
+        "badge": "히트 집중",
+        "tone": "warning",
+        "summary": "캐시가 정상적으로 히트하고 있어도 특정 샤드·노드에 요청이 과도하게 집중됩니다.",
+        "items": [
+          { "label": "발생 상태", "value": "캐시 히트 상태에서 지속 발생", "tone": "warning" },
+          { "label": "병목 지점", "value": "특정 캐시 노드·파티션의 CPU·네트워크 포화", "tone": "danger" }
+        ]
+      },
+      {
+        "title": "캐시 스탬피드 (Stampede)",
+        "badge": "미스 중복",
+        "tone": "danger",
+        "summary": "키 만료 순간 여러 요청이 동시에 캐시 미스를 만나 원본 조회와 재생성을 반복합니다.",
+        "items": [
+          { "label": "발생 상태", "value": "키 만료·무효화 직후 동시 캐시 미스", "tone": "danger" },
+          { "label": "병목 지점", "value": "원본 DB로의 중복 조회 및 재생성 작업 폭증", "tone": "warning" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 같은 인기 키에서 두 문제가 함께 나타날 수 있지만 관측해야 할 지표와 해결책은 다릅니다.

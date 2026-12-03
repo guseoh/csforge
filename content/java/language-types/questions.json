@@ -4,7 +4,7 @@
     "contentKey": "java.core.language-types.primitive-reference-values.q1",
     "promptMarkdown": "다음 코드의 출력 결과는 무엇인가요?\n\n```java\nString a = new String(\"cs\");\nString b = a;\n\nSystem.out.println(a == b);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.primitive-reference-values"
@@ -43,7 +43,7 @@
     "contentKey": "java.core.language-types.primitive-reference-values.q2",
     "promptMarkdown": "다음 코드 실행 후 `b`의 값은 무엇인가요?\n\n```java\nint a = 3;\nint b = a;\na = 4;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.primitive-reference-values"
@@ -82,7 +82,7 @@
     "contentKey": "java.core.language-types.primitive-reference-values.q3",
     "promptMarkdown": "다음 코드 실행 후 `source[0]`의 값은 무엇인가요?\n\n```java\nint[] source = {1};\nint[] alias = source;\nalias[0] = 7;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.primitive-reference-values"
@@ -121,7 +121,7 @@
     "contentKey": "java.core.language-types.primitive-reference-values.q4",
     "promptMarkdown": "참조 변수 `Object value = null;`에 대해 항상 참인 설명은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.primitive-reference-values"
@@ -160,7 +160,7 @@
     "contentKey": "java.core.language-types.primitive-reference-values.q5",
     "promptMarkdown": "다음 코드의 출력은 무엇인가요? 변수의 **재대입**과 공유 객체의 **상태 변경**을 나눠 추적해 보세요.\n\n```java\nStringBuilder a = new StringBuilder(\"x\");\nStringBuilder b = a;\n\nb.append(\"y\");\nb = new StringBuilder(\"z\");\n\nSystem.out.println(a + \":\" + b);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.primitive-reference-values"
@@ -199,7 +199,7 @@
     "contentKey": "java.core.language-types.primitive-reference-values.q6",
     "promptMarkdown": "Java 참조 값에 대한 설명 중 언어가 보장하는 내용과 JVM 구현 세부를 올바르게 구분한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.primitive-reference-values"
@@ -238,7 +238,7 @@
     "contentKey": "java.core.language-types.variables-scope-definite-assignment.q1",
     "promptMarkdown": "객체가 생성될 때 `int` 인스턴스 필드에 적용되는 설명은 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.variables-scope-definite-assignment"
@@ -277,7 +277,7 @@
     "contentKey": "java.core.language-types.variables-scope-definite-assignment.q2",
     "promptMarkdown": "다음 클래스가 컴파일되지 않는 직접적인 이유는 무엇인가요?\n\n```java\nclass Example {\n    void f() {\n        int count;\n        System.out.println(count);\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.variables-scope-definite-assignment"
@@ -316,7 +316,7 @@
     "contentKey": "java.core.language-types.variables-scope-definite-assignment.q3",
     "promptMarkdown": "다음 클래스가 컴파일되지 않는 이유는 무엇인가요? `value`를 읽는 모든 실행 경로를 추적하세요.\n\n```java\nclass Example {\n    void printValue(boolean ready) {\n        int value;\n        if (ready) {\n            value = 1;\n        }\n        System.out.println(value);\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.variables-scope-definite-assignment"
@@ -355,7 +355,7 @@
     "contentKey": "java.core.language-types.variables-scope-definite-assignment.q4",
     "promptMarkdown": "다음 코드에서 `i`를 `for`문 뒤에 사용할 수 없는 이유는 무엇인가요?\n\n```java\nfor (int i = 0; i < 3; i++) {\n}\nSystem.out.println(i);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.variables-scope-definite-assignment"
@@ -394,7 +394,7 @@
     "contentKey": "java.core.language-types.variables-scope-definite-assignment.q5",
     "promptMarkdown": "다음 `final` 지역 변수 선언이 컴파일될 수 있는 이유는 무엇인가요?\n\n```java\nfinal int code;\nif (ok) {\n    code = 200;\n} else {\n    code = 400;\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.variables-scope-definite-assignment"
@@ -433,7 +433,7 @@
     "contentKey": "java.core.language-types.variables-scope-definite-assignment.q6",
     "promptMarkdown": "다음 코드는 컴파일될까요? 컴파일된다면 `ready` 값에 따라 어떻게 동작하나요?\n\n```java\nint value;\nif (ready) {\n    value = 1;\n} else {\n    throw new IllegalStateException();\n}\nSystem.out.println(value);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.variables-scope-definite-assignment"
@@ -472,7 +472,7 @@
     "contentKey": "java.core.language-types.numeric-conversion-overflow.q1",
     "promptMarkdown": "상수 변수가 아닌 변수의 값을 일반 대입한다고 할 때 별도 형변환 없이 허용되는 원시 타입 변환은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.numeric-conversion-overflow"
@@ -511,7 +511,7 @@
     "contentKey": "java.core.language-types.numeric-conversion-overflow.q2",
     "promptMarkdown": "다음 코드의 `total`이 기대한 `4_000_000_000L`이 되지 않는 이유는 무엇인가요?\n\n```java\nlong total = 2_000_000_000 + 2_000_000_000;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.numeric-conversion-overflow"
@@ -550,7 +550,7 @@
     "contentKey": "java.core.language-types.numeric-conversion-overflow.q3",
     "promptMarkdown": "다음 코드에 대한 설명으로 가장 정확한 것은?\n\n```java\nint big = 1_234_567_890;\nfloat approx = big;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.numeric-conversion-overflow"
@@ -589,7 +589,7 @@
     "contentKey": "java.core.language-types.numeric-conversion-overflow.q4",
     "promptMarkdown": "다음 코드가 컴파일되지 않는 이유는 무엇인가요?\n\n```java\nbyte a = 1;\nbyte b = 2;\nbyte c = a + b;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.numeric-conversion-overflow"
@@ -628,7 +628,7 @@
     "contentKey": "java.core.language-types.boxing-unboxing-wrapper.q1",
     "promptMarkdown": "다음 코드에서 원시 타입 값이 래퍼 객체로 바뀌는 변환을 무엇이라고 하나요? `Integer count = 3;`",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.boxing-unboxing-wrapper"
@@ -667,7 +667,7 @@
     "contentKey": "java.core.language-types.boxing-unboxing-wrapper.q2",
     "promptMarkdown": "다음 코드의 실행 결과는 무엇인가요?\n\n```java\nInteger value = null;\nint answer = value;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.boxing-unboxing-wrapper"
@@ -706,7 +706,7 @@
     "contentKey": "java.core.language-types.boxing-unboxing-wrapper.q3",
     "promptMarkdown": "`Integer a = 1000; Integer b = 1000;`에서 숫자 값이 같은지 비교하려면 무엇을 사용해야 하나요?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.boxing-unboxing-wrapper"
@@ -745,7 +745,7 @@
     "contentKey": "java.core.language-types.boxing-unboxing-wrapper.q4",
     "promptMarkdown": "다음 표현식의 결과는 무엇인가요? `Integer value = null; value == null`",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.boxing-unboxing-wrapper"
@@ -784,7 +784,7 @@
     "contentKey": "java.core.language-types.boxing-unboxing-wrapper.q5",
     "promptMarkdown": "다음 두 오버로드가 있을 때 `choose(null)`은 어느 메서드를 선택하나요?\n\n```java\nvoid choose(int value) { }\nvoid choose(Integer value) { }\n\nchoose(null);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.boxing-unboxing-wrapper"
@@ -823,7 +823,7 @@
     "contentKey": "java.core.language-types.boxing-unboxing-wrapper.q6",
     "promptMarkdown": "다음 반복문에서 먼저 확인해야 할 실행 위험은 무엇인가요?\n\n```java\njava.util.List<Integer> values = java.util.Arrays.asList(1, null, 2);\nint total = 0;\nfor (Integer n : values) {\n    total += n;\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.boxing-unboxing-wrapper"
@@ -862,7 +862,7 @@
     "contentKey": "java.core.language-types.pass-by-value.q1",
     "promptMarkdown": "다음 호출 후 호출자의 `int` 변수가 바뀌지 않는 이유는 무엇인가요?\n\n```java\nvoid increment(int value) {\n    value++;\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.pass-by-value"
@@ -901,7 +901,7 @@
     "contentKey": "java.core.language-types.pass-by-value.q2",
     "promptMarkdown": "참조형 매개변수로 전달한 가변 객체의 내부 상태 변경이 호출자에게 보일 수 있는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.pass-by-value"
@@ -940,7 +940,7 @@
     "contentKey": "java.core.language-types.pass-by-value.q3",
     "promptMarkdown": "다음 코드가 실행된 뒤 무엇이 출력되나요? 호출자 변수 `caller`가 계속 가리키는 객체도 함께 추적하세요.\n\n```java\nvoid replace(StringBuilder value) {\n    value = new StringBuilder(\"new\");\n}\n\nStringBuilder caller = new StringBuilder(\"old\");\nreplace(caller);\nSystem.out.println(caller);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.pass-by-value"
@@ -979,7 +979,7 @@
     "contentKey": "java.core.language-types.pass-by-value.q4",
     "promptMarkdown": "메서드 내부의 `swap(String a, String b)`가 호출자 변수의 문자열 참조를 서로 바꾸지 못하는 핵심 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.pass-by-value"
@@ -1018,7 +1018,7 @@
     "contentKey": "java.core.language-types.pass-by-value.q5",
     "promptMarkdown": "메서드가 호출자의 변수에 새 불변 값을 반영하게 하려면 가장 분명한 방식은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.pass-by-value"
@@ -1057,7 +1057,7 @@
     "contentKey": "java.core.language-types.pass-by-value.q6",
     "promptMarkdown": "다음 코드 실행 후 `a[0]`은 무엇인가요? 배열 객체의 변경과 매개변수 재대입을 순서대로 추적해 보세요.\n\n```java\nvoid update(int[] xs) {\n    xs[0] = 9;\n    xs = new int[]{1};\n}\n\nint[] a = {0};\nupdate(a);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.pass-by-value"
@@ -1096,7 +1096,7 @@
     "contentKey": "java.core.language-types.arrays-covariance-runtime-check.q1",
     "promptMarkdown": "Java 배열의 길이에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.arrays-covariance-runtime-check"
@@ -1135,7 +1135,7 @@
     "contentKey": "java.core.language-types.arrays-covariance-runtime-check.q2",
     "promptMarkdown": "다음 대입이 컴파일되는 이유는 무엇인가요?\n\n```java\nString[] names = new String[1];\nObject[] values = names;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.arrays-covariance-runtime-check"
@@ -1174,7 +1174,7 @@
     "contentKey": "java.core.language-types.arrays-covariance-runtime-check.q3",
     "promptMarkdown": "다음 코드를 실행하면 무엇이 발생하나요?\n\n```java\nObject[] values = new String[1];\nvalues[0] = Integer.valueOf(1);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.arrays-covariance-runtime-check"
@@ -1213,7 +1213,7 @@
     "contentKey": "java.core.language-types.arrays-covariance-runtime-check.q4",
     "promptMarkdown": "다음 `values`에 안전하게 저장할 수 있는 값은 무엇인가요? `Object[] values = new String[2];`",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.arrays-covariance-runtime-check"
@@ -1252,7 +1252,7 @@
     "contentKey": "java.core.language-types.arrays-covariance-runtime-check.q5",
     "promptMarkdown": "다음 코드의 실행 결과로 가장 정확한 것은 무엇인가요? 두 번의 배열 저장을 순서대로 보세요.\n\n```java\nObject[] values = new String[2];\nvalues[0] = \"A\";\n\nObject candidate = Integer.valueOf(1);\nvalues[1] = candidate;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.arrays-covariance-runtime-check"
@@ -1291,7 +1291,7 @@
     "contentKey": "java.core.language-types.final-reference-and-immutability.q1",
     "promptMarkdown": "`final int count = 1;`에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.final-reference-and-immutability"
@@ -1330,7 +1330,7 @@
     "contentKey": "java.core.language-types.final-reference-and-immutability.q2",
     "promptMarkdown": "다음 코드가 가능한 이유는 무엇인가요?\n\n```java\nfinal StringBuilder builder = new StringBuilder();\nbuilder.append(\"x\");\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.final-reference-and-immutability"
@@ -1369,7 +1369,7 @@
     "contentKey": "java.core.language-types.final-reference-and-immutability.q3",
     "promptMarkdown": "`final` 메서드와 `final` 클래스의 효과를 올바르게 짝지은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.final-reference-and-immutability"
@@ -1408,7 +1408,7 @@
     "contentKey": "java.core.language-types.final-reference-and-immutability.q4",
     "promptMarkdown": "다음 타입이 실제로 불변인지 판단하려면 무엇을 추가로 확인해야 하나요?\n\n```java\nfinal class Profile {\n    private final List<String> tags;\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.final-reference-and-immutability"
@@ -1447,7 +1447,7 @@
     "contentKey": "java.core.language-types.final-reference-and-immutability.q5",
     "promptMarkdown": "다음 생성자는 컴파일될까요?\n\n```java\nclass Token {\n    final int code;\n\n    Token(boolean valid) {\n        if (valid) {\n            code = 200;\n        } else {\n            throw new IllegalArgumentException();\n        }\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.final-reference-and-immutability"
@@ -1486,7 +1486,7 @@
     "contentKey": "java.core.language-types.string-immutability-equality.q1",
     "promptMarkdown": "문자열 내용이 같은지 비교하는 일반적인 Java 코드는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.string-immutability-equality"
@@ -1525,7 +1525,7 @@
     "contentKey": "java.core.language-types.string-immutability-equality.q2",
     "promptMarkdown": "다음 코드의 출력은 무엇인가요?\n\n```java\nString s = \"a\";\ns.concat(\"b\");\nSystem.out.println(s);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.string-immutability-equality"
@@ -1564,7 +1564,7 @@
     "contentKey": "java.core.language-types.string-immutability-equality.q3",
     "promptMarkdown": "`new String(\"java\")`로 각각 만든 두 문자열 객체를 비교할 때 올바른 결과는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.string-immutability-equality"
@@ -1603,7 +1603,7 @@
     "contentKey": "java.core.language-types.string-immutability-equality.q4",
     "promptMarkdown": "다음 코드의 출력은 무엇인가요?\n\n```java\nString s = \"a\";\nString t = s + \"b\";\nSystem.out.println(s);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.string-immutability-equality"
@@ -1642,7 +1642,7 @@
     "contentKey": "java.core.language-types.string-immutability-equality.q5",
     "promptMarkdown": "다음 중 `null`일 수 있는 문자열 `input`을 문자열 `\"OK\"`와 안전하게 비교하는 방법은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.string-immutability-equality"
@@ -1681,7 +1681,7 @@
     "contentKey": "java.core.language-types.string-immutability-equality.q6",
     "promptMarkdown": "다음 코드의 출력으로 옳은 것은 무엇인가요? `c`가 어느 객체를 계속 가리키는지 함께 추적하세요.\n\n```java\nString a = \"ab\";\nString b = new String(\"ab\");\nString c = b;\n\nb = b.toUpperCase();\n\nSystem.out.println(\n        a.equals(c) + \":\"\n        + b.equals(c) + \":\"\n        + (b == c));\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.string-immutability-equality"
@@ -1720,7 +1720,7 @@
     "contentKey": "java.core.language-types.string-pool-interning.q1",
     "promptMarkdown": "다음 중 Java 문자열 리터럴(string literal)에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.string-pool-interning"
@@ -1759,7 +1759,7 @@
     "contentKey": "java.core.language-types.string-pool-interning.q2",
     "promptMarkdown": "다음 코드 뒤의 참조 비교 결과로 옳은 것은?\n\n```java\nString a = \"java\";\nString b = new String(\"java\");\nString c = b.intern();\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.string-pool-interning"
@@ -1798,7 +1798,7 @@
     "contentKey": "java.core.language-types.string-pool-interning.q3",
     "promptMarkdown": "다음 코드 뒤에 `b == \"java\"`를 내용 비교 용도로 사용하려고 합니다. 가장 안전한 판단은 무엇인가요?\n\n```java\nString a = \"ja\";\nString b = a + \"va\";\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.string-pool-interning"
@@ -1837,7 +1837,7 @@
     "contentKey": "java.core.language-types.string-pool-interning.q4",
     "promptMarkdown": "다음 코드 뒤의 비교 결과로 옳은 것은 무엇인가요? 컴파일 시점의 상수 식과 실행 시점의 문자열 결합을 구분하세요.\n\n```java\nString a = \"ja\" + \"va\";\nString part = \"ja\";\nString b = part + \"va\";\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.string-pool-interning"
@@ -1876,7 +1876,7 @@
     "contentKey": "java.core.language-types.stringbuilder-mutable-text.q1",
     "promptMarkdown": "다음 코드 뒤 `builder.toString()`의 결과는 무엇인가요?\n\n```java\nStringBuilder builder = new StringBuilder(\"a\");\nbuilder.append(\"b\");\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.stringbuilder-mutable-text"
@@ -1915,7 +1915,7 @@
     "contentKey": "java.core.language-types.stringbuilder-mutable-text.q2",
     "promptMarkdown": "다음 코드에서 `snapshot`을 만든 뒤 `builder`를 변경했습니다. `snapshot`의 값은 어떻게 되나요?\n\n```java\nStringBuilder builder = new StringBuilder(\"a\");\nString snapshot = builder.toString();\nbuilder.append(\"b\");\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.stringbuilder-mutable-text"
@@ -1954,7 +1954,7 @@
     "contentKey": "java.core.language-types.stringbuilder-mutable-text.q3",
     "promptMarkdown": "반복문에서 문자열을 누적하는 코드에 `StringBuilder`를 사용하는 주된 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.stringbuilder-mutable-text"
@@ -1993,7 +1993,7 @@
     "contentKey": "java.core.language-types.stringbuilder-mutable-text.q4",
     "promptMarkdown": "다음 코드의 출력은 무엇인가요? 공유하는 빌더의 상태 변경, `String` 스냅샷, 변수 재대입을 각각 추적하세요.\n\n```java\nStringBuilder a = new StringBuilder(\"x\");\nStringBuilder b = a;\nString snapshot = a.toString();\n\nb.append(\"y\");\nb = new StringBuilder(\"z\");\n\nSystem.out.println(a + \":\" + snapshot + \":\" + b);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.stringbuilder-mutable-text"
@@ -2032,7 +2032,7 @@
     "contentKey": "java.core.language-types.stringbuilder-mutable-text.q5",
     "promptMarkdown": "여러 스레드가 하나의 `StringBuilder`를 공유하는 코드에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.stringbuilder-mutable-text"
@@ -2071,7 +2071,7 @@
     "contentKey": "java.core.language-types.numeric-conversion-overflow.q5",
     "promptMarkdown": "외부 API의 `long` ID를 내부 기존 코드의 `int` ID로 넘겨야 한다. 단순 `(int) externalId` 형변환을 사용하면 어떤 문제가 생길 수 있으며, 범위를 벗어난 값을 조용히 잘라내지 않도록 경계에서 어떤 방식으로 검증하는 것이 좋은지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.numeric-conversion-overflow"
@@ -2084,7 +2084,7 @@
     "contentKey": "java.core.language-types.boxing-unboxing-wrapper.q7",
     "promptMarkdown": "`Map<String, Integer> counts`에서 `counts.get(key)` 결과를 `int`에 대입한다. 키가 없거나 저장된 값이 `null`이면 어떤 일이 발생하는가? 두 경우를 구분해야 할 때와 둘 다 0으로 취급할 때 각각 어떤 API와 확인 절차를 선택할지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.boxing-unboxing-wrapper"
@@ -2097,7 +2097,7 @@
     "contentKey": "java.core.language-types.numeric-conversion-overflow.q6",
     "promptMarkdown": "**결과 예측 — Java의 `int`/`long` 산술 규칙.** 다음 코드는 컴파일됩니다. 출력할 두 수를 순서대로 예측해 보세요.\n\n```java\nint a = 2_000_000_000;\nlong x = a + a;\nlong y = (long) a + a;\nSystem.out.println(x + \":\" + y);\n```\n\n`long`에 저장한다는 사실만으로 `a + a`가 어떤 타입으로 계산되는지 먼저 판단해 보세요.",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.numeric-conversion-overflow"
@@ -2136,7 +2136,7 @@
     "contentKey": "java.core.language-types.final-reference-and-immutability.q8",
     "promptMarkdown": "`private final List<String> tags;`처럼 `final` 필드로 선언한 객체가 여전히 불변(Immutable)이 아닌 이유와 진정한 불변 객체로 만드는 방법을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.language-types.final-reference-and-immutability"

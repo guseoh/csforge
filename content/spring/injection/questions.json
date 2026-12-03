@@ -4,7 +4,7 @@
     "contentKey": "spring.core.injection.constructor-injection.q1",
     "promptMarkdown": "필수 의존성에 생성자 주입을 적용했을 때 얻는 핵심 성질은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.injection.constructor-injection"
@@ -43,7 +43,7 @@
     "contentKey": "spring.core.injection.constructor-injection.q2",
     "promptMarkdown": "한 서비스 생성자가 repository/client/policy 등 12개 의존성을 요구한다. 필드 주입으로 바꾸면 해결되는 문제인지, 먼저 무엇을 검토해야 하는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.injection.constructor-injection"
@@ -56,7 +56,7 @@
     "contentKey": "spring.core.injection.optional-dependency.q1",
     "promptMarkdown": "반드시 존재해야 하는 PaymentGateway Bean이 누락되어 시작이 실패했다. 가장 적절한 대응은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.injection.optional-dependency"
@@ -95,7 +95,7 @@
     "contentKey": "spring.core.injection.optional-dependency.q2",
     "promptMarkdown": "알림 기능이 꺼진 환경에서도 주문은 정상 처리되어야 한다. 여러 메서드에 `if (notifier != null)`가 반복된다. 구조를 단순화할 수 있는 대안 하나와 주의점을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.injection.optional-dependency"
@@ -108,7 +108,7 @@
     "contentKey": "spring.core.injection.circular-dependency.q1",
     "promptMarkdown": "생성자 A→B, B→A 구조 때문에 컨테이너가 객체 생성에 실패하는 직접 원인을 한 구절로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.injection.circular-dependency"
@@ -125,7 +125,7 @@
     "contentKey": "spring.core.injection.circular-dependency.q2",
     "promptMarkdown": "OrderService와 PaymentService가 서로 주입된다. `@Lazy`를 붙이면 시작은 되지만 실행 중에도 두 서비스가 서로 전체 서비스를 호출한다. 이 상태에서 추가로 검토해야 할 설계 위험을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.injection.circular-dependency"
@@ -138,7 +138,7 @@
     "contentKey": "spring.core.injection.constructor-injection.q3",
     "promptMarkdown": "다음 두 클래스 구현을 비교할 때 생성자 주입(B)이 필드 주입(A)보다 구조적으로 우월한 이유로 가장 정확한 것은?\n```java\n// A\n@Service class ServiceA { @Autowired private OrderRepository repo; }\n\n// B\n@Service class ServiceB {\n    private final OrderRepository repo;\n    ServiceB(OrderRepository repo) { this.repo = repo; }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.injection.constructor-injection"
@@ -177,7 +177,7 @@
     "contentKey": "spring.core.injection.constructor-injection.q4",
     "promptMarkdown": "다음 클래스처럼 생성자가 2개 정의되어 있고 어느 생성자에도 `@Autowired`가 붙어 있지 않을 때 Spring 컨테이너의 동작은?\n```java\n@Service\npublic class ReportService {\n    private final ReportRepository repository;\n    private final Clock clock;\n\n    public ReportService(ReportRepository repository) {\n        this(repository, Clock.systemUTC());\n    }\n\n    public ReportService(ReportRepository repository, Clock clock) {\n        this.repository = repository;\n        this.clock = clock;\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.injection.constructor-injection"
@@ -216,7 +216,7 @@
     "contentKey": "spring.core.injection.optional-dependency.q3",
     "promptMarkdown": "선택적 기능인 `AuditPublisher` Bean이 환경에 따라 등록되지 않을 수도 있다. 호출부마다 `if (publisher != null)` 분기를 반복하지 않고 가장 깔끔하게 설계하는 패턴은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.injection.optional-dependency"
@@ -255,7 +255,7 @@
     "contentKey": "spring.core.injection.optional-dependency.q4",
     "promptMarkdown": "다음 코드에서 `ObjectProvider<NotificationSender>`를 생성자로 주입받았을 때의 장점으로 가장 정확한 것은?\n```java\n@Service\npublic class OrderNotifier {\n    private final ObjectProvider<NotificationSender> senderProvider;\n\n    public OrderNotifier(ObjectProvider<NotificationSender> senderProvider) {\n        this.senderProvider = senderProvider;\n    }\n\n    public void notifyPlaced(long orderId) {\n        senderProvider.ifAvailable(sender -> sender.send(orderId));\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.injection.optional-dependency"
@@ -294,7 +294,7 @@
     "contentKey": "spring.core.injection.circular-dependency.q3",
     "promptMarkdown": "다음 두 서비스가 생성자로 서로를 주입받고 있어 기동 시 `BeanCurrentlyInCreationException`이 발생했다. 가장 근본적인 해결 방향은?\n```java\n@Service class OrderService {\n    OrderService(PaymentService paymentService) { ... }\n}\n@Service class PaymentService {\n    PaymentService(OrderService orderService) { ... }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.injection.circular-dependency"
@@ -333,7 +333,7 @@
     "contentKey": "spring.core.injection.circular-dependency.q4",
     "promptMarkdown": "순환 의존성을 임시로 회피하기 위해 한쪽 생성자 매개변수에 `@Lazy`를 붙였을 때 발생하는 동작과 한계로 가장 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.injection.circular-dependency"

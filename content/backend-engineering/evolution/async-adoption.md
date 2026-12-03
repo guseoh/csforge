@@ -22,13 +22,38 @@ references:
 
 ### 먼저 완료 시점을 분류한다
 
-```text
-주문 요청
-  │
-  ├─ 재고 예약       ← 응답 전에 성공 여부 필요
-  ├─ 주문 저장       ← 응답 전에 필요
-  ├─ 검색 색인       ← 나중에 가능
-  └─ 분석 이벤트     ← 나중에 가능
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "주문 요청 내 동기 필수 작업과 비동기 분리 후보 분류",
+  "description": "응답 전에 반드시 성공 여부가 확정되어야 하는 작업과, 응답 이후 나중에 처리해도 되는 작업을 먼저 구분해야 합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "응답 전 필수 (동기 경로)",
+        "badge": "Sync Required",
+        "tone": "primary",
+        "summary": "클라이언트에게 주문 성공을 응답하기 전에 반드시 완료되어야 하는 핵심 작업입니다.",
+        "items": [
+          { "label": "재고 예약", "value": "응답 전에 성공 여부 확인 필요", "tone": "primary" },
+          { "label": "주문 저장", "value": "응답 전에 영속화 확정 필요", "tone": "primary" }
+        ]
+      },
+      {
+        "title": "나중에 처리 가능 (비동기 후보)",
+        "badge": "Async Candidate",
+        "tone": "success",
+        "summary": "응답 경로에서 분리할 수 있지만 재실행·중복·실패 관측 책임을 함께 설계해야 합니다.",
+        "items": [
+          { "label": "검색 색인", "value": "주문 확정 이후 비동기 반영 가능", "tone": "success" },
+          { "label": "분석 이벤트", "value": "응답 지연 없이 후행 적재 가능", "tone": "success" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 사용자가 주문 성공 응답을 받았는데 주문 저장 자체가 아직 queue에 있다면 실패 시 의미가 복잡해진다. 반면 검색 색인이나 analytics는 지연 허용이 더 크다.

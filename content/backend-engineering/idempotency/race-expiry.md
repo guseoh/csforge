@@ -39,12 +39,36 @@ VALUES (:accountId, :key, :fingerprint, 'PROCESSING')
 ON CONFLICT (account_id, idempotency_key) DO NOTHING;
 ```
 
-```text
-INSERT 결과 1행 + 예약 commit 성공
-→ 이 요청이 최초 처리 소유권 획득
-
-INSERT 결과 0행
-→ 같은 식별자의 기록을 다시 읽고 fingerprint·상태 확인
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "원자적 INSERT 결과에 따른 멱등성 처리 소유권 분기",
+  "description": "ON CONFLICT DO NOTHING 기반 예약 INSERT의 영향 행 수에 따라 최초 처리 소유권 확보 여부가 원자적으로 결정됩니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "INSERT 결과 1행 + 예약 Commit 성공",
+        "badge": "소유권 확보",
+        "tone": "success",
+        "items": [
+          { "label": "의미", "value": "이 요청이 최초 처리 소유권을 원자적으로 획득", "tone": "success" },
+          { "label": "후속 동작", "value": "실제 비즈니스 작업 수행 후 완료 결과 기록", "tone": "primary" }
+        ]
+      },
+      {
+        "title": "INSERT 결과 0행 (충돌)",
+        "badge": "기존 기록 존재",
+        "tone": "warning",
+        "items": [
+          { "label": "의미", "value": "동일 (account_id, idempotency_key)가 이미 선점됨", "tone": "warning" },
+          { "label": "후속 동작", "value": "기존 기록을 재조회해 fingerprint와 처리 상태(진행중/완료) 확인", "tone": "primary" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 그다음 기존 record의 fingerprint와 상태를 확인해 같은 요청인지, 완료 결과를 재사용할지, 아직 처리 중이라고 응답할지를 결정합니다.
@@ -66,12 +90,47 @@ INSERT 결과 0행
 
 Idempotency record를 24시간 뒤 삭제하면 이후 같은 key는 다시 처음 보는 요청이 됩니다.
 
-```text
-0h       최초 처리
-24h      record 만료/삭제
-25h      같은 key 재전송
-          ↓
-       새 작업으로 보일 수 있음
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "Idempotency Record TTL 만료 후 재전송 시 중복 위험",
+  "description": "TTL은 단순 저장소 정리 주기가 아니라 중복 방지를 보장하는 기간이며, 만료 이후 동일 key가 재전송되면 새 작업으로 처리될 수 있습니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "t0",
+        "label": "최초 요청 처리",
+        "detail": "key와 결과를 저장소에 기록",
+        "badge": "0h",
+        "tone": "primary"
+      },
+      {
+        "id": "t24",
+        "label": "Record 만료 / 삭제",
+        "detail": "TTL 도달로 멱등성 기록이 저장소에서 제거됨",
+        "badge": "24h",
+        "tone": "warning"
+      },
+      {
+        "id": "t25",
+        "label": "동일 Key 재전송",
+        "detail": "지연된 재시도나 수동 재전송 도착",
+        "badge": "25h",
+        "tone": "warning"
+      },
+      {
+        "id": "dup",
+        "label": "새 작업으로 오인 가능",
+        "detail": "기존 기록이 없어 중복 실행 위험 발생",
+        "badge": "중복 위험",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 따라서 TTL은 단순한 cleanup 설정이 아니라 **클라이언트가 같은 논리 작업을 재시도할 수 있는 최대 기간과 연결된 제품 계약**입니다. 실제 retry가 며칠 뒤에도 가능하다면 24시간 보존은 충분하지 않을 수 있습니다.
@@ -80,13 +139,38 @@ Idempotency record를 24시간 뒤 삭제하면 이후 같은 key는 다시 처�
 
 DB에 PROCESSING record를 만들고 주문을 저장하는 작업은 같은 DB transaction으로 묶을 수 있습니다. 하지만 외부 결제사의 HTTP API까지 PostgreSQL transaction이 rollback해 주지는 않습니다.
 
-```text
-local DB reservation
-      │
-      ▼
-external payment call 성공
-      │
-      X local process crash
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "로컬 DB 예약과 외부 결제 호출 사이의 Crash 경계",
+  "description": "외부 결제 API는 로컬 PostgreSQL 트랜잭션에 묶이지 않으므로, 결제 성공 직후 프로세스가 중단되면 상태 대사가 필요합니다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "reserve",
+        "label": "Local DB Reservation",
+        "detail": "PROCESSING 상태의 멱등성 레코드 저장 및 커밋",
+        "tone": "primary"
+      },
+      {
+        "id": "ext_pay",
+        "label": "External Payment Call 성공",
+        "detail": "외부 결제사에서 실제 승인 완료(로컬 롤백 불가)",
+        "tone": "success"
+      },
+      {
+        "id": "crash",
+        "label": "Local Process Crash",
+        "detail": "결과를 로컬 DB에 확정하기 전에 중단 → 외부 상태 조회·대사 필요",
+        "badge": "부분 실패",
+        "tone": "danger"
+      }
+    ]
+  }
+}
 ```
 
 이 경계에서는 결제 공급자의 idempotency key를 함께 사용하거나, outbox·재처리·reconciliation처럼 실제 문제에 맞는 별도 전략이 필요할 수 있습니다. 어떤 기술을 쓸지는 외부 side effect의 API 계약과 실패 비용을 보고 선택합니다.

@@ -42,12 +42,26 @@ TLB에 필요한 주소 변환이 없다면 저장된 매핑 정보를 찾아야
 
 TLB에 엔트리가 없더라도 페이지 테이블에 유효하고 허용된 매핑이 있으면 순회 뒤 정상적으로 접근을 계속할 수 있다.
 
-```text
-TLB miss
-   ↓
-page-table walk
-   ├─ valid mapping → TLB fill → access 계속
-   └─ mapping/permission 문제 → fault
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "TLB Miss 이후 페이지 테이블 순회와 정상 복귀·Page Fault 분기",
+  "description": "TLB 미스가 나면 페이지 테이블을 순회해 유효 매핑이 있으면 TLB를 채우고 접근을 계속하며, 매핑 부재나 권한 위반일 때만 Page Fault가 발생한다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      { "id": "miss", "label": "TLB Miss 발생", "detail": "주소 변환 캐시에 요청한 가상 페이지 매핑이 없다.", "tone": "warning" },
+      { "id": "walk", "label": "페이지 테이블 순회 (Page-Table Walk)", "detail": "다단계 페이지 테이블을 따라가 엔트리 유효성과 접근 권한을 확인한다.", "tone": "primary",
+        "branches": [
+          { "label": "TLB 채우기 후 접근 계속", "condition": "유효 매핑 및 권한 허용", "detail": "찾은 변환을 TLB에 채우고 원래 메모리 접근을 정상 완료한다.", "tone": "success" },
+          { "label": "Page Fault 예외 발생", "condition": "매핑 없음 · 권한 위반", "detail": "하드웨어 변환을 중단하고 OS 페이지 폴트 핸들러로 제어를 넘긴다.", "tone": "danger" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 즉 TLB miss는 주소 변환 캐시 미스이고, page fault는 페이지 테이블 상태와 접근 조건을 확인한 뒤 정상 주소 변환을 완료할 수 없을 때 발생하는 별도 경로다.

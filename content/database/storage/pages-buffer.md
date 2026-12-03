@@ -40,17 +40,46 @@ SQL에서는 행 단위로 데이터를 다루지만 저장 장치는 매번 “
 
 단순화한 흐름은 다음과 같습니다.
 
-```text
-Executor
-   │ page 필요
-   ▼
-PostgreSQL Shared Buffers
-   │
-   ├─ hit  → 이미 shared buffer에 있는 page 사용
-   │
-   └─ miss → data file block을 shared buffer로 읽어들임
-                 │
-                 └─ 이 아래에서는 OS page cache가 실제 device I/O를 피할 수도 있음
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "SELECT 실행 시 Shared Buffers 탐색과 캐시 계층 흐름",
+  "description": "Executor가 필요한 페이지를 Shared Buffers에서 찾고, hit이면 메모리 페이지를 바로 사용하며 miss이면 데이터 파일 블록을 읽어 들인다(하위 OS 페이지 캐시에서 충족될 수 있음).",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "exec",
+        "label": "Executor 페이지 요청",
+        "detail": "테이블·인덱스 접근에 필요한 8KB 페이지(block) 요청",
+        "tone": "primary"
+      },
+      {
+        "id": "sbuf",
+        "label": "PostgreSQL Shared Buffers 조회",
+        "detail": "공유 버퍼 풀에 해당 페이지가 적재되어 있는지 확인",
+        "badge": "Buffer Pool",
+        "tone": "primary",
+        "branches": [
+          {
+            "label": "Shared Hit (버퍼 재사용)",
+            "condition": "hit",
+            "detail": "이미 메모리에 있는 페이지를 즉시 사용",
+            "tone": "success"
+          },
+          {
+            "label": "Shared Read (파일 블록 적재)",
+            "condition": "miss",
+            "detail": "데이터 파일에서 읽되 OS page cache가 장치 I/O를 줄일 수 있음",
+            "tone": "warning"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 같은 자주 사용하는 페이지가 반복 조회되면 PostgreSQL 공유 버퍼에서 재사용되어 더 아래 계층의 읽기를 줄일 수 있습니다. PostgreSQL 자체의 공유 버퍼뿐 아니라 OS 페이지 캐시도 전체 I/O 경로에 영향을 주므로 `shared_buffers = DB가 쓰는 모든 캐시`처럼 단순하게 생각하면 안 됩니다.
@@ -65,13 +94,53 @@ PostgreSQL Shared Buffers
 
 메모리의 페이지 내용이 데이터 파일에 기록된 상태와 달라지면 dirty 페이지가 됩니다. 트랜잭션 커밋 때 모든 dirty 데이터 페이지를 즉시 저장소에 쓸 필요는 없습니다. 내구성은 WAL과 결합해 보장하고 데이터 페이지는 백그라운드 쓰기나 체크포인트 과정에서 나중에 기록될 수 있습니다.
 
-```text
-UPDATE
-  │
-  ├─ WAL record
-  └─ shared buffer page 변경 → dirty
-                              │
-                              └─ 이후 data-file write
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "UPDATE 시 WAL 기록과 Dirty 페이지 지연 쓰기 흐름",
+  "description": "UPDATE는 WAL 레코드 기록과 함께 공유 버퍼의 페이지를 수정해 dirty 상태로 만들고, 실제 데이터 파일 반영은 이후 백그라운드 쓰기나 체크포인트에서 수행된다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      {
+        "id": "upd",
+        "label": "UPDATE 실행",
+        "detail": "변경 내역을 로그와 메모리 페이지에 반영",
+        "tone": "primary",
+        "branches": [
+          {
+            "label": "WAL record 기록",
+            "condition": "내구성 경로",
+            "detail": "장애 복구를 위한 Write-Ahead Log 기록",
+            "tone": "success"
+          },
+          {
+            "label": "Shared Buffer 페이지 변경",
+            "condition": "메모리 경로",
+            "detail": "데이터 파일보다 앞선 최신 상태로 메모리 갱신",
+            "tone": "warning"
+          }
+        ]
+      },
+      {
+        "id": "dirty",
+        "label": "Dirty 페이지 상태",
+        "detail": "메모리 페이지가 디스크 데이터 파일과 달라진 상태",
+        "badge": "Dirty",
+        "tone": "warning"
+      },
+      {
+        "id": "flush",
+        "label": "이후 Data-file write",
+        "detail": "백그라운드 라이터나 체크포인트 시점에 데이터 파일로 기록",
+        "badge": "지연 반영",
+        "tone": "neutral"
+      }
+    ]
+  }
+}
 ```
 
 ### 흩어진 페이지 접근이 비용을 만든다

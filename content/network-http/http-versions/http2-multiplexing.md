@@ -21,9 +21,28 @@ references:
 
 HTTP/2에서는 하나의 연결에 여러 논리적 스트림을 만들고 프레임을 교차 전송할 수 있습니다. 수신자는 스트림 ID를 이용하여 각 프레임이 어느 교환에 속하는지 식별합니다.
 
-```text
-스트림 1 HEADERS → 스트림 3 HEADERS
-→ 스트림 3 DATA → 스트림 1 DATA
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "단일 HTTP/2 연결 위의 다중 스트림 프레임 교차 전송",
+  "description": "하나의 TCP 연결 안에서 서로 다른 스트림 ID를 가진 HEADERS와 DATA 프레임이 순서대로 교차 전송됩니다.",
+  "params": {
+    "rows": [
+      {
+        "label": "단일 TCP 연결 프레임 열",
+        "annotation": "수신자는 스트림 ID로 각 교환을 재조립",
+        "cells": [
+          { "value": "HEADERS", "sublabel": "스트림 1", "tone": "primary" },
+          { "value": "HEADERS", "sublabel": "스트림 3", "tone": "success" },
+          { "value": "DATA", "sublabel": "스트림 3", "tone": "success" },
+          { "value": "DATA", "sublabel": "스트림 1", "tone": "primary" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 위 예에서는 HEADERS의 헤더 블록이 완결되어 있다고 가정합니다. CONTINUATION이 필요한 경우 해당 블록의 프레임을 다른 프레임으로 끊어서는 안 됩니다. 스트림마다 별도 상태와 순서가 존재하지만 모든 프레임이 하나의 연결을 사용합니다.

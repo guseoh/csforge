@@ -24,13 +24,59 @@ CPU가 필요한 모든 데이터를 DRAM이나 저장장치에서 매번 가져
 
 그래서 컴퓨터 시스템은 서로 다른 특성을 가진 저장 공간을 계층으로 배치한다.
 
-```text
-빠름 · 작음 · 비쌈
-        register
-        L1/L2/L3 cache
-        DRAM
-        storage
-느림 · 큼 · 저렴
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "architecture",
+  "title": "컴퓨터 메모리 계층 구조의 속도·용량·비용 스펙트럼",
+  "description": "레지스터에서 캐시, DRAM, 저장장치로 내려갈수록 용량은 커지고 단가는 낮아지지만 접근 지연 시간은 길어진다.",
+  "params": {
+    "layers": [
+      {
+        "id": "reg",
+        "title": "레지스터 (Register)",
+        "subtitle": "가장 빠름 · 가장 작음 · 가장 비쌈",
+        "tone": "success",
+        "nodes": [
+          { "id": "r1", "label": "CPU 레지스터 파일", "badge": "최소 지연", "tone": "success" }
+        ]
+      },
+      {
+        "id": "cache",
+        "title": "CPU 캐시 계층",
+        "subtitle": "지역성을 이용해 자주 쓰는 블록을 가까이 보관",
+        "tone": "primary",
+        "nodes": [
+          { "id": "l1", "label": "L1 / L2 / L3 Cache", "badge": "SRAM", "tone": "primary" }
+        ]
+      },
+      {
+        "id": "dram",
+        "title": "메인 메모리",
+        "subtitle": "중간 용량과 지연 시간",
+        "tone": "warning",
+        "nodes": [
+          { "id": "mem", "label": "DRAM", "badge": "주 기억장치", "tone": "warning" }
+        ]
+      },
+      {
+        "id": "disk",
+        "title": "보조 저장장치",
+        "subtitle": "느림 · 대용량 · 저렴함",
+        "tone": "neutral",
+        "nodes": [
+          { "id": "st", "label": "SSD / HDD Storage", "badge": "비휘발성" }
+        ]
+      }
+    ],
+    "flows": [
+      { "from": "r1", "to": "l1", "label": "미스 시 하위 조회", "tone": "primary" },
+      { "from": "l1", "to": "mem", "label": "캐시 미스", "tone": "warning" },
+      { "from": "mem", "to": "st", "label": "페이지 폴트·I/O", "tone": "neutral" }
+    ]
+  }
+}
 ```
 
 CPU에 가까운 계층은 작고 빠르며, 아래 계층으로 갈수록 더 크고 느리다. 위 계층은 아래 계층 데이터의 일부를 보관한다. 요청한 데이터가 가까운 계층에 있으면 빠르게 사용하고, 없다면 다음 계층에서 가져온다.
@@ -47,8 +93,36 @@ CPU에 가까운 계층은 작고 빠르며, 아래 계층으로 갈수록 더 �
 
 단순화한 한 단계 캐시 모델에서는 다음 관계로 생각할 수 있다.
 
-```text
-평균 접근 시간 ≈ hit time + miss rate × miss penalty
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "단순 캐시 모델의 평균 접근 시간(AMAT) 구성 요소",
+  "description": "평균 접근 시간은 기본 적중 시간(hit time)에 미스율과 미스 패널티의 곱을 더해 결정된다.",
+  "params": {
+    "columns": [
+      {
+        "title": "Hit Time (기본 경로)",
+        "badge": "매 접근마다 지불",
+        "tone": "success",
+        "items": [
+          { "label": "의미", "value": "가까운 캐시에서 적중 여부를 확인하고 데이터를 얻는 시간" },
+          { "label": "영향", "value": "모든 메모리 접근에 공통으로 더해진다", "tone": "success" }
+        ]
+      },
+      {
+        "title": "Miss Rate × Miss Penalty",
+        "badge": "미스 시 추가 비용",
+        "tone": "warning",
+        "items": [
+          { "label": "의미", "value": "미스 발생 비율에 하위 계층 대기 비용을 곱한 평균 부담" },
+          { "label": "관계식", "value": "평균 접근 시간 ≈ hit time + miss rate × miss penalty", "tone": "warning" }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 실제 CPU는 여러 캐시 계층과 병렬 메모리 요청을 사용하므로 더 복잡하지만, 이 식은 메모리 계층의 핵심 절충 관계를 보여 준다.

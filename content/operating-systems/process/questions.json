@@ -4,7 +4,7 @@
     "contentKey": "operating-systems.core.process.program-vs-process.q1",
     "promptMarkdown": "같은 실행 파일을 두 번 실행했을 때 가장 정확한 설명은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.program-vs-process"
@@ -43,7 +43,7 @@
     "contentKey": "operating-systems.core.process.program-vs-process.q2",
     "promptMarkdown": "`execve`가 성공한 경우를 \"항상 새 PID의 프로세스를 하나 더 만든다\"고 설명하면 안 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.program-vs-process"
@@ -56,7 +56,7 @@
     "contentKey": "operating-systems.core.process.program-vs-process.q3",
     "promptMarkdown": "같은 Spring Boot JAR를 두 프로세스로 실행했는데 서로 다른 결과를 보였다. 프로그램 파일이 같아도 실행 동작이 달라질 수 있는 상태를 네 가지 이상 제시하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.program-vs-process"
@@ -69,7 +69,7 @@
     "contentKey": "operating-systems.core.process.process-address-space.q1",
     "promptMarkdown": "두 프로세스가 같은 가상 주소 값을 사용하면 반드시 같은 물리 메모리를 가리키는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-address-space"
@@ -108,7 +108,7 @@
     "contentKey": "operating-systems.core.process.process-address-space.q2",
     "promptMarkdown": "주소 공간 그림의 코드·데이터·힙·스택 배치를 모든 운영체제와 ABI의 고정된 물리 메모리 배치처럼 해석하면 안 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-address-space"
@@ -121,7 +121,7 @@
     "contentKey": "operating-systems.core.process.process-address-space.q3",
     "promptMarkdown": "JVM 프로세스의 RSS가 커졌지만 Java 힙 사용률은 낮다. 프로세스 주소 공간 관점에서 추가로 확인할 영역을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-address-space"
@@ -134,7 +134,7 @@
     "contentKey": "operating-systems.core.process.process-address-space.q4",
     "promptMarkdown": "가상 주소에 매핑이 존재한다는 사실만으로 그 페이지가 현재 물리 RAM에 상주한다고 단정할 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-address-space"
@@ -147,7 +147,7 @@
     "contentKey": "operating-systems.core.process.pcb.q1",
     "promptMarkdown": "PCB를 특정 운영체제의 실제 구조체 이름과 완전히 같은 개념으로 보면 안 되는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.pcb"
@@ -186,7 +186,7 @@
     "contentKey": "operating-systems.core.process.pcb.q2",
     "promptMarkdown": "작업 A에서 B로 문맥 전환할 때 커널이 보존·복원하거나 연결해서 관리해야 하는 상태의 종류를 세 가지 이상 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.pcb"
@@ -199,7 +199,7 @@
     "contentKey": "operating-systems.core.process.pcb.q3",
     "promptMarkdown": "Java 스레드 덤프에서 `RUNNABLE`로 보이는 스레드를 \"현재 물리 CPU 코어에서 반드시 실행 중\"이라고 결론 내리면 안 되는 이유를 운영체제의 작업 상태와 연결해 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.pcb"
@@ -212,7 +212,7 @@
     "contentKey": "operating-systems.core.process.process-state.q1",
     "promptMarkdown": "실행할 조건은 충족됐지만 아직 CPU를 배정받지 못한 작업의 교과서적 상태는?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-state"
@@ -232,7 +232,7 @@
     "contentKey": "operating-systems.core.process.process-state.q2",
     "promptMarkdown": "`running → ready`와 `waiting → ready` 전이가 각각 어떤 종류의 사건으로 발생할 수 있는지 비교하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-state"
@@ -245,7 +245,7 @@
     "contentKey": "operating-systems.core.process.process-state.q3",
     "promptMarkdown": "4코어 서버에서 실행 가능한 작업이 100개이고 CPU 사용률도 매우 높다. \"100개 작업이 동시에 CPU에서 실행 중\"이라는 해석이 왜 틀린지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-state"
@@ -258,7 +258,7 @@
     "contentKey": "operating-systems.core.process.process-state.q4",
     "promptMarkdown": "백엔드 워커 100개가 느릴 때 `실행 가능 큐 증가`와 `대부분 소켓 I/O 대기`가 서로 다른 진단을 요구하는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-state"
@@ -271,7 +271,7 @@
     "contentKey": "operating-systems.core.process.process-create.q1",
     "promptMarkdown": "Unix 계열 프로세스 모델에서 `fork`와 `exec`의 역할을 가장 잘 구분한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-create"
@@ -310,7 +310,7 @@
     "contentKey": "operating-systems.core.process.process-create.q2",
     "promptMarkdown": "쓰기 시 복사(copy-on-write)가 `fork 시 모든 물리 페이지를 즉시 복사하지 않아도 된다`는 설명과 어떻게 연결되는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-create"
@@ -323,7 +323,7 @@
     "contentKey": "operating-systems.core.process.process-create.q3",
     "promptMarkdown": "다음 `fork` 결과를 생각하자.\n\n- 부모의 fd 3 ─┐\n- 자식의 fd 3  ─┴→ 같은 열린 파일 상태(open file description)\n\n질문: 이 사실이 파일 디스크립터를 완전히 독립된 복사본이라고 보는 설명과 충돌하는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-create"
@@ -336,7 +336,7 @@
     "contentKey": "operating-systems.core.process.process-create.q4",
     "promptMarkdown": "부모가 자식을 만든 직후 자식이 먼저 실행되면 깨지는 코드가 있다. 무엇이 잘못된 가정인지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-create"
@@ -349,7 +349,7 @@
     "contentKey": "operating-systems.core.process.process-terminate.q1",
     "promptMarkdown": "자식 프로세스가 종료된 뒤 좀비(zombie)로 남아 있다는 설명으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-terminate"
@@ -388,7 +388,7 @@
     "contentKey": "operating-systems.core.process.process-terminate.q2",
     "promptMarkdown": "프로세스 종료 코드와 애플리케이션이 외부 시스템에 이미 반영한 영속적인 부수 효과(side effect)를 같은 것으로 보면 안 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-terminate"
@@ -401,7 +401,7 @@
     "contentKey": "operating-systems.core.process.process-terminate.q3",
     "promptMarkdown": "배치 워커가 강제 종료된 뒤 같은 작업을 처음부터 다시 실행한다. 어떤 중복 부수 효과 위험이 있고 어떤 상태를 프로세스 밖에 보존해야 하는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-terminate"
@@ -414,7 +414,7 @@
     "contentKey": "operating-systems.core.process.parent-child.q1",
     "promptMarkdown": "`fork` 이후 부모와 자식의 관계로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.parent-child"
@@ -453,7 +453,7 @@
     "contentKey": "operating-systems.core.process.parent-child.q2",
     "promptMarkdown": "파이프의 쓰기 끝(write end)이 한 자식 프로세스 종료 뒤에도 다른 프로세스에 열려 있으면 읽는 쪽이 EOF를 받지 못할 수 있는 이유를 파일 디스크립터 생명주기와 연결해 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.parent-child"
@@ -466,7 +466,7 @@
     "contentKey": "operating-systems.core.process.parent-child.q3",
     "promptMarkdown": "백엔드 부모 프로세스가 종료됐는데 자식 프로세스가 계속 살아 있다. \"부모가 죽으면 자식도 반드시 즉시 죽는다\"는 가정이 왜 안전하지 않은지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.parent-child"
@@ -479,7 +479,7 @@
     "contentKey": "operating-systems.core.process.wait-reap.q1",
     "promptMarkdown": "부모가 종료된 자식 프로세스를 회수(reap)하는 대표적인 Linux 인터페이스는?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.wait-reap"
@@ -500,7 +500,7 @@
     "contentKey": "operating-systems.core.process.wait-reap.q2",
     "promptMarkdown": "블로킹 `wait`에서 자식이 아직 실행 중이면 부모 상태가 어떻게 달라질 수 있는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.wait-reap"
@@ -513,7 +513,7 @@
     "contentKey": "operating-systems.core.process.wait-reap.q3",
     "promptMarkdown": "장시간 실행되는 서버가 하위 프로세스를 반복 생성하지만 종료 뒤 `wait`/회수를 하지 않는다. 시간이 지나며 어떤 운영체제 수준 문제가 생기는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.wait-reap"
@@ -526,7 +526,7 @@
     "contentKey": "operating-systems.core.process.wait-reap.q4",
     "promptMarkdown": "상황:\n- 자식의 stdout 파이프를 부모가 충분히 읽지 않아 파이프 버퍼가 가득 찬다.\n- 부모는 자식 종료만 블로킹 방식으로 기다리고 있다.\n\n질문: 이 상태에서 발생 가능한 교착성 대기 흐름을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.wait-reap"
@@ -539,7 +539,7 @@
     "contentKey": "operating-systems.core.process.parent-child.q5",
     "promptMarkdown": "리눅스에서 부모 프로세스가 `fork()`로 자식 프로세스를 생성할 때, 부모의 수 GB 메모리를 즉시 전부 복사하지 않고 빠르게 생성하는 커널 최적화 기법은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.parent-child"
@@ -578,7 +578,7 @@
     "contentKey": "operating-systems.core.process.pcb.q5",
     "promptMarkdown": "운영체제 커널이 프로세스 문맥 전환(Context Switch)을 수행할 때 PCB(Process Control Block, 리눅스 `task_struct`)에 저장·복원해야 하는 핵심 정보로 묶인 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.pcb"
@@ -617,7 +617,7 @@
     "contentKey": "operating-systems.core.process.process-state.q5",
     "promptMarkdown": "프로세스 상태 전이(`New → Ready ↔ Running → Waiting/Blocked → Terminated`) 중 **직접 전이될 수 없는** 경로는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-state"
@@ -656,7 +656,7 @@
     "contentKey": "operating-systems.core.process.process-terminate.q5",
     "promptMarkdown": "프로세스가 정상 종료(`exit()`)하거나 치명적 오류로 비정상 종료될 때, OS 커널이 자동으로 정리해 주는 자원과 애플리케이션이 종료 전 직접 챙겨야 할 일의 구분으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.process-terminate"
@@ -695,7 +695,7 @@
     "contentKey": "operating-systems.core.process.program-vs-process.q5",
     "promptMarkdown": "같은 실행 파일(`/usr/bin/java`)로 두 개의 Spring Boot 인스턴스를 동시에 실행했을 때, '프로그램(Program)'과 '프로세스(Process)'의 관계로 가장 정확한 설명은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.program-vs-process"
@@ -734,7 +734,7 @@
     "contentKey": "operating-systems.core.process.wait-reap.q5",
     "promptMarkdown": "리눅스 서버에서 `ps aux`를 확인했더니 `STAT`이 `Z`(Zombie, `<defunct>`)인 프로세스가 수천 개 쌓여 있다. 좀비 프로세스의 정확한 상태와 해결 방법은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.process.wait-reap"

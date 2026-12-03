@@ -28,11 +28,23 @@ references:
 
 라우팅 루프가 발생하면 동일한 패킷이 여러 라우터 사이를 반복할 수 있습니다. IPv4 TTL과 IPv6 Hop Limit은 이런 패킷이 무한히 전달되지 않도록 수명을 제한하는 필드입니다.
 
-```text
-초기 값 3
-라우터 1 → 2
-라우터 2 → 1
-라우터 3 → 만료, 폐기
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "라우터 홉 통과에 따른 TTL·Hop Limit 감소와 폐기",
+  "description": "패킷이 라우터를 지날 때마다 TTL 또는 Hop Limit 값이 1씩 줄어들고 0에 도달하면 무한 루프를 막기 위해 폐기됩니다.",
+  "params": {
+    "direction": "horizontal",
+    "steps": [
+      { "id": "init", "label": "초기 패킷 송신", "badge": "TTL = 3", "tone": "primary" },
+      { "id": "r1", "label": "라우터 1 통과", "badge": "TTL = 2", "detail": "1 감소 후 다음 홉으로 전달", "tone": "primary" },
+      { "id": "r2", "label": "라우터 2 통과", "badge": "TTL = 1", "detail": "1 감소 후 다음 홉으로 전달", "tone": "warning" },
+      { "id": "r3", "label": "라우터 3 도달", "badge": "TTL = 0 · 폐기", "detail": "수명이 만료되어 패킷을 폐기하고 루프를 차단합니다.", "tone": "danger" }
+    ]
+  }
+}
 ```
 
 IPv4 TTL에는 역사적으로 시간의 의미도 있지만 라우터가 최소 1씩 감소시키므로 일반적인 전달에서는 홉 제한처럼 관찰됩니다. IPv6는 Hop Limit을 사용합니다.

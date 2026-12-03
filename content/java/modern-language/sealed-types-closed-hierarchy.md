@@ -70,12 +70,48 @@ String message = switch (result) {
 
 외부 플러그인이 계속 새로운 구현을 제공해야 하는 extension point라면 일반 인터페이스가 더 자연스럽습니다. 반대로 애플리케이션 내부에서 가능한 상태나 결과 종류가 정해져 있고, 새 종류가 생기면 기존 처리 코드도 반드시 다시 봐야 한다면 sealed 타입이 잘 맞습니다.
 
-```text
-외부에서 구현이 계속 추가되어야 함
-→ 열린 인터페이스 후보
-
-가능한 variant가 코드와 함께 통제되어야 함
-→ sealed hierarchy 후보
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "compare-grid",
+  "title": "열린 인터페이스 vs sealed 계층 선택 기준",
+  "description": "외부 플러그인이 자유롭게 구현을 추가해야 한다면 열린 인터페이스가 맞고, 가능한 하위 종류를 코드와 함께 닫아 통제해야 하면 sealed 계층이 적합합니다.",
+  "params": {
+    "columns": [
+      {
+        "title": "열린 인터페이스 후보",
+        "badge": "확장 지점",
+        "tone": "neutral",
+        "items": [
+          {
+            "label": "조건",
+            "value": "외부에서 새 구현이 계속 추가되어야 함"
+          },
+          {
+            "label": "예시",
+            "value": "플러그인·SPI 확장 포인트"
+          }
+        ]
+      },
+      {
+        "title": "sealed 계층 후보",
+        "badge": "닫힌 변형 집합",
+        "tone": "primary",
+        "items": [
+          {
+            "label": "조건",
+            "value": "가능한 variant가 코드와 함께 통제되어야 함"
+          },
+          {
+            "label": "장점",
+            "value": "switch 패턴 매칭에서 누락 분기 컴파일 검사"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 ### sealed가 객체의 상태나 행동을 자동으로 안전하게 만들지는 않는다

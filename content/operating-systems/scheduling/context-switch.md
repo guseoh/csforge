@@ -23,14 +23,49 @@ references:
 
 개념적으로는 프로그램 카운터, 스택 포인터, 일반 목적 레지스터처럼 실행을 재개하는 데 필요한 CPU 상태가 보존된다. 정확히 어떤 상태를 어디에 저장하는지는 CPU 아키텍처와 운영체제 구현에 따라 달라진다.
 
-```text
-작업 A 실행 중
-      │
-      ├─ A의 실행 문맥 저장
-      ├─ 스케줄러가 다음 작업 선택
-      └─ B의 실행 문맥 복원
-               ↓
-          작업 B 실행 중
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "flow",
+  "title": "작업 A에서 작업 B로 이어지는 문맥 전환 단계이다",
+  "description": "현재 실행 중인 작업 A의 문맥을 저장하고 스케줄러가 다음 작업 B를 선택한 뒤 B의 문맥을 복원해 실행을 이어가는 흐름이다.",
+  "params": {
+    "direction": "vertical",
+    "steps": [
+      {
+        "id": "run-a",
+        "label": "작업 A 실행 중",
+        "detail": "CPU가 작업 A의 명령어와 레지스터 상태로 동작한다.",
+        "tone": "primary"
+      },
+      {
+        "id": "save-a",
+        "label": "작업 A 실행 문맥 저장",
+        "detail": "재개에 필요한 레지스터·PC·스택 상태를 커널에 기록한다.",
+        "tone": "warning"
+      },
+      {
+        "id": "select",
+        "label": "스케줄러가 다음 작업 선택",
+        "detail": "준비 큐에서 실행할 작업 B를 고른다.",
+        "tone": "neutral"
+      },
+      {
+        "id": "load-b",
+        "label": "작업 B 실행 문맥 복원",
+        "detail": "작업 B의 저장된 문맥을 CPU에 적재한다.",
+        "tone": "warning"
+      },
+      {
+        "id": "run-b",
+        "label": "작업 B 실행 중",
+        "detail": "복원된 위치부터 작업 B 실행을 재개한다.",
+        "tone": "success"
+      }
+    ]
+  }
+}
 ```
 
 ![문맥 전환에서 현재 작업의 실행 상태를 저장하고 다음 작업의 상태를 복원하는 흐름](/learning/operating-systems/context-switch-flow.svg)

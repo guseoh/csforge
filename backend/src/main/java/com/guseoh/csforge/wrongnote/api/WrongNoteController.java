@@ -30,6 +30,7 @@ import com.guseoh.csforge.wrongnote.application.WrongNoteQueryService;
 import com.guseoh.csforge.wrongnote.application.WrongNoteReviewFilter;
 import com.guseoh.csforge.wrongnote.application.WrongNoteSort;
 import com.guseoh.csforge.wrongnote.domain.WrongNoteStatus;
+import com.guseoh.csforge.wrongnote.domain.WrongReasonCategory;
 import jakarta.validation.Valid;
 
 /**
@@ -55,6 +56,7 @@ public class WrongNoteController {
             @RequestParam(required = false) Short level,
             @RequestParam(required = false) QuestionDifficulty difficulty,
             @RequestParam(required = false) WrongNoteStatus status,
+            @RequestParam(required = false) WrongReasonCategory reason,
             @RequestParam(defaultValue = "ALL") WrongNoteReviewFilter review,
             @RequestParam(defaultValue = "ALL") WrongNoteAnalysisFilter analysis,
             @RequestParam(defaultValue = "RECENT") WrongNoteSort sort,
@@ -63,7 +65,7 @@ public class WrongNoteController {
         int boundedSize = bounded(size);
         if (page < 0) throw new IllegalArgumentException("page must not be negative");
         return apiMapper.toResponse(queryService.list(
-                new WrongNoteListCriteria(area, topic, level, difficulty, status, review, analysis, sort),
+                new WrongNoteListCriteria(area, topic, level, difficulty, status, reason, review, analysis, sort),
                 page,
                 boundedSize));
     }
@@ -103,6 +105,11 @@ public class WrongNoteController {
     @PutMapping("/{questionId}/note")
     public WrongNoteNoteResponse note(@PathVariable long questionId, @Valid @RequestBody WrongNoteNoteRequest request) {
         return apiMapper.toResponse(commandService.saveNote(questionId, request.content()));
+    }
+
+    @PutMapping("/{questionId}/reason")
+    public WrongNoteReasonResponse reason(@PathVariable long questionId, @RequestBody(required = false) WrongNoteReasonRequest request) {
+        return apiMapper.toResponse(commandService.categorizeReason(questionId, request == null ? null : request.reasonCategory()));
     }
 
     @PostMapping("/retry")

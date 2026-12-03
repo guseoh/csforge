@@ -21,9 +21,49 @@ references:
 
 선형 탐색은 첫 원소부터 차례대로 대상과 비교하며 후보를 하나씩 제거한다. 별도의 정렬이나 인덱스가 없어도 사용할 수 있다는 점이 장점이다.
 
-```text
-[7, 2, 9, 4, 5], target = 4
-7 ✗ → 2 ✗ → 9 ✗ → 4 ✓
+```csforge-viz
+{
+  "version": 2,
+  "family": "diagram",
+  "preset": "memory-layout",
+  "title": "선형 탐색의 순차 비교 과정 (target = 4)",
+  "description": "첫 번째 원소부터 차례대로 target=4와 비교하며 불일치 원소를 지나치고 인덱스 3에서 일치하는 값을 찾습니다.",
+  "params": {
+    "rows": [
+      {
+        "label": "배열 순차 비교",
+        "annotation": "7 ✗ → 2 ✗ → 9 ✗ → 4 ✓",
+        "cells": [
+          {
+            "value": "7",
+            "sublabel": "1차 ✗",
+            "tone": "neutral"
+          },
+          {
+            "value": "2",
+            "sublabel": "2차 ✗",
+            "tone": "neutral"
+          },
+          {
+            "value": "9",
+            "sublabel": "3차 ✗",
+            "tone": "neutral"
+          },
+          {
+            "value": "4",
+            "sublabel": "4차 ✓",
+            "tone": "success"
+          },
+          {
+            "value": "5",
+            "sublabel": "미검사",
+            "tone": "neutral"
+          }
+        ]
+      }
+    ]
+  }
+}
 ```
 
 First match를 찾는 문제라면 현재 인덱스 이전의 모든 원소를 이미 검사했고 대상이 아니었다는 불변식을 유지할 수 있다. Equality가 성립하면 즉시 반환하고, 끝까지 도달하면 대상이 존재하지 않는다는 결론을 낸다.

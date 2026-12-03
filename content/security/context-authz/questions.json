@@ -4,7 +4,7 @@
     "contentKey": "security.core.context-authz.context-holder.q1",
     "promptMarkdown": "요청 종료 후 `SecurityContext`를 정리하지 않아 다음 요청에 이전 신원이 섞이는 문제를 한 구절로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.context-authz.context-holder"
@@ -22,7 +22,7 @@
     "contentKey": "security.core.context-authz.method-security.q1",
     "promptMarkdown": "`@PreAuthorize`가 붙은 메서드를 같은 빈의 다른 메서드가 `this.securedMethod()`로 호출한다. 기본 프록시 기반 메서드 보안에서 반드시 가로채기된다고 가정하면 안 되는 이유는?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.context-authz.method-security"
@@ -35,7 +35,7 @@
     "contentKey": "security.core.context-authz.async-context.q1",
     "promptMarkdown": "HTTP 스레드에서 작업 실행기의 스레드로 넘어갈 때 현재 인증 정보가 사라지는 기본 원인을 한 구절로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.context-authz.async-context"
@@ -52,7 +52,7 @@
     "contentKey": "security.core.context-authz.context-holder.q2",
     "promptMarkdown": "SecurityContextHolder가 스레드 로컬이라는 이유만으로 비동기 작업 실행기와 요청 스레드 사이의 인증을 안전하게 공유해도 되는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.context-authz.context-holder",
@@ -66,7 +66,7 @@
     "contentKey": "security.core.context-authz.method-security.q2",
     "promptMarkdown": "같은 애플리케이션 서비스 메서드에 다음 두 호출 경로가 있다.\n\n- 컨트롤러: `@PreAuthorize`를 거쳐 호출\n- 배치와 메시지 소비자: 서비스 메서드를 직접 호출\n\n어떤 인가 누락을 점검해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.context-authz.method-security"
@@ -79,7 +79,7 @@
     "contentKey": "security.core.context-authz.async-context.q2",
     "promptMarkdown": "인증 정보가 사용되는 시점이 다음처럼 분리된다.\n\n1. 요청 시점에 인증 정보를 캡처한다.\n2. 10분 뒤 비동기 환불 작업에 그대로 전달한다.\n\n실행 전에 추가로 판단해야 할 것은?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.context-authz.async-context"
@@ -92,7 +92,7 @@
     "contentKey": "security.core.context-authz.async-context.q4",
     "promptMarkdown": "Spring MVC 요청 스레드에서 `@Async` 메서드를 호출했더니, 비동기 워커 스레드 안에서 `SecurityContextHolder.getContext().getAuthentication()`이 `null`이 되어 인가가 실패했다. 원인과 가장 안전한 해결책은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.context-authz.async-context"
@@ -131,7 +131,7 @@
     "contentKey": "security.core.context-authz.async-context.q5",
     "promptMarkdown": "스레드 풀에서 실행되는 비동기 작업이나 백그라운드 배치에서 `SecurityContext` 전파보다 '호출 시점에 검증된 `actorId`를 명시적 파라미터로 넘기는 방식'이 선호되는 대표 경우는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.context-authz.async-context"
@@ -170,7 +170,7 @@
     "contentKey": "security.core.context-authz.context-holder.q4",
     "promptMarkdown": "서블릿 컨테이너(Tomcat)가 워커 스레드를 재사용하는 환경에서, 요청 처리 종료 시 `SecurityContextHolder.clearContext()`가 반드시 실행되어야 하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.context-authz.context-holder"
@@ -209,7 +209,7 @@
     "contentKey": "security.core.context-authz.context-holder.q5",
     "promptMarkdown": "Spring Security에서 커스텀 인증 필터가 `SecurityContextHolder`에 새 인증 정보를 설정할 때 `SecurityContextHolder.getContext().setAuthentication(auth)` 대신 권장되는 안전한 패턴은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.context-authz.context-holder"
@@ -248,7 +248,7 @@
     "contentKey": "security.core.context-authz.method-security.q4",
     "promptMarkdown": "아래 Spring Security 메서드 보안 설정에서 `@PreAuthorize`와 `@PostAuthorize`의 실행 시점과 활용 차이로 가장 정확한 것은?\n\n```java\n@PreAuthorize(\"hasRole('ADMIN') or #memberId == authentication.principal.memberId\")\npublic Profile getProfile(long memberId) { ... }\n\n@PostAuthorize(\"returnObject.ownerId == authentication.principal.memberId\")\npublic Document loadDocument(long docId) { ... }\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.context-authz.method-security"
@@ -287,7 +287,7 @@
     "contentKey": "security.core.context-authz.method-security.q5",
     "promptMarkdown": "Spring Security 6/7(Spring Boot 4)에서 메서드 보안을 활성화하고 테스트할 때, 반드시 확인해야 할 핵심 사항은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.context-authz.method-security"
