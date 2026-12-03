@@ -1,0 +1,321 @@
+/* Area page as a curriculum map: one header with one next action, then every topic as a disclosure row. */
+.area-map-page {
+  width: min(100%, 1040px);
+  margin-inline: auto;
+}
+
+.area-map-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 32px;
+  align-items: end;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.area-map-heading h1 {
+  margin: 0 0 8px;
+}
+
+.area-map-heading .lead {
+  margin: 0;
+}
+
+.area-next-action {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  min-height: auto;
+  max-width: 320px;
+  padding: 10px 16px;
+  text-align: left;
+}
+
+.area-next-action span {
+  font-size: var(--type-caption);
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.area-next-action strong {
+  font-size: var(--type-control);
+  line-height: 1.4;
+}
+
+.area-map-progress {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: auto minmax(160px, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.area-map-counts {
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+  white-space: nowrap;
+}
+
+.area-map-filters {
+  margin-block: 16px 8px;
+}
+
+.progress-line-wrap {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.progress-line {
+  position: relative;
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-interactive);
+}
+
+.progress-line-started,
+.progress-line-completed {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  border-radius: inherit;
+}
+
+.progress-line-started {
+  background: var(--border-accent);
+  opacity: 0.45;
+}
+
+.progress-line-completed {
+  background: var(--accent);
+}
+
+.progress-line-legend {
+  display: flex;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+}
+
+.legend-completed::before,
+.legend-started::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.legend-started::before {
+  background: var(--border-accent);
+  opacity: 0.45;
+}
+
+.topic-map {
+  display: grid;
+  margin-top: 8px;
+}
+
+.topic-section {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.topic-section-summary {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) minmax(140px, 200px) 16px;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 4px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.topic-section-summary::-webkit-details-marker {
+  display: none;
+}
+
+.topic-section-summary:hover .topic-section-title strong,
+.topic-section-summary:hover .topic-section-title h2 {
+  color: var(--accent-strong);
+}
+
+.topic-section-number {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--type-meta);
+}
+
+.topic-section-title {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  min-width: 0;
+}
+
+.topic-section-title strong,
+.topic-section-title h2 {
+  margin: 0;
+  color: var(--text-strong);
+  font-size: var(--type-lead);
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.topic-section-current {
+  flex: 0 0 auto;
+  color: var(--accent-strong);
+  font-size: var(--type-caption);
+  font-weight: 600;
+}
+
+.topic-section-progress {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.topic-section-body {
+  display: grid;
+  gap: 12px;
+  padding: 0 4px 20px 52px;
+}
+
+.topic-section-description {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--type-control);
+}
+
+.topic-section-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  align-items: center;
+}
+
+.topic-section-levels {
+  margin-left: auto;
+  color: var(--text-faint);
+  font-size: var(--type-caption);
+}
+
+.concept-rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.concept-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 32px 40px;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.concept-row-link {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  min-width: 0;
+  padding-block: 10px;
+  color: var(--text-default);
+  text-decoration: none;
+}
+
+.concept-row-link:hover .concept-row-title {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.concept-row-index {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--type-caption);
+}
+
+.concept-row-title {
+  color: var(--text-strong);
+  font-size: var(--type-body);
+  line-height: 1.5;
+}
+
+.concept-row-topic {
+  color: var(--text-muted);
+  font-size: var(--type-meta);
+}
+
+.concept-row-level {
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+  text-align: center;
+}
+
+/* The secondary action appears on hover or keyboard focus so ten rows do not repeat it visibly. */
+.concept-row-action {
+  color: var(--text-muted);
+  font-size: var(--type-caption);
+  opacity: 0;
+}
+
+.concept-row:hover .concept-row-action,
+.concept-row:focus-within .concept-row-action {
+  opacity: 1;
+}
+
+.status-icon {
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: var(--type-caption);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.status-icon-unseen { color: var(--text-faint); }
+.status-icon-learning { color: var(--accent-strong); }
+.status-icon-completed { color: var(--state-success); background: var(--state-success-surface); }
+.status-icon-review_needed { color: var(--state-warning); background: var(--state-warning-surface); }
+
+@media (max-width: 900px) {
+  .area-map-header,
+  .area-map-progress {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topic-section-summary {
+    grid-template-columns: 28px minmax(0, 1fr) 16px;
+  }
+
+  .topic-section-progress {
+    grid-column: 2;
+  }
+
+  .topic-section-body {
+    padding-left: 4px;
+  }
+}
+
+.topic-section-actions a {
+  color: var(--accent-strong);
+  font-size: var(--type-control);
+  font-weight: 600;
+}
+
+.topic-section-actions .topic-review-concept-link {
+  color: var(--state-warning);
+}
