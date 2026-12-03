@@ -4,7 +4,7 @@
     "contentKey": "java.core.generics.generic-types-methods.q1",
     "promptMarkdown": "`List<String>`을 사용하는 가장 직접적인 효과는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-types-methods"
@@ -43,7 +43,7 @@
     "contentKey": "java.core.generics.generic-types-methods.q2",
     "promptMarkdown": "다음 제네릭 메서드 호출의 반환 타입은?\n\n```java\nstatic <T> T first(List<T> values) { return values.getFirst(); }\nString s = first(List.of(\"a\"));\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-types-methods"
@@ -82,7 +82,7 @@
     "contentKey": "java.core.generics.generic-types-methods.q3",
     "promptMarkdown": "다음 코드의 컴파일 여부와 출력은?\n\n```java\nclass Box<T> {\n  final T value;\n  Box(T value) { this.value = value; }\n  T get() { return value; }\n  <T> T echo(T input) { return input; }\n}\nBox<String> box = new Box<>(\"java\");\nInteger n = box.echo(7);\nString s = box.get();\nSystem.out.println(s + \"/\" + n);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-types-methods"
@@ -121,7 +121,7 @@
     "contentKey": "java.core.generics.generic-types-methods.q4",
     "promptMarkdown": "다음 중 제네릭으로 표현하기 가장 적절한 요구는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-types-methods"
@@ -160,7 +160,7 @@
     "contentKey": "java.core.generics.generic-types-methods.q5",
     "promptMarkdown": "`List<Object>`와 raw `List`의 차이로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-types-methods"
@@ -199,7 +199,7 @@
     "contentKey": "java.core.generics.generic-invariance.q1",
     "promptMarkdown": "`List<Cat>`을 `List<Animal>`에 바로 대입할 수 없는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-invariance"
@@ -238,7 +238,7 @@
     "contentKey": "java.core.generics.generic-invariance.q2",
     "promptMarkdown": "다음 코드의 실행 결과는?\n\n```java\nAnimal[] animals = new Cat[1];\nanimals[0] = new Dog();\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-invariance"
@@ -277,7 +277,7 @@
     "contentKey": "java.core.generics.generic-invariance.q3",
     "promptMarkdown": "어느 줄이 컴파일되지 않으며 그 줄만 제거한 뒤 출력은?\n\n```java\nList<Integer> ints = new ArrayList<>(List.of(1));\nList<Number> alias = ints; // A\nList<Number> copy = new ArrayList<Number>(ints); // B\ncopy.add(2.5); // C\nSystem.out.println(ints + \"/\" + copy);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-invariance"
@@ -316,7 +316,7 @@
     "contentKey": "java.core.generics.generic-invariance.q4",
     "promptMarkdown": "다음 선언에서 안전하게 수행할 수 있는 것은?\n\n```java\nList<? extends Number> values = List.of(1, 2);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-invariance"
@@ -355,7 +355,7 @@
     "contentKey": "java.core.generics.generic-invariance.q5",
     "promptMarkdown": "List<Integer> 변수에서 원소를 Number로 읽는 것과 그 변수 자체를 List<Number>에 대입하는 것은 어떻게 다른가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-invariance"
@@ -394,7 +394,7 @@
     "contentKey": "java.core.generics.generic-invariance.q6",
     "promptMarkdown": "`List<? extends Number>`에 null을 제외한 임의의 Integer를 넣기 어려운 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-invariance"
@@ -433,7 +433,7 @@
     "contentKey": "java.core.generics.wildcards-pecs.q1",
     "promptMarkdown": "PECS에서 Producer에 사용하는 와일드카드는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.wildcards-pecs"
@@ -472,7 +472,7 @@
     "contentKey": "java.core.generics.wildcards-pecs.q2",
     "promptMarkdown": "`List<? super Integer>`에서 안전하게 할 수 있는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.wildcards-pecs"
@@ -511,7 +511,7 @@
     "contentKey": "java.core.generics.wildcards-pecs.q3",
     "promptMarkdown": "다음 메서드의 `values`에서 안전하게 읽을 수 있는 타입은?\n\n```java\nvoid print(List<? extends Number> values) { /* ... */ }\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.wildcards-pecs"
@@ -550,7 +550,7 @@
     "contentKey": "java.core.generics.wildcards-pecs.q4",
     "promptMarkdown": "반환 타입에 와일드카드를 과도하게 사용하면 생길 수 있는 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.wildcards-pecs"
@@ -589,7 +589,7 @@
     "contentKey": "java.core.generics.wildcards-pecs.q5",
     "promptMarkdown": "`List<T>`를 읽고 쓰며 입력과 반환의 같은 T 관계를 유지해야 할 때 적절한 선택은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.wildcards-pecs"
@@ -628,7 +628,7 @@
     "contentKey": "java.core.generics.wildcards-pecs.q6",
     "promptMarkdown": "Integer 목록에서 읽어 Number 목록에 추가하는 복사를 작성한다. 아래 두 ___와 마지막 읽기 방식의 올바른 조합은?\n\n```java\nstatic <T> void copy(List<___> src, List<___> dst) {\n  for (T value : src) dst.add(value);\n}\nList<Integer> src = List.of(1);\nList<Number> dst = new ArrayList<>();\ncopy(src, dst);\nList<? super Integer> sink = dst;\n// sink.get(0)를 어떤 타입으로 바로 받을 수 있는가?\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.wildcards-pecs"
@@ -667,7 +667,7 @@
     "contentKey": "java.core.generics.raw-types-unchecked.q1",
     "promptMarkdown": "raw `List`를 새 코드에서 피하는 가장 큰 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.raw-types-unchecked"
@@ -706,7 +706,7 @@
     "contentKey": "java.core.generics.raw-types-unchecked.q2",
     "promptMarkdown": "비검사 경고를 허용해 컴파일한 다음 코드에서 ClassCastException이 발생하는 줄은?\n\n```java\nList raw = new ArrayList();\nraw.add(\"java\"); raw.add(1); // A\nList<String> names = raw;   // B\nString value = names.get(1); // C\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.raw-types-unchecked"
@@ -745,7 +745,7 @@
     "contentKey": "java.core.generics.raw-types-unchecked.q3",
     "promptMarkdown": "외부의 raw `List`를 다음 순서로 내부에 보관했다.\n\n1. 현재 모든 원소가 `String`인지 검사한다.\n2. `(List<String>)`으로 캐스팅한다.\n3. 같은 List를 내부에 그대로 보관한다.\n4. 이후 외부가 `raw.add(42)`를 호출한다.\n5. 내부의 `String` 읽기가 실패한다.\n\n이 경계를 안전하게 만들려면 어떻게 해야 하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.raw-types-unchecked"
@@ -784,7 +784,7 @@
     "contentKey": "java.core.generics.raw-types-unchecked.q4",
     "promptMarkdown": "List<Object> values = new ArrayList<>()를 List<String> names에 대입하면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.raw-types-unchecked"
@@ -823,7 +823,7 @@
     "contentKey": "java.core.generics.type-erasure-reifiable-types.q1",
     "promptMarkdown": "타입 소거(type erasure)의 요지는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.type-erasure-reifiable-types"
@@ -862,7 +862,7 @@
     "contentKey": "java.core.generics.type-erasure-reifiable-types.q2",
     "promptMarkdown": "다음 중 reifiable 타입인 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.type-erasure-reifiable-types"
@@ -901,7 +901,7 @@
     "contentKey": "java.core.generics.type-erasure-reifiable-types.q3",
     "promptMarkdown": "Object 값이 선언되어 있다. 다음 중 컴파일할 수 없는 표현은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.type-erasure-reifiable-types"
@@ -940,7 +940,7 @@
     "contentKey": "java.core.generics.type-erasure-reifiable-types.q4",
     "promptMarkdown": "런타임에 실제 타입 정보를 사용해 제네릭 배열을 만들고 싶을 때 필요한 경계는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.type-erasure-reifiable-types"
@@ -979,7 +979,7 @@
     "contentKey": "java.core.generics.type-erasure-reifiable-types.q5",
     "promptMarkdown": "erasure에 대한 오해는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.type-erasure-reifiable-types"
@@ -1018,7 +1018,7 @@
     "contentKey": "java.core.generics.type-erasure-reifiable-types.q6",
     "promptMarkdown": "비검사 경고를 허용해 컴파일했다. 출력과 실패 지점은?\n\n```java\nObject value = new ArrayList<Integer>(List.of(7));\nSystem.out.println(value instanceof List<?>);\nList<String> names = (List<String>) value;\nString first = names.getFirst();\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.type-erasure-reifiable-types"
@@ -1057,7 +1057,7 @@
     "contentKey": "java.core.generics.generic-varargs-heap-pollution.q1",
     "promptMarkdown": "제네릭 varargs가 위험할 수 있는 근본 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-varargs-heap-pollution"
@@ -1096,7 +1096,7 @@
     "contentKey": "java.core.generics.generic-varargs-heap-pollution.q2",
     "promptMarkdown": "힙 pollution을 가장 잘 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-varargs-heap-pollution"
@@ -1135,7 +1135,7 @@
     "contentKey": "java.core.generics.generic-varargs-heap-pollution.q3",
     "promptMarkdown": "@SafeVarargs가 붙은 static 메서드다. 실행 결과와 안전성 판단은?\n\n```java\n@SafeVarargs\nstatic String broken(List<String>... lists) {\n  Object[] alias = lists;\n  alias[0] = List.of(42);\n  return lists[0].getFirst();\n}\nSystem.out.println(broken(List.of(\"java\")));\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-varargs-heap-pollution"
@@ -1174,7 +1174,7 @@
     "contentKey": "java.core.generics.generic-varargs-heap-pollution.q4",
     "promptMarkdown": "제네릭 varargs를 피할 수 있는 대안은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-varargs-heap-pollution"
@@ -1213,7 +1213,7 @@
     "contentKey": "java.core.generics.generic-varargs-heap-pollution.q5",
     "promptMarkdown": "`@SafeVarargs` 사용에 대한 잘못된 설명은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-varargs-heap-pollution"
@@ -1252,7 +1252,7 @@
     "contentKey": "java.core.generics.wildcards-pecs.q7",
     "promptMarkdown": "메서드가 List<? extends Number>를 받아 모든 값을 읽은 뒤 합계를 계산한다. 이 시그니처에서 List에 임의의 Number를 추가할 수 없는 이유와, 값을 추가해야 할 때의 설계를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.wildcards-pecs"
@@ -1265,7 +1265,7 @@
     "contentKey": "java.core.generics.wildcards-pecs.q8",
     "promptMarkdown": "다음 메서드는 Integer 목록을 Number 목록으로 복사할 수 있어야 한다.\n\n```java\nstatic <T> void copy(List<? extends T> src, List<? super T> dst) {\n    for (T value : src) {\n        dst.add(value);\n    }\n}\n```\n\n왜 원본에는 `extends`, 대상에는 `super`가 필요한지 각각 읽기·쓰기 관점에서 설명하라. `List<T>` 두 개로만 받는 것보다 어떤 호출 범위를 넓히는지도 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.wildcards-pecs"
@@ -1278,7 +1278,7 @@
     "contentKey": "java.core.generics.type-erasure-reifiable-types.q7",
     "promptMarkdown": "다음 두 overload를 같은 클래스에 선언하려 한다.\n\n```java\nvoid process(List<String> values) {}\nvoid process(List<Integer> values) {}\n```\n\n왜 Java에서는 이 두 메서드를 함께 선언할 수 없는지 타입 erasure와 메서드 signature 관점에서 설명하고, API를 구분하려면 어떤 대안을 사용할 수 있는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.type-erasure-reifiable-types"
@@ -1291,7 +1291,7 @@
     "contentKey": "java.core.generics.generic-types-methods.q6",
     "promptMarkdown": "JSON 디코더 registry가 런타임에 `Class<T>`를 받아 그 타입에 맞는 디코더를 찾고 `T`를 반환한다. Generic 타입 매개변수만으로는 런타임에 `T.class`를 사용할 수 없는 이유와 `Class<T>` 같은 타입 토큰이 어떤 정보를 보완하는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-types-methods"
@@ -1304,7 +1304,7 @@
     "contentKey": "java.core.generics.generic-varargs-heap-pollution.q6",
     "promptMarkdown": "`@SafeVarargs`가 붙은 제네릭 varargs 메서드가 전달받은 `T... values` 배열 참조를 static 필드에 저장해 다른 코드에 노출한다. 메서드 내부에서 배열에 잘못된 값을 직접 쓰지 않더라도 왜 `@SafeVarargs` 보증을 의심해야 하는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-varargs-heap-pollution"
@@ -1317,7 +1317,7 @@
     "contentKey": "java.core.generics.generic-invariance.q8",
     "promptMarkdown": "Java에서 `Integer[]`는 `Number[]`의 하위 타입(공변)이지만 `List<Integer>`는 `List<Number>`의 하위 타입이 아닌(불공변) 이유와, 유연한 API 설계를 위한 PECS(`? extends T` / `? super T`) 원칙을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.generics.generic-invariance"

@@ -4,7 +4,7 @@
     "contentKey": "database.core.transaction.acid.q1",
     "promptMarkdown": "다음 순서로 작업이 실행됐다.\n\n1. DB 트랜잭션 안에서 주문 INSERT\n2. 외부 결제 API 성공\n3. DB UPDATE 실패와 롤백\n\n질문: ACID 원자성이 외부 결제도 자동 취소하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.transaction.acid"
@@ -17,7 +17,7 @@
     "contentKey": "database.core.transaction.acid.q2",
     "promptMarkdown": "ACID의 일관성과 데이터베이스 제약 조건의 관계를 설명할 때 가장 정확한 표현은 무엇인가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.transaction.acid"
@@ -30,7 +30,7 @@
     "contentKey": "database.core.transaction.autocommit.q1",
     "promptMarkdown": "서로 다른 두 계좌의 UPDATE가 반드시 함께 성공해야 하는데 자동 커밋으로 SQL 문별 커밋된다. 첫 UPDATE 후 장애가 나면 왜 문제가 되는가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.transaction.autocommit"
@@ -43,7 +43,7 @@
     "contentKey": "database.core.transaction.autocommit.q2",
     "promptMarkdown": "자동 커밋이 켜진 연결에서 각 SQL 문을 별도 요청으로 실행하는 상황이다. 다음 두 SQL 문 사이에 애플리케이션 오류가 났다.\n\n```sql\nUPDATE account SET balance=balance-100 WHERE id=1;\nUPDATE account SET balance=balance+100 WHERE id=2;\n```\n\n질문: 명시적 트랜잭션을 사용해야 하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.transaction.autocommit"
@@ -82,7 +82,7 @@
     "contentKey": "database.core.transaction.atomic-write.q1",
     "promptMarkdown": "`UPDATE ... SET quantity=quantity-1 WHERE quantity>0` 방식의 핵심 동시성 특성을 한 구절로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.transaction.atomic-write"
@@ -104,7 +104,7 @@
     "contentKey": "database.core.transaction.atomic-write.q2",
     "promptMarkdown": "복잡한 주문 도메인 규칙까지 모두 거대한 조건부 UPDATE 한 문장에 넣는 것이 항상 더 안전한가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.transaction.atomic-write"
@@ -143,7 +143,7 @@
     "contentKey": "database.core.transaction.acid.q3",
     "promptMarkdown": "다음 주문 처리 트랜잭션에서 3번 단계 예외로 DB 롤백이 발생했을 때, ACID가 보장하는 범위와 보장하지 **못하는** 범위를 올바르게 구분한 것은?\n```java\n@Transactional\npublic void placeOrder(OrderCommand cmd) {\n    orderRepository.save(order);          // 1. DB INSERT\n    pgClient.approvePayment(cmd);         // 2. 외부 PG HTTP 승인 (성공)\n    inventoryRepository.decrease(cmd);    // 3. DB UPDATE 실패 -> RuntimeException\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.transaction.acid"
@@ -182,7 +182,7 @@
     "contentKey": "database.core.transaction.acid.q4",
     "promptMarkdown": "ACID의 일관성(Consistency)에 대한 실무적 이해로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.transaction.acid",
@@ -222,7 +222,7 @@
     "contentKey": "database.core.transaction.autocommit.q3",
     "promptMarkdown": "JDBC 연결의 `autocommit = true` 상태에서 다음 두 SQL을 별도 문장으로 실행하던 중 두 번째 `UPDATE`가 제약 위반으로 실패했다. 최종 DB 상태는?\n```sql\nUPDATE accounts SET balance = balance - 10000 WHERE id = 1;\nUPDATE accounts SET balance = balance + 10000 WHERE id = 2;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.transaction.autocommit"
@@ -261,7 +261,7 @@
     "contentKey": "database.core.transaction.autocommit.q4",
     "promptMarkdown": "Spring Boot + HikariCP에서 `spring.datasource.hikari.auto-commit: false`를 설정하고 모든 읽기/쓰기 유스케이스의 트랜잭션 경계를 관리할 때 기대할 수 있는 효과와 주의점으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.transaction.autocommit"
@@ -300,7 +300,7 @@
     "contentKey": "database.core.transaction.atomic-write.q3",
     "promptMarkdown": "재고 차감 로직을 아래 두 방식으로 구현했을 때, 동시 요청 50건이 `stock = 10`인 상품을 구매하려 할 때의 결과 차이로 가장 정확한 것은?\n```sql\n-- 방식 A (Read-Modify-Write, 잠금 없음)\nSELECT stock FROM products WHERE id = 1;           -- 10 읽음\n-- 앱에서 10 >= 1 확인 후\nUPDATE products SET stock = 9 WHERE id = 1;\n\n-- 방식 B (조건부 원자적 UPDATE)\nUPDATE products SET stock = stock - 1\nWHERE id = 1 AND stock >= 1;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.transaction.atomic-write",
@@ -340,7 +340,7 @@
     "contentKey": "database.core.transaction.atomic-write.q4",
     "promptMarkdown": "PostgreSQL에서 재고 차감과 동시에 차감 후 남은 재고(`stock`)를 한 번의 DB 왕복으로 즉시 받아 오려는 가장 깔끔한 SQL 구문은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.transaction.atomic-write"

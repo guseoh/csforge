@@ -158,12 +158,12 @@ public class ContentImportApplyService {
         boolean newQuestion = question == null;
         QuestionStatus targetStatus = QuestionStatus.valueOf(item.status());
         if (newQuestion) {
-            question = Question.createDraft(item.contentKey(), item.promptMarkdown(), QuestionType.valueOf(item.questionType()), QuestionDifficulty.valueOf(item.difficulty()), item.explanationMarkdown());
+            question = Question.createDraft(item.contentKey(), item.promptMarkdown(), QuestionType.valueOf(item.questionType()), QuestionDifficulty.parse(item.difficulty()), item.explanationMarkdown());
         } else {
             if (targetStatus != QuestionStatus.PUBLISHED) {
                 question.changeToDraft();
             }
-            question.reviseMetadata(item.promptMarkdown(), QuestionDifficulty.valueOf(item.difficulty()), item.explanationMarkdown());
+            question.reviseMetadata(item.promptMarkdown(), QuestionDifficulty.parse(item.difficulty()), item.explanationMarkdown());
         }
         boolean deferCorrectChoice = false;
         if (newQuestion || !QuestionStructureComparator.matches(item, question)) {

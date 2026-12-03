@@ -4,7 +4,7 @@
     "contentKey": "java.core.io-nio.byte-character-stream-charset.q1",
     "promptMarkdown": "바이트와 문자의 관계를 가장 정확하게 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.byte-character-stream-charset"
@@ -43,7 +43,7 @@
     "contentKey": "java.core.io-nio.byte-character-stream-charset.q2",
     "promptMarkdown": "UTF-8로 만들어진 바이트를 다른 문자셋으로 디코딩할 때 생길 수 있는 현상은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.byte-character-stream-charset"
@@ -82,7 +82,7 @@
     "contentKey": "java.core.io-nio.byte-character-stream-charset.q3",
     "promptMarkdown": "Java SE 25에서 `Charset.defaultCharset()`은 기본적으로 UTF-8을 사용하지만, 외부 파일을 읽을 때 `StandardCharsets.UTF_8` 같은 문자셋을 명시할 이유는 무엇인가요?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.byte-character-stream-charset"
@@ -121,7 +121,7 @@
     "contentKey": "java.core.io-nio.byte-character-stream-charset.q4",
     "promptMarkdown": "잘못된 문자셋으로 바이트를 한 번 디코딩한 뒤 올바른 문자셋으로 다시 인코딩하면 원본 바이트가 항상 복구되는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.byte-character-stream-charset"
@@ -160,7 +160,7 @@
     "contentKey": "java.core.io-nio.byte-character-stream-charset.q5",
     "promptMarkdown": "ZIP 같은 바이너리 데이터를 `Reader`로 직접 읽는 설계가 자연스럽지 않은 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.byte-character-stream-charset"
@@ -199,7 +199,7 @@
     "contentKey": "java.core.io-nio.byte-character-stream-charset.q6",
     "promptMarkdown": "`InputStream`을 `Reader`로 감쌀 때 문자셋 외에 함께 검토할 수 있는 정책은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.byte-character-stream-charset"
@@ -238,7 +238,7 @@
     "contentKey": "java.core.io-nio.input-output-reader-writer.q1",
     "promptMarkdown": "PNG 파일을 바이트 그대로 복사하려 할 때 가장 자연스러운 추상화는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.input-output-reader-writer"
@@ -277,7 +277,7 @@
     "contentKey": "java.core.io-nio.input-output-reader-writer.q2",
     "promptMarkdown": "`Reader.read()`가 `int`를 반환한다고 해서 정수 데이터를 읽는다고 보면 안 되는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.input-output-reader-writer"
@@ -316,7 +316,7 @@
     "contentKey": "java.core.io-nio.input-output-reader-writer.q3",
     "promptMarkdown": "UTF-8 텍스트 파일을 문자 단위로 읽으려 한다. 경계가 가장 명확한 코드는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.input-output-reader-writer"
@@ -355,7 +355,7 @@
     "contentKey": "java.core.io-nio.input-output-reader-writer.q4",
     "promptMarkdown": "Writer를 사용한 코드에서 `flush()`와 `close()`를 구분해야 하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.input-output-reader-writer"
@@ -394,7 +394,7 @@
     "contentKey": "java.core.io-nio.buffered-io.q1",
     "promptMarkdown": "버퍼링된 I/O를 사용하는 기본 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.buffered-io"
@@ -433,7 +433,7 @@
     "contentKey": "java.core.io-nio.buffered-io.q2",
     "promptMarkdown": "`BufferedWriter.flush()`의 의미로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.buffered-io"
@@ -472,7 +472,7 @@
     "contentKey": "java.core.io-nio.buffered-io.q3",
     "promptMarkdown": "try-with-resources 안의 `BufferedWriter`가 범위를 정상적으로 벗어날 때 기대할 수 있는 동작은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.buffered-io"
@@ -511,7 +511,7 @@
     "contentKey": "java.core.io-nio.buffered-io.q4",
     "promptMarkdown": "대화형 출력처럼 상대가 중간 결과를 즉시 봐야 한다. 플러시 정책으로 적절한 판단은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.buffered-io"
@@ -550,7 +550,7 @@
     "contentKey": "java.core.io-nio.path-files-api.q1",
     "promptMarkdown": "`Path`와 `Files`의 역할을 가장 잘 구분한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.path-files-api"
@@ -589,7 +589,7 @@
     "contentKey": "java.core.io-nio.path-files-api.q2",
     "promptMarkdown": "`Path.of(\"data\", \"input.txt\")`를 호출한 직후 보장되는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.path-files-api"
@@ -628,7 +628,7 @@
     "contentKey": "java.core.io-nio.path-files-api.q3",
     "promptMarkdown": "`Files.exists(path)`가 true인 뒤 `Files.readString(path)`을 호출하면 읽기 성공이 보장되는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.path-files-api"
@@ -667,7 +667,7 @@
     "contentKey": "java.core.io-nio.path-files-api.q4",
     "promptMarkdown": "사용자 입력 파일 이름을 허용된 업로드 디렉터리 아래에서만 사용하려 한다. `normalize()`만 호출하면 충분한가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.path-files-api"
@@ -706,7 +706,7 @@
     "contentKey": "java.core.io-nio.path-files-api.q5",
     "promptMarkdown": "수 GB 크기의 파일을 `Files.readString()`으로 처리하려 할 때 가장 먼저 확인할 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.path-files-api"
@@ -745,7 +745,7 @@
     "contentKey": "java.core.io-nio.path-files-api.q6",
     "promptMarkdown": "임시 파일을 쓴 뒤 `Files.move()`로 원본을 교체하면 어떤 환경에서도 장애에도 안전한 원자적 교체가 자동 보장된다고 말할 수 없는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.path-files-api"
@@ -784,7 +784,7 @@
     "contentKey": "java.core.io-nio.path-files-api.q7",
     "promptMarkdown": "애플리케이션이 사용자 입력 `../reports/today.csv`를 받아 파일을 읽는다.\n\n다음 요구를 각각 어느 경계에서 처리할지 설명하라.\n\n- 허용된 기준 디렉터리 밖 접근 차단\n- 실제 파일 시스템 I/O 실패 처리\n- 큰 파일의 bounded 처리와 API 선택",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.path-files-api"
@@ -797,7 +797,7 @@
     "contentKey": "java.core.io-nio.nio-channel-buffer.q1",
     "promptMarkdown": "Buffer의 `capacity`, `limit`, `position`을 순서대로 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.nio-channel-buffer"
@@ -836,7 +836,7 @@
     "contentKey": "java.core.io-nio.nio-channel-buffer.q2",
     "promptMarkdown": "Channel에서 Buffer로 데이터를 채운 뒤 방금 채운 범위를 읽기 위해 보통 호출하는 메서드는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.nio-channel-buffer"
@@ -875,7 +875,7 @@
     "contentKey": "java.core.io-nio.nio-channel-buffer.q3",
     "promptMarkdown": "`Buffer.clear()`가 수행하는 핵심 동작은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.nio-channel-buffer"
@@ -914,7 +914,7 @@
     "contentKey": "java.core.io-nio.nio-channel-buffer.q4",
     "promptMarkdown": "용량이 8인 새 Buffer에 Channel 읽기로 3 바이트가 들어와 `position=3, limit=8`이 됐다. 이어서 `flip()`하면 상태는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.nio-channel-buffer"
@@ -953,7 +953,7 @@
     "contentKey": "java.core.io-nio.nio-channel-buffer.q5",
     "promptMarkdown": "`channel.write(buffer)` 한 번으로 모든 remaining 바이트가 항상 전송된다고 가정하면 안 되는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.nio-channel-buffer"
@@ -992,7 +992,7 @@
     "contentKey": "java.core.io-nio.nio-channel-buffer.q6",
     "promptMarkdown": "메시지의 앞부분은 소비했지만 끝의 2 바이트를 다음 Channel 읽기와 이어야 한다. `clear()`보다 `compact()`가 맞는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.nio-channel-buffer"
@@ -1031,7 +1031,7 @@
     "contentKey": "java.core.io-nio.blocking-nonblocking-selector.q1",
     "promptMarkdown": "블로킹 I/O와 논블로킹 I/O를 구분한 설명으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.blocking-nonblocking-selector"
@@ -1070,7 +1070,7 @@
     "contentKey": "java.core.io-nio.blocking-nonblocking-selector.q2",
     "promptMarkdown": "Java NIO `Selector`의 대표적인 역할은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.blocking-nonblocking-selector"
@@ -1109,7 +1109,7 @@
     "contentKey": "java.core.io-nio.blocking-nonblocking-selector.q3",
     "promptMarkdown": "논블로킹 `SelectableChannel`을 Selector에 등록하는 흐름으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.blocking-nonblocking-selector"
@@ -1148,7 +1148,7 @@
     "contentKey": "java.core.io-nio.blocking-nonblocking-selector.q4",
     "promptMarkdown": "`OP_READ`가 ready인 선택된 키를 얻었다. 이 정보만으로 보장되지 않는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.blocking-nonblocking-selector"
@@ -1187,7 +1187,7 @@
     "contentKey": "java.core.io-nio.blocking-nonblocking-selector.q5",
     "promptMarkdown": "전통적인 `selectedKeys()` loop에서 처리한 키를 계속 선택된 집합에 남겨 두거나 closed/cancelled 키 생명주기를 무시하면 생길 수 있는 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.blocking-nonblocking-selector"
@@ -1226,7 +1226,7 @@
     "contentKey": "java.core.io-nio.blocking-nonblocking-selector.q6",
     "promptMarkdown": "Java `Selector`와 Linux `epoll`의 관계를 설명한 것으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.blocking-nonblocking-selector"
@@ -1265,7 +1265,7 @@
     "contentKey": "java.core.io-nio.blocking-nonblocking-selector.q7",
     "promptMarkdown": "한 논블로킹 TCP channel에서 다음 순서로 바이트가 도착한다.\n\n1. `OP_READ` ready가 된다.\n2. 첫 `read()`에는 길이 접두부 4 바이트 중 2 바이트만 들어온다.\n3. 다음 선택에는 나머지 헤더와 페이로드 일부가 들어온다.\n\nSelector loop와 Buffer가 데이터를 안전하게 이어 처리하려면 어떤 상태와 책임을 추적해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.blocking-nonblocking-selector",
@@ -1279,7 +1279,7 @@
     "contentKey": "java.core.io-nio.byte-character-stream-charset.q7",
     "promptMarkdown": "UTF-8 TCP 데이터를 4 바이트씩 읽고 매 청크마다 `new String(bytes, UTF_8)`로 바로 변환한다. 어떤 한글 문자를 구성하는 여러 바이트가 두 청크 사이에 나뉘면 문자열이 깨질 수 있다. 왜 청크 경계와 문자 경계가 일치하지 않는지, 스트리밍 디코딩에서는 어떤 상태를 보존해야 하는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.byte-character-stream-charset"
@@ -1292,7 +1292,7 @@
     "contentKey": "java.core.io-nio.buffered-io.q8",
     "promptMarkdown": "대용량 CSV 파일(500MB)을 `FileInputStream.read()`로 1바이트씩 읽는 코드가 극도로 느린 이유와 `BufferedReader`/`BufferedInputStream` 및 `try-with-resources`를 적용해야 하는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.io-nio.buffered-io"

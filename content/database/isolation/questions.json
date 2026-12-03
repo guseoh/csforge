@@ -4,7 +4,7 @@
     "contentKey": "database.core.isolation.anomalies.q1",
     "promptMarkdown": "T1이 같은 행을 두 번 SELECT했고 그 사이 T2가 값을 변경해 커밋하여 두 번째 SELECT 값이 달라졌다. 이 현상은?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.isolation.anomalies"
@@ -20,7 +20,7 @@
     "contentKey": "database.core.isolation.anomalies.q2",
     "promptMarkdown": "같은 `WHERE status='PENDING'` 쿼리를 두 번 실행했는데 그 사이 다른 트랜잭션이 조건에 일치하는 행을 INSERT하고 커밋해 결과 행 집합이 늘었다. 어떤 종류의 현상인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.isolation.anomalies"
@@ -59,7 +59,7 @@
     "contentKey": "database.core.isolation.read-committed.q1",
     "promptMarkdown": "PostgreSQL READ COMMITTED에서 스냅샷이 새로 정해지는 대표 범위를 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.isolation.read-committed"
@@ -82,7 +82,7 @@
     "contentKey": "database.core.isolation.read-committed.q2",
     "promptMarkdown": "T1이 PostgreSQL READ COMMITTED 트랜잭션에서 재고를 읽은 뒤 T2가 먼저 재고를 변경·커밋했다. T1이 같은 행을 UPDATE할 때 처음 읽은 값만 믿으면 안 되는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.isolation.read-committed"
@@ -95,7 +95,7 @@
     "contentKey": "database.core.isolation.serializable.q1",
     "promptMarkdown": "SERIALIZABLE 트랜잭션이 SQLSTATE 40001 serialization 실패로 끝났다. 이를 단순 DB 장애로 보고 마지막 UPDATE만 즉시 다시 보내면 안 되는 이유는?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.isolation.serializable"
@@ -108,7 +108,7 @@
     "contentKey": "database.core.isolation.serializable.q2",
     "promptMarkdown": "동시에 실행된 두 트랜잭션의 읽기·쓰기 조합이 어떤 직렬 실행의 관측과도 동등하지 않은 상황에서 PostgreSQL SERIALIZABLE이 하나를 중단할 수 있다. 이 동작이 지키는 보장은 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.isolation.serializable"
@@ -147,7 +147,7 @@
     "contentKey": "database.core.isolation.anomalies.q3",
     "promptMarkdown": "PostgreSQL의 기본 격리 수준인 `READ COMMITTED`에서 발생할 수 있는 읽기 이상 현상 조합으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.isolation.anomalies",
@@ -187,7 +187,7 @@
     "contentKey": "database.core.isolation.anomalies.q4",
     "promptMarkdown": "당직 의사 규칙(“최소 1명은 on-call 유지”)에서 현재 2명이 on-call이다. 두 의사가 동시에 `REPEATABLE READ` 트랜잭션에서 `SELECT count(*) ...`로 `2`를 확인한 뒤 각자 자신의 행을 `on_call = false`로 UPDATE하고 둘 다 커밋에 성공해 결국 0명이 되었다. 이 이상 현상의 이름은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.isolation.anomalies",
@@ -227,7 +227,7 @@
     "contentKey": "database.core.isolation.read-committed.q3",
     "promptMarkdown": "PostgreSQL `READ COMMITTED`에서 두 트랜잭션이 같은 행(`stock=1`)에 대해 다음 순서로 실행될 때 T2의 `UPDATE` 결과로 가장 정확한 것은?\n```sql\n-- T1: BEGIN; UPDATE item SET stock = stock - 1 WHERE id = 1 AND stock > 0; (아직 미커밋)\n-- T2: BEGIN; UPDATE item SET stock = stock - 1 WHERE id = 1 AND stock > 0; (T1 대기)\n-- T1: COMMIT;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.isolation.read-committed",
@@ -267,7 +267,7 @@
     "contentKey": "database.core.isolation.read-committed.q4",
     "promptMarkdown": "PostgreSQL `REPEATABLE READ`에서 T1과 T2가 동시에 같은 행을 `UPDATE`했고 T1이 먼저 커밋했을 때, 대기하던 T2에서 발생하는 결과는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.isolation.read-committed",
@@ -307,7 +307,7 @@
     "contentKey": "database.core.isolation.serializable.q3",
     "promptMarkdown": "PostgreSQL `SERIALIZABLE` 격리 수준에서 `SQLSTATE 40001` 예외가 발생했을 때 올바른 백엔드 재시도 전략은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.isolation.serializable"
@@ -346,7 +346,7 @@
     "contentKey": "database.core.isolation.serializable.q4",
     "promptMarkdown": "Spring `@Transactional(isolation = Isolation.SERIALIZABLE)` 메서드 안에서 `40001` 재시도 로직을 작성할 때 올바른 배치 위치는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.isolation.serializable"

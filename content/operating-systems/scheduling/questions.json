@@ -4,7 +4,7 @@
     "contentKey": "operating-systems.core.scheduling.context-switch.q1",
     "promptMarkdown": "다음 중 문맥 전환(context switch)에 대한 설명으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.context-switch"
@@ -43,7 +43,7 @@
     "contentKey": "operating-systems.core.scheduling.context-switch.q2",
     "promptMarkdown": "모드 전환(mode switch)과 문맥 전환(context switch)이 같은 개념이 아닌 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.context-switch"
@@ -56,7 +56,7 @@
     "contentKey": "operating-systems.core.scheduling.context-switch.q3",
     "promptMarkdown": "관측 결과는 다음과 같다.\n\n- 초당 문맥 전환 횟수: 크게 증가\n- CPU 활용률: 높음\n- 처리량: 감소\n\n질문: 가능한 원인과 확인할 지표를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.context-switch"
@@ -69,7 +69,7 @@
     "contentKey": "operating-systems.core.scheduling.context-switch.q4",
     "promptMarkdown": "두 스레드가 같은 프로세스 안에서 교대하는 경우와 서로 다른 프로세스가 교대하는 경우를 비교하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.context-switch"
@@ -82,7 +82,7 @@
     "contentKey": "operating-systems.core.scheduling.timer-interrupt-preemption.q1",
     "promptMarkdown": "타이머 인터럽트가 선점형 스케줄링에 기여하는 핵심 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.timer-interrupt-preemption"
@@ -121,7 +121,7 @@
     "contentKey": "operating-systems.core.scheduling.timer-interrupt-preemption.q2",
     "promptMarkdown": "실행 중인 작업이 타이머 인터럽트 뒤에도 계속 실행될 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.timer-interrupt-preemption"
@@ -134,7 +134,7 @@
     "contentKey": "operating-systems.core.scheduling.timer-interrupt-preemption.q3",
     "promptMarkdown": "CPU 중심 작업 A가 계속 실행 중이고 작업 B가 준비 큐에서 기다리고 있다. 타이머 인터럽트가 제대로 발생하지만 B가 영원히 실행되지 않는다면 어느 부분을 의심해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.timer-interrupt-preemption"
@@ -147,7 +147,7 @@
     "contentKey": "operating-systems.core.scheduling.scheduler-goals.q1",
     "promptMarkdown": "스케줄러가 동시에 고려할 수 있는 목표 조합으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.scheduler-goals"
@@ -186,7 +186,7 @@
     "contentKey": "operating-systems.core.scheduling.scheduler-goals.q2",
     "promptMarkdown": "응답 시간(response time)과 반환 시간(turnaround time)을 구분하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.scheduler-goals"
@@ -199,7 +199,7 @@
     "contentKey": "operating-systems.core.scheduling.scheduler-goals.q3",
     "promptMarkdown": "한 정책 변경 뒤 배치 처리량은 20% 증가했지만 상호작용형 요청의 p99 지연 시간이 두 배가 되었다. 이 결과를 어떻게 해석해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.scheduler-goals"
@@ -212,7 +212,7 @@
     "contentKey": "operating-systems.core.scheduling.fcfs.q1",
     "promptMarkdown": "단일 논리 CPU에서 세 작업 A=8 ms, B=2 ms, C=1 ms가 모두 시각 0에 준비되었고, FCFS 대기열 순서가 A→B→C이다. 문맥 전환 비용을 무시하면 B가 CPU를 처음 받기까지 기다리는 시간은?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.fcfs"
@@ -228,7 +228,7 @@
     "contentKey": "operating-systems.core.scheduling.fcfs.q2",
     "promptMarkdown": "단일 논리 CPU에서 A=8 ms, B=2 ms, C=1 ms가 모두 시각 0에 준비되었고 FCFS 대기열 순서가 A→B→C이다. 문맥 전환 비용을 무시할 때 각 작업의 대기 시간과 평균 대기 시간을 계산하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.fcfs"
@@ -241,7 +241,7 @@
     "contentKey": "operating-systems.core.scheduling.fcfs.q3",
     "promptMarkdown": "단일 논리 CPU에서 A=8 ms, B=2 ms, C=1 ms가 모두 시각 0에 준비되었다. 문맥 전환 비용을 무시하고 이 세 작업의 FCFS 대기열 순서를 C→B→A로 바꾸면 평균 대기 시간은 얼마이며, 이 결과가 FCFS의 어떤 한계를 보여 주는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.fcfs"
@@ -254,7 +254,7 @@
     "contentKey": "operating-systems.core.scheduling.sjf.q1",
     "promptMarkdown": "모든 작업이 동시에 도착하고 CPU 버스트 길이를 정확히 안다고 가정할 때, 비선점 SJF가 먼저 선택하는 작업은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.sjf"
@@ -293,7 +293,7 @@
     "contentKey": "operating-systems.core.scheduling.sjf.q2",
     "promptMarkdown": "CPU 버스트가 A=8, B=2, C=1이고 세 작업이 동시에 도착했다. 비선점 SJF의 실행 순서와 평균 대기 시간을 계산하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.sjf"
@@ -306,7 +306,7 @@
     "contentKey": "operating-systems.core.scheduling.sjf.q3",
     "promptMarkdown": "실제 운영체제에서 순수한 SJF를 그대로 구현하기 어려운 이유와 긴 작업의 기아 가능성을 함께 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.sjf"
@@ -319,7 +319,7 @@
     "contentKey": "operating-systems.core.scheduling.round-robin.q1",
     "promptMarkdown": "라운드 로빈에서 시간 할당량(time quantum)이 매우 커지면 어떤 정책과 비슷해지는가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.round-robin"
@@ -336,7 +336,7 @@
     "contentKey": "operating-systems.core.scheduling.round-robin.q2",
     "promptMarkdown": "단일 논리 CPU에서 CPU 중심 작업 A와 B가 **처음부터 모두 준비**되어 있고 A가 먼저 대기열에 있다. 각 버스트는 5, 시간 할당량은 2이며 문맥 전환 비용은 무시한다. CPU 실행 순서를 할당량 단위로 적어라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.round-robin"
@@ -349,7 +349,7 @@
     "contentKey": "operating-systems.core.scheduling.round-robin.q3",
     "promptMarkdown": "시간 할당량을 10 ms에서 0.1 ms로 줄였더니 응답 시간은 좋아지지 않고 처리량만 감소했다. 원인을 분석하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.round-robin"
@@ -362,7 +362,7 @@
     "contentKey": "operating-systems.core.scheduling.round-robin.q4",
     "promptMarkdown": "I/O 중심 작업과 CPU 중심 작업이 섞인 라운드 로빈에서 I/O 중심 작업이 시간 할당량을 다 쓰지 않고 블로킹되면 스케줄러 관점에서 어떤 일이 일어나는가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.round-robin"
@@ -375,7 +375,7 @@
     "contentKey": "operating-systems.core.scheduling.priority-scheduling.q1",
     "promptMarkdown": "우선순위 스케줄링의 일반적인 위험으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.priority-scheduling"
@@ -414,7 +414,7 @@
     "contentKey": "operating-systems.core.scheduling.priority-scheduling.q2",
     "promptMarkdown": "일반적인 스케줄링 기아와 락에 의한 우선순위 역전(priority inversion)을 구분하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.priority-scheduling"
@@ -427,7 +427,7 @@
     "contentKey": "operating-systems.core.scheduling.priority-scheduling.q3",
     "promptMarkdown": "낮은 우선순위의 백그라운드 작업이 30분 이상 준비 상태인데 높은 우선순위 작업이 계속 들어와 실행되지 않는다. 어떤 정책을 고려할 수 있는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.priority-scheduling"
@@ -440,7 +440,7 @@
     "contentKey": "operating-systems.core.scheduling.starvation-aging.q1",
     "promptMarkdown": "기아(starvation) 상태의 작업에 대한 설명으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.starvation-aging"
@@ -479,7 +479,7 @@
     "contentKey": "operating-systems.core.scheduling.starvation-aging.q2",
     "promptMarkdown": "에이징(aging)이 기아를 줄이는 기본 원리를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.starvation-aging"
@@ -492,7 +492,7 @@
     "contentKey": "operating-systems.core.scheduling.starvation-aging.q3",
     "promptMarkdown": "에이징을 너무 공격적으로 적용했더니 원래 높은 우선순위 작업 부하의 지연 시간이 크게 악화되었다. 왜 그런가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.starvation-aging"
@@ -505,7 +505,7 @@
     "contentKey": "operating-systems.core.scheduling.starvation-aging.q4",
     "promptMarkdown": "기아와 교착 상태가 둘 다 \"진행하지 못한다\"고 보이지만 운영 대응이 다른 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.starvation-aging"
@@ -518,7 +518,7 @@
     "contentKey": "operating-systems.core.scheduling.multicore-affinity.q1",
     "promptMarkdown": "Linux `sched_setaffinity()`가 설정하는 CPU 친화도 마스크의 의미로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.multicore-affinity"
@@ -557,7 +557,7 @@
     "contentKey": "operating-systems.core.scheduling.multicore-affinity.q2",
     "promptMarkdown": "CPU 친화도가 캐시 지역성에는 도움이 되면서 부하 분산에는 불리할 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.multicore-affinity"
@@ -570,7 +570,7 @@
     "contentKey": "operating-systems.core.scheduling.multicore-affinity.q3",
     "promptMarkdown": "8코어 시스템에서 워커 8개를 모두 CPU0에 고정했더니 CPU0은 100%, 나머지 CPU는 거의 유휴 상태다. 어떤 문제가 있고 어떻게 검증할 것인가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.multicore-affinity"
@@ -583,7 +583,7 @@
     "contentKey": "operating-systems.core.scheduling.multicore-affinity.q4",
     "promptMarkdown": "NUMA 환경에서 CPU 친화도만 고정하고 메모리 배치를 고려하지 않으면 성능이 나빠질 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.multicore-affinity"
@@ -596,7 +596,7 @@
     "contentKey": "operating-systems.core.scheduling.fcfs.q5",
     "promptMarkdown": "선착순 비선점 스케줄링(FCFS, First-Come First-Served)에서 CPU를 오래 쓰는 연산 집약 작업 1개가 먼저 도착해, 뒤따른 수많은 짧은 대화형/I/O 작업들의 대기 시간이 폭증하는 현상의 이름은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.fcfs"
@@ -635,7 +635,7 @@
     "contentKey": "operating-systems.core.scheduling.priority-scheduling.q5",
     "promptMarkdown": "우선순위 스케줄링에서 발생하는 '기아(Starvation)'와 '우선순위 역전(Priority Inversion)'을 각각 해결하는 대표 기법으로 올바르게 짝지은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.priority-scheduling"
@@ -674,7 +674,7 @@
     "contentKey": "operating-systems.core.scheduling.round-robin.q5",
     "promptMarkdown": "라운드 로빈(Round Robin) 스케줄링에서 타임 퀀텀(Time Quantum) `q`의 크기를 극단적으로 작게 설정하거나 극단적으로 크게 설정했을 때의 결과는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.round-robin"
@@ -713,7 +713,7 @@
     "contentKey": "operating-systems.core.scheduling.scheduler-goals.q5",
     "promptMarkdown": "OS CPU 스케줄러의 핵심 지표인 처리량(Throughput), 반환 시간(Turnaround Time), 응답 시간(Response Time), 공정성(Fairness) 간의 관계로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.scheduler-goals"
@@ -752,7 +752,7 @@
     "contentKey": "operating-systems.core.scheduling.sjf.q5",
     "promptMarkdown": "최단 작업 우선(SJF / SRTF) 스케줄링이 이론상 평균 대기 시간을 최소화함에도 불구하고 일반 범용 OS CPU 스케줄러로 그대로 구현하기 어려운 2가지 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.sjf"
@@ -791,7 +791,7 @@
     "contentKey": "operating-systems.core.scheduling.timer-interrupt-preemption.q5",
     "promptMarkdown": "무한 루프(`while (true) {}`)에 빠진 버그 프로세스 하나가 시스템 전체를 멈추지 못하도록 현대 선점형 OS가 CPU 제어권을 되찾아오는 메커니즘은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.scheduling.timer-interrupt-preemption"

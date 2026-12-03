@@ -61,7 +61,7 @@ function detail(rationaleMarkdown: string | null, includeOtherRationales = true)
       id: 9,
       promptMarkdown: '다음 중 맞는 설명을 고르세요.',
       questionType: 'MULTIPLE_CHOICE',
-      difficulty: 'MEDIUM',
+      difficulty: 'LEVEL_3',
       explanationMarkdown: '기존 전체 해설',
       choices: [
         { choiceKey: 'A', contentMarkdown: '정답 내용', rationaleMarkdown },

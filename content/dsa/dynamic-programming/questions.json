@@ -4,7 +4,7 @@
     "contentKey": "dsa.core.dynamic-programming.overlapping-subproblems.q1",
     "promptMarkdown": "단순 재귀 `fib(5)`에서 `fib(3)`이 여러 호출 경로에 반복해서 나타나는 현상을 가장 정확히 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.overlapping-subproblems"
@@ -43,7 +43,7 @@
     "contentKey": "dsa.core.dynamic-programming.overlapping-subproblems.q2",
     "promptMarkdown": "`solve(index=4, capacity=10)`과 `solve(index=4, capacity=3)`을 같은 메모 키 `4`로 저장하면 안 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.overlapping-subproblems"
@@ -56,7 +56,7 @@
     "contentKey": "dsa.core.dynamic-programming.overlapping-subproblems.q3",
     "promptMarkdown": "재귀 호출 경로는 매우 많지만 서로 다른 상태가 `N×W`개뿐인 문제에 메모이제이션을 적용했다. 시간 복잡도를 추정할 때 전체 호출 트리 크기보다 무엇을 기준으로 보는 것이 적절한가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.overlapping-subproblems"
@@ -69,7 +69,7 @@
     "contentKey": "dsa.core.dynamic-programming.optimal-substructure.q1",
     "promptMarkdown": "최적 부분 구조(Optimal Substructure)를 가장 정확히 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.optimal-substructure"
@@ -108,7 +108,7 @@
     "contentKey": "dsa.core.dynamic-programming.optimal-substructure.q2",
     "promptMarkdown": "최단 경로 A→B→C→D에서 B→D 부분보다 더 짧은 경로가 존재한다면 원래 A→D 경로가 최단일 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.optimal-substructure"
@@ -121,7 +121,7 @@
     "contentKey": "dsa.core.dynamic-programming.optimal-substructure.q3",
     "promptMarkdown": "현재 정점만 DP 상태로 저장한 경로 문제에서 이미 방문한 정점 집합에 따라 이후 가능한 이동이 달라진다. 왜 최적 부분 구조를 그 상태에 바로 적용할 수 없는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.optimal-substructure"
@@ -134,7 +134,7 @@
     "contentKey": "dsa.core.dynamic-programming.memoization.q1",
     "promptMarkdown": "메모이제이션의 기본 계산 방식을 가장 정확히 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.memoization"
@@ -173,7 +173,7 @@
     "contentKey": "dsa.core.dynamic-programming.memoization.q2",
     "promptMarkdown": "정상적인 DP 결과가 0일 수 있는데 `memo[state] == 0`을 미계산 상태 표시로 사용했다. 어떤 문제가 생길 수 있는가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.memoization"
@@ -186,7 +186,7 @@
     "contentKey": "dsa.core.dynamic-programming.memoization.q3",
     "promptMarkdown": "전체 상태 수는 매우 크지만 목표 상태에서 실제로 도달하는 상태가 5%뿐이고 재귀 깊이는 안전하다. 전체 테이블을 채우는 방식보다 메모이제이션이 유리할 수 있는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.memoization"
@@ -199,7 +199,7 @@
     "contentKey": "dsa.core.dynamic-programming.memoization.q4",
     "promptMarkdown": "`solve(A)`를 계산하는 도중 아직 완료되지 않은 같은 `solve(A)`에 다시 진입한다. 단순히 캐시 미스로만 처리하면 어떤 문제가 생기며 무엇을 의심해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.memoization"
@@ -212,7 +212,7 @@
     "contentKey": "dsa.core.dynamic-programming.tabulation.q1",
     "promptMarkdown": "테이블 방식에서 `dp[i]`가 `dp[i-1]`, `dp[i-2]`를 참조한다면 일반적으로 적절한 계산 방향은?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.tabulation"
@@ -230,7 +230,7 @@
     "contentKey": "dsa.core.dynamic-programming.tabulation.q2",
     "promptMarkdown": "메모이제이션과 테이블 방식이 같은 점화식을 계산할 수 있음에도 실행 방식이 어떻게 다른지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.tabulation"
@@ -243,7 +243,7 @@
     "contentKey": "dsa.core.dynamic-programming.tabulation.q3",
     "promptMarkdown": "`dp[l][r]`이 더 짧은 구간들의 값에 의존하는데 `l`을 0부터 증가시키고 `r`은 임의 순서로 계산했다. 아직 계산하지 않은 초기값을 읽을 수 있는 이유와 필요한 계산 순서를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.tabulation"
@@ -256,7 +256,7 @@
     "contentKey": "dsa.core.dynamic-programming.state-definition.q1",
     "promptMarkdown": "`dp[i][w]`를 0/1 배낭 문제의 상태로 정의할 때 가장 정확한 의미는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.state-definition"
@@ -295,7 +295,7 @@
     "contentKey": "dsa.core.dynamic-programming.state-definition.q2",
     "promptMarkdown": "0/1 배낭 문제에서 상태를 `dp[i]` 하나로 줄이고 용량 정보를 제거하면 왜 정확성이 깨질 수 있는가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.state-definition"
@@ -308,7 +308,7 @@
     "contentKey": "dsa.core.dynamic-programming.state-definition.q3",
     "promptMarkdown": "답이 `(index, capacity)`만으로 충분히 결정되는데 지금까지의 전체 선택 이력까지 상태 키에 포함했다. 결과의 정확성은 유지될 수 있어도 성능상 어떤 문제가 생길 수 있는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.state-definition"
@@ -321,7 +321,7 @@
     "contentKey": "dsa.core.dynamic-programming.state-definition.q4",
     "promptMarkdown": "`N=500`, `W=100,000`인 `dp[i][w]` 상태를 전부 저장하려 한다. 대략 몇 개의 상태가 필요한지 계산하고 실제 자원 한도를 검토해야 하는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.state-definition"
@@ -334,7 +334,7 @@
     "contentKey": "dsa.core.dynamic-programming.transition.q1",
     "promptMarkdown": "0/1 배낭 문제의 `dp[i][w]`에서 i번째 물건을 선택하지 않는 분기가 참조하는 대표 상태는?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.transition"
@@ -349,7 +349,7 @@
     "contentKey": "dsa.core.dynamic-programming.transition.q2",
     "promptMarkdown": "i번째 물건의 가중치가 3, 가치가 5이고 `w=7`일 때 선택 분기가 참조하는 이전 상태와 더하는 값을 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.transition"
@@ -365,7 +365,7 @@
     "contentKey": "dsa.core.dynamic-programming.transition.q3",
     "promptMarkdown": "0/1 배낭 문제의 전이에서 선택 분기가 `dp[i][w-weight[i]]`를 참조하도록 만들었다. 어떤 제약 위반이 생길 수 있는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.transition"
@@ -378,7 +378,7 @@
     "contentKey": "dsa.core.dynamic-programming.transition.q4",
     "promptMarkdown": "최소 비용 DP에서 도달할 수 없는 이전 상태를 비용 0으로 전이 후보에 포함했다. 결과가 왜 잘못될 수 있는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.transition"
@@ -391,7 +391,7 @@
     "contentKey": "dsa.core.dynamic-programming.initialization-order.q1",
     "promptMarkdown": "최소 비용 DP에서 아직 도달할 수 없는 상태의 일반적인 초기 표현으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.initialization-order"
@@ -430,7 +430,7 @@
     "contentKey": "dsa.core.dynamic-programming.initialization-order.q2",
     "promptMarkdown": "동전 `[3]`만 있을 때 금액 0, 1, 2, 3의 최소 동전 수 상태를 `0, INF, INF, 1`처럼 두는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.initialization-order"
@@ -443,7 +443,7 @@
     "contentKey": "dsa.core.dynamic-programming.initialization-order.q3",
     "promptMarkdown": "0/1 배낭 문제를 1차원 `dp`로 줄인 뒤 용량을 작은 값에서 큰 값으로 순회했더니 물건 하나가 여러 번 사용됐다. 계산 순서가 왜 원인인지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.initialization-order"
@@ -456,7 +456,7 @@
     "contentKey": "dsa.core.dynamic-programming.space-optimization.q1",
     "promptMarkdown": "`dp[i] = dp[i-1] + dp[i-2]`만 필요한 피보나치 계산에서 다음 값을 구하기 위해 보관해야 하는 최소 이전 상태 수는?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.space-optimization"
@@ -473,7 +473,7 @@
     "contentKey": "dsa.core.dynamic-programming.space-optimization.q2",
     "promptMarkdown": "2차원 배낭 DP에서 현재 행을 계산할 때 이전 행만 참조한다면 저장 공간을 어떻게 줄일 수 있는가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.space-optimization"
@@ -486,7 +486,7 @@
     "contentKey": "dsa.core.dynamic-programming.space-optimization.q3",
     "promptMarkdown": "최대값만 필요할 때는 행을 순환해서 저장하는 방식으로 충분했지만, 이후에는 실제로 선택한 물건 목록도 반환해야 한다. 기존 공간 최적화를 그대로 유지하기 어려울 수 있는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.space-optimization"
@@ -499,7 +499,7 @@
     "contentKey": "dsa.core.dynamic-programming.space-optimization.q4",
     "promptMarkdown": "DP 공간을 `O(NW)`에서 `O(W)`로 줄였지만 계산하는 상태 수와 전이 수는 동일하다. 시간 복잡도도 자동으로 줄어드는가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.space-optimization"
@@ -517,7 +517,7 @@
     "contentKey": "dsa.core.dynamic-programming.representative-dp-patterns.q1",
     "promptMarkdown": "격자에서 `(r,c)`까지의 최소 비용이 위 `(r-1,c)`와 왼쪽 `(r,c-1)`에서만 올 수 있다. 이 비용을 저장할 대표적인 DP 상태를 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.representative-dp-patterns"
@@ -532,7 +532,7 @@
     "contentKey": "dsa.core.dynamic-programming.representative-dp-patterns.q2",
     "promptMarkdown": "같은 격자 문제에 `이전 이동 방향과 같은 방향이면 할인` 규칙이 추가됐다. 단순히 `(r,c)`만 상태로 사용하면 부족할 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.representative-dp-patterns"
@@ -545,7 +545,7 @@
     "contentKey": "dsa.core.dynamic-programming.representative-dp-patterns.q3",
     "promptMarkdown": "어떤 문제를 배낭 문제 형태의 DP로 모델링했더니 상태가 `N×10^12`개가 된다. 점화식이 논리적으로 맞더라도 그대로 구현하면 안 되는 이유와 다음 판단을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.representative-dp-patterns"
@@ -558,7 +558,7 @@
     "contentKey": "dsa.core.dynamic-programming.representative-dp-patterns.q4",
     "promptMarkdown": "새 DP를 설계한 뒤 작은 입력에서 완전 탐색으로 구한 답과 비교하는 것이 유용한 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.representative-dp-patterns"
@@ -571,7 +571,7 @@
     "contentKey": "dsa.core.dynamic-programming.initialization-order.q5",
     "promptMarkdown": "0/1 배낭 문제(각 물건을 최대 1번만 선택)에서 1차원 DP 배열 `dp[w]`(무게 `w`에서의 최대 가치)를 갱신할 때, 아래와 같이 `w`를 작은 값에서 큰 값으로 순회하면 발생하는 버그는?\n\n```java\nfor (int i = 0; i < n; i++) {\n    for (int w = weight[i]; w <= W; w++) { // 오름차순 순회\n        dp[w] = Math.max(dp[w], dp[w - weight[i]] + value[i]);\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.initialization-order"
@@ -610,7 +610,7 @@
     "contentKey": "dsa.core.dynamic-programming.optimal-substructure.q5",
     "promptMarkdown": "가중치 그래프에서 '최단 단순 경로(Shortest Path, 음수 사이클 없음)'에는 최적 부분 구조(Optimal Substructure)가 성립하지만, '최장 단순 경로(Longest Simple Path)'에는 일반적으로 최적 부분 구조가 성립하지 않는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.optimal-substructure"
@@ -649,7 +649,7 @@
     "contentKey": "dsa.core.dynamic-programming.overlapping-subproblems.q5",
     "promptMarkdown": "분할 정복(병합 정렬)과 동적 계획법(피보나치·LCS)을 구분 짓는 가장 결정적인 성질은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.overlapping-subproblems"
@@ -688,7 +688,7 @@
     "contentKey": "dsa.core.dynamic-programming.representative-dp-patterns.q5",
     "promptMarkdown": "길이 `N = 100,000` 배열에서 최장 증가 부분 수열(LIS)의 길이를 구해야 한다. `O(N^2)` 기본 DP 대신 `O(N log N)`으로 푸는 핵심 기법은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.representative-dp-patterns"
@@ -727,7 +727,7 @@
     "contentKey": "dsa.core.dynamic-programming.space-optimization.q5",
     "promptMarkdown": "두 문자열(길이 `N = 10,000`, `M = 10,000`)의 최장 공통 부분 수열(LCS) **길이만** 구할 때, `int[N+1][M+1]`(약 400MB) 대신 공간 복잡도를 `O(min(N, M))`으로 줄일 수 있는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.space-optimization"
@@ -766,7 +766,7 @@
     "contentKey": "dsa.core.dynamic-programming.tabulation.q5",
     "promptMarkdown": "하향식 메모이제이션(Top-Down Memoization) 대비 상향식 테이블화(Bottom-Up Tabulation)의 실무적 장점으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.tabulation"
@@ -805,7 +805,7 @@
     "contentKey": "dsa.core.dynamic-programming.transition.q5",
     "promptMarkdown": "계단 오르기 문제에서 1칸 또는 2칸씩 올라갈 수 있되 '연속 3칸은 밟을 수 없다'는 제약이 추가되었다. `dp[i]`(i번째 계단까지 최대 점수)만으로는 전이가 모호할 때 올바른 상태 확장과 전이 설계는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.dynamic-programming.transition"

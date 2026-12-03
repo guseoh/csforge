@@ -4,7 +4,7 @@
     "contentKey": "computer-architecture.core.performance.latency-throughput.q1",
     "promptMarkdown": "지연 시간과 처리량을 올바르게 구분한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.latency-throughput"
@@ -43,7 +43,7 @@
     "contentKey": "computer-architecture.core.performance.latency-throughput.q2",
     "promptMarkdown": "10초 동안 2,500개의 작업을 완료했다. 평균 처리량을 초당 작업 수로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.latency-throughput"
@@ -61,7 +61,7 @@
     "contentKey": "computer-architecture.core.performance.latency-throughput.q3",
     "promptMarkdown": "배치 크기를 10에서 100으로 늘렸더니 초당 처리 항목 수는 40% 증가했지만 p99 요청 지연 시간은 3배가 되었다. 두 결과가 동시에 가능한 이유를 큐 대기와 묶음 처리 관점에서 설명하고, 어떤 지표를 기준으로 설정을 결정해야 하는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.latency-throughput"
@@ -74,7 +74,7 @@
     "contentKey": "computer-architecture.core.performance.cpu-time.q1",
     "promptMarkdown": "500 ms 걸린 요청에서 실제 CPU 실행 시간은 40 ms이고 나머지는 DB·네트워크·스케줄러 대기였다. CPU 코드를 최적화해 CPU 실행 시간을 20 ms로 줄였을 때 다른 시간이 그대로라면 새 경과 시간은 대략 얼마인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.cpu-time"
@@ -113,7 +113,7 @@
     "contentKey": "computer-architecture.core.performance.cpu-time.q2",
     "promptMarkdown": "벽시계 시간(wall-clock time), 프로세스 CPU 시간, 시스템 CPU 사용률이 서로 다른 측정값인 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.cpu-time"
@@ -126,7 +126,7 @@
     "contentKey": "computer-architecture.core.performance.cpu-time.q3",
     "promptMarkdown": "서비스 p99가 800 ms이고 전체 CPU 사용률은 25%다. 이 정보만 보고 `CPU가 병목이 아니다`라고 확정하면 안 되는 이유와 다음에 어떤 시간을 분해해야 하는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.cpu-time"
@@ -139,7 +139,7 @@
     "contentKey": "computer-architecture.core.performance.instruction-count-cpi-clock.q1",
     "promptMarkdown": "1,000개의 명령어를 평균 CPI 1.5로 실행했다. 총 사이클 수는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.instruction-count-cpi-clock"
@@ -178,7 +178,7 @@
     "contentKey": "computer-architecture.core.performance.instruction-count-cpi-clock.q2",
     "promptMarkdown": "2 GHz CPU에서 4,000사이클이 걸린 작업의 CPU 실행 시간은 몇 μs인가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.instruction-count-cpi-clock"
@@ -195,7 +195,7 @@
     "contentKey": "computer-architecture.core.performance.instruction-count-cpi-clock.q3",
     "promptMarkdown": "최적화 전에는 10억 명령어, CPI 1.0, 3 GHz였고 최적화 후에는 7억 명령어, CPI 1.6, 같은 3 GHz다. 두 경우 CPU 시간의 상대 크기를 계산하고 명령어 수만 보고 최적화를 평가하면 안 되는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.instruction-count-cpi-clock"
@@ -208,7 +208,7 @@
     "contentKey": "computer-architecture.core.performance.amdahl-law.q1",
     "promptMarkdown": "전체 실행 시간의 50%를 차지하는 부분을 2배 빠르게 만들고 나머지는 그대로라면 암달의 법칙(Amdahl's Law)에 따른 전체 속도 향상은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.amdahl-law"
@@ -247,7 +247,7 @@
     "contentKey": "computer-architecture.core.performance.amdahl-law.q2",
     "promptMarkdown": "전체 시간의 25%만 개선 가능한 경우 그 부분을 무한히 빠르게 만들 수 있다고 가정했을 때 최대 전체 속도 향상은 얼마인가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.amdahl-law"
@@ -265,7 +265,7 @@
     "contentKey": "computer-architecture.core.performance.amdahl-law.q3",
     "promptMarkdown": "한 API에서 JSON 직렬화가 기준 지연 시간의 10%, DB 대기가 70%, 나머지가 20%다. 직렬화를 5배 빠르게 한 뒤 전체 지연 시간 개선이 작았다. 암달의 법칙으로 예상 속도 향상을 계산하고 다음 최적화 우선순위를 어떻게 정할지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.amdahl-law"
@@ -278,7 +278,7 @@
     "contentKey": "computer-architecture.core.performance.cache-impact.q1",
     "promptMarkdown": "적중 시간이 1 ns, 미스율이 5%, 미스 패널티가 60 ns인 단순 캐시의 AMAT는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.cache-impact"
@@ -317,7 +317,7 @@
     "contentKey": "computer-architecture.core.performance.cache-impact.q2",
     "promptMarkdown": "캐시 미스가 명령어 수를 바꾸지 않고도 CPI와 CPU 시간을 늘릴 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.cache-impact"
@@ -330,7 +330,7 @@
     "contentKey": "computer-architecture.core.performance.cache-impact.q3",
     "promptMarkdown": "자료구조를 압축해 L1 미스를 30% 줄였지만 완료된 명령어 수가 50% 증가했고 전체 CPU 시간은 오히려 늘었다. 이 결과를 `캐시 최적화 실패`라고 단순화하지 말고 어떤 트레이드오프가 생겼는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.cache-impact"
@@ -343,7 +343,7 @@
     "contentKey": "computer-architecture.core.performance.pipeline-branch-impact.q1",
     "promptMarkdown": "전체 명령어의 20%가 분기이고 분기의 5%가 잘못 예측되며 한 번의 예측 실패 비용이 12사이클이다. 단순 모델에서 분기 예측 실패가 더하는 평균 CPI는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.pipeline-branch-impact"
@@ -382,7 +382,7 @@
     "contentKey": "computer-architecture.core.performance.pipeline-branch-impact.q2",
     "promptMarkdown": "파이프라인을 더 깊게 만들어 클록 주파수를 높였는데 분기가 많은 작업 부하가 느려질 수도 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.pipeline-branch-impact"
@@ -395,7 +395,7 @@
     "contentKey": "computer-architecture.core.performance.pipeline-branch-impact.q3",
     "promptMarkdown": "조건이 99.9% 한 방향으로 예측되는 분기를 분기 없는 테이블 조회로 바꿨더니 분기 예측 실패는 줄었지만 메모리 load가 추가되었다. 어느 구현이 더 빠른지 소스 코드만 보고 결정할 수 없는 이유와 측정할 항목을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.pipeline-branch-impact"
@@ -408,7 +408,7 @@
     "contentKey": "computer-architecture.core.performance.microbenchmark-boundary.q1",
     "promptMarkdown": "JVM 마이크로벤치마크에서 계산 결과를 전혀 사용하지 않을 때 특별히 의심해야 할 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.microbenchmark-boundary"
@@ -447,7 +447,7 @@
     "contentKey": "computer-architecture.core.performance.microbenchmark-boundary.q2",
     "promptMarkdown": "워밍업, 입력 분포, 캐시 상태와 CPU 주파수 조건을 기록해야 개선 전후 마이크로벤치마크를 비교할 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.microbenchmark-boundary"
@@ -460,7 +460,7 @@
     "contentKey": "computer-architecture.core.performance.microbenchmark-boundary.q3",
     "promptMarkdown": "새 JSON 파서가 JMH에서 30% 빨라졌지만 운영 엔드포인트 지연 시간은 1%만 줄었다. 이 결과가 모순이 아닌 이유를 암달의 법칙과 벤치마크 경계 관점에서 설명하고 다음 검증을 제안하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.microbenchmark-boundary"
@@ -473,7 +473,7 @@
     "contentKey": "computer-architecture.core.performance.amdahl-law.q5",
     "promptMarkdown": "암달의 법칙(Amdahl's Law)에 따라, 전체 실행 시간 중 **20%가 반드시 순차(직렬) 실행**되어야 하고 나머지 80%만 완벽히 병렬화 가능한 프로그램에 CPU 코어를 무한대(`∞`)로 투입했을 때 얻을 수 있는 이론상 최대 속도 향상 배수는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.amdahl-law"
@@ -512,7 +512,7 @@
     "contentKey": "computer-architecture.core.performance.cache-impact.q5",
     "promptMarkdown": "이론상 시간 복잡도가 같은 `O(N)` 순회 알고리즘 두 개(연속 배열 `ArrayList` 순회 vs `LinkedList` 순회)를 실제 CPU에서 벤치마크하면 `ArrayList`가 수 배~수십 배 빠른 가장 큰 하드웨어 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.cache-impact"
@@ -551,7 +551,7 @@
     "contentKey": "computer-architecture.core.performance.cpu-time.q5",
     "promptMarkdown": "CPU 실행 시간 공식 `CPU Time = Instruction Count × CPI × Clock Cycle Time`에서, 컴파일러 최적화(예: 루프 불변 코드 이동, 인라이닝)가 주로 개선하는 요소는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.cpu-time"
@@ -590,7 +590,7 @@
     "contentKey": "computer-architecture.core.performance.instruction-count-cpi-clock.q5",
     "promptMarkdown": "두 CPU A와 B에서 같은 프로그램을 실행했을 때, A는 `클록 4 GHz, CPI = 2.0, IC = 10^9`, B는 `클록 2.5 GHz, CPI = 1.0, IC = 10^9`이다. 실제 실행 시간이 더 빠른 CPU는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.instruction-count-cpi-clock"
@@ -629,7 +629,7 @@
     "contentKey": "computer-architecture.core.performance.latency-throughput.q5",
     "promptMarkdown": "컴퓨터 아키텍처와 백엔드 시스템에서 지연 시간(Latency)과 처리량(Throughput)의 관계로 가장 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.latency-throughput"
@@ -668,7 +668,7 @@
     "contentKey": "computer-architecture.core.performance.microbenchmark-boundary.q5",
     "promptMarkdown": "Java에서 단순 `System.nanoTime()` 루프로 메서드 성능을 측정하는 대신 **JMH(Java Microbenchmark Harness)**를 써야 하는 핵심 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.microbenchmark-boundary"
@@ -707,7 +707,7 @@
     "contentKey": "computer-architecture.core.performance.pipeline-branch-impact.q5",
     "promptMarkdown": "길이 100만짜리 무작위 정수 배열에서 `if (a[i] >= 128) sum += a[i];`를 실행할 때, 배열을 미리 정렬해 두면 같은 루프가 수 배 빨라지는 현상의 하드웨어 원인은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.performance.pipeline-branch-impact"

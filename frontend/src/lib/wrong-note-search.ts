@@ -1,3 +1,5 @@
+import { normalizeQuestionDifficulty } from './question-difficulty'
+
 export interface WrongNoteSearch { page: number; area: string; topic: string; level: string; difficulty: string; status: string; review: string; analysis: string; sort: string }
 
 export type WrongNoteFilterKey = Exclude<keyof WrongNoteSearch, 'page' | 'area'>
@@ -16,7 +18,7 @@ export const defaultWrongNoteSearch: WrongNoteSearch = {
 
 const statuses = new Set(['', 'ACTIVE', 'MASTERED'])
 const levels = new Set(['', '1', '2', '3'])
-const difficulties = new Set(['', 'EASY', 'MEDIUM', 'HARD'])
+const difficulties = new Set(['', 'LEVEL_1', 'LEVEL_2', 'LEVEL_3', 'LEVEL_4', 'LEVEL_5', 'EASY', 'MEDIUM', 'HARD'])
 const reviewFilters = new Set(['ALL', 'DUE', 'SCHEDULED', 'MASTERED', 'NONE'])
 const analysisFilters = new Set(['ALL', 'NOT_REQUESTED', 'PENDING', 'PROCESSING', 'COMPLETED', 'FAILED'])
 const sorts = new Set(['RECENT', 'WRONG_COUNT', 'REVIEW_DUE'])
@@ -25,7 +27,10 @@ export function parseWrongNoteSearch(search: Record<string, unknown>): WrongNote
   const number = Number(search.page)
   const status = typeof search.status === 'string' && statuses.has(search.status) ? search.status : ''
   const level = typeof search.level === 'string' && levels.has(search.level) ? search.level : ''
-  const difficulty = typeof search.difficulty === 'string' && difficulties.has(search.difficulty) ? search.difficulty : ''
+  const normalizedDifficulty = typeof search.difficulty === 'string' && difficulties.has(search.difficulty)
+    ? (search.difficulty === '' ? '' : (normalizeQuestionDifficulty(search.difficulty) ?? ''))
+    : ''
+  const difficulty = normalizedDifficulty
   const review = typeof search.review === 'string' && reviewFilters.has(search.review) ? search.review : 'ALL'
   const analysis = typeof search.analysis === 'string' && analysisFilters.has(search.analysis) ? search.analysis : 'ALL'
   const sort = typeof search.sort === 'string' && sorts.has(search.sort) ? search.sort : 'RECENT'

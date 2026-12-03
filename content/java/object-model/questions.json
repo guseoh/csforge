@@ -4,7 +4,7 @@
     "contentKey": "java.core.object-model.class-object-constructor.q1",
     "promptMarkdown": "클래스와 객체의 관계를 가장 정확하게 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.class-object-constructor"
@@ -43,7 +43,7 @@
     "contentKey": "java.core.object-model.class-object-constructor.q2",
     "promptMarkdown": "Java 생성자에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.class-object-constructor"
@@ -82,7 +82,7 @@
     "contentKey": "java.core.object-model.class-object-constructor.q3",
     "promptMarkdown": "다음 클래스가 있다.\n\n```java\nclass User {\n    User() {}\n}\n```\n\n`new User(\"mina\")`가 컴파일되지 않는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.class-object-constructor"
@@ -121,7 +121,7 @@
     "contentKey": "java.core.object-model.class-object-constructor.q4",
     "promptMarkdown": "`Account` 생성자에서 잔액이 음수이면 예외를 발생시키는 가장 중요한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.class-object-constructor"
@@ -160,7 +160,7 @@
     "contentKey": "java.core.object-model.class-object-constructor.q5",
     "promptMarkdown": "다음 클래스를 본다.\n\n```java\nclass Box {\n    final int size;\n\n    Box(int size) {\n        if (size <= 0) {\n            throw new IllegalArgumentException();\n        }\n        this.size = size;\n    }\n}\n```\n\n이 코드의 생성 결과에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.class-object-constructor"
@@ -199,7 +199,7 @@
     "contentKey": "java.core.object-model.static-vs-instance-members.q1",
     "promptMarkdown": "두 `Counter` 인스턴스가 각각 다른 `count`를 가져야 한다면 `count`는 어떻게 선언해야 하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.static-vs-instance-members"
@@ -238,7 +238,7 @@
     "contentKey": "java.core.object-model.static-vs-instance-members.q2",
     "promptMarkdown": "`static int total;`에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.static-vs-instance-members"
@@ -277,7 +277,7 @@
     "contentKey": "java.core.object-model.static-vs-instance-members.q3",
     "promptMarkdown": "`static` 메서드 안에서 `this.value`를 사용할 수 없는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.static-vs-instance-members"
@@ -316,7 +316,7 @@
     "contentKey": "java.core.object-model.static-vs-instance-members.q4",
     "promptMarkdown": "다음 코드를 실행한다.\n\n```java\nclass Counter {\n    static int total;\n\n    Counter() {\n        total++;\n    }\n}\n\nnew Counter();\nnew Counter();\nSystem.out.println(Counter.total);\n```\n\n출력은 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.static-vs-instance-members"
@@ -355,7 +355,7 @@
     "contentKey": "java.core.object-model.static-vs-instance-members.q5",
     "promptMarkdown": "다음 코드를 순서대로 실행한다.\n\n```java\nclass C {\n    static int s = 1;\n    int i = s++;\n\n    void inc() {\n        i++;\n        s++;\n    }\n}\n\nC a = new C();\nC b = new C();\na.inc();\nSystem.out.println(a.i + \":\" + b.i + \":\" + C.s);\n```\n\n출력은 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.static-vs-instance-members"
@@ -394,7 +394,7 @@
     "contentKey": "java.core.object-model.initialization-order-constructor-chaining.q1",
     "promptMarkdown": "`static` 필드 초기화식의 일반적인 실행 시점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.initialization-order-constructor-chaining"
@@ -433,7 +433,7 @@
     "contentKey": "java.core.object-model.initialization-order-constructor-chaining.q2",
     "promptMarkdown": "Java 25에서 하위 클래스 객체를 초기화할 때 상위 클래스 생성자와 하위 클래스의 인스턴스 초기화 순서로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.initialization-order-constructor-chaining"
@@ -472,7 +472,7 @@
     "contentKey": "java.core.object-model.initialization-order-constructor-chaining.q3",
     "promptMarkdown": "다음 코드를 실행한다.\n\n```java\nclass Parent {\n    Parent() {\n        System.out.print(\"P\");\n    }\n}\n\nclass Child extends Parent {\n    {\n        System.out.print(\"I\");\n    }\n\n    Child() {\n        System.out.print(\"C\");\n    }\n}\n\nnew Child();\n```\n\n출력 순서는 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.initialization-order-constructor-chaining"
@@ -511,7 +511,7 @@
     "contentKey": "java.core.object-model.initialization-order-constructor-chaining.q4",
     "promptMarkdown": "Java SE 25의 유연한 생성자 본문(flexible constructor body)에서 `super(...)` 또는 `this(...)` 앞의 초기 생성 문맥(early construction context)에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.initialization-order-constructor-chaining"
@@ -550,7 +550,7 @@
     "contentKey": "java.core.object-model.initialization-order-constructor-chaining.q5",
     "promptMarkdown": "다음 코드를 실행한다.\n\n```java\nclass A {\n    A() {\n        System.out.print(\"A\");\n    }\n}\n\nclass B extends A {\n    B() {\n        this(1);\n        System.out.print(\"B\");\n    }\n\n    B(int x) {\n        System.out.print(\"X\");\n    }\n}\n\nnew B();\n```\n\n출력 순서는 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.initialization-order-constructor-chaining"
@@ -589,7 +589,7 @@
     "contentKey": "java.core.object-model.initialization-order-constructor-chaining.q6",
     "promptMarkdown": "다음 코드를 **처음** 실행한다고 가정한다.\n\n```java\nclass Parent {\n    static { System.out.print(\"S\"); }\n    { System.out.print(\"I\"); }\n    Parent() { System.out.print(\"P\"); }\n}\n\nclass Child extends Parent {\n    static { System.out.print(\"T\"); }\n    { System.out.print(\"J\"); }\n    Child() { System.out.print(\"C\"); }\n}\n\nnew Child();\n```\n\n출력 순서는 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.initialization-order-constructor-chaining"
@@ -628,7 +628,7 @@
     "contentKey": "java.core.object-model.encapsulation-invariants.q1",
     "promptMarkdown": "필드를 `private`으로 감싸는 캡슐화의 핵심 목적은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.encapsulation-invariants"
@@ -667,7 +667,7 @@
     "contentKey": "java.core.object-model.encapsulation-invariants.q2",
     "promptMarkdown": "`order.setPaid(true)`보다 `order.pay(payment)`가 더 의도를 잘 드러낼 수 있는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.encapsulation-invariants"
@@ -706,7 +706,7 @@
     "contentKey": "java.core.object-model.encapsulation-invariants.q3",
     "promptMarkdown": "잔액이 음수가 될 수 없는 `Wallet`에 `setBalance(int)`를 공개하는 경우 생기는 대표적인 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.encapsulation-invariants"
@@ -745,7 +745,7 @@
     "contentKey": "java.core.object-model.encapsulation-invariants.q4",
     "promptMarkdown": "생성 시 필수 값인 `email`을 생성자에서 검증하는 설계의 장점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.encapsulation-invariants"
@@ -784,7 +784,7 @@
     "contentKey": "java.core.object-model.encapsulation-invariants.q5",
     "promptMarkdown": "다음 중 `Order`의 불변 조건을 가장 잘 보호하는 동작은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.encapsulation-invariants"
@@ -823,7 +823,7 @@
     "contentKey": "java.core.object-model.encapsulation-invariants.q6",
     "promptMarkdown": "`private` 필드를 사용하는 설계에 대한 설명으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.encapsulation-invariants"
@@ -862,7 +862,7 @@
     "contentKey": "java.core.object-model.abstraction-responsibility.q1",
     "promptMarkdown": "좋은 추상화가 호출자에게 주로 제공해야 하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.abstraction-responsibility"
@@ -901,7 +901,7 @@
     "contentKey": "java.core.object-model.abstraction-responsibility.q2",
     "promptMarkdown": "서비스가 `PaymentGateway` 인터페이스에 의존할 때 얻는 직접적인 이점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.abstraction-responsibility"
@@ -940,7 +940,7 @@
     "contentKey": "java.core.object-model.abstraction-responsibility.q3",
     "promptMarkdown": "여러 호출자가 쓰지 않는 메서드까지 포함한 거대한 `ApplicationService` 인터페이스의 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.abstraction-responsibility"
@@ -979,7 +979,7 @@
     "contentKey": "java.core.object-model.abstraction-responsibility.q4",
     "promptMarkdown": "`CheckoutService`가 특정 결제사 SDK를 직접 사용 중이다. 결제사는 교체될 수 있고 애플리케이션은 승인·취소만 필요하며 SDK의 세부 메서드는 외부 경계에 숨기고 싶다. 가장 적절한 설계는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.abstraction-responsibility"
@@ -1018,7 +1018,7 @@
     "contentKey": "java.core.object-model.inheritance-is-a.q1",
     "promptMarkdown": "다음 중 상속의 `is-a` 관계가 자연스러운 예는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.inheritance-is-a"
@@ -1057,7 +1057,7 @@
     "contentKey": "java.core.object-model.inheritance-is-a.q2",
     "promptMarkdown": "상속 계층에서 `protected` 필드를 하위 클래스들이 직접 바꾸게 할 때 커지는 위험은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.inheritance-is-a"
@@ -1096,7 +1096,7 @@
     "contentKey": "java.core.object-model.inheritance-is-a.q3",
     "promptMarkdown": "코드 재사용만을 위해 `Report`가 `FileUtil`을 상속하는 것이 어색한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.inheritance-is-a"
@@ -1135,7 +1135,7 @@
     "contentKey": "java.core.object-model.inheritance-is-a.q4",
     "promptMarkdown": "`Bird`를 상속한 `Penguin`이 `fly()`를 지원할 수 없어 모든 호출자가 예외를 처리해야 한다면 가장 먼저 의심할 설계 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.inheritance-is-a"
@@ -1174,7 +1174,7 @@
     "contentKey": "java.core.object-model.composition-collaboration.q1",
     "promptMarkdown": "합성(composition)의 `has-a` 관계를 가장 잘 보여주는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.composition-collaboration"
@@ -1213,7 +1213,7 @@
     "contentKey": "java.core.object-model.composition-collaboration.q2",
     "promptMarkdown": "`Order` 생성자에 `PricingPolicy`를 전달하는 방식의 장점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.composition-collaboration"
@@ -1252,7 +1252,7 @@
     "contentKey": "java.core.object-model.composition-collaboration.q3",
     "promptMarkdown": "할인 규칙이 자주 바뀌는 주문 시스템에서 합성이 상속보다 유리한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.composition-collaboration"
@@ -1291,7 +1291,7 @@
     "contentKey": "java.core.object-model.composition-collaboration.q4",
     "promptMarkdown": "결제 서비스를 단위 테스트할 때 `PaymentGateway`의 테스트 대역(fake)을 주입하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.composition-collaboration"
@@ -1330,7 +1330,7 @@
     "contentKey": "java.core.object-model.composition-collaboration.q5",
     "promptMarkdown": "다음 요구에 가장 적합한 관계는? `NotificationService`가 이메일과 SMS 전송기를 선택해 사용하며 전송기 종류가 설정에 따라 바뀐다.",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.composition-collaboration"
@@ -1369,7 +1369,7 @@
     "contentKey": "java.core.object-model.composition-collaboration.q6",
     "promptMarkdown": "합성을 적용할 때 오히려 구조를 단순하게 유지해야 할 상황은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.composition-collaboration"
@@ -1408,7 +1408,7 @@
     "contentKey": "java.core.object-model.polymorphism-dynamic-dispatch.q1",
     "promptMarkdown": "다음에서 `sound()` 호출에 사용되는 구현은? `Animal a = new Dog(); a.sound();`",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.polymorphism-dynamic-dispatch"
@@ -1447,7 +1447,7 @@
     "contentKey": "java.core.object-model.polymorphism-dynamic-dispatch.q2",
     "promptMarkdown": "다음 코드를 실행한다.\n\n```java\nclass A {\n    void f() {\n        System.out.print(\"A\");\n    }\n}\n\nclass B extends A {\n    @Override\n    void f() {\n        System.out.print(\"B\");\n    }\n}\n\nA x = new B();\nx.f();\n```\n\n출력은 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.polymorphism-dynamic-dispatch"
@@ -1486,7 +1486,7 @@
     "contentKey": "java.core.object-model.polymorphism-dynamic-dispatch.q3",
     "promptMarkdown": "다음 중 일반적인 동적 디스패치(dynamic dispatch)의 대상이 아닌 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.polymorphism-dynamic-dispatch"
@@ -1525,7 +1525,7 @@
     "contentKey": "java.core.object-model.polymorphism-dynamic-dispatch.q4",
     "promptMarkdown": "다음 코드에서 다형성이 사용된 부분을 가장 정확하게 설명한 것은?\n\n```java\nList<String> names = new ArrayList<>();\nnames.add(\"A\");\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.polymorphism-dynamic-dispatch"
@@ -1564,7 +1564,7 @@
     "contentKey": "java.core.object-model.polymorphism-dynamic-dispatch.q5",
     "promptMarkdown": "`Shape s = new Circle(); s.area()`처럼 공통 계약으로 여러 도형을 처리하는 이점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.polymorphism-dynamic-dispatch"
@@ -1603,7 +1603,7 @@
     "contentKey": "java.core.object-model.polymorphism-dynamic-dispatch.q6",
     "promptMarkdown": "다음 코드를 실행한다.\n\n```java\nclass A {\n    String value = \"A\";\n\n    String label() {\n        return value;\n    }\n}\n\nclass B extends A {\n    String value = \"B\";\n\n    @Override\n    String label() {\n        return value;\n    }\n}\n\nA x = new B();\nSystem.out.println(x.value + x.label());\n```\n\n출력은 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.polymorphism-dynamic-dispatch"
@@ -1642,7 +1642,7 @@
     "contentKey": "java.core.object-model.overload-vs-override.q1",
     "promptMarkdown": "오버로딩의 조건으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.overload-vs-override"
@@ -1681,7 +1681,7 @@
     "contentKey": "java.core.object-model.overload-vs-override.q2",
     "promptMarkdown": "오버라이딩에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.overload-vs-override"
@@ -1720,7 +1720,7 @@
     "contentKey": "java.core.object-model.overload-vs-override.q3",
     "promptMarkdown": "다음 코드를 실행한다.\n\n```java\nclass P {\n    void f(Object x) {\n        System.out.print(\"P\");\n    }\n}\n\nclass C extends P {\n    void f(String x) {\n        System.out.print(\"S\");\n    }\n\n    @Override\n    void f(Object x) {\n        System.out.print(\"C\");\n    }\n}\n\nP p = new C();\np.f(\"x\");\n```\n\n출력은 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.overload-vs-override"
@@ -1759,7 +1759,7 @@
     "contentKey": "java.core.object-model.overload-vs-override.q4",
     "promptMarkdown": "다음 두 메서드를 한 클래스에 함께 선언할 수 없는 이유는 무엇인가요?\n\n```java\nint parse(String s) { return 0; }\nlong parse(String s) { return 0L; }\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.overload-vs-override"
@@ -1798,7 +1798,7 @@
     "contentKey": "java.core.object-model.overload-vs-override.q5",
     "promptMarkdown": "`void f(Object x)`와 `void f(String x)`가 함께 있을 때 `f(null)`에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.overload-vs-override"
@@ -1837,7 +1837,7 @@
     "contentKey": "java.core.object-model.reference-casting-instanceof.q1",
     "promptMarkdown": "`Dog dog = new Dog(); Animal animal = dog;`가 허용되는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.reference-casting-instanceof"
@@ -1876,7 +1876,7 @@
     "contentKey": "java.core.object-model.reference-casting-instanceof.q2",
     "promptMarkdown": "`Object value = null;`일 때 `value instanceof String`의 결과는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.reference-casting-instanceof"
@@ -1915,7 +1915,7 @@
     "contentKey": "java.core.object-model.reference-casting-instanceof.q3",
     "promptMarkdown": "다음 코드를 실행하면 어떻게 되는가?\n\n```java\nObject value = Integer.valueOf(1);\nString text = (String) value;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.reference-casting-instanceof"
@@ -1954,7 +1954,7 @@
     "contentKey": "java.core.object-model.reference-casting-instanceof.q4",
     "promptMarkdown": "다음 패턴 매칭 코드를 실행한다.\n\n```java\nObject value = \"java\";\nif (value instanceof String text) {\n    System.out.println(text.length());\n}\n```\n\n출력은 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.reference-casting-instanceof"
@@ -1993,7 +1993,7 @@
     "contentKey": "java.core.object-model.reference-casting-instanceof.q5",
     "promptMarkdown": "다음 코드를 실행한다.\n\n```java\nObject value = \"java\";\nif (value instanceof String text) {\n    value = Integer.valueOf(1);\n    System.out.println(text.length());\n}\n```\n\n출력은 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.reference-casting-instanceof"
@@ -2032,7 +2032,7 @@
     "contentKey": "java.core.object-model.interface-vs-abstract-class.q1",
     "promptMarkdown": "인터페이스를 사용하는 대표적인 목적은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.interface-vs-abstract-class"
@@ -2071,7 +2071,7 @@
     "contentKey": "java.core.object-model.interface-vs-abstract-class.q2",
     "promptMarkdown": "한 클래스가 서로 다른 두 인터페이스를 구현할 수 있다는 사실이 유용한 경우는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.interface-vs-abstract-class"
@@ -2110,7 +2110,7 @@
     "contentKey": "java.core.object-model.interface-vs-abstract-class.q3",
     "promptMarkdown": "추상 클래스가 인터페이스보다 자연스러운 경우는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.interface-vs-abstract-class"
@@ -2149,7 +2149,7 @@
     "contentKey": "java.core.object-model.interface-vs-abstract-class.q4",
     "promptMarkdown": "`Job` 계열은 공통 id, retryCount, 생성자 검증과 실행 템플릿을 공유한다. 한편 Job과 무관한 `HttpClient`도 `Retryable` 역할을 제공해야 한다. 가장 자연스러운 조합은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.interface-vs-abstract-class"
@@ -2188,7 +2188,7 @@
     "contentKey": "java.core.object-model.immutability-defensive-copy.q1",
     "promptMarkdown": "`final List<String> names`가 보장하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.immutability-defensive-copy"
@@ -2227,7 +2227,7 @@
     "contentKey": "java.core.object-model.immutability-defensive-copy.q2",
     "promptMarkdown": "생성자 인자로 받은 변경 가능한 `List<String>`을 내부 필드에 그대로 저장하면 생길 수 있는 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.immutability-defensive-copy"
@@ -2266,7 +2266,7 @@
     "contentKey": "java.core.object-model.immutability-defensive-copy.q3",
     "promptMarkdown": "`Collections.unmodifiableList(original)`과 `List.copyOf(original)`의 차이를 가장 정확하게 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.immutability-defensive-copy"
@@ -2305,7 +2305,7 @@
     "contentKey": "java.core.object-model.immutability-defensive-copy.q4",
     "promptMarkdown": "불변 객체의 조회 메서드가 내부의 변경 가능한 `Date` 참조를 그대로 반환하면 어떤 문제가 있는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.immutability-defensive-copy"
@@ -2344,7 +2344,7 @@
     "contentKey": "java.core.object-model.immutability-defensive-copy.q5",
     "promptMarkdown": "`List<List<String>>`의 바깥 List만 복사하는 얕은 복사(shallow copy)의 한계는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.immutability-defensive-copy"
@@ -2383,7 +2383,7 @@
     "contentKey": "java.core.object-model.immutability-defensive-copy.q6",
     "promptMarkdown": "다음 설계에서 가장 적절한 선택은? 외부에서 받은 `List<Money>`를 나중에 변경되지 않는 주문 스냅샷으로 보관해야 한다.",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.immutability-defensive-copy"
@@ -2422,7 +2422,7 @@
     "contentKey": "java.core.object-model.encapsulation-invariants.q7",
     "promptMarkdown": "`Order`가 `items`와 캐시된 `totalPrice`를 함께 관리한다. `items` 필드는 `private`이지만 조회 메서드가 내부의 변경 가능한 `List<OrderItem>`을 그대로 반환한다. 호출자가 받은 List에서 항목을 직접 제거하면 어떤 불변 조건이 깨질 수 있는가? `private`만으로 충분하지 않은 이유와 더 안전한 API 경계를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.encapsulation-invariants"
@@ -2435,7 +2435,7 @@
     "contentKey": "java.core.object-model.abstraction-responsibility.q5",
     "promptMarkdown": "애플리케이션은 결제 승인과 취소만 필요하지만 특정 결제사 SDK에는 토큰화, 결제사 전용 재시도 헤더, 원시 상태 코드, SDK 전용 예외 등 많은 기능이 있다. `CheckoutService`가 SDK 인터페이스를 그대로 의존하면 어떤 결합이 생기는가? 애플리케이션이 소유하는 추상화와 어댑터의 책임을 어떻게 나누는 것이 좋은지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.abstraction-responsibility"
@@ -2448,7 +2448,7 @@
     "contentKey": "java.core.object-model.inheritance-is-a.q5",
     "promptMarkdown": "`Account.withdraw(amount)`의 계약은 잔액 안에서 양수 금액을 출금할 수 있다는 것이다. 그런데 `FixedDepositAccount extends Account`는 만기 전에는 어떤 출금도 허용하지 않아 `withdraw` 호출 시 예외를 던진다. 이 상속이 대체 가능성 관점에서 왜 문제인지 설명하고, 더 자연스러운 모델링 대안을 제시하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.inheritance-is-a"
@@ -2461,7 +2461,7 @@
     "contentKey": "java.core.object-model.composition-collaboration.q7",
     "promptMarkdown": "주문 계산에 `DiscountPolicy` 3종과 `ShippingPolicy` 4종이 서로 독립적으로 조합될 수 있다. 이를 상속으로 표현하면서 `VipFreeShippingOrder`, `VipExpressOrder`, `CouponFreeShippingOrder` 같은 하위 타입이 계속 늘고 있다. 합성으로 바꾸면 어떤 구조가 되고, 왜 조합 수가 늘어도 클래스 계층 폭발을 줄일 수 있는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.composition-collaboration"
@@ -2474,7 +2474,7 @@
     "contentKey": "java.core.object-model.interface-vs-abstract-class.q5",
     "promptMarkdown": "서로 상속 관계가 없는 `FileCache`와 `DatabaseCache`가 모두 `evict(key)` 역할을 제공해야 한다. 반면 어떤 계층은 공통 `createdAt` 상태와 생성 규칙, 일부 구현을 공유해야 한다. 이 두 요구에서 인터페이스와 추상 클래스를 각각 어떻게 선택할지 기준을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.interface-vs-abstract-class"
@@ -2487,7 +2487,7 @@
     "contentKey": "java.core.object-model.immutability-defensive-copy.q7",
     "promptMarkdown": "불변 객체를 만들기 위해 생성자에서 `List<List<String>> tags`를 `List.copyOf(tags)`로 저장했다. 그러나 호출자가 나중에 원래 안쪽 List에 값을 추가하자 객체가 관찰하는 중첩 내용도 바뀌었다. 왜 이런 일이 가능한지 얕은 복사와 깊은 불변성 관점에서 설명하고, 어떤 방어적 복사가 필요한지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.immutability-defensive-copy"
@@ -2500,7 +2500,7 @@
     "contentKey": "java.core.object-model.initialization-order-constructor-chaining.q8",
     "promptMarkdown": "상위 클래스 생성자 내부에서 오버라이드 가능한(non-final) 메서드를 호출했을 때 하위 클래스 필드가 아직 초기화되지 않아 `NullPointerException`이 발생하는 원인과 방어 규칙을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-model.initialization-order-constructor-chaining"

@@ -4,7 +4,7 @@
     "contentKey": "network-http.core.http-state-intermediary.cookie.q1",
     "promptMarkdown": "서버가 `Set-Cookie`로 세션 ID를 저장시킨 뒤 사용자 에이전트가 다음 요청에 값을 보내는 조건은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.cookie"
@@ -43,7 +43,7 @@
     "contentKey": "network-http.core.http-state-intermediary.cookie.q2",
     "promptMarkdown": "쿠키가 클라이언트 측 상태와 서버 측 세션을 연결하는 흐름, 그리고 쿠키 자체가 인증·전송 암호화가 아닌 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.cookie"
@@ -56,7 +56,7 @@
     "contentKey": "network-http.core.http-state-intermediary.cookie.q3",
     "promptMarkdown": "세션 ID를 쿠키와 URL 질의 매개변수에 함께 넣고 접근 로그에 그대로 남기는 서비스의 위험과 수정 흐름을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.cookie"
@@ -69,7 +69,7 @@
     "contentKey": "network-http.core.http-state-intermediary.set-cookie.q1",
     "promptMarkdown": "`Set-Cookie` 응답 헤더의 역할로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.set-cookie"
@@ -108,7 +108,7 @@
     "contentKey": "network-http.core.http-state-intermediary.set-cookie.q2",
     "promptMarkdown": "`Set-Cookie`의 `Max-Age`/`Expires`와 삭제 요청의 범위가 쿠키 수명 주기에 미치는 영향을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.set-cookie"
@@ -121,7 +121,7 @@
     "contentKey": "network-http.core.http-state-intermediary.set-cookie.q3",
     "promptMarkdown": "로그아웃 응답이 세션 쿠키 값만 빈 문자열로 바꾸고 원래 `Path`를 생략했다. 사용자가 계속 인증되는 경우를 조사하고 수정할 순서를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.set-cookie"
@@ -134,7 +134,7 @@
     "contentKey": "network-http.core.http-state-intermediary.cookie-scope.q1",
     "promptMarkdown": "`Secure` 쿠키 속성의 정확한 의미는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.cookie-scope"
@@ -173,7 +173,7 @@
     "contentKey": "network-http.core.http-state-intermediary.cookie-scope.q2",
     "promptMarkdown": "`Domain`·`Path`·`Secure`·`SameSite`가 서로 다른 범위 축인 이유와 `Path`를 인가 경계로 사용하면 안 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.cookie-scope"
@@ -186,7 +186,7 @@
     "contentKey": "network-http.core.http-state-intermediary.cookie-scope.q3",
     "promptMarkdown": "세션 쿠키에 넓은 `Domain=example.com`을 지정해 신뢰하기 어려운 형제 하위 도메인에도 쿠키를 보내도록 했다. 어떤 공격·운영 경계가 넓어지며, 이를 어떻게 줄일지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.cookie-scope"
@@ -199,7 +199,7 @@
     "contentKey": "network-http.core.http-state-intermediary.proxy.q1",
     "promptMarkdown": "정방향 프록시의 일반적인 위치와 동작은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.proxy"
@@ -238,7 +238,7 @@
     "contentKey": "network-http.core.http-state-intermediary.proxy.q2",
     "promptMarkdown": "정방향 프록시와 역방향 프록시에서 누가 프록시를 선택하는지, HTTPS `CONNECT`가 필요한 경우의 흐름과 함께 비교하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.proxy"
@@ -251,7 +251,7 @@
     "contentKey": "network-http.core.http-state-intermediary.proxy.q3",
     "promptMarkdown": "회사 정방향 프록시가 HTTPS 트래픽을 중간에서 TLS 종료·검사하도록 바뀐 뒤 외부 API 클라이언트가 인증서 오류를 내고 일부 사설 서비스가 우회된다. 원인과 확인 항목을 연결해 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.proxy"
@@ -264,7 +264,7 @@
     "contentKey": "network-http.core.http-state-intermediary.reverse-proxy.q1",
     "promptMarkdown": "역방향 프록시에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.reverse-proxy"
@@ -303,7 +303,7 @@
     "contentKey": "network-http.core.http-state-intermediary.reverse-proxy.q2",
     "promptMarkdown": "클라이언트에서 프록시까지와 프록시에서 백엔드까지를 별도 연결로 봐야 하는 이유와 역방향 프록시의 재시도가 부수 효과에 미치는 영향을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.reverse-proxy"
@@ -316,7 +316,7 @@
     "contentKey": "network-http.core.http-state-intermediary.reverse-proxy.q3",
     "promptMarkdown": "역방향 프록시가 상위 서버를 자동 재시도하고 백엔드가 클라이언트 IP를 프록시 IP로만 관찰한다. 결제 중복과 요청 빈도 제한 오작동을 각각 해결하는 흐름을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.reverse-proxy"
@@ -329,7 +329,7 @@
     "contentKey": "network-http.core.http-state-intermediary.gateway.q1",
     "promptMarkdown": "게이트웨이를 단순 IP 라우터와 구분하는 핵심은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.gateway"
@@ -368,7 +368,7 @@
     "contentKey": "network-http.core.http-state-intermediary.gateway.q2",
     "promptMarkdown": "게이트웨이의 프로토콜 변환·정책 적용과 애플리케이션/도메인 권한 확인을 같은 책임으로 두면 안 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.gateway"
@@ -381,7 +381,7 @@
     "contentKey": "network-http.core.http-state-intermediary.gateway.q3",
     "promptMarkdown": "게이트웨이가 인증 후 `X-User-Id`를 백엔드에 넣지만 클라이언트가 같은 헤더를 먼저 보낼 수 있어 백엔드가 위조 신원을 받는다. 안전한 홉 흐름을 설계하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.gateway"
@@ -394,7 +394,7 @@
     "contentKey": "network-http.core.http-state-intermediary.forwarded-header.q1",
     "promptMarkdown": "표준 `Forwarded` 헤더가 표현할 수 있는 홉 정보는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.forwarded-header"
@@ -433,7 +433,7 @@
     "contentKey": "network-http.core.http-state-intermediary.forwarded-header.q2",
     "promptMarkdown": "`Forwarded`의 여러 홉 값과 신뢰된 프록시 경계를 함께 해석해야 하는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.forwarded-header"
@@ -446,7 +446,7 @@
     "contentKey": "network-http.core.http-state-intermediary.forwarded-header.q3",
     "promptMarkdown": "모든 클라이언트가 `Forwarded: proto=https;host=trusted.example`를 보낼 수 있는데 백엔드가 이를 이용해 보안 리디렉션과 절대 URL을 만든다. 취약점과 수정 흐름을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.forwarded-header"
@@ -459,7 +459,7 @@
     "contentKey": "network-http.core.http-state-intermediary.x-forwarded.q1",
     "promptMarkdown": "`X-Forwarded-For`의 일반적인 용도는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.x-forwarded"
@@ -498,7 +498,7 @@
     "contentKey": "network-http.core.http-state-intermediary.x-forwarded.q2",
     "promptMarkdown": "`X-Forwarded-For` 전달 목록에서 클라이언트 주소를 선택할 때 실제 소켓 연결 상대, 신뢰된 프록시, 목록 방향을 함께 봐야 하는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.x-forwarded"
@@ -511,7 +511,7 @@
     "contentKey": "network-http.core.http-state-intermediary.x-forwarded.q3",
     "promptMarkdown": "요청 빈도 제한기가 `X-Forwarded-For`의 첫 값을 무조건 클라이언트로 사용하자 공격자가 매 요청 다른 IP를 넣어 제한을 우회한다. 진입 경로와 백엔드의 수정 지점을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.x-forwarded"
@@ -524,7 +524,7 @@
     "contentKey": "network-http.core.http-state-intermediary.trusted-proxy-boundary.q1",
     "promptMarkdown": "신뢰된 프록시 경계가 결정하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.trusted-proxy-boundary"
@@ -563,7 +563,7 @@
     "contentKey": "network-http.core.http-state-intermediary.trusted-proxy-boundary.q2",
     "promptMarkdown": "신뢰된 프록시 목록을 네트워크 출처·홉 정책과 함께 제한하고 엣지에서 기존 헤더를 제거해야 하는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.trusted-proxy-boundary"
@@ -576,7 +576,7 @@
     "contentKey": "network-http.core.http-state-intermediary.trusted-proxy-boundary.q3",
     "promptMarkdown": "백엔드가 모든 출처에서 온 `Forwarded: proto=https`를 신뢰해 HTTP 요청을 HTTPS 요청으로 기록하고 리디렉션한다. 직접 접근과 다중 프록시를 포함해 수정·검증할 방법을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.trusted-proxy-boundary"
@@ -589,7 +589,7 @@
     "contentKey": "network-http.core.http-state-intermediary.cdn-http-intermediary.q1",
     "promptMarkdown": "CDN HTTP 중개자의 대표적인 요청 흐름은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.cdn-http-intermediary"
@@ -628,7 +628,7 @@
     "contentKey": "network-http.core.http-state-intermediary.cdn-http-intermediary.q2",
     "promptMarkdown": "CDN 엣지와 원본 서버 사이의 별도 연결·캐시 키·HTTP `Vary`를 함께 설계해야 하는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.cdn-http-intermediary"
@@ -641,7 +641,7 @@
     "contentKey": "network-http.core.http-state-intermediary.cdn-http-intermediary.q3",
     "promptMarkdown": "원본 콘텐츠를 게시하고 CDN 객체를 무효화했지만 일부 엣지가 오래된 개인화 응답을 계속 제공한다. 원인 조사와 안전한 완화 순서를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.cdn-http-intermediary"
@@ -654,7 +654,7 @@
     "contentKey": "network-http.core.http-state-intermediary.cdn-http-intermediary.q5",
     "promptMarkdown": "리버스 프록시(Nginx/ALB) 뒤에 위치한 Spring Boot 서버가 `request.getRemoteAddr()`을 읽었더니 모든 사용자의 IP가 `10.0.1.5`(ALB 내부 IP)로만 찍힌다. 올바른 해결 방법과 보안 주의점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.cdn-http-intermediary"
@@ -693,7 +693,7 @@
     "contentKey": "network-http.core.http-state-intermediary.cdn-http-intermediary.q6",
     "promptMarkdown": "CDN(Content Delivery Network) 앞단에서 정적 자산(`/assets/app.3f8a1c.js`)에 `Cache-Control: public, max-age=31536000, immutable`을 안전하게 설정할 수 있는 전제 조건은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.http-state-intermediary.cdn-http-intermediary"

@@ -23,6 +23,12 @@ import {
 } from '../lib/quiz-search'
 import { canStartQuiz, effectiveQuizCount, quizAvailabilityState } from '../lib/quiz-availability'
 import { useIdempotencyKey } from '../lib/use-idempotency-key'
+import {
+  DIFFICULTY_PRESETS,
+  QUESTION_DIFFICULTIES,
+  formatQuestionDifficulty,
+  normalizeQuestionDifficulty,
+} from '../lib/question-difficulty'
 
 const rememberedSettingsKey = 'csforge.quiz.setup'
 const questionTypes: { value: QuestionType; label: string }[] = [
@@ -31,19 +37,22 @@ const questionTypes: { value: QuestionType; label: string }[] = [
   { value: 'DESCRIPTIVE', label: '서술형' },
   { value: 'SCENARIO', label: '시나리오' },
 ]
-const difficulties: { value: QuestionDifficulty; label: string }[] = [
-  { value: 'EASY', label: '쉬움' },
-  { value: 'MEDIUM', label: '보통' },
-  { value: 'HARD', label: '어려움' },
-]
+
+function parseDifficulties(values: readonly unknown[]): QuestionDifficulty[] {
+  const unique = new Set<QuestionDifficulty>()
+  for (const raw of values) {
+    const parsed = normalizeQuestionDifficulty(raw)
+    if (parsed) unique.add(parsed)
+  }
+  return [...unique]
+}
 
 function settingsFromSearch(search: QuizSearch): QuizSetupPayload {
   return {
     areas: csvValues(search.areas),
     concepts: csvValues(search.concepts).map(Number).filter((value) => Number.isSafeInteger(value) && value > 0),
     levels: csvValues(search.levels).map(Number).filter((value) => [1, 2, 3].includes(value)),
-    difficulties: csvValues(search.difficulties)
-      .filter((value): value is QuestionDifficulty => difficulties.some((item) => item.value === value)),
+    difficulties: parseDifficulties(csvValues(search.difficulties)),
     questionTypes: csvValues(search.questionTypes)
       .filter((value): value is QuestionType => questionTypes.some((item) => item.value === value)),
     state: search.state,
@@ -104,7 +113,7 @@ function readRemembered(): QuizSetupPayload | null {
         ? remembered.levels.filter((item): item is number => [1, 2, 3].includes(item))
         : [],
       difficulties: Array.isArray(remembered.difficulties)
-        ? remembered.difficulties.filter((item): item is QuestionDifficulty => difficulties.some((option) => option.value === item))
+        ? parseDifficulties(remembered.difficulties)
         : [],
       questionTypes: Array.isArray(remembered.questionTypes)
         ? remembered.questionTypes.filter((item): item is QuestionType => questionTypes.some((option) => option.value === item))
@@ -259,7 +268,7 @@ export function QuizSetupPage() {
   const conditionsSummary = [
     stateDescription,
     settings.levels.length > 0 ? `L${settings.levels.join('·L')}` : '전체 레벨',
-    settings.difficulties.length > 0 ? `난이도 ${settings.difficulties.map((value) => difficulties.find((item) => item.value === value)?.label ?? value).join('·')}` : null,
+    settings.difficulties.length > 0 ? `난이도 ${settings.difficulties.map((value) => formatQuestionDifficulty(value)).join('·')}` : null,
     settings.questionTypes.length > 0 ? `유형 ${settings.questionTypes.map((value) => questionTypes.find((item) => item.value === value)?.label ?? value).join('·')}` : null,
     `${settings.count}문항 요청`,
     settings.timeLimitSeconds === null ? '시간 제한 없음' : `${Math.round(settings.timeLimitSeconds / 60)}분 제한`,
@@ -364,8 +373,25 @@ export function QuizSetupPage() {
               </fieldset>
               <fieldset className="quiz-selection-group">
                 <legend>난이도 <span>{settings.difficulties.length === 0 ? '전체 난이도' : `${settings.difficulties.length}개 선택`}</span></legend>
-                <div className="quiz-choice-grid quiz-choice-grid-3">
-                  {difficulties.map((item) => <ChoiceOption key={item.value} label={item.label} selected={settings.difficulties.includes(item.value)} onClick={() => update('difficulties', toggleSelection(settings.difficulties, item.value))} />)}
+                <div className="quiz-difficulty-presets" role="group" aria-label="난이도 빠른 선택">
+                  {DIFFICULTY_PRESETS.map((preset) => {
+                    const active = preset.values.length === settings.difficulties.length
+                      && preset.values.every((v) => settings.difficulties.includes(v))
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        className={`quiz-preset-chip${active ? ' selected' : ''}`}
+                        aria-pressed={active}
+                        onClick={() => update('difficulties', active ? [] : [...preset.values])}
+                      >
+                        {preset.label}
+                      </button>
+                    )
+                  })}
+                </div>
+                <div className="quiz-choice-grid quiz-choice-grid-5">
+                  {QUESTION_DIFFICULTIES.map((item) => <ChoiceOption key={item.value} label={item.label} selected={settings.difficulties.includes(item.value)} onClick={() => update('difficulties', toggleSelection(settings.difficulties, item.value))} />)}
                 </div>
               </fieldset>
               <fieldset className="quiz-selection-group">

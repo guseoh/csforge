@@ -4,7 +4,7 @@
     "contentKey": "database.core.optimizer.cost-estimate.q1",
     "promptMarkdown": "PostgreSQL EXPLAIN의 `cost=0.43..128.17`에서 두 cost의 명칭과 단위 성격을 짧게 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.optimizer.cost-estimate"
@@ -24,7 +24,7 @@
     "contentKey": "database.core.optimizer.cost-estimate.q2",
     "promptMarkdown": "두 실행 계획 중 estimated cost가 더 낮은 계획이 실제 작업 부하에서 항상 더 빠르다고 단정할 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.optimizer.cost-estimate"
@@ -37,7 +37,7 @@
     "contentKey": "database.core.optimizer.explain.q1",
     "promptMarkdown": "실행 계획에서 내부 Index Scan이 `actual rows=1000 loops=200`이다. 이를 전체 1,000행만 처리했다고 보면 안 되는 이유는?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.optimizer.explain"
@@ -50,7 +50,7 @@
     "contentKey": "database.core.optimizer.explain.q2",
     "promptMarkdown": "운영 환경에서 `EXPLAIN ANALYZE DELETE FROM orders ...`를 그대로 실행하기 전에 반드시 고려해야 할 점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.optimizer.explain"
@@ -89,7 +89,7 @@
     "contentKey": "database.core.optimizer.statistics.q1",
     "promptMarkdown": "`country='KR' AND currency='KRW'`처럼 두 컬럼이 강하게 상관되어 있는데 플래너가 독립이라고 가정해 행 수를 크게 과소 추정한다. 어떤 방향의 원인을 검토할 수 있는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.optimizer.statistics"
@@ -102,7 +102,7 @@
     "contentKey": "database.core.optimizer.statistics.q2",
     "promptMarkdown": "대량 INSERT 후 쿼리 실행 계획의 예상 행 수가 실제 행 수와 크게 달라졌다. 인덱스를 무조건 추가하기 전에 확인할 운영 조치는 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.optimizer.statistics"
@@ -141,7 +141,7 @@
     "contentKey": "database.core.optimizer.cost-estimate.q3",
     "promptMarkdown": "다음 `EXPLAIN` 출력에서 `cost=0.43..128.17`의 두 숫자가 의미하는 바로 가장 정확한 것은?\n```text\nIndex Scan using idx_orders_member on orders  (cost=0.43..128.17 rows=45 width=64)\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.optimizer.cost-estimate"
@@ -180,7 +180,7 @@
     "contentKey": "database.core.optimizer.cost-estimate.q4",
     "promptMarkdown": "두 테이블 조인에서 외부 결과 행 수가 10건으로 매우 작고 내부 테이블 조인 키에 인덱스가 있을 때, vs 두 대용량 테이블(각 100만 행)의 동등(`=`) 조인에서 각각 옵티마이저가 선호하는 조인 알고리즘 짝은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.optimizer.cost-estimate"
@@ -219,7 +219,7 @@
     "contentKey": "database.core.optimizer.explain.q3",
     "promptMarkdown": "다음 `EXPLAIN (ANALYZE, BUFFERS)` 결과에서 실제 총 처리된 내부 행 수와 가장 먼저 의심해야 할 성능 원인은?\n```text\nNested Loop  (cost=0.43..420.00 rows=50 width=80) (actual time=0.12..1850.40 rows=120000 loops=1)\n  -> Seq Scan on orders o  (cost=0.00..90.00 rows=5 width=40) (actual time=0.04..12.10 rows=6000 loops=1)\n  -> Index Scan using idx_items_order on order_items i  (cost=0.43..12.50 rows=10 width=40) (actual time=0.28..0.30 rows=20 loops=6000)\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.optimizer.explain",
@@ -259,7 +259,7 @@
     "contentKey": "database.core.optimizer.explain.q4",
     "promptMarkdown": "운영 DB에서 쓰기 쿼리(`DELETE FROM ...`)의 실제 실행 계획을 안전하게 측정하고자 할 때 올바른 실행 절차는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.optimizer.explain"
@@ -298,7 +298,7 @@
     "contentKey": "database.core.optimizer.statistics.q3",
     "promptMarkdown": "PostgreSQL에서 `WHERE city = 'Seoul' AND zip_prefix = '06'`처럼 강하게 상관된 두 컬럼 조건에서 플래너가 두 조건을 독립으로 가정해 예상 행 수를 실제보다 100배 작게 추정하고 있다. 이를 개선하기 위한 PostgreSQL 기능은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.optimizer.statistics"
@@ -337,7 +337,7 @@
     "contentKey": "database.core.optimizer.statistics.q4",
     "promptMarkdown": "신규 배치로 빈 테이블에 500만 행을 한 번에 `COPY` 적재한 직후, 조회 쿼리가 엉뚱한 실행 계획을 선택했다. 인덱스를 새로 만들기 전에 가장 먼저 실행해야 할 명령은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.optimizer.statistics"

@@ -4,7 +4,7 @@
     "contentKey": "dsa.core.stack-queue-deque.stack.q1",
     "promptMarkdown": "스택에 A, B, C 순서로 넣은 뒤 두 번 꺼내면 반환되는 순서를 쓰라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.stack"
@@ -17,7 +17,7 @@
     "contentKey": "dsa.core.stack-queue-deque.stack.q2",
     "promptMarkdown": "괄호 문자열 `([{}])`을 검증할 때 스택이 자연스러운 이유를 중첩 구조와 LIFO 관점에서 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.stack"
@@ -30,7 +30,7 @@
     "contentKey": "dsa.core.stack-queue-deque.stack.q3",
     "promptMarkdown": "사용자가 중첩 깊이 100만인 문서를 보낼 수 있다. 재귀 파서와 명시적인 스택을 사용하는 파서에서 각각 어떤 자원 위험을 확인해야 하고 어떻게 제한할지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.stack"
@@ -43,7 +43,7 @@
     "contentKey": "dsa.core.stack-queue-deque.queue.q1",
     "promptMarkdown": "큐에 A, B, C 순서로 넣은 뒤 두 번 꺼내면 반환되는 순서를 쓰라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.queue"
@@ -56,7 +56,7 @@
     "contentKey": "dsa.core.stack-queue-deque.queue.q2",
     "promptMarkdown": "FIFO 큐에서 작업을 꺼내는 순서와 실제 작업 완료 순서가 달라질 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.queue"
@@ -69,7 +69,7 @@
     "contentKey": "dsa.core.stack-queue-deque.queue.q3",
     "promptMarkdown": "생산자는 초당 1,000개, 소비자는 초당 600개를 처리하고 크기 제한이 없는 큐를 사용한다. 10분 동안 장애가 없었다는 이유만으로 안정적이라고 볼 수 없는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.queue"
@@ -82,7 +82,7 @@
     "contentKey": "dsa.core.stack-queue-deque.circular-queue.q1",
     "promptMarkdown": "`rear`가 **다음 enqueue 위치**를 가리키는 구현이다. 용량 5인 원형 큐에서 현재 `rear=4` 위치에 원소를 삽입한 **직후**, 다음 enqueue 위치를 위해 `rear=(rear+1) mod capacity`로 갱신하면 결과는?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.circular-queue"
@@ -97,7 +97,7 @@
     "contentKey": "dsa.core.stack-queue-deque.circular-queue.q2",
     "promptMarkdown": "배열 `[D,E,_,B,C]`, `front=3`, `size=4`인 원형 큐에서 논리적인 제거 순서를 쓰라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.circular-queue"
@@ -110,7 +110,7 @@
     "contentKey": "dsa.core.stack-queue-deque.circular-queue.q3",
     "promptMarkdown": "`front == rear`만으로 빈 상태와 가득 찬 상태를 모두 판정하려 하면 어떤 모호성이 생기며, 이를 해결하는 방법 두 가지를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.circular-queue"
@@ -123,7 +123,7 @@
     "contentKey": "dsa.core.stack-queue-deque.circular-queue.q4",
     "promptMarkdown": "가득 찬 링 버퍼에서 새 로그가 들어오면 가장 오래된 로그를 덮어쓰도록 설계했다. 같은 정책을 작업 큐에 그대로 사용하면 위험한 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.circular-queue"
@@ -136,7 +136,7 @@
     "contentKey": "dsa.core.stack-queue-deque.deque.q1",
     "promptMarkdown": "덱의 뒤에 A, B를 넣고 앞에 C를 넣었다. 이후 앞에서 두 번 꺼내면 반환되는 순서를 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.deque"
@@ -152,7 +152,7 @@
     "contentKey": "dsa.core.stack-queue-deque.deque.q2",
     "promptMarkdown": "덱 하나를 스택처럼 사용하는 연산 조합과 FIFO 큐처럼 사용하는 연산 조합을 각각 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.deque"
@@ -165,7 +165,7 @@
     "contentKey": "dsa.core.stack-queue-deque.deque.q3",
     "promptMarkdown": "슬라이딩 윈도 최댓값을 구할 때 덱의 앞과 뒤에서 서로 다른 이유로 원소를 제거한다. 각각의 제거 조건을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.deque"
@@ -178,7 +178,7 @@
     "contentKey": "dsa.core.stack-queue-deque.deque.q4",
     "promptMarkdown": "덱이 양끝 O(1) 연산을 지원한다는 이유만으로 임의 우선순위 스케줄링에 적합하다고 볼 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.deque"
@@ -191,7 +191,7 @@
     "contentKey": "dsa.core.stack-queue-deque.monotonic-stack-queue.q1",
     "promptMarkdown": "다음 큰 값(next greater)을 찾는 문제에서 감소 단조 스택이 `[5,3]`이고 새 값 4가 들어왔다. 어떤 원소가 제거되고 그 원소의 다음 큰 값은 무엇이 되는가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.monotonic-stack-queue"
@@ -204,7 +204,7 @@
     "contentKey": "dsa.core.stack-queue-deque.monotonic-stack-queue.q2",
     "promptMarkdown": "단조 스택에서 한 번의 반복이 여러 원소를 제거할 수 있는데도 전체 n개 입력 처리 비용이 O(n)인 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.monotonic-stack-queue"
@@ -217,7 +217,7 @@
     "contentKey": "dsa.core.stack-queue-deque.monotonic-stack-queue.q3",
     "promptMarkdown": "슬라이딩 윈도 최댓값에서 덱에 값만 저장하고, 윈도가 이동할 때 빠져나가는 값이나 그 위치·개수에 대한 다른 정보를 **전혀 얻을 수 없다**고 하자. 어떤 정확성 문제가 생기며 인덱스 저장이 이를 어떻게 해결하는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.monotonic-stack-queue"
@@ -230,7 +230,7 @@
     "contentKey": "dsa.core.stack-queue-deque.monotonic-stack-queue.q4",
     "promptMarkdown": "'다음으로 더 큰 값'과 '다음으로 크거나 같은 값' 문제에서 제거 조건이 `new > top`인지 `new >= top`인지가 왜 중요한지 중복 값 예로 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.monotonic-stack-queue"
@@ -243,7 +243,7 @@
     "contentKey": "dsa.core.stack-queue-deque.circular-queue.q5",
     "promptMarkdown": "크기 `capacity`인 배열로 원형 큐(Circular Queue / Ring Buffer)를 구현할 때, 일반 배열 큐의 앞 원소 제거(`dequeue`) `O(N)` 비용을 `O(1)`로 줄이는 핵심 메커니즘은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.circular-queue"
@@ -282,7 +282,7 @@
     "contentKey": "dsa.core.stack-queue-deque.deque.q5",
     "promptMarkdown": "Java에서 스택(LIFO)이나 큐(FIFO)가 필요할 때 레거시 `java.util.Stack`이나 `LinkedList` 대신 `ArrayDeque`가 공식적으로 권장되는 주된 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.deque"
@@ -321,7 +321,7 @@
     "contentKey": "dsa.core.stack-queue-deque.monotonic-stack-queue.q5",
     "promptMarkdown": "길이 `N = 500,000` 배열에서 각 원소 오른쪽에 처음 등장하는 더 큰 원소(Next Greater Element)를 단조 스택(Monotonic Stack)으로 구할 때, `for` 문 안에 `while` 문이 중첩되어 있는데도 전체 시간 복잡도가 `O(N)`인 이유는?\n\n```java\nfor (int i = 0; i < n; i++) {\n    while (!st.isEmpty() && a[st.peek()] < a[i]) {\n        ans[st.pop()] = a[i];\n    }\n    st.push(i);\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.monotonic-stack-queue"
@@ -360,7 +360,7 @@
     "contentKey": "dsa.core.stack-queue-deque.queue.q5",
     "promptMarkdown": "생산자-소비자(Producer-Consumer) 작업 대기열이나 BFS 레벨 순회에서 스택(LIFO) 대신 큐(FIFO)를 사용하는 핵심 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.queue"
@@ -399,7 +399,7 @@
     "contentKey": "dsa.core.stack-queue-deque.stack.q5",
     "promptMarkdown": "괄호 문자열 `\"([{}])\"`의 유효성 검사, 함수 호출 프레임 관리, 웹 브라우저 뒤로 가기(Undo) 기능에 공통적으로 스택(Stack, LIFO)이 가장 적합한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "dsa.core.stack-queue-deque.stack"

@@ -4,7 +4,7 @@
     "contentKey": "computer-architecture.core.datapath-control.alu-datapath.q1",
     "promptMarkdown": "ALU가 데이터패스(datapath)에서 주로 담당하는 역할로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.alu-datapath"
@@ -43,7 +43,7 @@
     "contentKey": "computer-architecture.core.datapath-control.alu-datapath.q2",
     "promptMarkdown": "데이터패스와 제어 신호가 서로 어떤 역할을 나누는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.alu-datapath"
@@ -56,7 +56,7 @@
     "contentKey": "computer-architecture.core.datapath-control.alu-datapath.q3",
     "promptMarkdown": "`ADD x3, x1, x2`에서 x1=7, x2=5이고 ALU가 12를 정상 계산했지만 `RegWrite`가 비활성화되어 있다. 명령어 완료 뒤 아키텍처 상태에 어떤 일이 생기는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.alu-datapath"
@@ -69,7 +69,7 @@
     "contentKey": "computer-architecture.core.datapath-control.control-unit.q1",
     "promptMarkdown": "제어 장치(control unit)의 책임으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.control-unit"
@@ -108,7 +108,7 @@
     "contentKey": "computer-architecture.core.datapath-control.control-unit.q2",
     "promptMarkdown": "하드와이어드 제어(hardwired control)와 마이크로프로그램 제어(microprogrammed control)가 제어 신호를 만드는 방식을 비교하고 대표적인 트레이드오프를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.control-unit"
@@ -121,7 +121,7 @@
     "contentKey": "computer-architecture.core.datapath-control.control-unit.q3",
     "promptMarkdown": "기준 레지스터가 0x1000이고 즉시값이 0x20인 load 명령어에서 제어 장치가 두 번째 ALU 피연산자로 즉시값이 아니라 다른 레지스터 값 0x80을 선택했다. 이후 메모리 읽기가 정상 수행된다면 어떤 오류가 생기는지 데이터패스 흐름으로 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.control-unit"
@@ -134,7 +134,7 @@
     "contentKey": "computer-architecture.core.datapath-control.clock-cycle.q1",
     "promptMarkdown": "동기식 CPU에서 클록 사이클을 이해한 설명으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.clock-cycle"
@@ -173,7 +173,7 @@
     "contentKey": "computer-architecture.core.datapath-control.clock-cycle.q2",
     "promptMarkdown": "클록 주파수를 `f`라고 할 때 사이클 시간을 식으로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.clock-cycle"
@@ -192,7 +192,7 @@
     "contentKey": "computer-architecture.core.datapath-control.clock-cycle.q3",
     "promptMarkdown": "같은 명령어 수를 실행하는 CPU A는 3GHz, 평균 CPI 1.5이고 CPU B는 4GHz, 평균 CPI 2.4다. 명령어 수가 같다는 조건에서 어느 CPU의 실행 시간이 더 짧은지 계산 근거와 함께 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.clock-cycle"
@@ -205,7 +205,7 @@
     "contentKey": "computer-architecture.core.datapath-control.critical-path.q1",
     "promptMarkdown": "동기식 데이터패스에서 임계 경로(critical path)가 클록 설계에 미치는 영향으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.critical-path"
@@ -244,7 +244,7 @@
     "contentKey": "computer-architecture.core.datapath-control.critical-path.q2",
     "promptMarkdown": "레지스터 타이밍 여유를 이미 포함한 임계 경로가 1.25ns라면 이 경로가 허용하는 최대 클록 주파수는 대략 얼마인가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.critical-path"
@@ -260,7 +260,7 @@
     "contentKey": "computer-architecture.core.datapath-control.critical-path.q3",
     "promptMarkdown": "한 단계의 임계 경로가 1.8ns다. 이를 두 파이프라인 단계로 나눴더니 조합 논리 지연이 각각 0.85ns와 0.95ns가 되었고 각 단계에 레지스터 오버헤드 0.10ns가 필요하다. 새 최소 사이클 시간과 이 변경의 지연 시간/처리량 트레이드오프를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.critical-path"
@@ -273,7 +273,7 @@
     "contentKey": "computer-architecture.core.datapath-control.branch-control-flow.q1",
     "promptMarkdown": "조건부 분기가 파이프라인 CPU의 명령어 인출에 문제를 만드는 핵심 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.branch-control-flow"
@@ -312,7 +312,7 @@
     "contentKey": "computer-architecture.core.datapath-control.branch-control-flow.q2",
     "promptMarkdown": "분기 예측이 틀렸을 때 파이프라인에서 어떤 명령어가 잘못된 경로에 들어오며 CPU가 어떻게 복구하는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.branch-control-flow"
@@ -325,7 +325,7 @@
     "contentKey": "computer-architecture.core.datapath-control.branch-control-flow.q3",
     "promptMarkdown": "이상적인 CPI가 1인 파이프라인에서 명령어의 20%가 분기이고 분기의 10%가 잘못 예측되며, 잘못된 예측 하나당 12사이클의 추가 비용이 든다고 하자. 다른 스톨이 없다면 평균 CPI를 추정하고, 예측기 정확도가 성능에 미치는 영향을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.branch-control-flow"
@@ -338,7 +338,7 @@
     "contentKey": "computer-architecture.core.datapath-control.alu-datapath.q5",
     "promptMarkdown": "CPU 데이터패스(Datapath)에서 ALU(Arithmetic Logic Unit)가 연산 결과 값 외에 상태 플래그(Zero, Negative, Carry, Overflow)를 함께 출력하는 주된 목적은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.alu-datapath"
@@ -377,7 +377,7 @@
     "contentKey": "computer-architecture.core.datapath-control.branch-control-flow.q5",
     "promptMarkdown": "기계어 수준에서 `if/else`나 `for` 루프 같은 고수준 제어 흐름이 실제로 구현되는 방식은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.branch-control-flow"
@@ -416,7 +416,7 @@
     "contentKey": "computer-architecture.core.datapath-control.clock-cycle.q5",
     "promptMarkdown": "CPU 클록 주파수를 `2 GHz`에서 `4 GHz`로 2배 높였을 때, 실제 프로그램의 실행 속도가 반드시 2배 빨라지지 않는 가장 대표적인 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.clock-cycle"
@@ -455,7 +455,7 @@
     "contentKey": "computer-architecture.core.datapath-control.control-unit.q5",
     "promptMarkdown": "CPU 내부에서 제어 장치(Control Unit)가 수행하는 핵심 역할은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.control-unit"
@@ -494,7 +494,7 @@
     "contentKey": "computer-architecture.core.datapath-control.critical-path.q5",
     "promptMarkdown": "단일 사이클(Single-Cycle) CPU에서 모든 명령어를 1클록 안에 끝내야 할 때, 클록 주기를 결정하는 임계 경로(Critical Path)의 문제점과 파이프라이닝이 이를 개선하는 방식은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.datapath-control.critical-path"

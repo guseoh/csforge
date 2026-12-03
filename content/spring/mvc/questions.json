@@ -4,7 +4,7 @@
     "contentKey": "spring.core.mvc.dispatcher-servlet.q1",
     "promptMarkdown": "Servlet 기반 Spring MVC에서 요청이 annotation 기반 Controller 메서드에 도달하는 흐름으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.mvc.dispatcher-servlet"
@@ -43,7 +43,7 @@
     "contentKey": "spring.core.mvc.dispatcher-servlet.q2",
     "promptMarkdown": "Spring Security Filter에서 인증 실패가 발생했다. Controller의 breakpoint에 도달하지 않는 것이 가능한 이유를 요청 경로로 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.mvc.dispatcher-servlet"
@@ -56,7 +56,7 @@
     "contentKey": "spring.core.mvc.controller-service.q1",
     "promptMarkdown": "다음 중 Controller 책임에 가장 가까운 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.mvc.controller-service"
@@ -95,7 +95,7 @@
     "contentKey": "spring.core.mvc.controller-service.q2",
     "promptMarkdown": "주문 생성 REST API와 야간 배치가 같은 주문 생성 규칙을 사용해야 한다. Controller 안에 repository 저장과 도메인 규칙이 모두 들어 있다면 어떤 변경을 우선 검토할지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.mvc.controller-service"
@@ -108,7 +108,7 @@
     "contentKey": "spring.core.mvc.argument-resolver.q1",
     "promptMarkdown": "HandlerMethodArgumentResolver의 역할을 가장 정확히 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.mvc.argument-resolver"
@@ -147,7 +147,7 @@
     "contentKey": "spring.core.mvc.argument-resolver.q2",
     "promptMarkdown": "여러 Controller가 `SecurityContextHolder`에서 현재 사용자 ID를 직접 파싱한다. custom argument resolver를 도입할 때 얻는 경계 이점과 resolver에 넣지 말아야 할 책임을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.mvc.argument-resolver"
@@ -160,7 +160,7 @@
     "contentKey": "spring.core.mvc.message-converter.q1",
     "promptMarkdown": "다음 요청과 Controller 경계를 생각하자.\n\n- 요청: `Content-Type: text/plain`, 본문은 JSON\n- Controller 대상: `@RequestBody CreateOrderRequest`\n\nController 메서드가 호출되기 전에 실패할 수 있는 이유는?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.mvc.message-converter"
@@ -173,7 +173,7 @@
     "contentKey": "spring.core.mvc.message-converter.q2",
     "promptMarkdown": "`quantity`가 `int`인 DTO에서 `{\"quantity\":\"abc\"}`와 `{\"quantity\":0}`이 각각 어떤 단계에서 실패할 수 있는지 구분하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.mvc.message-converter"
@@ -186,7 +186,7 @@
     "contentKey": "spring.core.mvc.dispatcher-servlet.q3",
     "promptMarkdown": "요청 처리 중 인증 토큰을 검증하는 `Servlet Filter`와 컨트롤러 실행 전후 로깅을 수행하는 `HandlerInterceptor`의 실행 위치 차이로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.mvc.dispatcher-servlet"
@@ -225,7 +225,7 @@
     "contentKey": "spring.core.mvc.dispatcher-servlet.q4",
     "promptMarkdown": "클라이언트가 `POST /api/orders`를 보냈지만 해당 경로에는 `@GetMapping(\"/api/orders\")`만 등록되어 있다. `DispatcherServlet` 수준에서 일반적으로 반환되는 HTTP 상태 코드와 원인은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.mvc.dispatcher-servlet"
@@ -264,7 +264,7 @@
     "contentKey": "spring.core.mvc.controller-service.q3",
     "promptMarkdown": "다음 컨트롤러 코드에서 계층 책임 위반으로 가장 우선 개선해야 할 문제는?\n```java\n@RestController\n@RequiredArgsConstructor\npublic class OrderController {\n    private final OrderRepository orderRepository;\n\n    @PostMapping(\"/api/orders/{id}/cancel\")\n    @Transactional\n    public Order cancel(@PathVariable long id) {\n        Order order = orderRepository.findById(id).orElseThrow();\n        order.setStatus(OrderStatus.CANCELLED);\n        return order;\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.mvc.controller-service"
@@ -303,7 +303,7 @@
     "contentKey": "spring.core.mvc.controller-service.q4",
     "promptMarkdown": "애플리케이션 서비스(`OrderCommandService`)가 `OrderCreateRequest`(Controller `@RequestBody` DTO)를 직접 파라미터로 받고 `OrderResponse`를 반환하도록 설계했을 때의 구조적 단점으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.mvc.controller-service"
@@ -342,7 +342,7 @@
     "contentKey": "spring.core.mvc.argument-resolver.q3",
     "promptMarkdown": "다음 컨트롤러 메서드의 세 매개변수가 해석되는 경로에 대한 설명으로 가장 옳은 것은?\n```java\n@PostMapping(\"/api/orders/{orderId}/notes\")\npublic NoteResponse create(\n        @PathVariable long orderId,\n        @RequestParam(defaultValue = \"false\") boolean pinned,\n        @Valid @RequestBody NoteCreateRequest body) { ... }\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.mvc.argument-resolver",
@@ -382,7 +382,7 @@
     "contentKey": "spring.core.mvc.argument-resolver.q4",
     "promptMarkdown": "커스텀 `HandlerMethodArgumentResolver`를 작성해 `@CurrentMember` 인자를 제공하려 한다. `resolveArgument()` 안에 구현하기에 **부적절한** 책임은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.mvc.argument-resolver"
@@ -421,7 +421,7 @@
     "contentKey": "spring.core.mvc.message-converter.q3",
     "promptMarkdown": "다음 컨트롤러에 클라이언트가 `Content-Type: text/plain` 헤더와 함께 JSON 문자열 `{\"amount\":1000}`을 보냈다. 가장 먼저 발생하는 실패 유형과 HTTP 상태 코드는?\n```java\n@PostMapping(\"/api/payments\")\npublic void pay(@RequestBody PaymentRequest request) { ... }\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.mvc.message-converter"
@@ -460,7 +460,7 @@
     "contentKey": "spring.core.mvc.message-converter.q4",
     "promptMarkdown": "다음 DTO에서 클라이언트가 `{\"quantity\":\"ten\"}`을 `Content-Type: application/json`으로 보냈다. 이때 발생하는 예외와 이유로 가장 정확한 것은?\n```java\npublic record OrderCreateRequest(\n        @Min(1) int quantity\n) { }\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.mvc.message-converter",

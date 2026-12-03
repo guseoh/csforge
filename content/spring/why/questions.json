@@ -4,7 +4,7 @@
     "contentKey": "spring.core.why.object-graph.q1",
     "promptMarkdown": "다음 중 애플리케이션 객체 그래프를 가장 정확히 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.why.object-graph"
@@ -43,7 +43,7 @@
     "contentKey": "spring.core.why.object-graph.q2",
     "promptMarkdown": "`OrderService`가 `OrderRepository`와 `PaymentGateway`를 생성자로 받는다. 이 구조에서 객체 그래프를 완성하기 위해 서비스 밖에서 추가로 결정해야 할 내용을 두 가지 이상 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.why.object-graph"
@@ -56,7 +56,7 @@
     "contentKey": "spring.core.why.coupling.q1",
     "promptMarkdown": "`OrderService` 내부에서 `new StripePaymentGateway(apiKey)`를 직접 호출한다. 테스트에서는 가짜 gateway를 쓰고 운영 환경에서는 다른 PG로 교체하려 한다. 가장 먼저 드러나는 설계 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.why.coupling"
@@ -95,7 +95,7 @@
     "contentKey": "spring.core.why.coupling.q2",
     "promptMarkdown": "`OrderService`가 `new Money(...)`를 만드는 것과 `new JpaOrderRepository(...)`를 만드는 것을 결합도 관점에서 왜 다르게 판단할 수 있는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.why.coupling"
@@ -108,7 +108,7 @@
     "contentKey": "spring.core.why.ioc-di.q1",
     "promptMarkdown": "생성자 주입에서 제어가 역전되는 핵심 책임 이동을 한 구절로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.why.ioc-di"
@@ -126,7 +126,7 @@
     "contentKey": "spring.core.why.ioc-di.q2",
     "promptMarkdown": "다음 두 코드 중 생성자 주입에 더 가까운 것은 무엇이며 이유는 무엇인가?\n\nA. `repository = context.getBean(OrderRepository.class);`\nB. `OrderService(OrderRepository repository)`",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.why.ioc-di"
@@ -139,7 +139,7 @@
     "contentKey": "spring.core.why.object-graph.q3",
     "promptMarkdown": "다음과 같이 순수 Java 코드로 애플리케이션 진입점(`main`)에서 객체 그래프를 직접 조립했다. 이 코드에서 `OrderService`가 가지는 설계상 이점으로 가장 정확한 것은?\n```java\nOrderRepository repo = new JpaOrderRepository(dataSource);\nPaymentGateway gateway = new StripePaymentGateway(apiKey);\nOrderService service = new OrderService(repo, gateway);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.why.object-graph",
@@ -179,7 +179,7 @@
     "contentKey": "spring.core.why.object-graph.q4",
     "promptMarkdown": "애플리케이션 규모가 커져 50개 이상의 서비스·리포지토리·외부 클라이언트를 수동 조립(`new`)할 때 Spring 컨테이너가 해결해 주는 핵심 문제로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.why.object-graph"
@@ -218,7 +218,7 @@
     "contentKey": "spring.core.why.coupling.q3",
     "promptMarkdown": "다음 코드에서 `OrderService`가 `new Money(amount)`를 호출하는 것은 허용하면서도 `new StripePaymentGateway(apiKey)`를 직접 호출하는 것은 피하려는 이유로 가장 타당한 것은?\n```java\npublic class OrderService {\n    public void pay(long amount) {\n        Money price = new Money(amount);\n        PaymentGateway gateway = new StripePaymentGateway(System.getenv(\"STRIPE_KEY\"));\n        gateway.charge(price);\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.why.coupling"
@@ -257,7 +257,7 @@
     "contentKey": "spring.core.why.coupling.q4",
     "promptMarkdown": "구현체가 단 하나뿐이고 테스트 대체나 외부 경계 보호 필요도 없는 단순 내부 계산 헬퍼 클래스마다 무조건 `FooService` 인터페이스 + `FooServiceImpl` 쌍을 만드는 관행의 문제점으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.why.coupling"
@@ -296,7 +296,7 @@
     "contentKey": "spring.core.why.ioc-di.q3",
     "promptMarkdown": "다음 두 코드 중 의존성 주입(Dependency Injection)에 해당하는 것과, 서비스 로케이터(Service Locator)에 해당하는 것을 올바르게 짝지은 것은?\n```java\n// 방식 1\nclass OrderService {\n    private final OrderRepository repo;\n    OrderService(ApplicationContext ctx) {\n        this.repo = ctx.getBean(OrderRepository.class);\n    }\n}\n\n// 방식 2\nclass OrderService {\n    private final OrderRepository repo;\n    OrderService(OrderRepository repo) {\n        this.repo = repo;\n    }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.why.ioc-di"
@@ -335,7 +335,7 @@
     "contentKey": "spring.core.why.ioc-di.q4",
     "promptMarkdown": "IoC(제어의 역전)를 “프레임워크가 내 코드를 호출한다”는 관점으로 볼 때, Spring 애플리케이션에서 제어권이 역전된 예로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.why.ioc-di"

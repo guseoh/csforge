@@ -4,7 +4,7 @@
     "contentKey": "java.core.design-patterns.strategy-pattern.q1",
     "promptMarkdown": "Strategy 패턴의 핵심 구조는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.strategy-pattern"
@@ -43,7 +43,7 @@
     "contentKey": "java.core.design-patterns.strategy-pattern.q2",
     "promptMarkdown": "`Comparator`가 Strategy의 예가 될 수 있는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.strategy-pattern"
@@ -82,7 +82,7 @@
     "contentKey": "java.core.design-patterns.strategy-pattern.q3",
     "promptMarkdown": "출력은?\n\n```java\ninterface DiscountPolicy { int apply(int price); }\nclass Checkout {\n  final DiscountPolicy policy;\n  Checkout(DiscountPolicy policy) { this.policy = policy; }\n  int discount(int price) { return policy.apply(price); }\n}\nCheckout c = new Checkout(price -> price / 2);\nSystem.out.println(c.discount(10));\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.strategy-pattern"
@@ -121,7 +121,7 @@
     "contentKey": "java.core.design-patterns.strategy-pattern.q4",
     "promptMarkdown": "Strategy와 Template Method의 가장 중요한 차이는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.strategy-pattern"
@@ -160,7 +160,7 @@
     "contentKey": "java.core.design-patterns.strategy-pattern.q5",
     "promptMarkdown": "Strategy를 도입하지 않는 편이 나은 상황은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.strategy-pattern"
@@ -199,7 +199,7 @@
     "contentKey": "java.core.design-patterns.strategy-pattern.q6",
     "promptMarkdown": "`Checkout`의 계산 계약은 다음과 같다.\n\n- 할인 정책 적용 뒤 고정 수수료 5를 더한다.\n- A 정책: `price / 2`\n- B 정책: `price - 10`\n- 입력 100의 기대 결과: A는 55, B는 95\n\n그런데 새 B 구현이 수수료까지 포함해 `price - 10 + 5`를 반환한다. 문제와 수정은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.strategy-pattern"
@@ -238,7 +238,7 @@
     "contentKey": "java.core.design-patterns.template-method-pattern.q1",
     "promptMarkdown": "Template Method 패턴에서 부모가 주로 고정하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.template-method-pattern"
@@ -277,7 +277,7 @@
     "contentKey": "java.core.design-patterns.template-method-pattern.q2",
     "promptMarkdown": "템플릿 메서드를 `final`로 둘 수 있는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.template-method-pattern"
@@ -316,7 +316,7 @@
     "contentKey": "java.core.design-patterns.template-method-pattern.q3",
     "promptMarkdown": "상위 `Export.run()`은 `validate → transform → write` 순서를 고정한다.\n\n변경 축은 다음과 같다.\n\n- 압축 방식 2개\n- 암호화 방식 2개\n- 각 export가 두 방식을 독립적으로 선택\n\n모든 조합을 하위 클래스 4개로 만들자 공통 bug 수정도 반복된다. 순서 계약을 유지하면서 조합 증가를 줄이려면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.template-method-pattern"
@@ -355,7 +355,7 @@
     "contentKey": "java.core.design-patterns.template-method-pattern.q4",
     "promptMarkdown": "Template Method와 단순 abstract 클래스를 구분하는 기준은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.template-method-pattern"
@@ -394,7 +394,7 @@
     "contentKey": "java.core.design-patterns.factory-pattern.q1",
     "promptMarkdown": "Factory가 분리하는 책임은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.factory-pattern"
@@ -433,7 +433,7 @@
     "contentKey": "java.core.design-patterns.factory-pattern.q2",
     "promptMarkdown": "Factory에서 반환 타입을 인터페이스로 둔 효과는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.factory-pattern"
@@ -472,7 +472,7 @@
     "contentKey": "java.core.design-patterns.factory-pattern.q3",
     "promptMarkdown": "문서 팩터리가 형식별 구성 요소를 조립한다.\n\n- `Parser`: 불변이어서 공유 가능\n- `Writer`: 현재 문서의 출력 버퍼를 가진 가변 객체\n- 현재 문제: 형식 선택 switch가 중복되고 문서 간 출력이 섞임\n\n두 문제를 함께 해결하려면 객체 선택과 수명을 어떻게 설계해야 하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.factory-pattern"
@@ -511,7 +511,7 @@
     "contentKey": "java.core.design-patterns.factory-pattern.q4",
     "promptMarkdown": "생성자 하나를 그대로 감싼 팩터리가 불필요할 수 있는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.factory-pattern"
@@ -550,7 +550,7 @@
     "contentKey": "java.core.design-patterns.adapter-pattern.q1",
     "promptMarkdown": "Adapter의 핵심 목적은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.adapter-pattern"
@@ -589,7 +589,7 @@
     "contentKey": "java.core.design-patterns.adapter-pattern.q2",
     "promptMarkdown": "결제 SDK가 `charge(long cents)`만 제공하고 내부는 `pay(Money)`를 원할 때 adapter가 해야 할 일은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.adapter-pattern"
@@ -628,7 +628,7 @@
     "contentKey": "java.core.design-patterns.adapter-pattern.q3",
     "promptMarkdown": "Adapter 경계의 단위와 범위는 다음과 같다.\n\n| 항목 | 계약 |\n| --- | --- |\n| 내부 API | `pay(long euros)` |\n| 외부 SDK | `charge(int cents)` |\n| 가능한 입력 | 30,000,000 euros |\n| 실패 계약 | SDK 범위를 넘으면 호출 전에 거부 |\n\n`multiplyExact`와 `toIntExact`가 overflow·범위 초과 시 예외를 던진다고 할 때 올바른 adapter는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.adapter-pattern"
@@ -667,7 +667,7 @@
     "contentKey": "java.core.design-patterns.adapter-pattern.q4",
     "promptMarkdown": "Adapter와 Decorator의 차이로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.adapter-pattern"
@@ -706,7 +706,7 @@
     "contentKey": "java.core.design-patterns.adapter-pattern.q5",
     "promptMarkdown": "외부 SDK 예외를 내부 애플리케이션 예외로 바꾸지 않고 그대로 노출하면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.adapter-pattern"
@@ -745,7 +745,7 @@
     "contentKey": "java.core.design-patterns.decorator-pattern.q1",
     "promptMarkdown": "Decorator의 구조적 특징은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.decorator-pattern"
@@ -784,7 +784,7 @@
     "contentKey": "java.core.design-patterns.decorator-pattern.q2",
     "promptMarkdown": "`MetricsDecorator`와 `RetryDecorator`의 순서를 바꾸면 달라질 수 있는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.decorator-pattern"
@@ -823,7 +823,7 @@
     "contentKey": "java.core.design-patterns.decorator-pattern.q3",
     "promptMarkdown": "Decorator의 동작은 다음과 같다.\n\n- `Retry`: 실패하면 대상을 한 번 더 호출한다.\n- `Metrics`: delegate 호출 직전에 counter를 1 증가시킨다.\n- Target: 첫 호출은 실패하고 두 번째 호출은 성공한다.\n\n각각 독립된 새 대상/counter로 `Metrics(Retry(target))`와 `Retry(Metrics(target))`를 한 번씩 호출하면 counter는 각각 얼마인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.decorator-pattern"
@@ -862,7 +862,7 @@
     "contentKey": "java.core.design-patterns.decorator-pattern.q4",
     "promptMarkdown": "Decorator와 Proxy를 구분하는 핵심 의도는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.decorator-pattern"
@@ -901,7 +901,7 @@
     "contentKey": "java.core.design-patterns.decorator-pattern.q5",
     "promptMarkdown": "읽은 문자열을 대문자로 바꾸기로 약속한 래퍼가 delegate.read()를 전혀 사용하지 않고 항상 \"FIXED\"를 반환한다. 이 동작의 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.decorator-pattern"
@@ -940,7 +940,7 @@
     "contentKey": "java.core.design-patterns.proxy-pattern.q1",
     "promptMarkdown": "Proxy의 대표적인 책임은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.proxy-pattern"
@@ -979,7 +979,7 @@
     "contentKey": "java.core.design-patterns.proxy-pattern.q2",
     "promptMarkdown": "JDK dynamic proxy에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.proxy-pattern"
@@ -1018,7 +1018,7 @@
     "contentKey": "java.core.design-patterns.proxy-pattern.q3",
     "promptMarkdown": "읽기 proxy의 현재 흐름은 다음과 같다.\n\n1. `target == null`이면 대상을 생성한다.\n2. 권한을 검사한다.\n3. `target.read()`를 호출한다.\n\n새 proxy에 거부된 호출 1번과 허가된 호출 2번을 순서대로 수행한다. Target 생성을 늦추고 허가된 첫 접근 뒤에는 재사용하면서 생성 비용과 보안 계약을 모두 만족시키려면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.proxy-pattern"
@@ -1057,7 +1057,7 @@
     "contentKey": "java.core.design-patterns.proxy-pattern.q4",
     "promptMarkdown": "Proxy와 Decorator가 같은 인터페이스를 구현하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.proxy-pattern"
@@ -1096,7 +1096,7 @@
     "contentKey": "java.core.design-patterns.observer-pattern.q1",
     "promptMarkdown": "Observer 패턴에서 subject가 보통 관리하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.observer-pattern"
@@ -1135,7 +1135,7 @@
     "contentKey": "java.core.design-patterns.observer-pattern.q2",
     "promptMarkdown": "동기 Observer에서 한 observer의 처리 시간이 길면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.observer-pattern"
@@ -1174,7 +1174,7 @@
     "contentKey": "java.core.design-patterns.observer-pattern.q3",
     "promptMarkdown": "Subject는 알림 시작 시 subscriber 목록의 스냅샷을 만들어 순서대로 호출한다.\n\n초기 상태와 변경은 다음과 같다.\n\n- 최초 목록: `[A, B]`\n- A는 첫 알림에서만 B를 unsubscribe하고 C를 subscribe한다.\n- 다른 변경은 없다.\n\n알림을 두 번 보낼 때 각 호출 순서와 subscriber 수명 관리는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.observer-pattern"
@@ -1213,7 +1213,7 @@
     "contentKey": "java.core.design-patterns.observer-pattern.q4",
     "promptMarkdown": "Observer 페이로드에 적합한 원칙은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.observer-pattern"
@@ -1252,7 +1252,7 @@
     "contentKey": "java.core.design-patterns.state-pattern.q1",
     "promptMarkdown": "State 패턴이 해결하려는 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.state-pattern"
@@ -1291,7 +1291,7 @@
     "contentKey": "java.core.design-patterns.state-pattern.q2",
     "promptMarkdown": "상태가 적고 전이가 단순할 때 State 객체 대신 선택할 수 있는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.state-pattern"
@@ -1330,7 +1330,7 @@
     "contentKey": "java.core.design-patterns.state-pattern.q3",
     "promptMarkdown": "문서 상태 전이 규칙은 다음과 같다.\n\n| 현재 상태 | 허용된 호출과 다음 상태 |\n| --- | --- |\n| `DRAFT` | `publish → PUBLISHED` |\n| `PUBLISHED` | `revise → DRAFT`, `archive → ARCHIVED` |\n| `ARCHIVED` | 읽기만 허용 |\n\n나머지 변경 요청은 예외를 던지고 상태를 유지한다. `DRAFT`에서 `publish → revise → archive → publish → archive`를 호출하며 예외는 잡고 계속할 때 최종 상태와 거부된 호출은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.state-pattern"
@@ -1369,7 +1369,7 @@
     "contentKey": "java.core.design-patterns.state-pattern.q4",
     "promptMarkdown": "State 전이 설계 전에 전이 표를 작성하는 효과는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.state-pattern"
@@ -1408,7 +1408,7 @@
     "contentKey": "java.core.design-patterns.strategy-pattern.q7",
     "promptMarkdown": "결제 수단별 수수료 계산 분기가 한 서비스에 계속 추가된다. Strategy로 분리할 때 어떤 변경 가능성을 인터페이스 계약으로 만들고, 단순 if/else가 더 나은 경우는 언제인가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.strategy-pattern"
@@ -1421,7 +1421,7 @@
     "contentKey": "java.core.design-patterns.strategy-pattern.q8",
     "promptMarkdown": "`Checkout`은 할인 정책을 Strategy로 받는다. 새 `CouponPolicy`가 할인 금액 계산뿐 아니라 `Order`의 상태를 직접 `DISCOUNTED`로 바꾸고 coupon 사용 기록도 저장하기 시작했다. Strategy의 책임 경계가 왜 흐려졌다고 볼 수 있는지, 계산 정책과 공통 상태 전이를 어떻게 나누는 것이 좋은지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.strategy-pattern"
@@ -1434,7 +1434,7 @@
     "contentKey": "java.core.design-patterns.observer-pattern.q5",
     "promptMarkdown": "`PricePublisher`가 예외를 잡지 않고 등록 순서대로 관찰자 세 명을 동기 호출한다. 첫 관찰자는 외부 시스템에 가격 변경을 기록했고, 두 번째 관찰자가 예외를 던진다. 호출자에게 어떤 결과가 전달되며, 세 번째 관찰자와 첫 관찰자가 남긴 기록에는 어떤 일이 생기는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.observer-pattern"
@@ -1447,7 +1447,7 @@
     "contentKey": "java.core.design-patterns.state-pattern.q5",
     "promptMarkdown": "주문이 `paid`, `cancelled` 두 boolean으로 상태를 표현한다. 코드가 커지면서 `paid=true && cancelled=true` 같은 조합도 만들어지고, 메서드마다 허용 여부를 별도 if문으로 검사한다. State를 하나의 명시적 상태와 전이 규칙으로 모델링하면 어떤 문제가 줄어드는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.state-pattern"
@@ -1460,7 +1460,7 @@
     "contentKey": "java.core.design-patterns.adapter-pattern.q8",
     "promptMarkdown": "외부 결제사 PG SDK를 교체할 예정인데, 애플리케이션 서비스 20곳이 기존 PG SDK의 요청/응답 클래스를 직접 import하고 있다. Adapter 패턴(Anti-Corruption Layer)을 도입해 결합을 끊는 구조와 이점을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.design-patterns.adapter-pattern"

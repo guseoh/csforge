@@ -38,11 +38,11 @@ class QuestionShortAnswerExplanationContractTest {
         question.publish();
 
         assertThrows(IllegalStateException.class,
-                () -> question.reviseMetadata("Changed prompt", QuestionDifficulty.MEDIUM, null));
+                () -> question.reviseMetadata("Changed prompt", QuestionDifficulty.LEVEL_3, null));
 
         assertEquals(QuestionStatus.PUBLISHED, question.getStatus());
         assertEquals("Prompt", question.getPromptMarkdown());
-        assertEquals(QuestionDifficulty.EASY, question.getDifficulty());
+        assertEquals(QuestionDifficulty.LEVEL_2, question.getDifficulty());
         assertEquals("Reasoning and boundary.", question.getExplanationMarkdown());
     }
 
@@ -51,17 +51,17 @@ class QuestionShortAnswerExplanationContractTest {
         Question question = shortAnswerQuestion("Reasoning and boundary.");
 
         assertDoesNotThrow(() ->
-                question.reviseMetadata("Changed prompt", QuestionDifficulty.MEDIUM, null));
+                question.reviseMetadata("Changed prompt", QuestionDifficulty.LEVEL_3, null));
 
         assertEquals(QuestionStatus.DRAFT, question.getStatus());
         assertEquals("Changed prompt", question.getPromptMarkdown());
-        assertEquals(QuestionDifficulty.MEDIUM, question.getDifficulty());
+        assertEquals(QuestionDifficulty.LEVEL_3, question.getDifficulty());
         assertEquals(null, question.getExplanationMarkdown());
     }
 
     private static Question shortAnswerQuestion(String explanation) {
         Question question = Question.createDraft("short-answer-explanation", "Prompt", QuestionType.SHORT_ANSWER,
-                QuestionDifficulty.EASY, explanation);
+                QuestionDifficulty.LEVEL_2, explanation);
         question.addAcceptedAnswer("answer");
         question.linkConcept(Concept.create(mock(Topic.class), "concept", "concept", "Concept", null,
                 "Content", (short) 1, ContentStatus.PUBLISHED, 0));

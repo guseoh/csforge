@@ -4,7 +4,7 @@
     "contentKey": "operating-systems.core.race-critical-section.shared-mutable-state.q1",
     "promptMarkdown": "공유 가변 상태가 동시성 정확성 문제의 핵심이 되는 조건으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.shared-mutable-state"
@@ -43,7 +43,7 @@
     "contentKey": "operating-systems.core.race-critical-section.shared-mutable-state.q2",
     "promptMarkdown": "`balance`와 `version`이 함께 하나의 불변 조건을 이루는데 각 필드를 서로 다른 락·동기화 규칙으로 따로 보호하고 두 값을 함께 읽는 공통 보호가 없다면 어떤 문제가 가능한가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.shared-mutable-state"
@@ -56,7 +56,7 @@
     "contentKey": "operating-systems.core.race-critical-section.shared-mutable-state.q3",
     "promptMarkdown": "공유 가변 객체를 없애고 불변 메시지를 큐로 전달하도록 바꾸면 줄어드는 비용과 새로 생기는 비용을 비교하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.shared-mutable-state"
@@ -69,7 +69,7 @@
     "contentKey": "operating-systems.core.race-critical-section.interleaving.q1",
     "promptMarkdown": "초기 `counter=0`에서 T1과 T2가 각각 `counter++`를 수행한다. 두 스레드가 모두 0을 읽은 뒤 각각 1을 쓰면 최종값은?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.interleaving"
@@ -84,7 +84,7 @@
     "contentKey": "operating-systems.core.race-critical-section.interleaving.q2",
     "promptMarkdown": "같은 `counter++` 두 번이 어떤 실행에서는 2, 어떤 실행에서는 1이 될 수 있는 실행 순서를 각각 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.interleaving"
@@ -97,7 +97,7 @@
     "contentKey": "operating-systems.core.race-critical-section.interleaving.q3",
     "promptMarkdown": "단일 코어 환경에서도 갱신 유실이 가능한 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.interleaving"
@@ -110,7 +110,7 @@
     "contentKey": "operating-systems.core.race-critical-section.interleaving.q4",
     "promptMarkdown": "동시성 테스트를 10,000번 통과했다는 사실만으로 경쟁 상태가 없다고 증명할 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.interleaving"
@@ -123,7 +123,7 @@
     "contentKey": "operating-systems.core.race-critical-section.race-condition.q1",
     "promptMarkdown": "경쟁 상태(race condition)를 가장 잘 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.race-condition"
@@ -162,7 +162,7 @@
     "contentKey": "operating-systems.core.race-critical-section.race-condition.q2",
     "promptMarkdown": "넓은 의미의 경쟁 상태와 언어 메모리 모델이 정의하는 데이터 레이스(data race)를 같은 의미로 사용하면 안 되는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.race-condition"
@@ -175,7 +175,7 @@
     "contentKey": "operating-systems.core.race-critical-section.race-condition.q3",
     "promptMarkdown": "두 HTTP 요청이 다음 순서로 실행된다.\n\n- 요청 A: 같은 고유 키가 존재하지 않음을 확인 → 삽입 시도\n- 요청 B: 같은 고유 키가 존재하지 않음을 확인 → 삽입 시도\n\n질문: 애플리케이션 락보다 데이터베이스의 UNIQUE 제약 조건이 최종적으로 중요한 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.race-condition"
@@ -188,7 +188,7 @@
     "contentKey": "operating-systems.core.race-critical-section.race-condition.q4",
     "promptMarkdown": "`value`가 초기화 이후 더 이상 변경되지 않고 T1과 T2가 읽기만 한다. 이 두 읽기의 상대적 순서만으로 갱신 유실이 생기지 않는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.race-condition"
@@ -201,7 +201,7 @@
     "contentKey": "operating-systems.core.race-critical-section.critical-section.q1",
     "promptMarkdown": "임계 구역을 정하는 기준으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.critical-section"
@@ -240,7 +240,7 @@
     "contentKey": "operating-systems.core.race-critical-section.critical-section.q2",
     "promptMarkdown": "상호 배제(mutual exclusion), 진행(progress), 한정 대기(bounded waiting)를 각각 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.critical-section"
@@ -253,7 +253,7 @@
     "contentKey": "operating-systems.core.race-critical-section.critical-section.q3",
     "promptMarkdown": "뮤텍스를 잡은 채 500 ms 동안 DB 쿼리를 수행하는 코드가 높은 경합 상황에서 어떤 영향을 만드는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.critical-section"
@@ -266,7 +266,7 @@
     "contentKey": "operating-systems.core.race-critical-section.atomic-operation.q1",
     "promptMarkdown": "원자적 연산의 핵심 의미는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.atomic-operation"
@@ -305,7 +305,7 @@
     "contentKey": "operating-systems.core.race-critical-section.atomic-operation.q2",
     "promptMarkdown": "원자성과 가시성·순서 보장을 구분해야 하는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.atomic-operation"
@@ -318,7 +318,7 @@
     "contentKey": "operating-systems.core.race-critical-section.atomic-operation.q3",
     "promptMarkdown": "원자적 카운터 하나로 `balance 감소 + ledger 삽입 + status 변경` 전체를 exactly-once로 만들 수 없는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.atomic-operation"
@@ -331,7 +331,7 @@
     "contentKey": "operating-systems.core.race-critical-section.atomic-operation.q4",
     "promptMarkdown": "소스 코드 한 줄이라는 사실만으로 연산이 원자적이라고 결론 내릴 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.atomic-operation"
@@ -344,7 +344,7 @@
     "contentKey": "operating-systems.core.race-critical-section.spin-vs-block.q1",
     "promptMarkdown": "바쁜 대기(spin wait)가 기다리는 동안 주로 소비하는 자원은?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.spin-vs-block"
@@ -364,7 +364,7 @@
     "contentKey": "operating-systems.core.race-critical-section.spin-vs-block.q2",
     "promptMarkdown": "매우 짧은 대기에서는 바쁜 대기가 블로킹보다 유리할 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.spin-vs-block"
@@ -377,7 +377,7 @@
     "contentKey": "operating-systems.core.race-critical-section.spin-vs-block.q3",
     "promptMarkdown": "SMT를 고려하지 않는 교육용 모델에서 락 소유자와 기다리는 스레드가 **같은 하나의 논리 CPU**를 번갈아 사용한다. 소유자가 선점된 상황에서 기다리는 스레드가 계속 바쁜 대기를 하면 왜 특히 비효율적인가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.spin-vs-block"
@@ -390,7 +390,7 @@
     "contentKey": "operating-systems.core.race-critical-section.critical-section.q5",
     "promptMarkdown": "임계 구역(Critical Section) 해결책이 반드시 만족해야 하는 3가지 고전 조건(상호 배제·진행·한정 대기) 중, '임계 구역에 들어가려는 스레드가 다른 스레드들에게 계속 밀려 무한정 진입하지 못하는 기아(Starvation)를 막는 조건'은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.critical-section"
@@ -429,7 +429,7 @@
     "contentKey": "operating-systems.core.race-critical-section.interleaving.q5",
     "promptMarkdown": "두 스레드가 공유 변수 `int count = 0;`에 대해 각각 `count++`를 10,000번씩 실행했는데 최종 값이 `20,000`보다 작은 `14,321`이 나왔다. 그 가장 정확한 기계어 수준 원인은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.interleaving"
@@ -468,7 +468,7 @@
     "contentKey": "operating-systems.core.race-critical-section.shared-mutable-state.q5",
     "promptMarkdown": "멀티스레드 백엔드 서버에서 경쟁 조건(Race Condition)을 원천적으로 제거하는 가장 구조적이고 안전한 설계 원칙은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.shared-mutable-state"
@@ -507,7 +507,7 @@
     "contentKey": "operating-systems.core.race-critical-section.spin-vs-block.q5",
     "promptMarkdown": "락 대기 전략에서 스핀락(Spinlock, 바쁜 대기)이 블로킹 뮤텍스(Sleeping Lock)보다 유리한 조건과 치명적으로 불리한 조건을 정확히 비교한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.race-critical-section.spin-vs-block"

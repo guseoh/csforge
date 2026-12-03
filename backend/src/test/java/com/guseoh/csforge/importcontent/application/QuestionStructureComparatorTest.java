@@ -60,7 +60,7 @@ class QuestionStructureComparatorTest {
                 "q-1",
                 "Prompt",
                 QuestionType.MULTIPLE_CHOICE,
-                QuestionDifficulty.EASY,
+                QuestionDifficulty.LEVEL_2,
                 "Explanation");
         question.replaceStructure(
                 QuestionType.MULTIPLE_CHOICE,

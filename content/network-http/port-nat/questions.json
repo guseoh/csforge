@@ -4,7 +4,7 @@
     "contentKey": "network-http.core.port-nat.transport-port.q1",
     "promptMarkdown": "같은 서버 IP에서 8080과 8443의 서로 다른 서비스가 동작할 수 있는 이유와 가장 직접적으로 관련된 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.transport-port"
@@ -43,7 +43,7 @@
     "contentKey": "network-http.core.port-nat.transport-port.q2",
     "promptMarkdown": "IP 주소만으로 한 호스트의 여러 서버 프로세스를 구분하기 어려운 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.transport-port"
@@ -56,7 +56,7 @@
     "contentKey": "network-http.core.port-nat.transport-port.q3",
     "promptMarkdown": "한 호스트에서 두 서비스가 같은 IP·전송 프로토콜·포트에 동시에 바인딩하려 한다. 어떤 문제가 생기며 어떤 경우에 소켓 재사용 옵션이 해결책이 될 수 있는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.transport-port"
@@ -69,7 +69,7 @@
     "contentKey": "network-http.core.port-nat.socket-endpoint.q1",
     "promptMarkdown": "소켓 종단점(socket endpoint)을 표현하는 조합으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.socket-endpoint"
@@ -108,7 +108,7 @@
     "contentKey": "network-http.core.port-nat.socket-endpoint.q2",
     "promptMarkdown": "클라이언트와 서버의 소켓 종단점이 서로 다른 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.socket-endpoint"
@@ -121,7 +121,7 @@
     "contentKey": "network-http.core.port-nat.socket-endpoint.q3",
     "promptMarkdown": "관리용 서비스가 `0.0.0.0:9000`에 바인딩된 뒤 내부 NIC뿐 아니라 공인 NIC에서도 접속 가능해졌다. 왜 그런지와 수정 방법을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.socket-endpoint"
@@ -134,7 +134,7 @@
     "contentKey": "network-http.core.port-nat.connection-tuple.q1",
     "promptMarkdown": "TCP 연결을 구분하는 기준으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.connection-tuple"
@@ -173,7 +173,7 @@
     "contentKey": "network-http.core.port-nat.connection-tuple.q2",
     "promptMarkdown": "하나의 서버 포트가 여러 클라이언트 TCP 연결을 동시에 수용할 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.connection-tuple"
@@ -186,7 +186,7 @@
     "contentKey": "network-http.core.port-nat.connection-tuple.q3",
     "promptMarkdown": "두 사내 클라이언트가 같은 PAT 게이트웨이를 거쳐 동일한 외부 서버의 TCP/443에 연결했다. 서버에서는 출발지 공인 IP는 같지만 출발지 포트가 다르게 보인다. 서버와 PAT가 두 연결을 어떻게 구분하는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.connection-tuple"
@@ -199,7 +199,7 @@
     "contentKey": "network-http.core.port-nat.nat.q1",
     "promptMarkdown": "NAT의 기본 기능을 가장 잘 설명한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.nat"
@@ -238,7 +238,7 @@
     "contentKey": "network-http.core.port-nat.nat.q2",
     "promptMarkdown": "상태 기반 외부 송신 NAT가 응답을 올바른 내부 클라이언트로 되돌릴 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.nat"
@@ -251,7 +251,7 @@
     "contentKey": "network-http.core.port-nat.nat.q3",
     "promptMarkdown": "NAT 장비의 유휴 매핑 만료 시간이 클라이언트 연결 풀보다 짧아 오래 쉬었던 TCP 연결을 재사용할 때 실패한다. 원인과 완화 방법을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.nat"
@@ -264,7 +264,7 @@
     "contentKey": "network-http.core.port-nat.pat.q1",
     "promptMarkdown": "PAT가 하나의 공인 IP를 여러 내부 연결이 공유하도록 할 때 주로 추가 변환하는 값은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.pat"
@@ -303,7 +303,7 @@
     "contentKey": "network-http.core.port-nat.pat.q2",
     "promptMarkdown": "PAT가 변환 출발지 포트를 배정해야 하는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.pat"
@@ -316,7 +316,7 @@
     "contentKey": "network-http.core.port-nat.pat.q3",
     "promptMarkdown": "하나의 공인 IP를 사용하는 PAT 게이트웨이에서 매우 많은 짧은 외부 송신 연결이 동시에 생겨 새 연결이 실패한다. 포트 고갈 관점에서 원인과 완화 방법을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.pat"
@@ -329,7 +329,7 @@
     "contentKey": "network-http.core.port-nat.nat-mapping.q1",
     "promptMarkdown": "상태 기반 NAT 매핑 테이블이 보관하는 정보로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.nat-mapping"
@@ -368,7 +368,7 @@
     "contentKey": "network-http.core.port-nat.nat-mapping.q2",
     "promptMarkdown": "상태 기반 NAT가 일정 시간이 지나면 유휴 매핑을 제거해야 하는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.nat-mapping"
@@ -381,7 +381,7 @@
     "contentKey": "network-http.core.port-nat.nat-mapping.q3",
     "promptMarkdown": "이중화된 상태 기반 NAT에서 활성 장비가 장애로 내려가 대기 장비가 승격됐다. 새 장비에 기존 매핑이 복제되지 않아 수천 개 TCP 연결이 동시에 끊겼다. 원인과 고가용성(HA) 설계 선택지를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.nat-mapping"
@@ -394,7 +394,7 @@
     "contentKey": "network-http.core.port-nat.inbound-reachability.q1",
     "promptMarkdown": "일반적인 외부 송신 NAT 환경에서 외부에서 먼저 시작한 연결이 내부 호스트에 도달하기 어려운 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.inbound-reachability"
@@ -433,7 +433,7 @@
     "contentKey": "network-http.core.port-nat.inbound-reachability.q2",
     "promptMarkdown": "포트 포워딩(port forwarding)이 외부에서 내부 서비스까지의 전달 경로를 만드는 방식을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.inbound-reachability"
@@ -446,7 +446,7 @@
     "contentKey": "network-http.core.port-nat.inbound-reachability.q3",
     "promptMarkdown": "포트 포워딩은 설정했지만 외부 접속이 계속 실패한다. 내부 서비스는 특정 사설 IP에만 수신 대기하고 방화벽과 반환 경로도 별도 구성이다. 진단 순서를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.inbound-reachability"
@@ -459,7 +459,7 @@
     "contentKey": "network-http.core.port-nat.nat-vs-firewall.q1",
     "promptMarkdown": "NAT와 방화벽의 주된 책임 차이로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.nat-vs-firewall"
@@ -498,7 +498,7 @@
     "contentKey": "network-http.core.port-nat.nat-vs-firewall.q2",
     "promptMarkdown": "NAT가 외부 접근을 일부 막아 주는 것처럼 보여도 방화벽을 대신하지 않는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.nat-vs-firewall"
@@ -511,7 +511,7 @@
     "contentKey": "network-http.core.port-nat.nat-vs-firewall.q3",
     "promptMarkdown": "팀이 ‘사설 서브넷이고 NAT 뒤에 있으니 내부 관리자 API는 안전하다’며 방화벽과 인증을 두지 않았다. 이후 VPN 사용자와 같은 VPC의 다른 워크로드에서 API에 직접 접근할 수 있었다. 잘못된 가정과 수정 방향을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.nat-vs-firewall"
@@ -524,7 +524,7 @@
     "contentKey": "network-http.core.port-nat.connection-tuple.q5",
     "promptMarkdown": "단일 NAT 게이트웨이(공인 IP 1개) 뒤의 수많은 프라이빗 백엔드 인스턴스가 동시에 같은 외부 API(`203.0.113.50:443`)로 연결을 폭주시키면 발생하는 `SNAT Port Exhaustion` 장애의 원인과 해결책은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.connection-tuple"
@@ -563,7 +563,7 @@
     "contentKey": "network-http.core.port-nat.connection-tuple.q6",
     "promptMarkdown": "AWS Private Subnet의 백엔드 서버가 외부 결제 API에 HTTPS 요청을 보낼 수 있으면서, 반대로 외부 인터넷에서 백엔드 서버로 직접 접속(인바운드)하는 것은 막으려면 어떤 구성이 표준인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "network-http.core.port-nat.connection-tuple"

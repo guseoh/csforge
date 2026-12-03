@@ -4,7 +4,7 @@
     "contentKey": "security.core.injection.sql-injection.q1",
     "promptMarkdown": "PreparedStatement 매개변수 바인딩이 SQL 인젝션을 줄이는 핵심 원리를 한 구절로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.injection.sql-injection"
@@ -22,7 +22,7 @@
     "contentKey": "security.core.injection.jpql-native.q1",
     "promptMarkdown": "JPA를 쓰므로 `ORDER BY \" + requestSort` 같은 JPQL·네이티브 쿼리 문자열 결합도 안전하다는 주장이 틀린 이유는?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.injection.jpql-native"
@@ -35,7 +35,7 @@
     "contentKey": "security.core.injection.output-encoding.q1",
     "promptMarkdown": "HTML 본문에서 안전하게 인코딩한 문자열을 JavaScript 문자열 문맥에도 그대로 사용하면 항상 안전한가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.injection.output-encoding"
@@ -74,7 +74,7 @@
     "contentKey": "security.core.injection.sql-injection.q2",
     "promptMarkdown": "목록 API가 사용자에게 정렬 열 이름을 받는다.\n\n- 쿼리 값: 매개변수 바인딩 적용\n- `ORDER BY` 식별자: 요청 문자열을 직접 연결\n\n어떻게 안전하게 설계해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.injection.sql-injection"
@@ -87,7 +87,7 @@
     "contentKey": "security.core.injection.jpql-native.q2",
     "promptMarkdown": "검색 API는 제목 값을 JPQL 매개변수로 전달하지만, 요청에서 받은 엔티티 이름을 `FROM ` 뒤에 문자열로 붙여 쿼리를 만든다. 값만 바인딩했으니 안전하다는 판단이 틀린 이유와 엔티티 선택 방법을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.injection.jpql-native"
@@ -100,7 +100,7 @@
     "contentKey": "security.core.injection.output-encoding.q2",
     "promptMarkdown": "검색어를 HTML 본문 텍스트에는 안전하게 출력했지만 HTML 속성과 인라인 JavaScript에도 같은 방식으로 넣었다. 추가로 확인해야 할 방어 원칙은?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.injection.output-encoding"
@@ -113,7 +113,7 @@
     "contentKey": "security.core.injection.jpql-native.q4",
     "promptMarkdown": "아래 JPA 코드 중 JPQL/SQL 인젝션에 **안전한** 것과 **취약한** 것을 올바르게 판별한 것은?\n\n```java\n// (1)\nem.createQuery(\"select m from Member m where m.email = '\" + email + \"'\", Member.class);\n// (2)\nem.createQuery(\"select m from Member m where m.email = :email\", Member.class)\n  .setParameter(\"email\", email);\n// (3)\nem.createNativeQuery(\"select * from member order by \" + sortCol);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.injection.jpql-native"
@@ -152,7 +152,7 @@
     "contentKey": "security.core.injection.jpql-native.q5",
     "promptMarkdown": "Spring Data JPA에서 `LIKE` 검색을 구현할 때, SQL 인젝션은 막았지만 사용자가 `%`나 `_`를 검색어로 입력해 전체 테이블 스캔을 유발하거나 의도치 않은 패턴 매칭을 일으키는 문제를 방지하려면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.injection.jpql-native"
@@ -191,7 +191,7 @@
     "contentKey": "security.core.injection.output-encoding.q4",
     "promptMarkdown": "출력 인코딩(Output Encoding)을 '입력 시점에 한 번만 HTML 이스케이프해 DB에 저장'하는 것보다 '출력하는 문맥(HTML 본문·속성·JS·URL·JSON)에 맞게 렌더링 경계에서 수행'해야 하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.injection.output-encoding"
@@ -230,7 +230,7 @@
     "contentKey": "security.core.injection.output-encoding.q5",
     "promptMarkdown": "백엔드가 JSON API 응답을 내려줄 때 `Content-Type: application/json; charset=UTF-8`과 `X-Content-Type-Options: nosniff` 헤더를 함께 설정하는 보안 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.injection.output-encoding"
@@ -269,7 +269,7 @@
     "contentKey": "security.core.injection.sql-injection.q4",
     "promptMarkdown": "SQL 인젝션의 근본 원인과 `PreparedStatement`(파라미터 바인딩)가 이를 구조적으로 차단하는 원리는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.injection.sql-injection"
@@ -308,7 +308,7 @@
     "contentKey": "security.core.injection.sql-injection.q5",
     "promptMarkdown": "PostgreSQL에서 `IN (...)` 목록 조건을 동적 개수로 조회할 때 SQL 인젝션 없이 안전하게 작성하는 방법은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.injection.sql-injection"

@@ -32,7 +32,7 @@ class QuestionRubricTest {
                 "os.cgroup.q3",
                 "Explain cgroup memory limit.",
                 QuestionType.SCENARIO,
-                QuestionDifficulty.MEDIUM,
+                QuestionDifficulty.LEVEL_3,
                 "Explanation");
 
         question.replaceRubric(List.of(
@@ -57,7 +57,7 @@ class QuestionRubricTest {
                 "os.cgroup.q1",
                 "Choose one.",
                 QuestionType.MULTIPLE_CHOICE,
-                QuestionDifficulty.EASY,
+                QuestionDifficulty.LEVEL_2,
                 "Explanation");
 
         assertThrows(IllegalArgumentException.class, () -> question.replaceRubric(List.of(

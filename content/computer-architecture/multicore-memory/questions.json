@@ -4,7 +4,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.multicore-shared-memory.q1",
     "promptMarkdown": "멀티코어 공유 메모리 시스템에 대한 설명으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.multicore-shared-memory"
@@ -43,7 +43,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.multicore-shared-memory.q2",
     "promptMarkdown": "공유 메모리 동시성을 설명할 때 캐시 일관성, 메모리 순서, 원자성이 각각 어떤 질문에 답하는지 구분하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.multicore-shared-memory"
@@ -56,7 +56,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.multicore-shared-memory.q3",
     "promptMarkdown": "공유 변수 `int x`의 초기값이 **0**이라고 가정한다. 두 스레드가 각각 한 번씩 `x++`의 의미를 **원자적 RMW가 아닌 `read → add → write` 세 단계로 수행하는 교육용 모델**을 사용하며, 두 스레드의 단계가 서로 교차 실행될 수 있다. 캐시 일관성은 정상인데 최종 `x`가 1이 되는 실행 순서를 설명하고, 캐시 일관성만으로 갱신 손실(lost update)을 막을 수 없는 이유를 설명하라. 실제 언어나 컴파일러가 항상 이 세 개의 CPU 명령어를 만든다고 가정하지 않는다.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.multicore-shared-memory"
@@ -69,7 +69,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.private-shared-cache.q1",
     "promptMarkdown": "코어별 전용 L1 캐시와 공유 하위 캐시를 함께 두는 이유에 대한 설명으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.private-shared-cache"
@@ -108,7 +108,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.private-shared-cache.q2",
     "promptMarkdown": "스레드가 한 코어에서 오래 실행되다 다른 코어로 이동하면 정확성은 유지되어도 성능이 달라질 수 있는 이유를 전용 캐시 지역성과 연결해 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.private-shared-cache"
@@ -121,7 +121,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.private-shared-cache.q3",
     "promptMarkdown": "성능 문제를 보고 `스레드를 특정 코어에 고정하면 캐시가 따뜻해지니 항상 더 빠르다`고 결론 내리면 안 되는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.private-shared-cache"
@@ -134,7 +134,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.cache-coherence-problem.q1",
     "promptMarkdown": "캐시 일관성이 직접 해결하려는 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.cache-coherence-problem"
@@ -173,7 +173,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.cache-coherence-problem.q2",
     "promptMarkdown": "코어 A와 B가 같은 라인을 읽기 전용으로 캐시하고 있고 A가 그 라인을 쓰려 한다. 무효화 기반 캐시 일관성에서 왜 A가 다른 복사본과 조정해야 하는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.cache-coherence-problem"
@@ -186,7 +186,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.cache-coherence-problem.q3",
     "promptMarkdown": "원자적 카운터를 사용해 갱신 손실은 없어졌지만 코어 수를 2개에서 32개로 늘릴수록 처리량 증가가 거의 멈췄다. 캐시 일관성 관점에서 가능한 원인을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.cache-coherence-problem"
@@ -199,7 +199,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.coherence-protocol-model.q1",
     "promptMarkdown": "MESI 같은 캐시 일관성 상태를 학습할 때 가장 중요한 관점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.coherence-protocol-model"
@@ -238,7 +238,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.coherence-protocol-model.q2",
     "promptMarkdown": "스누핑(snooping) 방식과 디렉터리 기반 캐시 일관성이 `어느 캐시가 라인을 가지고 있는가`를 찾는 방식에서 어떻게 다른지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.coherence-protocol-model"
@@ -251,7 +251,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.coherence-protocol-model.q3",
     "promptMarkdown": "코어 A와 B가 공유 상태인 라인을 읽고 있다. A가 쓰기 소유권을 얻어 수정한 뒤 B가 다시 같은 라인을 읽는 무효화 기반 프로토콜의 가능한 상태 흐름을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.coherence-protocol-model"
@@ -264,7 +264,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.false-sharing.q1",
     "promptMarkdown": "거짓 공유(false sharing)에 대한 설명으로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.false-sharing"
@@ -303,7 +303,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.false-sharing.q2",
     "promptMarkdown": "거짓 공유와 실제 공유(true sharing), 데이터 경쟁(data race)을 구분하고, 거짓 공유가 올바르게 동기화된 코드에서도 성능 문제로 나타날 수 있는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.false-sharing"
@@ -316,7 +316,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.false-sharing.q3",
     "promptMarkdown": "32개 작업 스레드가 각자 독립 카운터를 갱신한다. 카운터를 인접 배열 칸에 배치했을 때보다 작업 스레드별로 패딩한 배치에서 처리량이 크게 올랐다. 거짓 공유를 원인으로 확정하기 전에 추가로 확인할 증거와 패딩의 트레이드오프를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.false-sharing"
@@ -329,7 +329,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.hardware-memory-reordering.q1",
     "promptMarkdown": "약한 하드웨어 메모리 순서(weak memory ordering)에 대한 설명으로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.hardware-memory-reordering"
@@ -368,7 +368,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.hardware-memory-reordering.q2",
     "promptMarkdown": "캐시 일관성만으로 `data = 42; ready = true;` 공개(publication)에서 소비자가 `ready == true`를 본 뒤 반드시 최신 `data`를 본다고 일반화할 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.hardware-memory-reordering"
@@ -381,7 +381,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.hardware-memory-reordering.q3",
     "promptMarkdown": "Java 개발자가 `대상 CPU가 x86이므로 이 공유 플래그는 volatile이 아니어도 된다`고 주장했다. 하드웨어 메모리 모델과 Java Memory Model의 경계를 기준으로 왜 잘못된 접근인지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.hardware-memory-reordering"
@@ -394,7 +394,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.cache-coherence-problem.q5",
     "promptMarkdown": "멀티코어 CPU에서 각 코어가 독립된 L1/L2 사설 캐시를 가질 때 발생하는 '캐시 일관성 문제(Cache Coherence Problem)'의 본질은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.cache-coherence-problem"
@@ -433,7 +433,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.coherence-protocol-model.q5",
     "promptMarkdown": "MESI(Modified, Exclusive, Shared, Invalid) 캐시 일관성 프로토콜에서, 여러 코어가 `Shared(S)` 상태로 공유 중인 캐시 라인에 코어 0이 쓰기를 수행할 때 일어나는 동작은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.coherence-protocol-model"
@@ -472,7 +472,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.false-sharing.q5",
     "promptMarkdown": "아래 Java 멀티스레드 카운터 코드에서 스레드 0은 `counts[0]`만, 스레드 1은 `counts[1]`만 독립적으로 1억 번 증가시키는데도 단일 스레드보다 오히려 훨씬 느려졌다. 가장 정확한 원인과 해결책은?\n\n```java\nvolatile long[] counts = new long[2];\n// Thread 0: counts[0]++;  (논리적으로 완전히 독립된 변수)\n// Thread 1: counts[1]++;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.false-sharing"
@@ -511,7 +511,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.hardware-memory-reordering.q5",
     "promptMarkdown": "두 코어가 공유 변수 `x = 0, y = 0`에 대해 코어 0은 `x = 1; r1 = y;`, 코어 1은 `y = 1; r2 = x;`를 실행했을 때, 현대 x86-64/ARM CPU에서 `r1 == 0 && r2 == 0` 결과가 실제로 관측될 수 있는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.hardware-memory-reordering"
@@ -550,7 +550,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.multicore-shared-memory.q5",
     "promptMarkdown": "멀티 소켓 서버의 NUMA(Non-Uniform Memory Access) 환경에서, 스레드가 자신이 실행 중인 CPU 소켓의 로컬 메모리 대신 원격 소켓 메모리에 계속 접근할 때 발생하는 성능 영향은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.multicore-shared-memory"
@@ -589,7 +589,7 @@
     "contentKey": "computer-architecture.core.multicore-memory.private-shared-cache.q5",
     "promptMarkdown": "현대 멀티코어 CPU가 L1/L2 캐시는 코어별 사설(Private)로 두고 L3(LLC) 캐시는 코어 간 공유(Shared)로 설계하는 가장 합리적인 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "computer-architecture.core.multicore-memory.private-shared-cache"

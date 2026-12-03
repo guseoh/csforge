@@ -4,7 +4,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.os-resource-manager.q1",
     "promptMarkdown": "운영체제를 자원 관리자(resource manager)라고 부르는 설명으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.os-resource-manager"
@@ -43,7 +43,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.os-resource-manager.q2",
     "promptMarkdown": "`Spring 스레드 풀 → Java 스레드 → OS 스케줄러 → CPU 코어` 흐름에서 애플리케이션 정책과 운영체제의 자원 관리 책임을 구분해 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.os-resource-manager"
@@ -56,7 +56,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.os-resource-manager.q3",
     "promptMarkdown": "한 백엔드 프로세스가 파일 디스크립터를 계속 열고 닫지 않아 결국 새 소켓을 만들지 못한다. 이 문제를 `자원 할당 → 보호/제한 → 회수` 관점에서 분석하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.os-resource-manager"
@@ -69,7 +69,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.os-resource-manager.q4",
     "promptMarkdown": "요청 지연 시간 500 ms 중 Java 코드가 CPU에서 실행된 시간은 25 ms이고 나머지는 스케줄러 대기와 I/O 대기가 대부분이었다. CPU 연산 최적화만으로 전체 지연 시간이 크게 줄기 어려운 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.os-resource-manager"
@@ -82,7 +82,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.user-kernel-mode.q1",
     "promptMarkdown": "사용자 모드와 커널 모드의 보호가 단순한 소프트웨어 관례가 아닌 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.user-kernel-mode"
@@ -121,7 +121,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.user-kernel-mode.q2",
     "promptMarkdown": "시스템 콜로 사용자 모드에서 커널 모드에 들어갔다가 같은 스레드가 즉시 복귀했다. 반드시 다른 프로세스로의 문맥 전환이 발생했다고 볼 수 있는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.user-kernel-mode"
@@ -160,7 +160,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.user-kernel-mode.q3",
     "promptMarkdown": "Java 코드가 소켓 읽기를 호출하는 흐름을 `Java/JVM → OS → 하드웨어` 층으로 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.user-kernel-mode"
@@ -173,7 +173,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.user-kernel-mode.q4",
     "promptMarkdown": "사용자 프로세스가 임의의 커널 주소로 점프하기만 하면 커널 권한을 얻을 수 있는 CPU를 가정하자. 프로세스 격리에 어떤 문제가 생기는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.user-kernel-mode"
@@ -186,7 +186,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.privilege-protection.q1",
     "promptMarkdown": "주소가 현재 프로세스에 매핑되어 있다는 사실만으로 모든 종류의 메모리 접근이 허용된다고 볼 수 있는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.privilege-protection"
@@ -225,7 +225,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.privilege-protection.q2",
     "promptMarkdown": "왜 `present bit` 같은 특정 PTE 이름을 모든 아키텍처의 공통 메모리 보호 계약처럼 설명하면 안 되는가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.privilege-protection"
@@ -238,7 +238,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.privilege-protection.q3",
     "promptMarkdown": "시스템 콜이 `(userPointer, length)`를 받는다. 커널이 최소한 어떤 종류의 입력 검증을 해야 하는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.privilege-protection"
@@ -251,7 +251,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.privilege-protection.q4",
     "promptMarkdown": "HTTP `ADMIN` 역할 검사는 통과했지만 Linux 프로세스가 `/etc/secret`을 읽을 운영체제 권한은 없다. 요청 결과와 두 권한 계층의 관계를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.privilege-protection"
@@ -264,7 +264,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.system-call.q1",
     "promptMarkdown": "시스템 콜(System Call)의 역할로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.system-call"
@@ -303,7 +303,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.system-call.q2",
     "promptMarkdown": "라이브러리 함수 호출 수와 시스템 콜 수가 1:1이라고 볼 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.system-call"
@@ -316,7 +316,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.system-call.q3",
     "promptMarkdown": "`read(fd, buf, 4096)`이 정상적으로 1024를 반환했다. 반드시 오류인가? 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.system-call"
@@ -329,7 +329,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.system-call.q4",
     "promptMarkdown": "서로 다른 CPU 아키텍처에서 Linux 시스템 콜 진입을 구현할 때 동일하게 유지해야 할 것과 달라질 수 있는 것을 구분하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.system-call"
@@ -342,7 +342,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.system-call-flow.q1",
     "promptMarkdown": "다음 시스템 콜 흐름의 올바른 순서는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.system-call-flow"
@@ -381,7 +381,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.system-call-flow.q2",
     "promptMarkdown": "블로킹 I/O 시스템 콜이 자원을 기다려야 할 때 현재 작업과 CPU에는 어떤 일이 일어날 수 있는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.system-call-flow"
@@ -394,7 +394,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.system-call-flow.q3",
     "promptMarkdown": "시스템 콜 진입과 동시에 무조건 문맥 전환이 발생한다고 설명하는 것이 틀린 이유를 서술하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.system-call-flow"
@@ -407,7 +407,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.system-call-flow.q4",
     "promptMarkdown": "소켓 읽기가 300 ms 걸렸지만 프로파일러에서 해당 Java 스레드의 CPU 사용 시간은 매우 작다. 시스템 콜 흐름과 스케줄러 관점에서 가능한 상태를 분석하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.system-call-flow"
@@ -420,7 +420,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.interrupt-exception-system-call.q1",
     "promptMarkdown": "RISC-V 용어에서 트랩(trap)과 인터럽트(interrupt)·예외(exception)의 관계로 맞는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.interrupt-exception-system-call"
@@ -459,7 +459,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.interrupt-exception-system-call.q2",
     "promptMarkdown": "타이머 인터럽트와 잘못된 명령어 예외(illegal-instruction exception)를 동기성 및 원인 관점에서 비교하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.interrupt-exception-system-call"
@@ -472,7 +472,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.interrupt-exception-system-call.q3",
     "promptMarkdown": "페이지 폴트(page fault)는 예외이지만 항상 치명적인 애플리케이션 버그라고 볼 수 없는 이유를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.interrupt-exception-system-call"
@@ -485,7 +485,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.interrupt-exception-system-call.q4",
     "promptMarkdown": "RISC-V `ECALL`을 이용한 시스템 콜을 `애플리케이션 의미 → OS ABI → ISA 메커니즘` 세 층으로 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.interrupt-exception-system-call"
@@ -498,7 +498,7 @@
     "contentKey": "operating-systems.core.kernel-boundary.interrupt-exception-system-call.q5",
     "promptMarkdown": "공통 트랩 진입 코드가 타이머 인터럽트와 페이지 폴트를 모두 받을 수 있다고 하자. 처리기가 원인을 구분하지 않으면 어떤 문제가 생길 수 있는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "operating-systems.core.kernel-boundary.interrupt-exception-system-call"

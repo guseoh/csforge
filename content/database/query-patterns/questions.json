@@ -4,7 +4,7 @@
     "contentKey": "database.core.query-patterns.offset-pagination.q1",
     "promptMarkdown": "큰 `OFFSET`에서 비용이 커지는 직접 원인을 한 구절로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.query-patterns.offset-pagination"
@@ -27,7 +27,7 @@
     "contentKey": "database.core.query-patterns.offset-pagination.q2",
     "promptMarkdown": "페이지 1 조회 후 앞쪽에 새 행이 여러 개 삽입되면 OFFSET 기반 페이지 2에서 중복·누락이 생길 수 있는 이유는?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.query-patterns.offset-pagination"
@@ -40,7 +40,7 @@
     "contentKey": "database.core.query-patterns.keyset-pagination.q1",
     "promptMarkdown": "`ORDER BY created_at DESC, id DESC`에서 Keyset 커서에 `created_at`과 함께 넣어야 할 동률 해소 기준은?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.query-patterns.keyset-pagination"
@@ -59,7 +59,7 @@
     "contentKey": "database.core.query-patterns.keyset-pagination.q2",
     "promptMarkdown": "다음 페이지네이션 계약을 생각하자.\n\n- 정렬: `ORDER BY created_at DESC, id DESC`\n- 현재 커서: `created_at`만 저장\n- 다음 페이지 조건: `created_at < :cursorCreatedAt`\n\n질문: 이 조건만으로 충분하지 않을 수 있는 상황을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.query-patterns.keyset-pagination"
@@ -72,7 +72,7 @@
     "contentKey": "database.core.query-patterns.batch-n-plus-one.q1",
     "promptMarkdown": "100개 주문 조회 후 회원을 주문마다 1번씩 조회한다. 각 회원 쿼리가 1ms라도 전체가 느려질 수 있는 이유를 DB 왕복 관점에서 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.query-patterns.batch-n-plus-one"
@@ -85,7 +85,7 @@
     "contentKey": "database.core.query-patterns.batch-n-plus-one.q2",
     "promptMarkdown": "주문 20개를 페이지로 조회하면서 각 주문의 항목 컬렉션을 fetch join해 한 SQL로 만들면 항상 더 좋은가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.query-patterns.batch-n-plus-one"
@@ -98,7 +98,7 @@
     "contentKey": "database.core.query-patterns.offset-pagination.q3",
     "promptMarkdown": "다음 `EXPLAIN (ANALYZE, BUFFERS)` 출력이 깊은 페이지(`OFFSET 100000`)에서 느려지는 근본적인 이유는?\n```sql\nSELECT id, title, created_at\nFROM articles\nORDER BY created_at DESC, id DESC\nLIMIT 20 OFFSET 100000;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.query-patterns.offset-pagination"
@@ -137,7 +137,7 @@
     "contentKey": "database.core.query-patterns.offset-pagination.q4",
     "promptMarkdown": "무한 스크롤 피드 API가 `OFFSET` 기반으로 동작 중이다. 사용자가 1페이지(최신 20건)를 보는 동안 맨 앞에 새 게시글 3건이 `INSERT`된 뒤 2페이지(`OFFSET 20 LIMIT 20`)를 요청하면 어떤 현상이 발생하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.query-patterns.offset-pagination",
@@ -177,7 +177,7 @@
     "contentKey": "database.core.query-patterns.keyset-pagination.q3",
     "promptMarkdown": "정렬 기준이 `ORDER BY created_at DESC, id DESC`이고 `(created_at DESC, id DESC)` 복합 인덱스가 있다. 이전 페이지 마지막 행의 커서 `(:cursorAt, :cursorId)` 다음 페이지를 조회하는 가장 정확하고 인덱스 친화적인 PostgreSQL `WHERE` 절은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.query-patterns.keyset-pagination"
@@ -216,7 +216,7 @@
     "contentKey": "database.core.query-patterns.keyset-pagination.q4",
     "promptMarkdown": "Keyset(Cursor) 페이지네이션이 Offset 페이지네이션보다 불리하거나 trade-off로 고려해야 하는 기능 요구사항은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.query-patterns.keyset-pagination"
@@ -255,7 +255,7 @@
     "contentKey": "database.core.query-patterns.batch-n-plus-one.q3",
     "promptMarkdown": "부모 `orders` 20건을 페이지 조회한 뒤 각 주문의 `order_items` 컬렉션(주문당 평균 5건)을 N+1 없이 가져오면서 DB 페이징 정확도와 메모리 안전성을 모두 지키는 가장 표준적인 2단계 패턴은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.query-patterns.batch-n-plus-one"
@@ -294,7 +294,7 @@
     "contentKey": "database.core.query-patterns.batch-n-plus-one.q4",
     "promptMarkdown": "배치 임포트 작업에서 10,000건의 행을 삽입할 때 건별 `INSERT` 10,000번 대신 청크 단위(예: 500건씩) 다중 행 `INSERT`/JDBC batch로 묶어 실행할 때 얻는 핵심 이점과 주의점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.query-patterns.batch-n-plus-one"

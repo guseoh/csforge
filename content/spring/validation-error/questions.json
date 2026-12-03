@@ -4,7 +4,7 @@
     "contentKey": "spring.core.validation-error.bean-validation.q1",
     "promptMarkdown": "다음 중 요청 DTO의 Bean Validation과 도메인 불변식을 가장 올바르게 구분한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.validation-error.bean-validation"
@@ -43,7 +43,7 @@
     "contentKey": "spring.core.validation-error.bean-validation.q2",
     "promptMarkdown": "회원가입에서 `existsByEmail=false`를 확인한 뒤 INSERT한다. 동시에 두 요청이 같은 email로 들어오면 애플리케이션 검증만으로 UNIQUE를 보장할 수 없는 이유와 보완책을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.validation-error.bean-validation"
@@ -56,7 +56,7 @@
     "contentKey": "spring.core.validation-error.binding-errors.q1",
     "promptMarkdown": "`page=abc`→`int page` 실패와 `page=0`→`@Min(1)` 실패의 유형을 순서대로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.validation-error.binding-errors"
@@ -74,7 +74,7 @@
     "contentKey": "spring.core.validation-error.binding-errors.q2",
     "promptMarkdown": "바인딩 오류 응답에 사용자가 입력한 비밀번호 값을 그대로 포함하는 구현이 위험한 이유와 대안을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.validation-error.binding-errors"
@@ -87,7 +87,7 @@
     "contentKey": "spring.core.validation-error.exception-handler.q1",
     "promptMarkdown": "`OrderNotFoundException`을 404로 변환하는 책임을 API 예외 처리기에 두는 장점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.validation-error.exception-handler"
@@ -126,7 +126,7 @@
     "contentKey": "spring.core.validation-error.exception-handler.q2",
     "promptMarkdown": "전역 `@ExceptionHandler(Exception.class)`가 모든 오류를 400 `INVALID_REQUEST`로 바꾼다. 운영상 어떤 문제가 생길 수 있는지 두 가지 이상 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.validation-error.exception-handler"
@@ -139,7 +139,7 @@
     "contentKey": "spring.core.validation-error.bean-validation.q3",
     "promptMarkdown": "다음 컨트롤러에서 `request`의 `@NotBlank` 검증이 전혀 실행되지 않고 `title = \"\"`인 상태로 서비스가 호출되었다. 가장 직접적인 원인은?\n```java\npublic record CreatePostRequest(@NotBlank String title) { }\n\n@PostMapping(\"/api/posts\")\npublic PostResponse create(@RequestBody CreatePostRequest request) {\n    return postService.create(request.title());\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.validation-error.bean-validation"
@@ -178,7 +178,7 @@
     "contentKey": "spring.core.validation-error.bean-validation.q4",
     "promptMarkdown": "주문 취소 규칙 중 “이미 배송 중(`SHIPPED`)인 주문은 취소할 수 없다”는 불변식을 어디에 두는 것이 가장 적절한가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.validation-error.bean-validation"
@@ -217,7 +217,7 @@
     "contentKey": "spring.core.validation-error.binding-errors.q3",
     "promptMarkdown": "다음 엔드포인트에 `GET /api/orders?page=abc` 요청이 들어왔을 때 발생하는 예외와 단계로 가장 정확한 것은?\n```java\n@GetMapping(\"/api/orders\")\npublic PageResponse list(@RequestParam @Min(1) int page) { ... }\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.validation-error.binding-errors"
@@ -256,7 +256,7 @@
     "contentKey": "spring.core.validation-error.binding-errors.q4",
     "promptMarkdown": "바인딩 오류 응답을 설계할 때 `FieldError.getRejectedValue()`를 그대로 JSON 응답과 INFO 로그에 남기지 말아야 하는 가장 중요한 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.validation-error.binding-errors"
@@ -295,7 +295,7 @@
     "contentKey": "spring.core.validation-error.exception-handler.q3",
     "promptMarkdown": "다음 코드에서 `orderService.place()`가 DB INSERT 후 `OrderLimitExceededException`(Checked Exception)을 던졌고 `@RestControllerAdvice`가 이를 잡아 `409 Conflict`를 반환했다. 별도 `rollbackFor` 설정이 없을 때 DB 상태는?\n```java\n@Transactional\npublic void place(OrderCommand cmd) throws OrderLimitExceededException {\n    orderRepository.save(Order.from(cmd));\n    throw new OrderLimitExceededException();\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.validation-error.exception-handler",
@@ -335,7 +335,7 @@
     "contentKey": "spring.core.validation-error.exception-handler.q4",
     "promptMarkdown": "전역 예외 처리기에 `@ExceptionHandler(Exception.class)`를 둘 때 운영 관측성과 API 계약을 동시에 지키기 위한 가장 올바른 구현은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "spring.core.validation-error.exception-handler"

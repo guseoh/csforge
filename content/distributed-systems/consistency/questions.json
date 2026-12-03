@@ -4,7 +4,7 @@
     "contentKey": "distributed.core.consistency.replication-models.q1",
     "promptMarkdown": "다음 두 복제 방식을 비교할 때 반드시 확인해야 하는 핵심 절충과 실제 계약은 무엇인가?\n\n- 동기 복제(synchronous replication)\n- 비동기 복제(asynchronous replication)",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.consistency.replication-models"
@@ -17,7 +17,7 @@
     "contentKey": "distributed.core.consistency.replication-models.q2",
     "promptMarkdown": "사용자가 프로필을 수정한 직후 복제 노드에서 이전 프로필을 읽었다. 어떤 보장이 부족한 것이며 읽기 경로를 어떻게 설계할 수 있는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.consistency.replication-models"
@@ -30,7 +30,7 @@
     "contentKey": "distributed.core.consistency.replication-models.q3",
     "promptMarkdown": "두 리전에 같은 데이터를 복제하는 서비스를 설계한다. 다음 두 정책을 비교하라.\n\n- 각 리전에서 독립적으로 쓰기를 받아 나중에 충돌을 조정한다.\n- 한 쓰기 경로에서 먼저 성공을 확정하고 다른 리전은 복제로 따라오게 한다.\n\n사용자에게 보이는 최신성, 쓰기 가용성, 복제 지연, 장애 전환 후 복구 관점에서 어떤 데이터에 어느 정책이 적합한지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.consistency.replication-models"
@@ -43,7 +43,7 @@
     "contentKey": "distributed.core.consistency.quorum-conflict.q1",
     "promptMarkdown": "고정된 N개 복제본에서 읽기 정족수 크기가 R, 쓰기 정족수 크기가 W일 때 `R + W > N`이 직접 보장하는 집합 성질은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.consistency.quorum-conflict"
@@ -82,7 +82,7 @@
     "contentKey": "distributed.core.consistency.quorum-conflict.q2",
     "promptMarkdown": "가용성을 위해 동시 버전을 허용하는 복제 저장소에서 서로 다른 재고 수정이 충돌했다. 마지막 쓰기 우선(last-write-wins)으로 무조건 덮어쓸 때 생길 수 있는 문제와 대안은 무엇인가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.consistency.quorum-conflict"
@@ -95,7 +95,7 @@
     "contentKey": "distributed.core.consistency.quorum-conflict.q3",
     "promptMarkdown": "다음 두 모델을 같은 것으로 설명하면 안 되는 이유를 비교하라.\n\n- Dynamo 방식의 N/R/W 정족수\n- Raft/etcd 같은 합의 프로토콜의 다수결 정족수\n\n실패 범위, 복구, 충돌 처리 관점을 포함해야 한다.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.consistency.quorum-conflict"
@@ -108,7 +108,7 @@
     "contentKey": "distributed.core.consistency.leader-election.q1",
     "promptMarkdown": "단일 리더 조정에서 보호하려는 핵심 안전성 목표로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.consistency.leader-election"
@@ -147,7 +147,7 @@
     "contentKey": "distributed.core.consistency.leader-election.q2",
     "promptMarkdown": "Raft 계열 클러스터에서 다음 순서로 상태가 변했다.\n\n1. 이전 리더에 쓰기 요청이 전송된다.\n2. 직후 새 리더 선출이 시작된다.\n3. 클라이언트는 시간 초과를 받는다.\n\n복제 상태의 결과와 클러스터 밖 부수 효과를 각각 어떻게 판단해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.consistency.leader-election"
@@ -160,7 +160,7 @@
     "contentKey": "distributed.core.consistency.leader-election.q3",
     "promptMarkdown": "Raft 같은 합의 시스템에서 다음 역할을 구분해 설명하라.\n\n- 하트비트와 선출 시간 초과\n- 다수결과 term\n- 리더 선출과 복제 로그 커밋\n- 클러스터 밖 부수 효과를 위한 외부 펜싱",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.consistency.leader-election"
@@ -173,7 +173,7 @@
     "contentKey": "distributed.core.consistency.replication-models.q4",
     "promptMarkdown": "단일 리더(Single-Leader) 비동기 복제와 다중 리더(Multi-Leader) 리전 간 복제를 비교할 때, 다중 리더에서 가장 크게 증가하는 설계 복잡도는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.consistency.replication-models"
@@ -212,7 +212,7 @@
     "contentKey": "distributed.core.consistency.replication-models.q5",
     "promptMarkdown": "사용자가 댓글을 수정한 직후 새로고침했을 때 이전 댓글이 보였다가, 다시 새로고침하니 수정된 댓글이 보이고, 세 번째 새로고침에서 다시 이전 댓글이 보였다. 이 현상이 깨뜨린 일관성 보장의 이름은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.consistency.replication-models"
@@ -251,7 +251,7 @@
     "contentKey": "distributed.core.consistency.quorum-conflict.q4",
     "promptMarkdown": "리더 없는(Leaderless) 복제 저장소에서 `N=3, W=2, R=2`로 설정해 `R + W > N` 조건을 만족시켰다. 그런데도 항상 선형화 가능성(Linearizability)이 보장되지 않는 대표 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.consistency.quorum-conflict"
@@ -290,7 +290,7 @@
     "contentKey": "distributed.core.consistency.quorum-conflict.q5",
     "promptMarkdown": "동시 수정 충돌 해결 방식으로 타임스탬프 기반 Last-Write-Wins(LWW)를 쇼핑몰 장바구니나 재고 수량에 그대로 적용했을 때 발생하는 가장 큰 위험은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.consistency.quorum-conflict"
@@ -329,7 +329,7 @@
     "contentKey": "distributed.core.consistency.leader-election.q4",
     "promptMarkdown": "5대 노드로 구성된 Raft/etcd 합의 클러스터가 정상적으로 리더를 선출하고 쓰기를 커밋하기 위해 필요한 최소 가용 노드 수(과반수 정족수)와 허용 가능한 최대 동시 장애 노드 수는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.consistency.leader-election"
@@ -368,7 +368,7 @@
     "contentKey": "distributed.core.consistency.leader-election.q5",
     "promptMarkdown": "Raft 클러스터에서 이전 term `T=4`의 리더였던 노드가 네트워크 분할에서 복구되어 `T=6`인 새 리더로부터 AppendEntries RPC를 수신했다. 구 리더의 올바른 동작은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "distributed.core.consistency.leader-election"

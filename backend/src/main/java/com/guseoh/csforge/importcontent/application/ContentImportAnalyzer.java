@@ -13,6 +13,7 @@ import com.guseoh.csforge.learning.domain.Concept;
 import com.guseoh.csforge.learning.domain.Reference;
 import com.guseoh.csforge.learning.domain.Topic;
 import com.guseoh.csforge.question.domain.Question;
+import com.guseoh.csforge.question.domain.QuestionDifficulty;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -153,7 +154,7 @@ public class ContentImportAnalyzer {
             Question question = (Question) existing;
             diff(result, "promptMarkdown", question.getPromptMarkdown(), item.promptMarkdown());
             diff(result, "questionType", question.getQuestionType(), item.questionType());
-            diff(result, "difficulty", question.getDifficulty(), item.difficulty());
+            diff(result, "difficulty", question.getDifficulty(), QuestionDifficulty.parse(item.difficulty()));
             diff(result, "status", question.getStatus(), item.status());
             diff(result, "explanationMarkdown", question.getExplanationMarkdown(), item.explanationMarkdown());
             if (!QuestionStructureComparator.matches(item, question)) {

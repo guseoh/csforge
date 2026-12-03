@@ -20,7 +20,7 @@ class ShortAnswerGradingStrategyTest {
     @Test
     void trimsAndIgnoresCaseButStillRequiresAnExactMatch() {
         Question question = Question.createDraft("grading-contract", "Prompt", QuestionType.SHORT_ANSWER,
-                QuestionDifficulty.EASY, "Explanation");
+                QuestionDifficulty.LEVEL_2, "Explanation");
         question.addAcceptedAnswer("Exact answer");
 
         assertTrue(grade(question, "  EXACT ANSWER  "));
@@ -31,7 +31,7 @@ class ShortAnswerGradingStrategyTest {
     @Test
     void normalizesSurroundingBackticksHyphensUnderscoresAndRepeatedSpaces() {
         Question question = Question.createDraft("grading-normalized", "Prompt", QuestionType.SHORT_ANSWER,
-                QuestionDifficulty.EASY, "Explanation");
+                QuestionDifficulty.LEVEL_2, "Explanation");
         question.addAcceptedAnswer("REPEATABLE READ");
 
         assertTrue(grade(question, "`REPEATABLE READ`"));
@@ -71,7 +71,7 @@ class ShortAnswerGradingStrategyTest {
 
     private Question shortAnswer(String key, String... acceptedAnswers) {
         Question question = Question.createDraft(key, "Prompt", QuestionType.SHORT_ANSWER,
-                QuestionDifficulty.EASY, "Explanation");
+                QuestionDifficulty.LEVEL_2, "Explanation");
         for (String acceptedAnswer : acceptedAnswers) {
             question.addAcceptedAnswer(acceptedAnswer);
         }

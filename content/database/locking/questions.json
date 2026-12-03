@@ -4,7 +4,7 @@
     "contentKey": "database.core.locking.row-lock.q1",
     "promptMarkdown": "T1이 특정 행을 UPDATE해 행 잠금을 보유 중이다. T2의 일반 SELECT도 반드시 T1이 커밋할 때까지 대기한다고 볼 수 있는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.locking.row-lock"
@@ -43,7 +43,7 @@
     "contentKey": "database.core.locking.row-lock.q2",
     "promptMarkdown": "T1이 한 행의 `FOR UPDATE` 잠금을 보유한 상태에서 T2도 같은 행에 `SELECT ... FOR UPDATE` 또는 충돌하는 `UPDATE`를 시도하면, T2의 일반적인 동작을 짧게 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.locking.row-lock"
@@ -62,7 +62,7 @@
     "contentKey": "database.core.locking.deadlock.q1",
     "promptMarkdown": "반대 순서로 잠금을 획득해 반복되는 교착 상태(deadlock)를 줄이는 가장 직접적인 규칙을 한 구절로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.locking.deadlock"
@@ -83,7 +83,7 @@
     "contentKey": "database.core.locking.deadlock.q2",
     "promptMarkdown": "교착 상태로 한 트랜잭션이 중단되었다. 마지막 SQL만 재실행하는 것과 트랜잭션 전체를 재시도하는 것 중 무엇을 우선 검토해야 하며 왜 그런가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.locking.deadlock"
@@ -96,7 +96,7 @@
     "contentKey": "database.core.locking.pessimistic.q1",
     "promptMarkdown": "충돌은 드문데 모든 요청이 `SELECT FOR UPDATE` 후 외부 API를 5초 호출한다. 이 설계의 주요 비용은?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.locking.pessimistic"
@@ -109,7 +109,7 @@
     "contentKey": "database.core.locking.pessimistic.q2",
     "promptMarkdown": "재고 충돌이 드물고 충돌 시 사용자에게 재시도 안내가 가능하다면, 매 요청을 선점 잠금으로 직렬화하기 전에 비교할 대안은 무엇인가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.locking.pessimistic"
@@ -122,7 +122,7 @@
     "contentKey": "database.core.locking.row-lock.q3",
     "promptMarkdown": "PostgreSQL에서 T1이 `UPDATE orders SET status = 'PAID' WHERE id = 10;` 실행 후 아직 커밋하지 않았다. 이때 T2가 실행하는 다음 SQL 중 T1의 커밋을 기다리며 **블로킹되는** 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.locking.row-lock"
@@ -161,7 +161,7 @@
     "contentKey": "database.core.locking.row-lock.q4",
     "promptMarkdown": "PostgreSQL에서 여러 워커 프로세스가 `outbox_events` 테이블에서 미처리 이벤트를 중복 없이 가져가려 한다. 다른 워커가 이미 잠근 행을 기다리지 않고 즉시 다음 행을 집어 가는 잠금 절은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.locking.row-lock",
@@ -201,7 +201,7 @@
     "contentKey": "database.core.locking.deadlock.q3",
     "promptMarkdown": "계좌 이체 API에서 T1은 `(from=1, to=2)` 순서로, T2는 `(from=2, to=1)` 순서로 `SELECT ... FOR UPDATE`를 실행해 교착 상태(Deadlock)가 반복 발생한다. 가장 직접적인 해결 코드는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.locking.deadlock"
@@ -240,7 +240,7 @@
     "contentKey": "database.core.locking.deadlock.q4",
     "promptMarkdown": "배치 작업이 `UPDATE orders SET ... WHERE id IN (...)`을 임의 순서로 실행하다가 다른 트랜잭션과 데드락으로 한쪽이 중단되었다(`SQLSTATE 40P01`). DB와 애플리케이션의 동작으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.locking.deadlock"
@@ -279,7 +279,7 @@
     "contentKey": "database.core.locking.pessimistic.q3",
     "promptMarkdown": "선착순 쿠폰(잔여 100장)을 동시에 1,000명이 요청하는 상황과, 일반 사용자 프로필(본인만 가끔 수정)을 수정하는 상황에 각각 가장 적합한 동시성 제어 조합은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.locking.pessimistic",
@@ -319,7 +319,7 @@
     "contentKey": "database.core.locking.pessimistic.q4",
     "promptMarkdown": "쿠폰 테이블에 아직 존재하지 않는 `coupon_code = 'NEW2026'`을 중복 생성하지 않기 위해 `SELECT * FROM coupon WHERE code = 'NEW2026' FOR UPDATE;`를 먼저 실행한 뒤 없으면 `INSERT`하려 한다. 이 방식이 실패하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.locking.pessimistic",

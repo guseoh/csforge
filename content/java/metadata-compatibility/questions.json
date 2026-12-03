@@ -4,7 +4,7 @@
     "contentKey": "java.core.metadata-compatibility.reflection-class-api.q1",
     "promptMarkdown": "리플렉션 API로 조사할 수 있는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.reflection-class-api"
@@ -43,7 +43,7 @@
     "contentKey": "java.core.metadata-compatibility.reflection-class-api.q2",
     "promptMarkdown": "getDeclaredMethods()와 getMethods()를 구분해야 하는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.reflection-class-api"
@@ -82,7 +82,7 @@
     "contentKey": "java.core.metadata-compatibility.reflection-class-api.q3",
     "promptMarkdown": "Method.invoke의 반환값을 다룰 때 필요한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.reflection-class-api"
@@ -121,7 +121,7 @@
     "contentKey": "java.core.metadata-compatibility.reflection-class-api.q4",
     "promptMarkdown": "setAccessible(true)에 대한 정확한 설명은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.reflection-class-api"
@@ -160,7 +160,7 @@
     "contentKey": "java.core.metadata-compatibility.reflection-class-api.q5",
     "promptMarkdown": "플러그인 설정에 메서드 이름 문자열을 저장해 시작에서 getDeclaredMethod로 찾는다. 라이브러리가 메서드 이름을 바꾸면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.reflection-class-api"
@@ -199,7 +199,7 @@
     "contentKey": "java.core.metadata-compatibility.reflection-class-api.q6",
     "promptMarkdown": "명명 모듈의 private 메서드를 호출하려고 먼저 setAccessible(true)를 실행했지만 InaccessibleObjectException이 발생했다. 가장 타당한 분석은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.reflection-class-api"
@@ -238,7 +238,7 @@
     "contentKey": "java.core.metadata-compatibility.annotations-retention-target.q1",
     "promptMarkdown": "@Retention(RUNTIME)의 의미는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.annotations-retention-target"
@@ -277,7 +277,7 @@
     "contentKey": "java.core.metadata-compatibility.annotations-retention-target.q2",
     "promptMarkdown": "@Target의 역할은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.annotations-retention-target"
@@ -316,7 +316,7 @@
     "contentKey": "java.core.metadata-compatibility.annotations-retention-target.q3",
     "promptMarkdown": "SOURCE retention 애너테이션에 대한 설명으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.annotations-retention-target"
@@ -355,7 +355,7 @@
     "contentKey": "java.core.metadata-compatibility.annotations-retention-target.q4",
     "promptMarkdown": "애너테이션 인터페이스에 붙은 @Target과 @Retention은 무엇인가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.annotations-retention-target"
@@ -394,7 +394,7 @@
     "contentKey": "java.core.metadata-compatibility.annotations-retention-target.q5",
     "promptMarkdown": "실행 시점 프레임워크가 @Audited를 getAnnotation으로 조회하지만 @Audited의 retention이 CLASS다. 가장 가능성 높은 결과는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.annotations-retention-target"
@@ -433,7 +433,7 @@
     "contentKey": "java.core.metadata-compatibility.annotations-retention-target.q6",
     "promptMarkdown": "`@Target(METHOD)` 애너테이션을 필드에 붙인 소스와 `@Retention(RUNTIME)` 애너테이션을 비교할 때 정확한 결론은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.annotations-retention-target"
@@ -472,7 +472,7 @@
     "contentKey": "java.core.metadata-compatibility.dynamic-proxy-invocationhandler.q1",
     "promptMarkdown": "JDK 동적 프록시가 직접 구현하는 대상은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.dynamic-proxy-invocationhandler"
@@ -511,7 +511,7 @@
     "contentKey": "java.core.metadata-compatibility.dynamic-proxy-invocationhandler.q2",
     "promptMarkdown": "프록시 메서드 호출이 전달되는 콜백은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.dynamic-proxy-invocationhandler"
@@ -550,7 +550,7 @@
     "contentKey": "java.core.metadata-compatibility.dynamic-proxy-invocationhandler.q3",
     "promptMarkdown": "InvocationHandler.invoke이 받은 핵심 정보는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.dynamic-proxy-invocationhandler"
@@ -589,7 +589,7 @@
     "contentKey": "java.core.metadata-compatibility.dynamic-proxy-invocationhandler.q4",
     "promptMarkdown": "JDK 동적 프록시와 구체 클래스 상속의 차이는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.dynamic-proxy-invocationhandler"
@@ -628,7 +628,7 @@
     "contentKey": "java.core.metadata-compatibility.dynamic-proxy-invocationhandler.q5",
     "promptMarkdown": "핸들러가 `method.invoke(target, args)`를 호출하고 대상 메서드가 검사 예외를 던졌다. 설계에서 고려할 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.dynamic-proxy-invocationhandler"
@@ -667,7 +667,7 @@
     "contentKey": "java.core.metadata-compatibility.dynamic-proxy-invocationhandler.q6",
     "promptMarkdown": "JDK 동적 프록시가 같은 시그니처의 메서드를 가진 두 인터페이스를 함께 구현합니다. 호출자가 어느 인터페이스 타입의 참조로 프록시를 호출했는지 `InvocationHandler`가 받은 `Method`만으로 항상 알아낼 수 있나요?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.dynamic-proxy-invocationhandler"
@@ -706,7 +706,7 @@
     "contentKey": "java.core.metadata-compatibility.annotation-processing-vs-reflection.q1",
     "promptMarkdown": "애너테이션 처리가 주로 실행되는 시점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.annotation-processing-vs-reflection"
@@ -745,7 +745,7 @@
     "contentKey": "java.core.metadata-compatibility.annotation-processing-vs-reflection.q2",
     "promptMarkdown": "리플렉션이 주로 다루는 대상은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.annotation-processing-vs-reflection"
@@ -784,7 +784,7 @@
     "contentKey": "java.core.metadata-compatibility.annotation-processing-vs-reflection.q3",
     "promptMarkdown": "애너테이션 프로세서의 대표 산출물은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.annotation-processing-vs-reflection"
@@ -823,7 +823,7 @@
     "contentKey": "java.core.metadata-compatibility.annotation-processing-vs-reflection.q4",
     "promptMarkdown": "빌드 시 프로세서가 @Generate를 보고 Helper.java를 만들었지만, 실행 시점 리플렉션으로 @Generate를 찾으려 하니 null이었다. 가능한 설명은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.annotation-processing-vs-reflection"
@@ -862,7 +862,7 @@
     "contentKey": "java.core.metadata-compatibility.serialization-contract-risk.q1",
     "promptMarkdown": "transient 필드의 기본 직렬화 의미는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.serialization-contract-risk"
@@ -901,7 +901,7 @@
     "contentKey": "java.core.metadata-compatibility.serialization-contract-risk.q2",
     "promptMarkdown": "serialVersionUID가 관련된 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.serialization-contract-risk"
@@ -940,7 +940,7 @@
     "contentKey": "java.core.metadata-compatibility.serialization-contract-risk.q3",
     "promptMarkdown": "Serializable 객체 그래프에 non-transient 필드가 serializable하지 않으면?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.serialization-contract-risk"
@@ -979,7 +979,7 @@
     "contentKey": "java.core.metadata-compatibility.serialization-contract-risk.q4",
     "promptMarkdown": "v2에서 필드를 transient로 바꾸고 serialVersionUID를 유지했다. 기존 스트림을 읽은 뒤 코드가 그 필드의 non-null을 가정한다. 무엇을 점검해야 하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.serialization-contract-risk"
@@ -1018,7 +1018,7 @@
     "contentKey": "java.core.metadata-compatibility.jpms-classpath-modulepath.q1",
     "promptMarkdown": "`module-info.java`의 requires가 표현하는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.jpms-classpath-modulepath"
@@ -1057,7 +1057,7 @@
     "contentKey": "java.core.metadata-compatibility.jpms-classpath-modulepath.q2",
     "promptMarkdown": "exports의 기본 역할은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.jpms-classpath-modulepath"
@@ -1096,7 +1096,7 @@
     "contentKey": "java.core.metadata-compatibility.jpms-classpath-modulepath.q3",
     "promptMarkdown": "클래스패스의 일반 클래스가 속할 수 있는 모듈은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.jpms-classpath-modulepath"
@@ -1135,7 +1135,7 @@
     "contentKey": "java.core.metadata-compatibility.jpms-classpath-modulepath.q4",
     "promptMarkdown": "이름 있는 모듈 app이 라이브러리.api를 requires했지만 라이브러리의 패키지가 exports되지 않았다. 클래스가 public이어도 접근이 실패할 수 있는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.jpms-classpath-modulepath"
@@ -1174,7 +1174,7 @@
     "contentKey": "java.core.metadata-compatibility.binary-compatibility-api-evolution.q1",
     "promptMarkdown": "소스 호환성이 묻는 질문은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.binary-compatibility-api-evolution"
@@ -1213,7 +1213,7 @@
     "contentKey": "java.core.metadata-compatibility.binary-compatibility-api-evolution.q2",
     "promptMarkdown": "바이너리 호환성이 묻는 질문은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.binary-compatibility-api-evolution"
@@ -1252,7 +1252,7 @@
     "contentKey": "java.core.metadata-compatibility.binary-compatibility-api-evolution.q3",
     "promptMarkdown": "기존 바이너리가 새 라이브러리에서 삭제된 메서드를 호출할 때 가능한 결과는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.binary-compatibility-api-evolution"
@@ -1291,7 +1291,7 @@
     "contentKey": "java.core.metadata-compatibility.binary-compatibility-api-evolution.q4",
     "promptMarkdown": "v2가 기존 메서드를 유지하면서 오버로드를 추가했다. 기존 클라이언트 클래스는 실행되지만 소스를 재컴파일한 클라이언트의 호출 결과가 달라졌다. 어떤 분석이 맞는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.binary-compatibility-api-evolution"
@@ -1330,7 +1330,7 @@
     "contentKey": "java.core.metadata-compatibility.binary-compatibility-api-evolution.q5",
     "promptMarkdown": "라이브러리 v2에서 public 메서드의 매개변수 타입을 바꾸고 기존 애플리케이션을 재컴파일하지 않았다. 배포 시 어떤 호환성 실패가 발생할 수 있으며 안전한 진화 방법은 무엇인가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.binary-compatibility-api-evolution"
@@ -1343,7 +1343,7 @@
     "contentKey": "java.core.metadata-compatibility.dynamic-proxy-invocationhandler.q7",
     "promptMarkdown": "JDK 동적 프록시가 `Service` 인터페이스 호출에 logging을 적용한다. 외부에서 `proxy.outer()`를 호출하면 핸들러가 실행되지만, 대상의 `outer()` 내부에서 `this.inner()`를 호출할 때는 `inner()` logging이 적용되지 않는다. 왜 이런 자기 호출이 프록시를 우회하는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.dynamic-proxy-invocationhandler"
@@ -1356,7 +1356,7 @@
     "contentKey": "java.core.metadata-compatibility.serialization-contract-risk.q5",
     "promptMarkdown": "외부 사용자가 보낸 Java 네이티브 직렬화 바이트 스트림을 그대로 `ObjectInputStream.readObject()`로 역직렬화하려 한다. `serialVersionUID`를 맞추면 안전하다고 볼 수 없는 이유와 신뢰할 수 없는 입력 경계에서 더 안전한 접근을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.serialization-contract-risk"
@@ -1369,7 +1369,7 @@
     "contentKey": "java.core.metadata-compatibility.jpms-classpath-modulepath.q5",
     "promptMarkdown": "모듈 A가 `com.example.model` 패키지를 `exports`해서 다른 모듈의 일반 코드에서 공개 API를 호출할 수 있다. 그런데 실행 시점 프레임워크가 비공개(private) 필드를 심층 리플렉션으로 읽으려 하자 실패했다. `exports`와 `opens`가 해결하는 접근 경계의 차이를 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.jpms-classpath-modulepath"
@@ -1382,7 +1382,7 @@
     "contentKey": "java.core.metadata-compatibility.binary-compatibility-api-evolution.q6",
     "promptMarkdown": "라이브러리에 `public static final int DEFAULT_TIMEOUT = 30;`이라는 컴파일 시점 상수가 있다. 이를 v2에서 60으로 바꾼 뒤 라이브러리 JAR만 교체했는데, 재컴파일하지 않은 기존 클라이언트가 여전히 30을 사용할 수 있다. 왜 이런 일이 가능한지와 공개 상수 값을 변경할 때의 호환성 주의를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.binary-compatibility-api-evolution"
@@ -1395,7 +1395,7 @@
     "contentKey": "java.core.metadata-compatibility.annotation-processing-vs-reflection.q8",
     "promptMarkdown": "Lombok/MapStruct 같은 컴파일 타임 애너테이션 프로세서(APT)와 Spring/Jackson의 런타임 리플렉션(Reflection) 방식의 동작 시점·성능·오류 발견 시점 트레이드오프를 비교하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.metadata-compatibility.annotation-processing-vs-reflection"

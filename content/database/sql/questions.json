@@ -4,7 +4,7 @@
     "contentKey": "database.core.sql.select-order.q1",
     "promptMarkdown": "`AVG(salary)` 같은 그룹 집계 결과를 조건으로 필터링할 때 사용하는 SQL 절은?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.sql.select-order"
@@ -21,7 +21,7 @@
     "contentKey": "database.core.sql.select-order.q2",
     "promptMarkdown": "`SELECT department, COUNT(*) AS n FROM employee GROUP BY department ORDER BY n DESC`에서 SELECT 별칭 `n`을 ORDER BY에서 사용할 수 있는 이유를 논리 처리 순서로 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.sql.select-order"
@@ -34,7 +34,7 @@
     "contentKey": "database.core.sql.join-semantics.q1",
     "promptMarkdown": "`LEFT JOIN orders o ... WHERE o.status='PAID'`에서 주문이 없는 회원이 사라지는 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.sql.join-semantics"
@@ -47,7 +47,7 @@
     "contentKey": "database.core.sql.join-semantics.q2",
     "promptMarkdown": "모든 회원을 표시하되 PAID 주문 금액만 합산하려 한다. `LEFT JOIN`의 status 조건을 WHERE에 둘 때와 ON에 둘 때 결과 의미가 어떻게 달라지는가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.sql.join-semantics"
@@ -60,7 +60,7 @@
     "contentKey": "database.core.sql.aggregate.q1",
     "promptMarkdown": "전체 주문 행이 100개이고 coupon_id가 NULL이 아닌 주문이 30개라면 `COUNT(*)`와 `COUNT(coupon_id)`는 각각 얼마인가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.sql.aggregate"
@@ -76,7 +76,7 @@
     "contentKey": "database.core.sql.aggregate.q2",
     "promptMarkdown": "회원별 총 주문액만 필요할 때와 주문별 행을 유지하면서 회원 총액도 함께 보여야 할 때 각각 GROUP BY 집계와 윈도 함수 중 무엇이 더 자연스러운가?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.sql.aggregate",
@@ -90,7 +90,7 @@
     "contentKey": "database.core.sql.window-function.q1",
     "promptMarkdown": "회원별 최신 주문 한 건을 고르기 위해 `ROW_NUMBER() OVER (PARTITION BY member_id ORDER BY created_at DESC)`를 썼다. created_at이 같은 주문이 있을 수 있을 때 어떤 문제가 있고 어떻게 보완할 수 있는가? 또한 같은 회원의 주문 `(id, 시각, 금액)`이 `(101, 10:00, 1000)`, `(102, 10:00, 2000)`, `(103, 10:01, 500)`일 때 `SUM(amount) OVER (PARTITION BY member_id ORDER BY created_at)`의 누적합과 `ORDER BY created_at, id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`의 누적합을 id별로 비교하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.sql.window-function"
@@ -103,7 +103,7 @@
     "contentKey": "database.core.sql.join-semantics.q3",
     "promptMarkdown": "**결과 예측 — PostgreSQL 16, 초기 데이터만 존재하고 동시 쓰기는 없습니다.** 아래 두 테이블의 행을 읽은 후 `SELECT` 결과를 `id` 오름차순으로 예측하세요.\n\n**members**: `id` = `1`, `2`, `3`\n\n**orders(id, member_id, status)**: `(100,1,'PAID')`, `(101,1,'CANCELLED')`, `(102,2,'CANCELLED')`\n\n```sql\nSELECT m.id, COUNT(o.id) AS paid_count\nFROM members m\nLEFT JOIN orders o\n  ON o.member_id = m.id AND o.status = 'PAID'\nGROUP BY m.id\nORDER BY m.id;\n```\n\n`ON`에서 결제 완료 주문과 매칭되지 않은 회원도 결과 행이 남는지, `COUNT(o.id)`가 `NULL`을 세는지를 나눠 생각하세요.",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.sql.join-semantics"
@@ -142,7 +142,7 @@
     "contentKey": "database.core.sql.select-order.q3",
     "promptMarkdown": "다음 SQL이 PostgreSQL에서 구문/실행 오류(`column \"total_paid\" does not exist`)를 내는 이유는?\n```sql\nSELECT member_id, SUM(amount) AS total_paid\nFROM orders\nWHERE total_paid >= 100000\nGROUP BY member_id;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.sql.select-order"
@@ -181,7 +181,7 @@
     "contentKey": "database.core.sql.select-order.q4",
     "promptMarkdown": "PostgreSQL에서 `SELECT` 절에 정의한 별칭(`AS avg_salary`)을 `ORDER BY avg_salary DESC`에서는 쓸 수 있지만 `HAVING avg_salary >= 5000`에서는 오류가 나는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.sql.select-order"
@@ -220,7 +220,7 @@
     "contentKey": "database.core.sql.join-semantics.q4",
     "promptMarkdown": "모든 회원(`members`)을 빠짐없이 보여 주면서 각 회원의 `'PAID'` 상태 주문만 연결하려 한다. 다음 두 쿼리의 결과 차이로 옳은 것은?\n```sql\n-- Q1\nSELECT m.id, o.id FROM members m\nLEFT JOIN orders o ON o.member_id = m.id AND o.status = 'PAID';\n\n-- Q2\nSELECT m.id, o.id FROM members m\nLEFT JOIN orders o ON o.member_id = m.id\nWHERE o.status = 'PAID';\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.sql.join-semantics"
@@ -259,7 +259,7 @@
     "contentKey": "database.core.sql.aggregate.q3",
     "promptMarkdown": "`orders` 테이블에 총 5행이 있고 `coupon_discount` 컬럼 값이 `(1000, 2000, NULL, NULL, 3000)`일 때, `COUNT(*)`, `COUNT(coupon_discount)`, `AVG(coupon_discount)`의 결과로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.sql.aggregate",
@@ -299,7 +299,7 @@
     "contentKey": "database.core.sql.aggregate.q4",
     "promptMarkdown": "PostgreSQL에서 한 번의 테이블 스캔으로 상태별 주문 건수(`paid_cnt`, `cancelled_cnt`)를 동시에 집계하는 가장 간결하고 표준적인 SQL 구문은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.sql.aggregate"
@@ -338,7 +338,7 @@
     "contentKey": "database.core.sql.window-function.q2",
     "promptMarkdown": "다음 두 점수가 동률(`100, 100, 90`)일 때 `ROW_NUMBER()`, `RANK()`, `DENSE_RANK()`가 `ORDER BY score DESC`로 부여하는 순위 결과로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.sql.window-function"
@@ -377,7 +377,7 @@
     "contentKey": "database.core.sql.window-function.q3",
     "promptMarkdown": "다음 쿼리가 PostgreSQL에서 오류(`window functions are not allowed in WHERE`)를 내는 이유와 올바른 수정 방법은?\n```sql\nSELECT member_id, order_id, created_at\nFROM orders\nWHERE ROW_NUMBER() OVER (PARTITION BY member_id ORDER BY created_at DESC, order_id DESC) = 1;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.sql.window-function",
@@ -417,7 +417,7 @@
     "contentKey": "database.core.sql.window-function.q4",
     "promptMarkdown": "회원별 주문 목록의 각 행을 유지하면서, 해당 회원의 누적 주문 금액(`running_total`)을 날짜순으로 함께 출력하려 한다. 올바른 SQL 표현은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.sql.window-function"

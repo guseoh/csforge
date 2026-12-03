@@ -32,7 +32,7 @@ class ShortAnswerCanonicalSelfConsistencyTest {
         for (JsonNode node : canonicalShortAnswerQuestions()) {
             String key = node.path("contentKey").asString();
             Question question = Question.createDraft(key, "Prompt", QuestionType.SHORT_ANSWER,
-                    QuestionDifficulty.EASY, "Explanation");
+                    QuestionDifficulty.LEVEL_2, "Explanation");
             List<String> accepted = new ArrayList<>();
             node.path("acceptedAnswers").forEach(answer -> accepted.add(answer.asString()));
             accepted.forEach(question::addAcceptedAnswer);

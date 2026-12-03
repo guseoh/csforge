@@ -4,7 +4,7 @@
     "contentKey": "java.core.object-contracts.equals-contract.q1",
     "promptMarkdown": "equals 계약에 포함되지 않는 설명은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.equals-contract"
@@ -43,7 +43,7 @@
     "contentKey": "java.core.object-contracts.equals-contract.q2",
     "promptMarkdown": "다음 구현에서 대칭성이 깨질 수 있는 이유는?\n\n```java\nclass Money { int amount; public boolean equals(Object o) {\n  return o instanceof Money m && amount == m.amount;\n}}\nclass Voucher extends Money { String code; public boolean equals(Object o) {\n  return o instanceof Voucher v && super.equals(v) && code.equals(v.code);\n}}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.equals-contract"
@@ -82,7 +82,7 @@
     "contentKey": "java.core.object-contracts.equals-contract.q3",
     "promptMarkdown": "`equals`에서 `this == other`를 먼저 검사하는 효과는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.equals-contract"
@@ -121,7 +121,7 @@
     "contentKey": "java.core.object-contracts.equals-contract.q4",
     "promptMarkdown": "값 객체의 equals에 포함할 필드를 정하는 기준으로 가장 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.equals-contract"
@@ -160,7 +160,7 @@
     "contentKey": "java.core.object-contracts.equals-contract.q5",
     "promptMarkdown": "`getClass()` 기반 equals의 특징은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.equals-contract"
@@ -199,7 +199,7 @@
     "contentKey": "java.core.object-contracts.equals-contract.q6",
     "promptMarkdown": "좌표 값 객체의 x,y는 불변이고 distanceCache만 계산 과정에서 채워진다. 같은 x,y를 가진 a만 캐시를 채웠을 때에도 a.equals(b)가 true여야 한다. 적절한 equals 기준은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.equals-contract"
@@ -238,7 +238,7 @@
     "contentKey": "java.core.object-contracts.hashcode-contract.q1",
     "promptMarkdown": "hashCode 계약으로 옳은 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.hashcode-contract"
@@ -277,7 +277,7 @@
     "contentKey": "java.core.object-contracts.hashcode-contract.q2",
     "promptMarkdown": "객체의 hashCode를 파일에 영구 ID로 저장하고 다음 프로그램 실행에서도 같은 객체 값을 찾는 키로 사용하려 한다. Object.hashCode 계약에 맞는 판단은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.hashcode-contract"
@@ -316,7 +316,7 @@
     "contentKey": "java.core.object-contracts.hashcode-contract.q3",
     "promptMarkdown": "Email은 대소문자 차이를 무시한 값 동등성을 요구한다. 다음 구현에서 new Email(\"A\")와 new Email(\"a\")를 HashMap 키로 사용하려 한다. 문제와 계약을 유지하는 수정은? (toLowerCase(Locale.ROOT)는 이 예시의 정규화 규칙이다.)\n\n```java\nfinal class Email {\n  final String text;\n  Email(String text) { this.text = text; }\n  public boolean equals(Object o) {\n    return o instanceof Email e && text.toLowerCase(Locale.ROOT)\n      .equals(e.text.toLowerCase(Locale.ROOT));\n  }\n  public int hashCode() { return text.hashCode(); }\n}\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.hashcode-contract"
@@ -355,7 +355,7 @@
     "contentKey": "java.core.object-contracts.hashcode-contract.q4",
     "promptMarkdown": "equals가 id만 비교하는 객체에서 Objects.hash(id, label)을 사용했다. 같은 id에 label이 다른 두 객체에 관한 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.hashcode-contract"
@@ -394,7 +394,7 @@
     "contentKey": "java.core.object-contracts.hashcode-contract.q5",
     "promptMarkdown": "hashCode를 매번 다른 값으로 반환하면 가장 직접적으로 깨지는 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.hashcode-contract"
@@ -433,7 +433,7 @@
     "contentKey": "java.core.object-contracts.hashcode-contract.q6",
     "promptMarkdown": "equals는 불변 x,y를 모두 비교하지만 hashCode는 x만 반환한다. 이는 어떤 판단이 맞는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.hashcode-contract"
@@ -472,7 +472,7 @@
     "contentKey": "java.core.object-contracts.tostring-diagnostics.q1",
     "promptMarkdown": "toString의 가장 적절한 용도는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.tostring-diagnostics"
@@ -511,7 +511,7 @@
     "contentKey": "java.core.object-contracts.tostring-diagnostics.q2",
     "promptMarkdown": "toString에 넣지 않는 편이 좋은 정보는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.tostring-diagnostics"
@@ -550,7 +550,7 @@
     "contentKey": "java.core.object-contracts.tostring-diagnostics.q3",
     "promptMarkdown": "현재 객체와 소비자의 관계는 다음과 같다.\n\n- `Order.toString()`은 `Customer`를 출력한다.\n- `Customer.toString()`은 `orders`를 출력한다.\n- `Customer`에는 비밀 토큰이 있다.\n- 배치 코드는 현재 `toString()` 결과를 parsing한다.\n\n순환 참조 오류와 민감정보 노출을 막으면서 배치 호환성을 어떻게 관리해야 하는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.tostring-diagnostics"
@@ -589,7 +589,7 @@
     "contentKey": "java.core.object-contracts.tostring-diagnostics.q4",
     "promptMarkdown": "`toString`이 순환 참조 객체에서 주의할 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.tostring-diagnostics"
@@ -628,7 +628,7 @@
     "contentKey": "java.core.object-contracts.comparable-natural-order.q1",
     "promptMarkdown": "Comparable의 역할은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.comparable-natural-order"
@@ -667,7 +667,7 @@
     "contentKey": "java.core.object-contracts.comparable-natural-order.q2",
     "promptMarkdown": "compareTo가 0을 반환하면 TreeSet에서 일반적으로 어떤 의미가 되는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.comparable-natural-order"
@@ -706,7 +706,7 @@
     "contentKey": "java.core.object-contracts.comparable-natural-order.q3",
     "promptMarkdown": "Score의 compareTo가 아래와 같다. a.score=Integer.MAX_VALUE, b.score=-1일 때 양방향 비교와 수정으로 옳은 것은?\n\n```java\nreturn this.score - other.score;\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.comparable-natural-order"
@@ -745,7 +745,7 @@
     "contentKey": "java.core.object-contracts.comparable-natural-order.q4",
     "promptMarkdown": "자연 순서가 없는 Task에 어떤 화면은 기한순, 다른 화면은 title순 정렬을 요구한다. 어느 기준도 타입의 기본 순서로 정하지 않았다. 적절한 설계는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.comparable-natural-order"
@@ -784,7 +784,7 @@
     "contentKey": "java.core.object-contracts.comparable-natural-order.q5",
     "promptMarkdown": "compareTo와 equals가 일관되지 않은 타입을 TreeSet에 넣을 때 생길 수 있는 현상은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.comparable-natural-order"
@@ -823,7 +823,7 @@
     "contentKey": "java.core.object-contracts.comparator-custom-order.q1",
     "promptMarkdown": "Comparator가 필요한 대표 상황은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.comparator-custom-order"
@@ -862,7 +862,7 @@
     "contentKey": "java.core.object-contracts.comparator-custom-order.q2",
     "promptMarkdown": "다음 비교자의 장점은?\n\n```java\nComparator.comparingInt(Task::priority)\n    .thenComparing(Task::title);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.comparator-custom-order"
@@ -901,7 +901,7 @@
     "contentKey": "java.core.object-contracts.comparator-custom-order.q3",
     "promptMarkdown": "다음 숫자 비교자를 수정해야 하는 이유는?\n\n```java\n(a, b) -> a - b\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.comparator-custom-order"
@@ -940,7 +940,7 @@
     "contentKey": "java.core.object-contracts.comparator-custom-order.q4",
     "promptMarkdown": "객체에서 title을 추출하는 단계 없이, title 값 자체인 nullable String들을 자연 순서로 정렬하려 한다. null을 마지막으로 보내는 Comparator<String> 조합으로 적절한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.comparator-custom-order"
@@ -979,7 +979,7 @@
     "contentKey": "java.core.object-contracts.comparator-custom-order.q5",
     "promptMarkdown": "`Task` 정렬 요구는 다음과 같다.\n\n1. `priority` 내림차순\n2. 동률이면 `id` 오름차순\n3. 서로 다른 `id`는 `TreeSet`에 모두 보존\n\n현재 비교자는 `comparingInt(Task::priority).thenComparingInt(Task::id).reversed()`다. `priority=5`, `id=1,2`인 두 Task를 넣었을 때 원하는 계약과 수정은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.comparator-custom-order"
@@ -1018,7 +1018,7 @@
     "contentKey": "java.core.object-contracts.comparator-custom-order.q6",
     "promptMarkdown": "Comparator와 Comparable을 함께 사용할 때 옳은 설명은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.comparator-custom-order"
@@ -1057,7 +1057,7 @@
     "contentKey": "java.core.object-contracts.equals-contract.q7",
     "promptMarkdown": "DB 저장 전에는 `id == null`이고 저장 후 generated id가 채워지는 Entity가 있다. `equals`를 id만으로 구현하려 할 때 transient Entity 두 개를 어떻게 비교할지, 저장 전후 동일 객체의 동등성 의미가 바뀌는 문제를 포함해 왜 신중해야 하는지 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.equals-contract"
@@ -1070,7 +1070,7 @@
     "contentKey": "java.core.object-contracts.hashcode-contract.q7",
     "promptMarkdown": "`UserKey`의 `equals/hashCode`가 가변 `email`을 사용한다. 이 객체를 `HashSet`에 넣은 뒤 email을 변경하면 `set.contains(key)`가 false가 될 수 있는 이유를 해시 bucket 관점에서 설명하고, 해시 기반 컬렉션의 키에 적합한 상태 조건을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.hashcode-contract"
@@ -1083,7 +1083,7 @@
     "contentKey": "java.core.object-contracts.tostring-diagnostics.q5",
     "promptMarkdown": "JPA 엔티티의 `toString()`이 모든 연관관계 컬렉션을 순회해 출력한다. 단순 로그 한 줄을 남겼는데 지연 로딩으로 SQL이 여러 번 실행되고 양방향 연관관계에서는 재귀 위험도 생겼다. `toString`을 진단용 계약으로 설계할 때 어떤 정보를 포함하고 무엇을 피해야 하는지 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.tostring-diagnostics"
@@ -1096,7 +1096,7 @@
     "contentKey": "java.core.object-contracts.comparator-custom-order.q7",
     "promptMarkdown": "`TreeSet<Task>`가 `priority`를 기준으로 Comparator를 사용한다. Task를 Set에 넣은 뒤 그 Task의 우선순위를 변경했더니 순회 순서와 contains/remove 결과가 이상해질 수 있다. 정렬 컬렉션이 요구하는 비교 기준의 안정성과 해결 방법을 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.comparator-custom-order"
@@ -1109,7 +1109,7 @@
     "contentKey": "java.core.object-contracts.comparable-natural-order.q8",
     "promptMarkdown": "`BigDecimal`에서 `new BigDecimal(\"1.0\").equals(new BigDecimal(\"1.00\"))`은 `false`지만 `compareTo`는 `0`을 반환한다. 이 객체를 `HashSet`과 `TreeSet`에 각각 넣었을 때 달라지는 결과를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "java.core.object-contracts.comparable-natural-order"

@@ -4,7 +4,7 @@
     "contentKey": "security.core.session-cookie.session-id.q1",
     "promptMarkdown": "유효한 세션 ID는 보안상 어떤 성격의 값으로 취급해야 하는가?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.session-cookie.session-id"
@@ -22,7 +22,7 @@
     "contentKey": "security.core.session-cookie.cookie-flags.q1",
     "promptMarkdown": "`HttpOnly` 세션 쿠키를 쓰면 XSS가 발생해도 공격 스크립트가 사용자의 권한으로 `/orders` 요청을 보내는 것까지 막아 주는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.session-cookie.cookie-flags"
@@ -61,7 +61,7 @@
     "contentKey": "security.core.session-cookie.fixation-expiration.q1",
     "promptMarkdown": "세션 고정을 줄이기 위해 인증 성공 시 적용하는 대표 조치는?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.session-cookie.fixation-expiration"
@@ -79,7 +79,7 @@
     "contentKey": "security.core.session-cookie.session-id.q2",
     "promptMarkdown": "로그아웃 뒤 다음 상태가 함께 관측된다.\n\n- DB의 세션 기록: 삭제됨\n- 탈취된 세션 쿠키: 계속 인증에 성공함\n\n어떤 세션 상태와 폐기 경계를 확인해야 하는가?",
     "questionType": "SCENARIO",
-    "difficulty": "HARD",
+    "difficulty": "LEVEL_5",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.session-cookie.session-id"
@@ -92,7 +92,7 @@
     "contentKey": "security.core.session-cookie.fixation-expiration.q2",
     "promptMarkdown": "세션 쿠키에 `Max-Age=3600`을 설정했다고 사용자가 정확히 한 시간 뒤 반드시 로그아웃된다고 단정할 수 없는 이유는?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.session-cookie.fixation-expiration"
@@ -105,7 +105,7 @@
     "contentKey": "security.core.session-cookie.cookie-flags.q4",
     "promptMarkdown": "세션 ID 쿠키에 설정하는 `Secure`, `HttpOnly`, `SameSite=Lax` 세 속성의 방어 범위를 가장 정확하게 연결한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.session-cookie.cookie-flags"
@@ -144,7 +144,7 @@
     "contentKey": "security.core.session-cookie.cookie-flags.q5",
     "promptMarkdown": "`SameSite=Strict`와 `SameSite=Lax`의 실무적 차이로 가장 정확한 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.session-cookie.cookie-flags"
@@ -183,7 +183,7 @@
     "contentKey": "security.core.session-cookie.fixation-expiration.q4",
     "promptMarkdown": "세션 고정(Session Fixation) 공격의 동작 방식과 Spring Security의 기본 방어 메커니즘은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.session-cookie.fixation-expiration"
@@ -222,7 +222,7 @@
     "contentKey": "security.core.session-cookie.fixation-expiration.q5",
     "promptMarkdown": "세션 만료 정책에서 유휴 만료(Idle Timeout, 예: 30분) 외에 절대 만료(Absolute Timeout, 예: 12시간)를 함께 두는 보안 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.session-cookie.fixation-expiration"
@@ -261,7 +261,7 @@
     "contentKey": "security.core.session-cookie.session-id.q4",
     "promptMarkdown": "서버 세션(Session ID 쿠키) 방식이 무상태(Stateless) JWT 액세스 토큰 방식에 비해 가지는 가장 뚜렷한 보안·운영 장점은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.session-cookie.session-id"
@@ -300,7 +300,7 @@
     "contentKey": "security.core.session-cookie.session-id.q5",
     "promptMarkdown": "안전한 세션 ID 생성 요건으로 **가장 부적합한** 방식은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.session-cookie.session-id"

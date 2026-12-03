@@ -10,12 +10,12 @@ import {
 
 describe('wrong-note URL search state', () => {
   it('parses supported filters from URL values', () => {
-    expect(parseWrongNoteSearch({ page: '2', area: 'java', topic: '4', level: '2', difficulty: 'HARD', status: 'ACTIVE', review: 'DUE', analysis: 'COMPLETED', sort: 'WRONG_COUNT' })).toEqual({
+    expect(parseWrongNoteSearch({ page: '2', area: 'java', topic: '4', level: '2', difficulty: 'LEVEL_5', status: 'ACTIVE', review: 'DUE', analysis: 'COMPLETED', sort: 'WRONG_COUNT' })).toEqual({
       page: 2,
       area: 'java',
       topic: '4',
       level: '2',
-      difficulty: 'HARD',
+      difficulty: 'LEVEL_5',
       status: 'ACTIVE',
       review: 'DUE',
       analysis: 'COMPLETED',
@@ -47,7 +47,7 @@ describe('wrong-note URL search state', () => {
   })
 
   it('clears topic and resets page when area changes', () => {
-    const current = { ...defaultWrongNoteSearch, page: 2, area: 'java', topic: '4', difficulty: 'HARD' }
+    const current = { ...defaultWrongNoteSearch, page: 2, area: 'java', topic: '4', difficulty: 'LEVEL_5' }
     expect(withWrongNoteArea(current, 'spring')).toEqual({
       ...current,
       page: 0,
@@ -62,7 +62,7 @@ describe('wrong-note URL search state', () => {
       area: 'java',
       topic: '4',
       level: '2',
-      difficulty: 'HARD',
+      difficulty: 'LEVEL_5',
       status: 'ACTIVE',
       review: 'DUE',
       analysis: 'FAILED',

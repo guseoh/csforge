@@ -23,7 +23,7 @@ import { useIdempotencyKey } from '../lib/use-idempotency-key'
 import { wrongNoteReviewLabel, wrongNoteAttemptOutcome, wrongNoteAttemptAnswer } from '../lib/wrong-note-display'
 
 const questionTypeLabels = { MULTIPLE_CHOICE: '객관식', SHORT_ANSWER: '단답형', DESCRIPTIVE: '서술형', SCENARIO: '시나리오' }
-const difficultyLabels = { EASY: '쉬움', MEDIUM: '보통', HARD: '어려움' }
+import { formatQuestionDifficulty } from '../lib/question-difficulty'
 const gradingStatusLabels: Record<string, string> = { GRADED: '채점 완료', SELF_CHECKED: '자기채점 완료', SELF_CHECK_REQUIRED: '자기채점 대기', UNANSWERED: '미답변' }
 const sourceLabels: Record<string, string> = { STANDARD: '일반 문제', WRONG_RETRY: '오답 다시 풀기', REVIEW: '복습' }
 
@@ -125,7 +125,7 @@ export function WrongNoteDetailPage() {
           <div className="wrong-note-detail-meta" aria-label="문제 정보">
             <span>{questionTypeLabels[item.question.questionType]}</span>
             <span>·</span>
-            <span>{difficultyLabels[item.question.difficulty]}</span>
+            <span>{formatQuestionDifficulty(item.question.difficulty)}</span>
           </div>
           <MarkdownContent className="detail-question-prompt wrong-note-detail-prompt">{item.question.promptMarkdown}</MarkdownContent>
           <ConceptContext concepts={item.concepts} />

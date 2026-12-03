@@ -4,7 +4,7 @@
     "contentKey": "security.core.browser.same-origin.q1",
     "promptMarkdown": "SOP가 있으므로 evil.example에서 bank.example으로 상태 변경 폼 POST 자체가 절대 전송되지 않아 CSRF가 불가능하다는 설명이 틀린 이유는?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.browser.same-origin",
@@ -18,7 +18,7 @@
     "contentKey": "security.core.browser.cors-preflight.q1",
     "promptMarkdown": "API 로그에는 POST가 200으로 처리되었는데 프런트엔드 JavaScript는 CORS 오류로 응답을 읽지 못한다. 서버가 요청을 전혀 받지 않았다고 단정할 수 있는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.browser.cors-preflight"
@@ -57,7 +57,7 @@
     "contentKey": "security.core.browser.csrf.q1",
     "promptMarkdown": "교차 사이트 상태 변경 요청에서 CSRF를 가능하게 하는 핵심 브라우저 동작을 한 구절로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.browser.csrf"
@@ -75,7 +75,7 @@
     "contentKey": "security.core.browser.xss.q1",
     "promptMarkdown": "세션 쿠키가 HttpOnly인데 저장형 XSS가 발생했다. 공격 스크립트가 쿠키 값을 직접 읽지 못하므로 피해가 없다고 볼 수 있는가?",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.browser.xss",
@@ -89,7 +89,7 @@
     "contentKey": "security.core.browser.same-origin.q2",
     "promptMarkdown": "현재 페이지의 출처는 `https://app.example:443`이다. 다음 세 주소 중 동일 출처를 고르고, 나머지가 다른 출처인 이유를 설명하라.\n\n- `https://app.example`\n- `https://app.example:8443`\n- `http://app.example:443`",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.browser.same-origin"
@@ -102,7 +102,7 @@
     "contentKey": "security.core.browser.cors-preflight.q2",
     "promptMarkdown": "교차 출처 JSON `POST` 전에 브라우저가 `OPTIONS` 사전 요청을 보냈다.\n\n다음 두 결과를 구분해 설명하라.\n\n- 사전 요청이 통과했다.\n- 실제 `POST`가 성공했다.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.browser.cors-preflight"
@@ -115,7 +115,7 @@
     "contentKey": "security.core.browser.xss.q2",
     "promptMarkdown": "사용자 이름을 다음 세 문맥에 각각 넣으려 한다.\n\n- HTML 요소의 텍스트\n- HTML 속성\n- JavaScript 문자열\n\n하나의 인코딩 함수를 세 곳에 공통 적용하면 안 되는 이유는?",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.browser.xss"
@@ -128,7 +128,7 @@
     "contentKey": "security.core.browser.cors-preflight.q4",
     "promptMarkdown": "쿠키 인증(`credentials: 'include'`)을 사용하는 SPA 프론트엔드(`https://app.example.com`)가 API 서버(`https://api.example.com`)를 호출할 때, 아래 CORS 설정이 브라우저에서 거부되는 이유와 올바른 설정은?\n\n```http\nAccess-Control-Allow-Origin: *\nAccess-Control-Allow-Credentials: true\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.browser.cors-preflight"
@@ -167,7 +167,7 @@
     "contentKey": "security.core.browser.cors-preflight.q5",
     "promptMarkdown": "브라우저가 교차 출처 요청을 보낼 때 `OPTIONS` Preflight(사전 요청)를 먼저 전송하는 대표 조건은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.browser.cors-preflight"
@@ -206,7 +206,7 @@
     "contentKey": "security.core.browser.csrf.q4",
     "promptMarkdown": "세션 쿠키 기반 웹 애플리케이션에서 CSRF(Cross-Site Request Forgery) 공격이 성립하는 근본 메커니즘과 표준 방어 조합은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_1",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.browser.csrf"
@@ -245,7 +245,7 @@
     "contentKey": "security.core.browser.csrf.q5",
     "promptMarkdown": "쿠키를 전혀 사용하지 않고 오직 HTTP `Authorization: Bearer <token>` 헤더로만 인증하는 순수 API에서 일반적으로 CSRF 위험이 크게 낮아지는 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.browser.csrf"
@@ -284,7 +284,7 @@
     "contentKey": "security.core.browser.same-origin.q4",
     "promptMarkdown": "브라우저의 동일 출처 정책(SOP, Same-Origin Policy)에서 출처(Origin)가 **동일**하다고 판단되는 3가지 구성 요소와 SOP가 실제로 제한하는 범위는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.browser.same-origin"
@@ -323,7 +323,7 @@
     "contentKey": "security.core.browser.same-origin.q5",
     "promptMarkdown": "다음 URL 중 `https://app.csforge.dev:443/dashboard`와 브라우저 SOP 기준으로 **동일 출처(Same-Origin)**인 것은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.browser.same-origin"
@@ -362,7 +362,7 @@
     "contentKey": "security.core.browser.xss.q4",
     "promptMarkdown": "React 애플리케이션에서 사용자 입력 Markdown이나 게시글 본문을 렌더링할 때 XSS(Cross-Site Scripting)가 발생하는 대표 원인과 가장 안전한 방어 조합은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.browser.xss"
@@ -401,7 +401,7 @@
     "contentKey": "security.core.browser.xss.q5",
     "promptMarkdown": "Stored XSS 공격자가 피해자 브라우저에서 임의 JavaScript를 실행하는 데 성공했을 때, `HttpOnly` 쿠키를 쓰고 있더라도 여전히 발생할 수 있는 피해는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "security.core.browser.xss"

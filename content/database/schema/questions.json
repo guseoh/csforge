@@ -4,7 +4,7 @@
     "contentKey": "database.core.schema.primary-key.q1",
     "promptMarkdown": "회원 이메일은 변경될 수 있지만 같은 회원의 식별자는 유지되어야 한다. 이메일을 기본 키로 쓸 때 생기는 설계 부담을 설명하라.",
     "questionType": "DESCRIPTIVE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.schema.primary-key"
@@ -17,7 +17,7 @@
     "contentKey": "database.core.schema.primary-key.q2",
     "promptMarkdown": "기본 키가 제공하는 핵심 식별자 역할을 한 구절로 쓰라.",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.schema.primary-key"
@@ -39,7 +39,7 @@
     "contentKey": "database.core.schema.foreign-key.q1",
     "promptMarkdown": "다음 경쟁 상황을 생각하자.\n\n1. 서비스가 부모 행의 존재 여부를 SELECT한다.\n2. 그 직후 다른 트랜잭션이 부모 행을 삭제한다.\n3. 서비스가 자식 행 INSERT를 시도한다.\n\n질문: 이 경쟁 상황에서도 존재하지 않는 부모를 참조하는 INSERT를 막는 DB 장치는?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.schema.foreign-key"
@@ -56,7 +56,7 @@
     "contentKey": "database.core.schema.foreign-key.q2",
     "promptMarkdown": "PostgreSQL에서 `orders.member_id`에 FOREIGN KEY를 선언하면 회원별 주문 조회를 위한 인덱스도 자동으로 생긴다고 단정할 수 있는가?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.schema.foreign-key"
@@ -95,7 +95,7 @@
     "contentKey": "database.core.schema.unique-check.q1",
     "promptMarkdown": "두 가입 요청이 다음 순서로 실행된다.\n\n- 요청 A: 같은 이메일이 없음을 확인 → INSERT 시도\n- 요청 B: 같은 이메일이 없음을 확인 → INSERT 시도\n\n질문: 중복 INSERT를 최종적으로 막기 위해 필요한 핵심 스키마 계약은?",
     "questionType": "SHORT_ANSWER",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.schema.unique-check"
@@ -113,7 +113,7 @@
     "contentKey": "database.core.schema.unique-check.q2",
     "promptMarkdown": "`CHECK (ended_at >= started_at)`만 있고 `ended_at`이 NULL 가능할 때, `ended_at`이 반드시 존재해야 한다는 규칙까지 보장된다고 볼 수 있는가? 이유를 설명하라.",
     "questionType": "SCENARIO",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_4",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.schema.unique-check"
@@ -126,7 +126,7 @@
     "contentKey": "database.core.schema.primary-key.q3",
     "promptMarkdown": "PostgreSQL에서 대용량 테이블의 기본 키로 순차 증가 ID(`BIGINT GENERATED ALWAYS AS IDENTITY` 또는 `UUIDv7`) 대신 완전 무작위 `UUIDv4`를 선택했을 때 B-tree 인덱스에서 발생하는 대표적 쓰기 비용은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.schema.primary-key",
@@ -166,7 +166,7 @@
     "contentKey": "database.core.schema.primary-key.q4",
     "promptMarkdown": "회원 테이블의 기본 키로 `email` 같은 자연 키(natural key) 대신 불변 대리 키(`id BIGINT`)를 두고 `email`에는 별도 `UNIQUE` 제약을 거는 편이 백엔드에서 선호되는 핵심 이유는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.schema.primary-key"
@@ -205,7 +205,7 @@
     "contentKey": "database.core.schema.foreign-key.q3",
     "promptMarkdown": "PostgreSQL에서 `orders(member_id)`에 `REFERENCES members(id)` 외래 키를 선언했지만 `orders(member_id)`에 별도 인덱스를 만들지 않았다. 부모 `members` 행을 `DELETE`할 때 발생할 수 있는 성능 문제는?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.schema.foreign-key",
@@ -245,7 +245,7 @@
     "contentKey": "database.core.schema.foreign-key.q4",
     "promptMarkdown": "자식 테이블 `order_items`의 외래 키에 `ON DELETE CASCADE`를 무조건 모든 테이블에 적용했을 때 운영에서 주의해야 할 가장 큰 위험은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.schema.foreign-key"
@@ -284,7 +284,7 @@
     "contentKey": "database.core.schema.unique-check.q3",
     "promptMarkdown": "다음 DDL에 `INSERT INTO coupons (code, discount_rate) VALUES ('FREE', NULL);`을 실행했을 때 PostgreSQL의 동작으로 옳은 것은?\n```sql\nCREATE TABLE coupons (\n    id BIGINT PRIMARY KEY,\n    code TEXT NOT NULL UNIQUE,\n    discount_rate INT CHECK (discount_rate >= 0 AND discount_rate <= 100)\n);\n```",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "MEDIUM",
+    "difficulty": "LEVEL_3",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.schema.unique-check",
@@ -324,7 +324,7 @@
     "contentKey": "database.core.schema.unique-check.q4",
     "promptMarkdown": "애플리케이션에서 `if (!userRepository.existsByEmail(email)) { userRepository.save(user); }`만 작성하고 DB `UNIQUE` 제약을 두지 않았을 때 발생하는 문제와 올바른 패턴은?",
     "questionType": "MULTIPLE_CHOICE",
-    "difficulty": "EASY",
+    "difficulty": "LEVEL_2",
     "status": "PUBLISHED",
     "conceptKeys": [
       "database.core.schema.unique-check"

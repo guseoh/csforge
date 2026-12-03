@@ -632,7 +632,7 @@ class QuizIntegrationTest {
                 "related-practice-draft",
                 "Unpublished related question",
                 QuestionType.SHORT_ANSWER,
-                QuestionDifficulty.EASY,
+                QuestionDifficulty.LEVEL_2,
                 "Draft explanation.");
         draft.addAcceptedAnswer("draft");
         draft.linkConcept(concept);
@@ -917,7 +917,7 @@ class QuizIntegrationTest {
                 "mcq-question",
                 "Which answer is correct?",
                 QuestionType.MULTIPLE_CHOICE,
-                QuestionDifficulty.EASY,
+                QuestionDifficulty.LEVEL_2,
                 "Choose A.");
         var first = question.addChoice("A", "A", "Correct because A is the invariant.", 0);
         question.addChoice("B", "B", "Incorrect because B reverses the rule.", 1);
@@ -932,7 +932,7 @@ class QuizIntegrationTest {
                 "related-practice-" + contentKeySuffix,
                 "Practice question " + contentKeySuffix,
                 QuestionType.SHORT_ANSWER,
-                QuestionDifficulty.EASY,
+                QuestionDifficulty.LEVEL_2,
                 "A related practice question.");
         question.addAcceptedAnswer("answer-" + contentKeySuffix);
         question.linkConcept(concept);
@@ -945,7 +945,7 @@ class QuizIntegrationTest {
                 "archived-question",
                 "Archived practice question",
                 QuestionType.SHORT_ANSWER,
-                QuestionDifficulty.EASY,
+                QuestionDifficulty.LEVEL_2,
                 "An answer.");
         question.addAcceptedAnswer("answer");
         question.linkConcept(concept);
@@ -959,7 +959,7 @@ class QuizIntegrationTest {
                 "short-question",
                 "Name the framework.",
                 QuestionType.SHORT_ANSWER,
-                QuestionDifficulty.MEDIUM,
+                QuestionDifficulty.LEVEL_3,
                 "Spring is accepted.");
         question.addAcceptedAnswer("spring");
         question.addAcceptedAnswer("Spring Boot");
@@ -973,7 +973,7 @@ class QuizIntegrationTest {
                 type == QuestionType.DESCRIPTIVE ? "descriptive-question" : "scenario-question",
                 prompt,
                 type,
-                QuestionDifficulty.HARD,
+                QuestionDifficulty.LEVEL_5,
                 "Compare with the model.");
         question.defineModelAnswer(modelAnswer);
         question.linkConcept(concept);
