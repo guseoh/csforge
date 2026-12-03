@@ -219,8 +219,7 @@
     ],
     "acceptedAnswers": [
       "8",
-      "8 ms",
-      "8ms"
+      "8 ms"
     ],
     "explanationMarkdown": "A가 먼저 8 ms 동안 CPU를 사용한 뒤 B가 시작하므로 B의 대기 시간은 8 ms다. FCFS에서는 앞 작업의 CPU 버스트가 그대로 뒤 작업의 초기 대기 시간에 누적될 수 있다."
   },
@@ -328,7 +327,6 @@
     "acceptedAnswers": [
       "FCFS",
       "First Come First Served",
-      "First-Come First-Served",
       "선착순 스케줄링"
     ],
     "explanationMarkdown": "시간 할당량이 각 작업의 CPU 버스트보다 충분히 크면 첫 작업이 할당 시간이 끝나기 전에 사실상 완료되므로 다음 작업으로 넘어가는 모습이 **FCFS와 가까워진다.**"

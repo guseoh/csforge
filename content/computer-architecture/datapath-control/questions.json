@@ -181,7 +181,9 @@
     "acceptedAnswers": [
       "1/f",
       "frequency의 역수",
-      "clock frequency의 역수"
+      "clock frequency의 역수",
+      "주파수의 역수",
+      "클록 주파수의 역수"
     ],
     "explanationMarkdown": "주파수는 초당 사이클 수이므로 한 사이클의 시간은 그 역수다. 따라서 사이클 시간은 `T=1/f`로 계산한다."
   },
@@ -249,9 +251,7 @@
     ],
     "acceptedAnswers": [
       "800 MHz",
-      "0.8 GHz",
-      "800MHz",
-      "0.8GHz"
+      "0.8 GHz"
     ],
     "explanationMarkdown": "최소 사이클 시간이 1.25ns라면 최대 주파수는 그 역수다. `1 / 1.25 ns = 0.8 GHz`, 즉 약 800MHz다."
   },
@@ -403,7 +403,7 @@
       },
       {
         "key": "D",
-        "content": "비교 연산 결과에 따라 다음 실행할 명령어 주소 레지스터인 **PC(Program Counter)** 값을 순차 증가(`PC + 4`) 대신 분기 목표 주소(`PC + offset` 또는 점프 주소)로 갱신한다.",
+        "content": "비교 연산 결과에 따라 다음 실행할 명령어 주소 레지스터인 PC(Program Counter) 값을 순차 증가(`PC + 4`) 대신 분기 목표 주소(`PC + offset` 또는 점프 주소)로 갱신한다.",
         "displayOrder": 3,
         "rationaleMarkdown": "모든 조건문·반복문·함수 호출은 결국 조건 검사 후 PC 레지스터 값을 선택적으로 변경하는 분기/점프 명령어로 번역된다."
       }

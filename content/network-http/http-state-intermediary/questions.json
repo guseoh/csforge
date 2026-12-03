@@ -662,7 +662,7 @@
     "choices": [
       {
         "key": "A",
-        "content": "Spring Boot `server.forward-headers-strategy=framework`(또는 `native`)를 활성화해 `X-Forwarded-For`/`Forwarded`를 해석하되, **신뢰할 수 있는 내부 프록시 대역(ALB CIDR)에서 온 헤더만 신뢰**하도록 제한해 외부 클라이언트의 헤더 위조(IP Spoofing)를 막아야 한다.",
+        "content": "Spring Boot `server.forward-headers-strategy=framework`(또는 `native`)를 활성화해 `X-Forwarded-For`/`Forwarded`를 해석하되, 신뢰할 수 있는 내부 프록시 대역(ALB CIDR)에서 온 헤더만 신뢰하도록 제한해 외부 클라이언트의 헤더 위조(IP Spoofing)를 막아야 한다.",
         "displayOrder": 0,
         "rationaleMarkdown": "신뢰 프록시 제한 없이 `X-Forwarded-For`의 맨 앞 값을 무조건 믿으면 공격자가 임의 IP를 헤더에 끼워 넣어 Rate Limiting과 IP 차단을 우회한다."
       },

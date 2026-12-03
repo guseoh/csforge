@@ -305,7 +305,7 @@
       },
       {
         "key": "C",
-        "content": "`CHECK` 조건이 `NULL`에 대해 `UNKNOWN`으로 평가되므로 `CHECK` 제약을 통과해 **삽입에 성공**한다. `NULL`을 막으려면 `NOT NULL`을 별도로 선언해야 한다.",
+        "content": "`CHECK` 조건이 `NULL`에 대해 `UNKNOWN`으로 평가되므로 `CHECK` 제약을 통과해 삽입에 성공한다. `NULL`을 막으려면 `NOT NULL`을 별도로 선언해야 한다.",
         "displayOrder": 2,
         "rationaleMarkdown": "`WHERE` 절은 `TRUE`만 통과시키지만, SQL `CHECK` 제약은 `FALSE`일 때만 거부하고 `TRUE`와 `UNKNOWN`을 모두 허용한다! 따라서 `NULL` 금지는 반드시 `NOT NULL`을 함께 붙여야 한다."
       },

@@ -128,8 +128,7 @@
     ],
     "acceptedAnswers": [
       "circular wait",
-      "순환 대기",
-      "circular-wait"
+      "순환 대기"
     ],
     "explanationMarkdown": "전역 순서를 강제하면 락 획득 의존 관계가 한 방향으로만 생기므로 순환을 완성할 역방향 간선을 만들 수 없다. 따라서 깨지는 조건은 **순환 대기(circular wait)**다."
   },

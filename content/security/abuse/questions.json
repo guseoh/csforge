@@ -347,7 +347,7 @@
       },
       {
         "key": "B",
-        "content": "모든 엔티티에 Lombok `@Data`를 붙이면 비밀번호 필드가 자동으로 `****` 마스킹된다.",
+        "content": "모든 엔티티에 Lombok `@Data`를 붙이면 비밀번호 필드가 자동으로 `` 마스킹된다.",
         "displayOrder": 1,
         "rationaleMarkdown": "Lombok `@Data`는 모든 필드를 그대로 출력하는 `toString()`을 생성하므로 민감 정보가 그대로 로그에 노출된다."
       },
