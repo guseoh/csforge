@@ -284,7 +284,7 @@ export function SearchPage() {
                 return (
                   <article className={`search-result-card search-result-${item.documentType.toLowerCase()}`} key={`${item.documentType}:${item.sourceId}`}>
                     <div className="search-result-meta"><span className="search-type-badge">{documentTypeLabels[item.documentType]}</span><span>{resultContext(item)}</span><time dateTime={item.updatedAt}>{new Date(item.updatedAt).toLocaleDateString('ko-KR')}</time></div>
-                    <h2><HighlightText value={item.highlightedTitle || item.title} /></h2>
+                    <h2><HighlightText value={compactMarkdownPreview(item.highlightedTitle || item.title, Infinity)} /></h2>
                     <p className="search-snippet" aria-label="일치하는 검색 문맥"><HighlightText value={preview} /></p>
                     <div className="search-result-actions">
                       {primary?.kind === 'question' && <QuestionPracticeAction questionId={primary.questionId} />}

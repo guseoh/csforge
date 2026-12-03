@@ -15,6 +15,7 @@ import { defaultQuizSearch, parseQuizSearch } from './lib/quiz-search'
 import { defaultWrongNoteSearch, parseWrongNoteSearch } from './lib/wrong-note-search'
 import { parseReviewSearch } from './lib/review-search'
 import { parseSearchSearch } from './lib/search-search'
+import { parseUrlSearch, stringifyUrlSearch } from './lib/url-search'
 import { parseInsightsSearch } from './lib/insights-search'
 import { parseCompareSearch } from './lib/compare-search'
 import { parseBookmarksSearch } from './lib/bookmarks-search'
@@ -297,6 +298,8 @@ export const router = createRouter({
   routeTree,
   defaultPendingComponent: LoadingPage,
   scrollRestoration: true,
+  parseSearch: parseUrlSearch,
+  stringifySearch: stringifyUrlSearch,
 })
 
 declare module '@tanstack/react-router' {
