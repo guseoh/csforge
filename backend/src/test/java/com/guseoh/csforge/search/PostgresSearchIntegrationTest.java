@@ -154,7 +154,7 @@ class PostgresSearchIntegrationTest {
 
         long questionId = jdbc.queryForObject("""
                 insert into question (content_key, prompt_markdown, question_type, difficulty, status)
-                values ('search.it.excluded.question', 'ExcludedMarker unpublished context question', 'SHORT_ANSWER', 'EASY', 'PUBLISHED')
+                values ('search.it.excluded.question', 'ExcludedMarker unpublished context question', 'SHORT_ANSWER', 'LEVEL_2', 'PUBLISHED')
                 returning id
                 """, Long.class);
         jdbc.update("insert into question_concept (question_id, concept_id) values (?, ?)", questionId, draftConceptId);
@@ -194,7 +194,7 @@ class PostgresSearchIntegrationTest {
         jdbc.update("update concept set summary = 'SearchMarker concept summary', content_markdown = 'SearchMarker concept body' where id = ?", zuluConceptId);
         long questionId = jdbc.queryForObject("""
                 insert into question (content_key, prompt_markdown, question_type, difficulty, status, explanation_markdown)
-                values ('search.it.question', 'SearchMarker question prompt', 'SHORT_ANSWER', 'MEDIUM', 'PUBLISHED', 'SearchMarker explanation')
+                values ('search.it.question', 'SearchMarker question prompt', 'SHORT_ANSWER', 'LEVEL_3', 'PUBLISHED', 'SearchMarker explanation')
                 returning id
         """, Long.class);
         jdbc.update("insert into question_concept (question_id, concept_id) values (?, ?)", questionId, zuluConceptId);

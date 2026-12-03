@@ -413,7 +413,7 @@ class DashboardIntegrationTest {
 
     private long insertQuestion(String contentKey, String questionType) {
         return jdbc.queryForObject(
-                "INSERT INTO question (content_key, prompt_markdown, question_type, difficulty, status) VALUES (?, 'Question', ?, 'EASY', 'PUBLISHED') RETURNING id",
+                "INSERT INTO question (content_key, prompt_markdown, question_type, difficulty, status) VALUES (?, 'Question', ?, 'LEVEL_2', 'PUBLISHED') RETURNING id",
                 Long.class, contentKey, questionType);
     }
 

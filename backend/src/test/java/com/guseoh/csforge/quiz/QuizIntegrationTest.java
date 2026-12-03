@@ -142,7 +142,7 @@ class QuizIntegrationTest {
                 "draft-question",
                 "Draft",
                 "SHORT_ANSWER",
-                "EASY",
+                "LEVEL_2",
                 "DRAFT");
         draftQuestionId = jdbc.queryForObject("SELECT id FROM question WHERE content_key = 'draft-question'", Long.class);
         archivedQuestionId = saveArchivedQuestion(concept);

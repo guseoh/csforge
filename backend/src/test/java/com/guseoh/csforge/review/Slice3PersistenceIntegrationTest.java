@@ -108,7 +108,7 @@ class Slice3PersistenceIntegrationTest {
                 "slice3-regression-question",
                 "Slice 3 regression question",
                 "SHORT_ANSWER",
-                "EASY",
+                "LEVEL_2",
                 "PUBLISHED");
         jdbc.update(
                 "INSERT INTO question_concept (question_id, concept_id) VALUES (?, ?)",
@@ -207,7 +207,7 @@ class Slice3PersistenceIntegrationTest {
                 contentKey,
                 contentKey,
                 "SHORT_ANSWER",
-                "EASY",
+                "LEVEL_2",
                 "PUBLISHED");
     }
 

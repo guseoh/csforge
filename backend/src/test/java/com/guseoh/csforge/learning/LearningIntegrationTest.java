@@ -663,7 +663,7 @@ class LearningIntegrationTest {
     private long insertPublishedQuestion(String contentKey, String prompt, long... conceptIds) {
         long questionId = jdbc.queryForObject(
                 "INSERT INTO question (content_key, prompt_markdown, question_type, difficulty, status, explanation_markdown) VALUES (?, ?, ?, ?, ?, ?) RETURNING id",
-                Long.class, contentKey, prompt, "MULTIPLE_CHOICE", "MEDIUM", "PUBLISHED", "Metrics explanation");
+                Long.class, contentKey, prompt, "MULTIPLE_CHOICE", "LEVEL_3", "PUBLISHED", "Metrics explanation");
         jdbc.queryForObject(
                 "INSERT INTO question_choice (question_id, choice_key, content_markdown, display_order) VALUES (?, ?, ?, ?) RETURNING id",
                 Long.class, questionId, "A", "Distractor", 0);
