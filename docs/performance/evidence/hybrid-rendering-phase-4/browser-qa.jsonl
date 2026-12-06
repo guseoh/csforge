@@ -1,0 +1,9 @@
+{"sha":"a9b0a3339442a5819e51428552a0c959fd1747b1","test":"no JavaScript: public article and diagram","id":347,"coldRenderer":true,"serverTiming":"public-origin;dur=69.49929999999995, render;dur=72.84789999999975, render-cpu;dur=141","originRss":140300288}
+{"sha":"a9b0a3339442a5819e51428552a0c959fd1747b1","test":"no JavaScript: public article and diagram","id":348,"coldRenderer":false,"serverTiming":"public-origin;dur=38.37559999999985, render;dur=21.24559999999974, render-cpu;dur=63","originRss":151556096}
+{"sha":"a9b0a3339442a5819e51428552a0c959fd1747b1","test":"no JavaScript: public article and diagram","id":415,"coldRenderer":false,"serverTiming":"public-origin;dur=27.72310000000016, render;dur=11.221900000000005, render-cpu;dur=16","originRss":149131264}
+{"sha":"a9b0a3339442a5819e51428552a0c959fd1747b1","test":"owner HTML isolation and outbound header isolation"}
+{"sha":"a9b0a3339442a5819e51428552a0c959fd1747b1","test":"origin 503, timeout, CSR fallback link and successful retry","statuses":[502,504,200]}
+{"sha":"a9b0a3339442a5819e51428552a0c959fd1747b1","test":"old installed SW masks SSR; updated pilot SW bypasses Concept HTML"}
+{"sha":"a9b0a3339442a5819e51428552a0c959fd1747b1","test":"SSR link, client routing and back navigation"}
+{"sha":"a9b0a3339442a5819e51428552a0c959fd1747b1","test":"unknown session cookie is anonymous at actual Spring origin"}
+{"sha":"a9b0a3339442a5819e51428552a0c959fd1747b1","test":"auth 503 leaves the public Reader visible; retry confirms actual owner; CSRF logout returns to public"}

@@ -192,15 +192,24 @@ async function verifyWorkerUpgrade(id) {
     assert.ok(legacy.fromServiceWorker())
     assert.doesNotMatch(await legacy.text(), /id="reader-pilot"/)
     await page.evaluate(async () => {
-      const registration = await navigator.serviceWorker.ready
+      const registration = await navigator.serviceWorker.getRegistration()
       await registration.update()
-    })
-    await page.waitForFunction(async () => Boolean((await navigator.serviceWorker.getRegistration())?.waiting))
-    await page.evaluate(async () => {
-      const registration = await navigator.serviceWorker.ready
-      const changed = new Promise(resolve => navigator.serviceWorker.addEventListener('controllerchange', resolve, { once: true }))
-      registration.waiting.postMessage({ type: 'SKIP_WAITING' })
-      await changed
+      const installing = registration.installing
+      if (installing && installing.state === 'installing') {
+        await new Promise(resolve => installing.addEventListener('statechange', resolve, { once: true }))
+      }
+      const waiting = registration.waiting
+      // The page or browser can activate the worker while update() is resolving.
+      if (waiting) {
+        const activate = new Promise(resolve => waiting.addEventListener('statechange', function changed() {
+          if (waiting.state === 'activated' || waiting.state === 'redundant') {
+            waiting.removeEventListener('statechange', changed)
+            resolve()
+          }
+        }))
+        waiting.postMessage({ type: 'SKIP_WAITING' })
+        await activate
+      }
     })
     const current = await page.reload()
     assert.equal(current.headers()['cache-control'], 'no-store')

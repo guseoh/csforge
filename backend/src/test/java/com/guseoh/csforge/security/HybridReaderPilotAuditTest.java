@@ -75,7 +75,8 @@ class HybridReaderPilotAuditTest {
         String sha = Objects.requireNonNull(System.getenv("CSFORGE_BUILD_SHA"), "Set CSFORGE_BUILD_SHA");
         Path reports = Path.of("build/reports/hybrid-reader").toAbsolutePath();
         Files.createDirectories(reports);
-        try (var http = HttpClient.newHttpClient()) {
+        // The Vite Preview listener accepts HTTP/1.1 without negotiating an h2c upgrade.
+        try (var http = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).build()) {
             var stats = entityManagerFactory.unwrap(SessionFactory.class).getStatistics();
             var rows = new java.util.ArrayList<String>();
             String publicUrl = origin + "/api/public/concepts/" + id;
