@@ -1,3 +1,4 @@
+import { queryOptions } from '@tanstack/react-query'
 import { request } from './http'
 import type { ConceptDetail, ConceptListItem, ConceptPage } from './learning-api'
 
@@ -29,6 +30,12 @@ export type PublicConceptPage = { items: PublicConceptItem[]; page: ConceptPage[
 export const getPublicAreas = () => request<PublicArea[]>('/api/public/learning-areas')
 export const getPublicArea = (slug: string) => request<PublicAreaDetail>(`/api/public/learning-areas/${encodeURIComponent(slug)}`)
 export const getPublicConcept = (id: number) => request<PublicConcept>(`/api/public/concepts/${id}`)
+export const publicConceptOptions = (id: number, preload = false) => queryOptions({
+  queryKey: ['public', 'concept', id],
+  queryFn: () => getPublicConcept(id),
+  staleTime: preload ? 5_000 : 0,
+  retryOnMount: !preload,
+})
 
 export function getPublicConcepts(filters: { area?: string; topic?: number; level?: number; q?: string; page: number; size: number; sort: string }) {
   const params = new URLSearchParams()

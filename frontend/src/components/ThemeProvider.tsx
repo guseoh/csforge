@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useState, type PropsWithChildren } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState, type PropsWithChildren } from 'react'
 import { persistThemePreference, readThemePreference, type ThemePreference } from '../lib/theme-preference'
 
 interface ThemeContextValue {
@@ -8,8 +8,11 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null)
 
-export function ThemeProvider({ children }: PropsWithChildren) {
-  const [preference, setPreferenceState] = useState(readThemePreference)
+export function ThemeProvider({ children, hydratePublic = false }: PropsWithChildren<{ hydratePublic?: boolean }>) {
+  const [preference, setPreferenceState] = useState(() => hydratePublic ? 'system' : readThemePreference())
+  useEffect(() => {
+    if (hydratePublic) setPreferenceState(readThemePreference())
+  }, [hydratePublic])
   const setPreference = useCallback((nextPreference: ThemePreference) => {
     persistThemePreference(nextPreference)
     setPreferenceState(nextPreference)

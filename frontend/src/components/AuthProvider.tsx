@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useLocation } from '@tanstack/react-router'
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { authSessionOptions } from '../lib/auth-session'
 import { AuthSessionContext } from '../lib/auth-session-context'
 import { consumeAuthReturnLocation } from '../lib/auth-return'
@@ -12,13 +12,22 @@ import { LoginModal } from './LoginModal'
 import { useToast } from './toast/ToastProvider'
 
 type LoginRequest = { destination: string; action?: LoginAction }
+const subscribeToHydration = () => () => {}
 
 /** Provides the session while the shell renders and opens login only after an anonymous result. */
-export function AuthProvider({ children }: { children: ReactNode }) {
+export function AuthProvider({ children, hydratePublic = false }: { children: ReactNode; hydratePublic?: boolean }) {
   const { pathname, href } = useLocation()
   const { showToast } = useToast()
   const [loginRequest, setLoginRequest] = useState<LoginRequest | null>(null)
-  const { data, errorUpdatedAt, isError, isFetching, refetch } = useQuery(authSessionOptions)
+  const query = useQuery(authSessionOptions)
+  const hydrated = useSyncExternalStore(subscribeToHydration, () => true, () => false)
+  // The session request may finish before hydrateRoot. Its owner data is only displayed after hydration.
+  const showSession = !hydratePublic || hydrated
+  const { data, errorUpdatedAt, isError } = showSession ? query : { errorUpdatedAt: 0, isError: false, data: undefined }
+  const { isFetching, refetch } = query
+  useEffect(() => {
+    if (hydratePublic) performance.mark('reader-hydrated')
+  }, [hydratePublic])
   // Without cached data, a retry changes the query to pending. Keep the public fallback mounted.
   const sessionFailed = isError || (!data && errorUpdatedAt > 0)
   const session = sessionFailed ? undefined : data
