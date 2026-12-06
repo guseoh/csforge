@@ -1,22 +1,43 @@
 package com.guseoh.csforge.security;
 
+import static org.hamcrest.Matchers.containsString;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.oidcLogin;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+import java.util.List;
+
 import com.guseoh.csforge.test.PostgresIntegrationTestSupport;
+import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.ApplicationContext;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpSession;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextImpl;
+import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
+import org.springframework.security.oauth2.core.oidc.OidcIdToken;
+import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
+import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
+import org.springframework.session.Session;
 import org.springframework.session.SessionRepository;
 import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.OidcLoginRequestPostProcessor;
 import org.springframework.test.context.ActiveProfiles;
@@ -46,6 +67,12 @@ class CloudSecurityIntegrationTest {
 
     @Autowired
     ApplicationContext applicationContext;
+
+    @Autowired
+    SessionRepository<?> sessions;
+
+    @Value("${local.server.port}")
+    int port;
 
     @DynamicPropertySource
     static void cloudProperties(DynamicPropertyRegistry registry) {
@@ -257,6 +284,123 @@ class CloudSecurityIntegrationTest {
         mockMvc.perform(get("/api/public/concepts/" + concept)).andExpect(status().isNotFound());
         mockMvc.perform(get("/api/public/search?q=fixture"))
                 .andExpect(jsonPath("$.totalHits").value(0));
+    }
+
+
+    @Test
+    void revalidatesOnlyCanonicalPublicReadsWithoutIssuingCookies() throws Exception {
+        for (String path : java.util.List.of("/api/public/learning-areas", "/api/public/learning-areas/java")) {
+            var initial = mockMvc.perform(get(path))
+                    .andExpect(status().isOk())
+                    .andExpect(header().string("Cache-Control", "max-age=0, must-revalidate, public"))
+                    .andExpect(header().string("Vary", "Accept"))
+                    .andExpect(header().doesNotExist("Set-Cookie"))
+                    .andExpect(header().doesNotExist("Pragma"))
+                    .andExpect(header().doesNotExist("Expires"))
+                    .andReturn().getResponse();
+            String tag = initial.getHeader("ETag");
+            assertTrue(tag != null && tag.startsWith("W/\""));
+            mockMvc.perform(get(path).header("If-None-Match", "\"unmatched\", " + tag.substring(2)))
+                    .andExpect(status().isNotModified())
+                    .andExpect(header().string("ETag", tag))
+                    .andExpect(header().string("Vary", "Accept"))
+                    .andExpect(header().string("Cache-Control", initial.getHeader("Cache-Control")))
+                    .andExpect(header().doesNotExist("Set-Cookie"))
+                    .andExpect(content().bytes(new byte[0]));
+            mockMvc.perform(get(path).header("If-None-Match", "\"old\""))
+                    .andExpect(status().isOk())
+                    .andExpect(header().string("ETag", tag))
+                    .andExpect(content().bytes(initial.getContentAsByteArray()));
+            mockMvc.perform(get(path).with(allowedLogin()).cookie(new Cookie("XSRF-TOKEN", "test-csrf"))
+                            .header("Authorization", "Bearer test-only"))
+                    .andExpect(status().isOk())
+                    .andExpect(content().bytes(initial.getContentAsByteArray()));
+        }
+
+        for (String path : java.util.List.of("/api/public/learning-areas/java?ignored=1",
+                "/api/public/concepts", "/api/public/learning-areas/java/outline", "/api/public/search/status")) {
+            mockMvc.perform(get(path))
+                    .andExpect(status().isOk())
+                    .andExpect(header().doesNotExist("ETag"))
+                    .andExpect(header().string("Cache-Control", containsString("no-store")));
+        }
+        mockMvc.perform(get("/api/public/learning-areas/java/"))
+                .andExpect(header().string("Cache-Control", containsString("no-store")))
+                .andExpect(header().doesNotExist("ETag"));
+        mockMvc.perform(get("/api/public/learning-areas/does-not-exist").header("If-None-Match", "*"))
+                .andExpect(status().isNotFound())
+                .andExpect(header().string("Cache-Control", containsString("no-store")))
+                .andExpect(header().doesNotExist("ETag"));
+        mockMvc.perform(get("/api/public/learning-areas").accept("application/xml"))
+                .andExpect(status().isNotAcceptable())
+                .andExpect(header().string("Cache-Control", containsString("no-store")));
+        mockMvc.perform(get("/api/learning-areas").header("If-None-Match", "*"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(header().string("Cache-Control", containsString("no-store")));
+        mockMvc.perform(get("/api/learning-areas").with(oidcLogin()))
+                .andExpect(status().isForbidden())
+                .andExpect(header().string("Cache-Control", containsString("no-store")));
+        mockMvc.perform(get("/api/learning-areas").with(allowedLogin()))
+                .andExpect(status().isOk())
+                .andExpect(header().doesNotExist("ETag"))
+                .andExpect(header().string("Cache-Control", containsString("no-store")));
+    }
+
+    @Test
+    void authSessionSuppliesCsrfForCookieHeaderLogoutAfterPublicRead() throws Exception {
+        mockMvc.perform(get("/api/public/learning-areas"))
+                .andExpect(status().isOk())
+                .andExpect(header().doesNotExist("Set-Cookie"));
+        mockMvc.perform(get("/oauth2/authorization/google"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(header().string("Cache-Control", containsString("no-store")));
+
+        try (var client = HttpClient.newHttpClient()) {
+            String sessionCookie = storeOwnerCookie(sessions);
+            String origin = "http://127.0.0.1:" + port;
+            var ownedSession = client.send(HttpRequest.newBuilder(URI.create(origin + "/api/auth/session"))
+                    .header("Cookie", sessionCookie).GET().build(), HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, ownedSession.statusCode());
+            assertTrue(ownedSession.body().contains("\"authenticated\":true"));
+            assertTrue(ownedSession.headers().firstValue("Cache-Control").orElseThrow().contains("no-store"));
+            String csrfCookie = ownedSession.headers().allValues("Set-Cookie").stream()
+                    .filter(header -> header.startsWith("XSRF-TOKEN="))
+                    .findFirst().orElseThrow(() -> new AssertionError("Authenticated session did not issue a CSRF cookie"))
+                    .split(";", 2)[0];
+
+            var publicUri = URI.create(origin + "/api/public/learning-areas/java");
+            var guest = client.send(HttpRequest.newBuilder(publicUri).GET().build(), HttpResponse.BodyHandlers.ofString());
+            var owner = client.send(HttpRequest.newBuilder(publicUri).header("Cookie", sessionCookie + "; " + csrfCookie)
+                    .GET().build(), HttpResponse.BodyHandlers.ofString());
+            assertEquals(200, owner.statusCode());
+            assertEquals(guest.body(), owner.body());
+            assertEquals(guest.headers().firstValue("ETag").orElseThrow(), owner.headers().firstValue("ETag").orElseThrow());
+            assertTrue(owner.headers().allValues("Set-Cookie").isEmpty());
+
+            var logoutUri = URI.create(origin + "/api/auth/logout");
+            var logout = HttpRequest.newBuilder(logoutUri).header("Cookie", sessionCookie + "; " + csrfCookie)
+                    .POST(HttpRequest.BodyPublishers.noBody());
+            assertEquals(403, client.send(logout.build(), HttpResponse.BodyHandlers.discarding()).statusCode());
+            var response = client.send(logout.header("X-XSRF-TOKEN", csrfCookie.split("=", 2)[1]).build(),
+                    HttpResponse.BodyHandlers.discarding());
+            assertEquals(204, response.statusCode());
+            assertTrue(response.headers().firstValue("Cache-Control").orElseThrow().contains("no-store"));
+        }
+    }
+
+    private static <S extends Session> String storeOwnerCookie(SessionRepository<S> repository) {
+        var idToken = OidcIdToken.withTokenValue("fixture")
+                .claim("sub", "test-owner")
+                .claim("email", "owner@example.com")
+                .claim("email_verified", true)
+                .build();
+        var owner = new DefaultOidcUser(List.of(new SimpleGrantedAuthority("ROLE_USER")), idToken);
+        var authentication = new OAuth2AuthenticationToken(owner, owner.getAuthorities(), "google");
+        S session = repository.createSession();
+        session.setAttribute(HttpSessionSecurityContextRepository.SPRING_SECURITY_CONTEXT_KEY,
+                new SecurityContextImpl(authentication));
+        repository.save(session);
+        return "SESSION=" + Base64.getEncoder().encodeToString(session.getId().getBytes(StandardCharsets.UTF_8));
     }
 
     private java.util.Map<String, Long> privateCounts() {

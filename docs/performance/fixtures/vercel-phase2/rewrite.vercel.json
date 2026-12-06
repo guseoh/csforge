@@ -1,0 +1,23 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/public/learning-areas",
+      "destination": "https://ORIGIN_PREVIEW_HOST/api/cache-fixture?kind=public"
+    },
+    {
+      "source": "/api/auth/session",
+      "destination": "https://ORIGIN_PREVIEW_HOST/api/cache-fixture?kind=private"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/public/learning-areas",
+      "headers": [
+        {
+          "key": "x-vercel-enable-rewrite-caching",
+          "value": "1"
+        }
+      ]
+    }
+  ]
+}

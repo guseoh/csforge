@@ -2,6 +2,7 @@ package com.guseoh.csforge.security.config;
 
 import java.util.function.Supplier;
 
+import com.guseoh.csforge.publiccontent.api.PublicReadCachePaths;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.web.csrf.CsrfToken;
@@ -22,7 +23,9 @@ public final class SpaCsrfTokenRequestHandler implements CsrfTokenRequestHandler
             HttpServletResponse response,
             Supplier<CsrfToken> csrfToken) {
         xor.handle(request, response, csrfToken);
-        csrfToken.get();
+        if (!PublicReadCachePaths.matches(request)) {
+            csrfToken.get();
+        }
     }
 
     @Override
