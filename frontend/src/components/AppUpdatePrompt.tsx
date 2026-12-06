@@ -8,7 +8,7 @@ import {
   subscribeToAppUpdateSafety,
 } from '../lib/app-update-safety'
 import { activateWaitingWorker, applyPwaUpdate, shouldShowAppUpdatePrompt } from '../lib/pwa-update'
-import { isReleaseMismatch } from '../lib/release-identity'
+import { createReleaseIdentityCheck } from '../lib/release-identity'
 
 const updateCheckIntervalMs = 30 * 60 * 1000
 const reminderDelayMs = 5 * 60 * 1000
@@ -34,18 +34,17 @@ export function AppUpdatePrompt() {
     onRegisteredSW,
   })
 
-  const checkReleaseIdentity = useCallback(async () => {
-    if (document.visibilityState !== 'visible') return
-    try {
-      const response = await fetch(`/build-info.json?client=${encodeURIComponent(__CSFORGE_CLIENT_SHA__)}`, { cache: 'no-store' })
-      if (!response.ok) return
-      const mismatch = isReleaseMismatch(__CSFORGE_CLIENT_SHA__, await response.json())
+  const [verifyReleaseIdentity] = useState(() => createReleaseIdentityCheck(
+    __CSFORGE_CLIENT_SHA__,
+    mismatch => {
       setReleaseMismatch(mismatch)
       if (mismatch) void registrationRef.current?.update().catch(() => {})
-    } catch {
-      // Offline readers can continue using the locally cached application.
-    }
-  }, [])
+    },
+  ))
+
+  const checkReleaseIdentity = useCallback(() => {
+    if (document.visibilityState === 'visible') void verifyReleaseIdentity()
+  }, [verifyReleaseIdentity])
 
   useEffect(() => {
     setDismissed(false)
@@ -62,6 +61,7 @@ export function AppUpdatePrompt() {
       }
     }
     window.addEventListener('focus', checkForUpdate)
+    window.addEventListener('online', checkForUpdate)
     const interval = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
         void registrationRef.current?.update().catch(() => {})
@@ -70,6 +70,7 @@ export function AppUpdatePrompt() {
     }, updateCheckIntervalMs)
     return () => {
       window.removeEventListener('focus', checkForUpdate)
+      window.removeEventListener('online', checkForUpdate)
       window.clearInterval(interval)
     }
   }, [checkReleaseIdentity])
