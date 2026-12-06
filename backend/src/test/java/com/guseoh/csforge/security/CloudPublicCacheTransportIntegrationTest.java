@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextImpl;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
@@ -42,6 +43,8 @@ class CloudPublicCacheTransportIntegrationTest {
 
     @Autowired
     SessionRepository<?> sessions;
+    @Autowired
+    JdbcTemplate jdbc;
 
     @Value("${local.server.port}")
     int port;
@@ -92,6 +95,7 @@ class CloudPublicCacheTransportIntegrationTest {
             assertEquals(guest.body(), owner.body());
             assertEquals(guest.headers().firstValue("ETag").orElseThrow(), owner.headers().firstValue("ETag").orElseThrow());
             assertTrue(owner.headers().allValues("Set-Cookie").isEmpty());
+            verifyConceptRevalidation(client, origin, sessionCookie, csrfCookie);
 
             var logoutUri = URI.create(origin + "/api/auth/logout");
             var logout = HttpRequest.newBuilder(logoutUri).header("Cookie", sessionCookie + "; " + csrfCookie)
@@ -101,6 +105,41 @@ class CloudPublicCacheTransportIntegrationTest {
                     HttpResponse.BodyHandlers.discarding());
             assertEquals(204, response.statusCode());
             assertTrue(response.headers().firstValue("Cache-Control").orElseThrow().contains("no-store"));
+        }
+    }
+
+    private void verifyConceptRevalidation(HttpClient client, String origin, String sessionCookie, String csrfCookie)
+            throws Exception {
+        long topicId = jdbc.queryForObject("""
+                insert into topic(learning_area_id, content_key, slug, title)
+                values ((select id from learning_area where slug = 'java'), 'transport.topic', 'transport', 'Transport')
+                returning id
+                """, Long.class);
+        long conceptId = jdbc.queryForObject("""
+                insert into concept(topic_id, content_key, slug, title, content_markdown, level, status)
+                values (?, 'transport.concept', 'transport', 'Transport', 'Fixture body', 1, 'PUBLISHED')
+                returning id
+                """, Long.class, topicId);
+        var publicUri = URI.create(origin + "/api/public/concepts/" + conceptId);
+        var first = client.send(HttpRequest.newBuilder(publicUri).header("Cookie", csrfCookie).GET().build(),
+                HttpResponse.BodyHandlers.ofString());
+        assertEquals(200, first.statusCode());
+        var tag = first.headers().firstValue("ETag").orElseThrow();
+        for (String cookie : List.of(csrfCookie, sessionCookie + "; " + csrfCookie)) {
+            var conditional = client.send(HttpRequest.newBuilder(publicUri).header("Cookie", cookie)
+                    .header("If-None-Match", tag).GET().build(), HttpResponse.BodyHandlers.ofString());
+            assertEquals(304, conditional.statusCode());
+            assertEquals("", conditional.body());
+            assertEquals(tag, conditional.headers().firstValue("ETag").orElseThrow());
+            assertTrue(conditional.headers().allValues("Set-Cookie").isEmpty());
+        }
+        var privateUri = URI.create(origin + "/api/concepts/" + conceptId);
+        for (String cookie : List.of(csrfCookie, sessionCookie + "; " + csrfCookie)) {
+            var response = client.send(HttpRequest.newBuilder(privateUri).header("Cookie", cookie)
+                    .header("If-None-Match", tag).GET().build(), HttpResponse.BodyHandlers.ofString());
+            assertEquals(cookie.equals(csrfCookie) ? 401 : 200, response.statusCode());
+            assertTrue(response.headers().firstValue("Cache-Control").orElseThrow().contains("no-store"));
+            assertTrue(response.headers().firstValue("ETag").isEmpty());
         }
     }
 

@@ -19,6 +19,9 @@ import java.util.Map;
 import java.util.UUID;
 
 import com.guseoh.csforge.test.PostgresIntegrationTestSupport;
+import com.guseoh.csforge.publiccontent.application.PublicLearningQueryService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ObjectNode;
@@ -30,6 +33,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionTemplate;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
@@ -43,6 +48,8 @@ class ContentImportIntegrationTest {
     private static final HttpClient HTTP = HttpClient.newHttpClient();
     @Autowired JdbcTemplate jdbc;
     @Autowired ObjectMapper objectMapper;
+    @Autowired PublicLearningQueryService publicLearning;
+    @Autowired PlatformTransactionManager transactions;
     @Value("${local.server.port}") int port;
 
     @DynamicPropertySource
@@ -64,15 +71,19 @@ class ContentImportIntegrationTest {
 
     @Test
     void previewApplyAndIdenticalReimportAreDeterministic() throws Exception {
+        long originalRevision = revision();
         List<Part> parts = sampleParts();
         JsonNode preview = json(post("/api/imports/preview", parts, null));
         assertEquals(200, preview.get("status").asInt());
         JsonNode body = preview.get("body");
         assertEquals(3, body.get("totals").get("created").asInt());
         assertEquals(0, jdbc.queryForObject("select count(*) from topic", Integer.class));
+        assertEquals(originalRevision, revision());
         JsonNode applied = json(post("/api/imports/apply", parts, body.get("previewDigest").asText()));
         assertEquals(200, applied.get("status").asInt());
         assertEquals(1, jdbc.queryForObject("select count(*) from topic", Integer.class));
+        long appliedRevision = revision();
+        assertTrue(appliedRevision > originalRevision);
         long topicId = jdbc.queryForObject("select id from topic where content_key = 'test.topic'", Long.class);
         String createdAt = jdbc.queryForObject("select created_at::text from topic where content_key = 'test.topic'", String.class);
         String updatedAt = jdbc.queryForObject("select updated_at::text from topic where content_key = 'test.topic'", String.class);
@@ -83,6 +94,7 @@ class ContentImportIntegrationTest {
         assertEquals(topicId, jdbc.queryForObject("select id from topic where content_key = 'test.topic'", Long.class));
         assertEquals(createdAt, jdbc.queryForObject("select created_at::text from topic where content_key = 'test.topic'", String.class));
         assertEquals(updatedAt, jdbc.queryForObject("select updated_at::text from topic where content_key = 'test.topic'", String.class));
+        assertEquals(appliedRevision, revision());
     }
 
     @Test
@@ -766,6 +778,7 @@ class ContentImportIntegrationTest {
 
     @Test
     void applyFailureRollsBackEarlierCanonicalMutations() throws Exception {
+        long originalRevision = revision();
         jdbc.execute("create function test_import_failure() returns trigger language plpgsql as $$ begin if NEW.content_key = 'new.second' then raise exception 'forced apply failure'; end if; return NEW; end $$");
         jdbc.execute("create trigger test_import_failure_trigger before insert on topic for each row execute function test_import_failure()");
         List<Part> parts = List.of(new Part("topics.json", "application/json", "[{\"kind\":\"topic\",\"contentKey\":\"new.first\",\"areaSlug\":\"java\",\"slug\":\"fresh\",\"title\":\"Fresh\"},{\"kind\":\"topic\",\"contentKey\":\"new.second\",\"areaSlug\":\"java\",\"slug\":\"taken\",\"title\":\"Conflict\"}]"));
@@ -774,16 +787,20 @@ class ContentImportIntegrationTest {
         assertTrue(preview.get("canApply").asBoolean());
         assertNotEquals(200, post("/api/imports/apply", parts, preview.get("previewDigest").asText()).statusCode());
         assertEquals(0, jdbc.queryForObject("select count(*) from topic where content_key = 'new.first'", Integer.class));
+        assertEquals(originalRevision, revision());
     }
 
     @Test
     void canonicalBootstrapMovesEmptyDatabaseToReadyAndIsIdempotent() throws Exception {
+        long originalRevision = revision();
         JsonNode empty = json(get("/api/canonical-bootstrap/status")).get("body");
         assertEquals("EMPTY", empty.get("state").asText());
         assertEquals(0, empty.get("currentCounts").get("topics").asInt());
 
         JsonNode first = json(bootstrap()).get("body");
         assertTrue(first.get("success").asBoolean());
+        long seededRevision = revision();
+        assertTrue(seededRevision > originalRevision);
         assertEquals(CanonicalInventory.TOTAL_ITEMS, first.get("totals").get("created").asInt());
         assertEquals(15, jdbc.queryForObject("select count(*) from learning_area", Integer.class));
         assertEquals(CanonicalInventory.TOPICS, jdbc.queryForObject("select count(*) from topic", Integer.class));
@@ -802,10 +819,12 @@ class ContentImportIntegrationTest {
         assertEquals(CanonicalInventory.TOTAL_ITEMS, second.get("totals").get("unchanged").asInt());
         assertEquals(0, second.get("totals").get("created").asInt());
         assertEquals(0, second.get("totals").get("updated").asInt());
+        assertEquals(seededRevision, revision());
     }
 
     @Test
     void canonicalBootstrapRecoversAfterACommittedPartialFailure() throws Exception {
+        long originalRevision = revision();
         jdbc.execute("create function test_bootstrap_failure() returns trigger language plpgsql as $$ begin if NEW.content_key = 'java.core.api-design.builder-pattern-construction' then raise exception 'forced bootstrap failure'; end if; return NEW; end $$");
         jdbc.execute("create trigger test_bootstrap_failure_trigger before insert or update on concept for each row execute function test_bootstrap_failure()");
 
@@ -817,12 +836,20 @@ class ContentImportIntegrationTest {
         assertTrue(jdbc.queryForObject("select count(*) from topic", Integer.class) > 0);
         assertTrue(jdbc.queryForObject("select count(*) from concept", Integer.class) > 0);
         assertTrue(jdbc.queryForObject("select count(*) from concept where content_key = 'java.core.api-design.builder-pattern-construction'", Integer.class) == 0);
+        long partialRevision = revision();
+        assertTrue(partialRevision > originalRevision);
+        long committedRows = jdbc.queryForObject("""
+                select (select count(*) from topic) + (select count(*) from concept)
+                     + (select count(*) from reference) + (select count(*) from concept_reference)
+                """, Long.class);
+        assertEquals(committedRows, partialRevision - originalRevision);
 
         jdbc.execute("drop trigger test_bootstrap_failure_trigger on concept");
         jdbc.execute("drop function test_bootstrap_failure()");
         JsonNode recovered = json(bootstrap()).get("body");
 
         assertTrue(recovered.get("success").asBoolean());
+        assertTrue(revision() > partialRevision);
         assertEquals("READY", recovered.get("state").asText());
         assertEquals(CanonicalInventory.TOPICS, jdbc.queryForObject("select count(*) from topic", Integer.class));
         assertEquals(CanonicalInventory.CONCEPTS, jdbc.queryForObject("select count(*) from concept", Integer.class));
@@ -915,13 +942,31 @@ class ContentImportIntegrationTest {
         String path = "/api/public/concepts/" + conceptId;
         var initial = get(path);
         String tag = initial.headers().firstValue("ETag").orElseThrow();
-        assertEquals(304, get(path, tag).statusCode());
+        assertTrue(tag.startsWith("W/\"public-concept-json-v1-" + conceptId + "-"));
+        var notModified = get(path, "\"other\", " + tag.substring(2));
+        assertEquals(304, notModified.statusCode());
+        assertEquals("", notModified.body());
+        assertEquals(tag, notModified.headers().firstValue("ETag").orElseThrow());
+        assertTrue(notModified.headers().firstValue("Cache-Control").orElseThrow().contains("must-revalidate"));
+        assertTrue(notModified.headers().allValues("Vary").contains("Accept"));
+        assertEquals(304, get(path, "*").statusCode());
+        var unacceptable = HTTP.send(HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path))
+                .header("Accept", "text/plain").header("If-None-Match", tag).GET().build(),
+                HttpResponse.BodyHandlers.ofString());
+        assertEquals(406, unacceptable.statusCode());
+        assertTrue(unacceptable.headers().firstValue("Cache-Control").orElseThrow().contains("no-store"));
+        assertTrue(get(path + "?preview=false", tag).headers().firstValue("ETag").isEmpty());
 
         String revised = concept.content().replace("# Test", "# Updated content");
         applyCacheFixture(List.of(topic, new Part(concept.name(), concept.type(), revised)));
         var afterBody = get(path, tag);
         assertEquals(200, afterBody.statusCode());
         assertTrue(afterBody.body().contains("Updated content"));
+        var privateRead = get("/api/concepts/" + conceptId, tag);
+        assertEquals(200, privateRead.statusCode());
+        assertTrue(privateRead.body().contains("Updated content"));
+        assertTrue(privateRead.headers().firstValue("Cache-Control").orElseThrow().contains("no-store"));
+        assertTrue(privateRead.headers().firstValue("ETag").isEmpty());
         String bodyTag = afterBody.headers().firstValue("ETag").orElseThrow();
         assertNotEquals(tag, bodyTag);
 
@@ -976,8 +1021,47 @@ class ContentImportIntegrationTest {
         applyCacheFixture(List.of(new Part(concept.name(), concept.type(), withReference.replace("PUBLISHED", "DRAFT"))));
         var unpublished = get(path, latestTag);
         assertEquals(404, unpublished.statusCode());
+        assertEquals(404, get(path, "*").statusCode());
         assertTrue(unpublished.headers().firstValue("Cache-Control").orElseThrow().contains("no-store"));
         assertTrue(unpublished.headers().firstValue("ETag").isEmpty());
+    }
+
+    @Test
+    void revisionAndBodyShareAReadOnlySnapshotInsideAReadCommittedCaller() throws Exception {
+        applyCacheFixture(sampleParts().subList(0, 2));
+        long id = jdbc.queryForObject("select id from concept where content_key = 'test.concept'", Long.class);
+        long originalRevision = revision();
+        String originalTitle = jdbc.queryForObject("select title from concept where id = ?", String.class, id);
+        try (var writer = Executors.newSingleThreadExecutor()) {
+            new TransactionTemplate(transactions).executeWithoutResult(outer -> {
+                assertEquals("read committed", jdbc.queryForObject("show transaction_isolation", String.class));
+                var oldDetail = publicLearning.versionedConcept(id, version -> {
+                    assertEquals(originalRevision, version.revision());
+                    assertEquals("repeatable read", jdbc.queryForObject("show transaction_isolation", String.class));
+                    assertEquals("on", jdbc.queryForObject("show transaction_read_only", String.class));
+                    try {
+                        assertEquals(1, writer.submit(() -> jdbc.update(
+                                "update concept set title = 'Committed concurrently' where id = ?", id))
+                                .get(10, TimeUnit.SECONDS));
+                    } catch (Exception e) {
+                        throw new AssertionError("Concurrent writer did not commit", e);
+                    }
+                    assertEquals(originalRevision, revision());
+                    return false;
+                }).orElseThrow();
+                assertEquals(originalTitle, oldDetail.title());
+                assertEquals("read committed", jdbc.queryForObject("show transaction_isolation", String.class));
+                assertTrue(revision() > originalRevision);
+            });
+        }
+        assertEquals("Committed concurrently", publicLearning.versionedConcept(id, version -> {
+            assertTrue(version.revision() > originalRevision);
+            return false;
+        }).orElseThrow().title());
+    }
+
+    private long revision() {
+        return jdbc.queryForObject("select revision from public_content_revision where id = 1", Long.class);
     }
 
     private void applyCacheFixture(List<Part> parts) throws Exception {
