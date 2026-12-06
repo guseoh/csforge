@@ -90,8 +90,8 @@ function ProtectedPage({ children }: { children: ReactNode }) {
 function SessionNotice() {
   const { status, retry, retrying } = useAuthSession()
   if (status !== 'error') return null
-  return <div className="route-message error" role="alert">
-    로그인 상태를 확인하지 못했습니다. 공개 콘텐츠는 계속 읽을 수 있습니다.
+  return <div className="route-message error session-notice" role="alert">
+    <span>로그인 상태를 확인하지 못했습니다. 공개 콘텐츠는 계속 읽을 수 있습니다.</span>
     <button type="button" className="text-button" disabled={retrying} onClick={retry}>
       {retrying ? '확인 중…' : '다시 확인'}
     </button>
@@ -181,7 +181,8 @@ function AppShell() {
       </header>
       <AppUpdatePrompt />
       <div className="content-layout">
-        <main className="main-content"><SessionNotice /><Outlet /></main>
+        <SessionNotice />
+        <main className="main-content"><Outlet /></main>
       </div>
     </div>
   )

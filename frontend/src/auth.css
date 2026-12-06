@@ -169,3 +169,14 @@
   from { visibility: hidden; }
   to { visibility: visible; }
 }
+
+.session-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(1120px, calc(100% - 56px));
+  margin: 24px auto 0;
+  padding: 12px 16px;
+}
