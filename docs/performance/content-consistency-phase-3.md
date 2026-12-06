@@ -48,9 +48,11 @@ Import·Bootstrap 완료 후 TanStack Query의 개인 영역·Concept 상세·�
 
 격리 실험은 Vercel Preview 두 개에서 합성 원본과 외부 rewrite로 실행했다. 원본 fixture는 8초 뒤 게시를 철회하고 rewrite fixture는 별도의 CDN TTL 20초를 사용한다. 하나의 rewrite URL에서 5회 요청과 원본 2회 호출을 관측했다. 첫 요청은 MISS·200, 이후는 HIT·200이었다. 철회 후 원본 직접 GET은 404였지만 fresh 엣지는 HIT·200과 HIT·304를 전송했다. 23초 시점의 요청은 MISS·404였다. 최초와 만료 후의 origin call ID는 다르며 fresh 200은 최초 ID를 재사용했다. [실험 원본](./evidence/http-cache-phase-3/vercel-withdrawal.jsonl)
 
+별도 키에서 같은 조건을 재현하고 Vercel API의 `target: preview`로 합성 fixture의 `Vercel-Cache-Tag` 하나를 soft invalidate했다. 직전 edge는 HIT·200, API 완료 뒤의 두 요청은 STALE·200이었다. 두 요청 모두 최초 origin call ID를 재사용했다. 이후 TTL 경과 시점에는 MISS·404를 확인했다. 이 관측으로 백그라운드 원본 호출의 정확한 횟수와 태그 전파 시간은 계산할 수 없다. [Preview 태그 실험 원본](./evidence/http-cache-phase-3/vercel-preview-invalidation.jsonl)
+
 Soft invalidate는 stale 응답을 보내면서 백그라운드 갱신을 시작하고, hard purge는 엔트리를 제거해 다음 읽기가 원본을 기다리게 한다. `Vercel-Cache-Tag`는 제거 범위를 지정하지만 DB·CDN 사이의 원자성을 제공하지 않는다. 로컬 모델에서 리전별 전파 지연, stale 갱신 실패, 요청 타임아웃과 응답 유실, 중복 재시도, purge 뒤 늦게 도착한 이전 응답의 재캐싱을 재현했다. Revision 하한을 검증하는 캐시를 가정하면 역순 응답을 거부할 수 있지만 외부 Vercel rewrite가 그 정책을 제공하는지는 확인되지 않았다. [Vercel cache 명령 범위](https://vercel.com/docs/cli/cache) · [외부 원본 캐시 태그](https://vercel.com/kb/guide/how-to-manage-cache-tags-for-external-origins) · [모델 결과](./evidence/http-cache-phase-3/cache-model.jsonl)
 
-실제 PostgreSQL/Spring 실험은 로컬 격리 원본에서 실행했다. 기존 배포 파이프라인에는 이 PR의 Spring을 위한 격리 Cloud Run 원본이 없어 Preview에서 실제 Spring rewrite는 검증하지 못했다. Vercel의 태그 무효화와 삭제는 프로젝트 단위여서 운영 프로젝트 명령을 호출하지 않았다. 실제 Vercel purge의 전파·중복·실패 복구와 다중 PoP 동작은 미검증이다.
+실제 PostgreSQL/Spring 실험은 로컬 격리 원본에서 실행했다. 기존 배포 파이프라인에는 이 PR의 Spring을 위한 격리 Cloud Run 원본이 없어 Preview에서 실제 Spring rewrite는 검증하지 못했다. 사용 가능한 Vercel 커넥터는 Preview 태그 soft invalidate를 지원한다. Preview로 범위를 제한할 수 있는 hard purge 실행 권한은 확인하지 못했다. 실제 hard purge, 다중 PoP 전파·중복·실패 복구는 미검증이다.
 
 ## Origin 실측
 
@@ -77,6 +79,7 @@ SQL은 Hibernate prepared statement 수다. 표본은 익명 요청이며 Spring
 - Git에서 위 두 SHA를 각각 체크아웃한다. 기준선의 `backend/src/test/java/com/guseoh/csforge/performance/PublicHttpCacheAuditTest.java`에 Revision SHA의 동일 테스트 파일을 복사한다. 각 체크아웃의 `backend`에서 `CSFORGE_HTTP_CACHE_PROBE=1`, `CSFORGE_BUILD_SHA=<full SHA>`를 설정한 뒤 `./gradlew test --tests '*PublicHttpCacheAuditTest'`를 실행한다. 출력은 `backend/build/reports/http-cache-origin.jsonl`에 생긴다. PowerShell에서는 `$env:CSFORGE_HTTP_CACHE_PROBE = '1'`, `$env:CSFORGE_BUILD_SHA = git rev-parse HEAD`, `.\gradlew.bat test --tests '*PublicHttpCacheAuditTest'`를 사용한다.
 - [Preview fixture](./fixtures/vercel-phase3)에서 `package.json`, `build.mjs`, `api/withdrawal-fixture.js`를 origin Preview로 빌드한다. 별도 rewrite Preview에는 `rewrite.vercel.json`의 `ORIGIN_PREVIEW_HOST`를 이 origin 호스트로 치환해 `vercel.json`으로 넣고 API 함수는 넣지 않는다. 각각 `npm run build`와 `dist`를 사용한다. 실험 ID는 origin `dpl_8ujJ5WLmp2rTWUzJZns2wqafcDfK`, rewrite `dpl_F2dv2wWPY1HtXHx4VkFkuvX1bvbG`다. `node docs/performance/fixtures/vercel-phase3/probe.mjs <origin-host> <rewrite-host>`로 새 키의 JSONL을 기록한다.
 - `node docs/performance/fixtures/vercel-phase3/cache-consistency-model.mjs`로 두 리전의 타임아웃·재시도·늦은 응답의 일관성 모델을 재현한다. 이 스크립트는 네트워크나 운영 환경에 연결하지 않는다.
+- Preview 태그 실험은 동일 probe에 두 호스트 뒤 `before-invalidation`을 붙여 실행한다. 최종 HIT·200이 나온 직후 같은 프로젝트의 Vercel Invalidate by Tag API에 `{"target":"preview","tags":["csforge-phase3-synthetic-withdrawal"]}`를 보낸다. 즉시 같은 두 호스트 뒤에 `after-invalidation <run> <withdrawAt>`을 붙여 두 번 읽고 TTL 경과 뒤 재실행한다.
 - 변경 digest를 Apply 서비스에서만 증가시키는 대안은 배치당 쓰기가 적다. 관리자 DML과 새 데이터 migration이 적용 경로를 우회할 수 있어 현재는 DB 트리거를 사용한다. 최초 invoker 함수는 운영 Sync 역할에 singleton 권한이 없다는 제약을 발견해 고정 검색 경로의 제한된 definer로 바꿨다. 권한 제한 역할의 통합 테스트가 이 경계를 검증한다.
 - 리소스별 버전은 false miss를 줄이지만 Reference 공유, 이전·다음, Topic/영역 상태 전파가 필요하다. 행별 전역 Revision은 이 의존성을 안전하게 포함한다. 반면 1·2 SQL의 목록/영역은 추가 조회 구조를 도입할 이득을 입증하지 못해 Shallow 기준으로 남겼다.
 - AFTER_COMMIT은 실패 가능한 외부 작업을 DB 확정 뒤에 시작하는 지점이다. 프로세스 종료와 재시작에 걸친 전달 보장이 필요하면 DB-backed pending invalidation/Outbox와 idempotency가 후보가 된다. 이번 단계는 계약과 실패 모델을 남기며 운영 전송 경로는 도입하지 않았다.
