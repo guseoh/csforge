@@ -7,9 +7,9 @@ CREATE TABLE public_content_revision (
 INSERT INTO public_content_revision (id) VALUES (1);
 
 CREATE FUNCTION advance_public_content_revision() RETURNS trigger
-LANGUAGE plpgsql AS $$
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
 BEGIN
-    UPDATE public_content_revision SET revision = revision + 1 WHERE id = 1;
+    UPDATE public.public_content_revision SET revision = revision + 1 WHERE id = 1;
     IF NOT FOUND THEN
         RAISE EXCEPTION 'The public content revision singleton is missing';
     END IF;
@@ -70,3 +70,6 @@ CREATE TRIGGER reference_public_revision_truncate
 AFTER TRUNCATE ON reference EXECUTE FUNCTION advance_public_content_revision();
 CREATE TRIGGER concept_reference_public_revision_truncate
 AFTER TRUNCATE ON concept_reference EXECUTE FUNCTION advance_public_content_revision();
+
+-- The restricted Content Sync role can fire installed triggers without direct revision or function access.
+REVOKE EXECUTE ON FUNCTION advance_public_content_revision() FROM PUBLIC;
