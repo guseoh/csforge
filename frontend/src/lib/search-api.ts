@@ -59,8 +59,8 @@ async function searchRequest<T>(input: RequestInfo | URL, init?: RequestInit): P
     },
   })
   if (!response.ok) {
-    const body = (await response.json().catch(() => null)) as { message?: string } | null
-    throw new ApiRequestError(body?.message ?? 'Search 요청을 처리하지 못했습니다.', response.status)
+    const body = (await response.json().catch(() => null)) as { message?: string; code?: string } | null
+    throw new ApiRequestError(body?.message ?? 'Search 요청을 처리하지 못했습니다.', response.status, body?.code ?? null)
   }
   return response.json() as Promise<T>
 }

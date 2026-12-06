@@ -5,7 +5,7 @@ import { AuthPanel, type AuthPanelVariant } from './AuthPanel'
 import { loginActionForPath } from '../lib/login-action'
 
 const auth = vi.hoisted(() => ({ startGoogleLogin: vi.fn(), logout: vi.fn(() => Promise.resolve()) }))
-vi.mock('../lib/auth-api', () => auth)
+vi.mock(import('../lib/auth-api'), async (importOriginal) => ({ ...await importOriginal(), ...auth }))
 vi.mock('@tanstack/react-router', () => ({ Link: ({ children, to }: { children: React.ReactNode; to: string }) => <a href={to}>{children}</a> }))
 
 function render(variant: AuthPanelVariant, props: Partial<Parameters<typeof AuthPanel>[0]> = {}) {

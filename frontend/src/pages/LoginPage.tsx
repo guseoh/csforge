@@ -1,30 +1,24 @@
-import { useQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { useEffect } from 'react'
 import { AuthPanel, type AuthPanelVariant } from '../components/AuthPanel'
 import { isPublicPage } from '../lib/access'
-import { getAuthSession } from '../lib/auth-api'
+import { useAuthSession } from '../lib/auth-session-context'
 import { consumeAuthReturnLocation } from '../lib/auth-return'
 import { markLoginCancelled } from '../lib/login-cancel-notice'
 
 export function LoginPage() {
   const navigate = useNavigate({ from: '/login' })
-  const session = useQuery({
-    queryKey: ['auth-session'],
-    queryFn: getAuthSession,
-    retry: false,
-    staleTime: 5 * 60 * 1000,
-  })
+  const { status, session, retry, retrying } = useAuthSession()
 
   const loginOutcome = new URLSearchParams(window.location.search).get('error')
   useEffect(() => {
-    if (loginOutcome === 'cancelled' && session.data && !session.data.authenticated && !session.data.deniedAccount) {
+    if (loginOutcome === 'cancelled' && status === 'anonymous' && !session.deniedAccount) {
       const returnTo = consumeAuthReturnLocation()
       markLoginCancelled()
       window.location.replace(returnTo && isPublicPage(new URL(returnTo, window.location.origin).pathname) ? returnTo : '/')
       return
     }
-    if (session.data?.authenticated) {
+    if (status === 'authenticated') {
       const returnTo = consumeAuthReturnLocation()
       if (returnTo) {
         window.location.replace(returnTo)
@@ -32,12 +26,12 @@ export function LoginPage() {
         void navigate({ to: '/', replace: true })
       }
     }
-  }, [loginOutcome, navigate, session.data])
+  }, [loginOutcome, navigate, session, status])
 
   let variant: AuthPanelVariant = 'sign-in'
-  if (session.isPending || session.data?.authenticated) variant = 'checking'
-  else if (session.data?.deniedAccount) variant = 'denied'
-  else if (session.isError) variant = 'session-error'
+  if (status === 'checking' || retrying || status === 'authenticated') variant = 'checking'
+  else if (session?.deniedAccount) variant = 'denied'
+  else if (status === 'error') variant = 'session-error'
   else if (loginOutcome && loginOutcome !== 'cancelled') variant = 'oauth-failed'
 
   return (
@@ -50,8 +44,8 @@ export function LoginPage() {
           <AuthPanel
             variant={variant}
             titleId="login-title"
-            deniedAccount={session.data?.deniedAccount}
-            onRetrySession={() => void session.refetch()}
+            deniedAccount={session?.deniedAccount}
+            onRetrySession={retry}
           />
         </div>
       </section>

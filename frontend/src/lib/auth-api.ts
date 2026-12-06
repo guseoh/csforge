@@ -8,8 +8,10 @@ export type AuthSession = {
   deniedAccount?: string | null
 }
 
+const SESSION_TIMEOUT_MS = 8_000
+
 export function getAuthSession() {
-  return request<AuthSession>('/api/auth/session')
+  return request<AuthSession>('/api/auth/session', { signal: AbortSignal.timeout(SESSION_TIMEOUT_MS) })
 }
 
 export function logout() {

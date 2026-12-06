@@ -158,3 +158,14 @@
 .login-modal::backdrop { background: var(--overlay-backdrop); }
 .login-modal .auth-card { position: relative; width: 100%; border: 0; padding-top: 40px; }
 .login-modal-close { position: absolute; top: 8px; right: 8px; min-width: 2.75rem; min-height: 2.75rem; font-size: var(--type-subtitle); }
+
+/* Keep the first paint quiet when the session resolves quickly. */
+.session-skeleton {
+  width: min(900px, 100%);
+  animation: reveal-session-skeleton 0s 180ms both;
+}
+
+@keyframes reveal-session-skeleton {
+  from { visibility: hidden; }
+  to { visibility: visible; }
+}

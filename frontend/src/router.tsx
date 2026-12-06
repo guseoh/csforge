@@ -1,13 +1,16 @@
 import { Link, Outlet, createRootRoute, createRoute, createRouter, lazyRouteComponent, useLocation, useNavigate } from '@tanstack/react-router'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState, type ReactNode } from 'react'
 import { SearchPalette } from './components/SearchPalette'
 import { UtilityMenu } from './components/UtilityMenu'
 import { AppUpdatePrompt } from './components/AppUpdatePrompt'
-import { AuthGate } from './components/AuthGate'
+import { AuthProvider } from './components/AuthProvider'
+import { PageSkeleton } from './components/AsyncStates'
 import { useAccess } from './lib/access-context'
 import { isPublicPage } from './lib/access'
-import { getAuthSession, logout } from './lib/auth-api'
+import { logout } from './lib/auth-api'
+import { clearCloudSession } from './lib/auth-session'
+import { useAuthSession } from './lib/auth-session-context'
 import { clearAuthReturnLocation } from './lib/auth-return'
 import { dismissHeaderPopover, toggleHeaderPopover, type HeaderPopoverId } from './lib/header-popovers'
 import { defaultLearningSearch, parseLearningSearch } from './lib/learning-search'
@@ -50,31 +53,54 @@ const headerNavigation = [
 ] as const
 
 function AppLayout() {
-  return <AuthGate><AppShell /></AuthGate>
+  return <AuthProvider><AppShell /></AuthProvider>
+}
+
+function SessionPage({ children, publicPage }: { children: ReactNode; publicPage: ReactNode }) {
+  const { status } = useAuthSession()
+  if (status === 'checking') {
+    return <div className="session-skeleton" role="status" aria-label="로그인 상태 확인 중" aria-busy="true">
+      <PageSkeleton rows={2} />
+    </div>
+  }
+  return status === 'authenticated' ? children : publicPage
 }
 
 function HomeRoutePage() {
-  return useAccess().authenticated ? <DashboardPage /> : <PublicLearningPage home />
+  return <SessionPage publicPage={<PublicLearningPage home />}><DashboardPage /></SessionPage>
 }
 
 function LearningRoutePage() {
-  return useAccess().authenticated ? <LearningPage /> : <PublicLearningPage />
+  return <SessionPage publicPage={<PublicLearningPage />}><LearningPage /></SessionPage>
 }
 
 function AreaRoutePage() {
-  return useAccess().authenticated ? <AreaPage /> : <PublicAreaPage />
+  return <SessionPage publicPage={<PublicAreaPage />}><AreaPage /></SessionPage>
 }
 
 function ConceptRoutePage() {
-  return useAccess().authenticated ? <ConceptPage /> : <PublicConceptPage />
+  const { status } = useAuthSession()
+  return <SessionPage publicPage={<PublicConceptPage loginAvailable={status === 'anonymous'} />}><ConceptPage /></SessionPage>
 }
 
 function ProtectedPage({ children }: { children: ReactNode }) {
-  return useAccess().authenticated ? children : <PublicLearningPage home />
+  return <SessionPage publicPage={<PublicLearningPage home />}>{children}</SessionPage>
+}
+
+function SessionNotice() {
+  const { status, retry, retrying } = useAuthSession()
+  if (status !== 'error') return null
+  return <div className="route-message error" role="alert">
+    로그인 상태를 확인하지 못했습니다. 공개 콘텐츠는 계속 읽을 수 있습니다.
+    <button type="button" className="text-button" disabled={retrying} onClick={retry}>
+      {retrying ? '확인 중…' : '다시 확인'}
+    </button>
+  </div>
 }
 
 function AppShell() {
   const { authenticated, requestLogin } = useAccess()
+  const { status } = useAuthSession()
   const [activePopover, setActivePopover] = useState<HeaderPopoverId | null>(null)
   const location = useLocation()
 
@@ -119,7 +145,7 @@ function AppShell() {
 
   return (
     <div className="app-shell" onClickCapture={(event) => {
-      if (authenticated || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      if (status !== 'anonymous' || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
       const anchor = event.target instanceof Element ? event.target.closest('a') : null
       if (!anchor || anchor.target === '_blank') return
       const url = new URL(anchor.href, window.location.origin)
@@ -155,7 +181,7 @@ function AppShell() {
       </header>
       <AppUpdatePrompt />
       <div className="content-layout">
-        <main className="main-content"><Outlet /></main>
+        <main className="main-content"><SessionNotice /><Outlet /></main>
       </div>
     </div>
   )
@@ -165,24 +191,22 @@ function AuthActions({ onClose }: { onClose: () => void }) {
   const navigate = useNavigate()
   const { requestLogin } = useAccess()
   const queryClient = useQueryClient()
-  const session = useQuery({ queryKey: ['auth-session'], queryFn: getAuthSession, retry: false })
+  const { session } = useAuthSession()
   const logoutMutation = useMutation({
     mutationFn: logout,
-    onSuccess: async () => {
+    onSuccess: () => {
       onClose()
-      await queryClient.cancelQueries()
-      queryClient.clear()
-      queryClient.setQueryData(['auth-session'], { authenticated: false, mode: 'CLOUD', email: null })
       void navigate({ to: '/', replace: true })
+      clearCloudSession(queryClient)
     },
   })
 
-  if (!session.data) return null
-  if (session.data.mode !== 'CLOUD') return <span className="environment-badge environment-badge-subtle">LOCAL</span>
+  if (!session) return null
+  if (session.mode !== 'CLOUD') return <span className="environment-badge environment-badge-subtle">LOCAL</span>
 
-  if (!session.data.authenticated) return <button className="secondary-button" type="button" onClick={() => { onClose(); requestLogin() }}>로그인</button>
+  if (!session.authenticated) return <button className="secondary-button" type="button" onClick={() => { onClose(); requestLogin() }}>로그인</button>
 
-  const email = session.data.email ?? '로그인한 계정'
+  const email = session.email ?? '로그인한 계정'
 
   return (
     <div className="utility-account" aria-label="계정">
@@ -259,7 +283,7 @@ const conceptRoute = createRoute({
 })
 
 const bookmarksRoute = createRoute({ getParentRoute: () => rootRoute, path: '/bookmarks', validateSearch: parseBookmarksSearch, component: () => <ProtectedPage><BookmarksPage /></ProtectedPage> })
-const compareRoute = createRoute({ getParentRoute: () => rootRoute, path: '/compare', validateSearch: parseCompareSearch, component: ConceptComparePage })
+const compareRoute = createRoute({ getParentRoute: () => rootRoute, path: '/compare', validateSearch: parseCompareSearch, component: () => <SessionPage publicPage={<ConceptComparePage />}><ConceptComparePage /></SessionPage> })
 
 const quizRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -272,7 +296,7 @@ const quizResultRoute = createRoute({ getParentRoute: () => rootRoute, path: '/q
 const wrongNotesRoute = createRoute({ getParentRoute: () => rootRoute, path: '/wrong-notes', validateSearch: (search) => parseWrongNoteSearch(search), component: () => <ProtectedPage><WrongNotesPage /></ProtectedPage> })
 const wrongNoteDetailRoute = createRoute({ getParentRoute: () => rootRoute, path: '/wrong-notes/$questionId', component: () => <ProtectedPage><WrongNoteDetailPage /></ProtectedPage> })
 const reviewRoute = createRoute({ getParentRoute: () => rootRoute, path: '/review', validateSearch: (search) => parseReviewSearch(search), component: () => <ProtectedPage><ReviewPage /></ProtectedPage> })
-const searchRoute = createRoute({ getParentRoute: () => rootRoute, path: '/search', validateSearch: (search) => parseSearchSearch(search), component: SearchPage })
+const searchRoute = createRoute({ getParentRoute: () => rootRoute, path: '/search', validateSearch: (search) => parseSearchSearch(search), component: () => <SessionPage publicPage={<SearchPage />}><SearchPage /></SessionPage> })
 const importRoute = createRoute({ getParentRoute: () => rootRoute, path: '/settings/import', component: () => <ProtectedPage><ImportPage /></ProtectedPage> })
 
 const routeTree = rootRoute.addChildren([

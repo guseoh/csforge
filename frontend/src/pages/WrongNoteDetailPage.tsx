@@ -7,7 +7,7 @@ import { RubricChecklist } from '../components/RubricChecklist'
 import { WrongAnswerAnalysisCard } from '../components/WrongAnswerAnalysisCard'
 import { RelatedConceptPracticeActions } from '../components/RelatedConceptPracticeActions'
 import { useToast } from '../components/toast/ToastProvider'
-import { getAuthSession } from '../lib/auth-api'
+import { useAuthSession } from '../lib/auth-session-context'
 import {
   WRONG_REASON_OPTIONS,
   getWrongNote,
@@ -54,13 +54,8 @@ export function WrongNoteDetailPage() {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const { showToast } = useToast()
-  const sessionQuery = useQuery({
-    queryKey: ['auth-session'],
-    queryFn: getAuthSession,
-    retry: false,
-    staleTime: 5 * 60 * 1000,
-  })
-  const aiAvailable = sessionQuery.data?.mode === 'LOCAL'
+  const { session } = useAuthSession()
+  const aiAvailable = session?.mode === 'LOCAL'
   const detail = useQuery({ queryKey: ['wrong-note', id], queryFn: () => getWrongNote(id) })
   const aiAnalysis = useQuery({
     queryKey: ['wrong-note-ai-analysis', id],
