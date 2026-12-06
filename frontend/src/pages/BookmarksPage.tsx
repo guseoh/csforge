@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useSessionMutation } from '../lib/use-session-mutation'
 import { getBookmarkCategories, renameBookmarkCategory } from '../lib/bookmark-api'
 import { getConcepts } from '../lib/learning-api'
 import { EmptyState, ErrorState, PageSkeleton } from '../components/AsyncStates'
@@ -25,7 +26,7 @@ export function BookmarksPage() {
       bookmarked: true, bookmarkCategoryId: search.category, page: search.page, size: PAGE_SIZE, sort: 'TITLE',
     }),
   })
-  const rename = useMutation({
+  const rename = useSessionMutation({
     mutationFn: ({ id, name }: { id: number; name: string }) => renameBookmarkCategory(id, name),
     onSuccess: () => {
       setEditingId(null)

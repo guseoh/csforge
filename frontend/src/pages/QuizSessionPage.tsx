@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from '@tanstack/react-router'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
+import { useSessionMutation } from '../lib/use-session-mutation'
+import { getSessionGeneration, requireCurrentSession } from '../lib/session-generation'
 import { ErrorState, PageSkeleton } from '../components/AsyncStates'
 import { MarkdownContent } from '../components/MarkdownContent'
 import {
@@ -94,18 +96,21 @@ export function QuizSessionPage() {
     moveTo,
   } = useQuizSessionPersistence({ quizId, session, expired })
 
-  const submitMutation = useMutation({
+  const submitMutation = useSessionMutation({
     mutationFn: async () => {
+      const generation = getSessionGeneration()
       await flushAllDirtyAnswers()
+      requireCurrentSession(generation)
       return submitQuiz(quizId)
     },
     onSuccess: () => {
       clearLocalDrafts()
       void navigate({ to: '/quiz/$quizId/result', params: { quizId: String(quizId) } })
     },
-    onError: async () => {
+    onError: async (_error, _variables, generation) => {
       try {
         await getQuizResult(quizId)
+        if (generation !== getSessionGeneration()) return
         clearLocalDrafts()
         void navigate({ to: '/quiz/$quizId/result', params: { quizId: String(quizId) } })
       } catch {

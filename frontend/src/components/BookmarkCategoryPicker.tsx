@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useSessionMutation } from '../lib/use-session-mutation'
 import { getBookmarkCategories, getBookmarkAssignment, setBookmarkAssignment } from '../lib/bookmark-api'
 import { useToast } from './toast/ToastProvider'
 import { defaultBookmarksSearch } from '../lib/bookmarks-search'
@@ -13,7 +14,7 @@ export function BookmarkCategoryPicker({ conceptId }: { conceptId: number }) {
     queryKey: ['bookmark-assignment', conceptId],
     queryFn: () => getBookmarkAssignment(conceptId),
   })
-  const mutation = useMutation({
+  const mutation = useSessionMutation({
     mutationFn: (id: number | null) => setBookmarkAssignment(conceptId, id),
     onSuccess: (data) => {
       client.setQueryData(['bookmark-assignment', conceptId], data)

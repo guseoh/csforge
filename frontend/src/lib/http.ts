@@ -1,3 +1,5 @@
+import { getSessionGeneration, requireCurrentSession, SessionChangedError } from './session-generation'
+
 export class ApiRequestError extends Error {
   readonly status: number
   readonly code: string | null
@@ -10,7 +12,17 @@ export class ApiRequestError extends Error {
   }
 }
 
+let privateRequestSession: { isConfirmed: () => boolean; onExpired: () => void } | undefined
+
+export function setPrivateRequestSession(session: typeof privateRequestSession) {
+  privateRequestSession = session
+}
+
 export async function request<T>(input: RequestInfo | URL, init?: RequestInit): Promise<T> {
+  const session = privateRequestSession && isPrivateApi(input) ? privateRequestSession : undefined
+  const generation = getSessionGeneration()
+  if (session && !session.isConfirmed()) throw new SessionChangedError()
+
   const headers = new Headers(init?.headers)
   headers.set('Accept', 'application/json')
   if (isStateChangingMethod(init?.method)) {
@@ -24,12 +36,26 @@ export async function request<T>(input: RequestInfo | URL, init?: RequestInit): 
     credentials: init?.credentials ?? 'same-origin',
     headers,
   })
+  if (session) requireCurrentSession(generation)
   if (!response.ok) {
     const body = (await response.json().catch(() => null)) as { message?: string; code?: string } | null
+    if (session) {
+      requireCurrentSession(generation)
+      if (response.status === 401 && body?.code === 'UNAUTHENTICATED') session.onExpired()
+    }
     throw new ApiRequestError(body?.message ?? '요청을 처리하지 못했습니다.', response.status, body?.code ?? null)
   }
   if (response.status === 204) return null as T
-  return response.json() as Promise<T>
+  const body: T = await response.json()
+  if (session) requireCurrentSession(generation)
+  return body
+}
+
+function isPrivateApi(input: RequestInfo | URL) {
+  const origin = typeof window === 'undefined' ? 'http://localhost' : window.location.origin
+  const { origin: target, pathname } = new URL(typeof input === 'string' || input instanceof URL ? input : input.url, origin)
+  return target === origin && pathname.startsWith('/api/')
+    && !pathname.startsWith('/api/auth/') && !pathname.startsWith('/api/public/')
 }
 
 function isStateChangingMethod(method: string | undefined) {

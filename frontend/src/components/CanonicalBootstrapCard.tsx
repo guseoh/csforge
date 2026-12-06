@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useSessionMutation } from '../lib/use-session-mutation'
 import { defaultLearningSearch } from '../lib/learning-search'
 import { bootstrapCanonicalContent, getCanonicalBootstrapStatus } from '../lib/import-api'
 
@@ -10,7 +11,7 @@ interface CanonicalBootstrapCardProps {
 export function CanonicalBootstrapCard({ readyAction = 'hide' }: CanonicalBootstrapCardProps) {
   const queryClient = useQueryClient()
   const statusQuery = useQuery({ queryKey: ['canonical-bootstrap-status'], queryFn: getCanonicalBootstrapStatus })
-  const bootstrapMutation = useMutation({
+  const bootstrapMutation = useSessionMutation({
     mutationFn: bootstrapCanonicalContent,
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['canonical-bootstrap-status'] })

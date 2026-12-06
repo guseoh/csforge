@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { ErrorState, PageSkeleton } from '../components/AsyncStates'
-import { getAuthSession } from '../lib/auth-api'
+import { useAuthSession } from '../lib/auth-session-context'
 import {
   WRONG_REASON_OPTIONS,
   formatWrongReason,
@@ -76,13 +76,8 @@ export function WrongNotesPage() {
   const search = useSearch({ from: '/wrong-notes' })
   const navigate = useNavigate({ from: '/wrong-notes' })
   const [advancedFiltersOpen, setAdvancedFiltersOpen] = useState(() => countAdvancedWrongNoteFilters(search) > 0)
-  const sessionQuery = useQuery({
-    queryKey: ['auth-session'],
-    queryFn: getAuthSession,
-    retry: false,
-    staleTime: 5 * 60 * 1000,
-  })
-  const aiAvailable = sessionQuery.data?.mode === 'LOCAL'
+  const { session } = useAuthSession()
+  const aiAvailable = session?.mode === 'LOCAL'
   const effectiveAnalysis = aiAvailable ? search.analysis : 'ALL'
   const query = useQuery({
     queryKey: ['wrong-notes', search, { aiAvailable }],

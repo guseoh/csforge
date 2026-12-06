@@ -14,12 +14,13 @@ type AuthPanelProps = {
   destination?: string
   deniedAccount?: string | null
   onRetrySession?: () => void
+  retryingSession?: boolean
   /** A dialog closes instead of navigating to public learning. */
   onContinuePublic?: () => void
 }
 
 /** 로그인 페이지와 로그인 모달이 공유하는 상태별 로그인 안내다. */
-export function AuthPanel({ variant, titleId, headingLevel = 1, action, destination, deniedAccount, onRetrySession, onContinuePublic }: AuthPanelProps) {
+export function AuthPanel({ variant, titleId, headingLevel = 1, action, destination, deniedAccount, onRetrySession, retryingSession = false, onContinuePublic }: AuthPanelProps) {
   const { pending, error, signIn } = useGoogleSignIn(destination)
   const Heading = headingLevel === 1 ? 'h1' : 'h2'
 
@@ -47,7 +48,7 @@ export function AuthPanel({ variant, titleId, headingLevel = 1, action, destinat
     title = '로그인 상태를 확인하지 못했습니다'
     description = '네트워크나 서버 상태를 확인한 뒤 다시 시도해 주세요.'
     alert = '로그인 상태 확인에 실패했습니다.'
-    primary = <button className="primary-button auth-primary" type="button" onClick={onRetrySession}>다시 확인</button>
+    primary = <button className="primary-button auth-primary" type="button" disabled={retryingSession} onClick={onRetrySession}>{retryingSession ? '확인 중…' : '다시 확인'}</button>
   } else {
     title = loginActionTitle(action)
     description = action

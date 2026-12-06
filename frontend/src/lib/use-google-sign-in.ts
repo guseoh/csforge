@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState } from 'react'
 import { logout, startGoogleLogin } from './auth-api'
+import { clearCloudSession } from './auth-session'
 import { storeAuthReturnLocation } from './auth-return'
 
 /**
@@ -25,9 +26,7 @@ export function useGoogleSignIn(destination?: string) {
     try {
       if (switchAccount) {
         await logout()
-        await queryClient.cancelQueries()
-        queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== 'auth-session' })
-        queryClient.setQueryData(['auth-session'], { authenticated: false, mode: 'CLOUD', email: null, deniedAccount: null })
+        clearCloudSession(queryClient)
       }
       if (!activeRef.current) return
       if (destination) {

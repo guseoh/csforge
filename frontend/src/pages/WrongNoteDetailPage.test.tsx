@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({
-  session: { data: { mode: 'CLOUD' }, isPending: false, isError: false, refetch: vi.fn() },
+  session: { mode: 'CLOUD' },
   detail: { data: null as unknown, isPending: false, isError: false, refetch: vi.fn() },
   attempts: {
     data: { pages: [{ items: [] as Record<string, unknown>[], nextCursor: null as string | null }] },
@@ -27,15 +27,13 @@ vi.mock('@tanstack/react-router', () => ({
 }))
 
 vi.mock('@tanstack/react-query', () => ({
-  useQuery: ({ queryKey }: { queryKey: (string | number)[] }) => queryKey[0] === 'auth-session'
-    ? mocks.session
-    : queryKey[0] === 'wrong-note'
-      ? mocks.detail
-      : mocks.ai,
+  useQuery: ({ queryKey }: { queryKey: (string | number)[] }) => queryKey[0] === 'wrong-note' ? mocks.detail : mocks.ai,
   useInfiniteQuery: () => mocks.attempts,
   useMutation: () => ({ isPending: false, isError: false, mutate: vi.fn() }),
   useQueryClient: () => ({ invalidateQueries: vi.fn() }),
 }))
+
+vi.mock('../lib/auth-session-context', () => ({ useAuthSession: () => ({ session: mocks.session }) }))
 
 vi.mock('../components/MarkdownContent', () => ({
   MarkdownContent: ({ children }: { children: ReactNode }) => <div>{children}</div>,
@@ -105,7 +103,7 @@ function detail(rationaleMarkdown: string | null, includeOtherRationales = true)
 
 describe('WrongNoteDetailPage', () => {
   beforeEach(() => {
-    mocks.session.data = { mode: 'CLOUD' }
+    mocks.session.mode = 'CLOUD'
     mocks.detail.data = detail('정답 선택지의 근거')
     mocks.detail.isPending = false
     mocks.detail.isError = false
@@ -191,7 +189,7 @@ describe('WrongNoteDetailPage', () => {
   })
 
   it('leaves personal notes, answer explanations and related concepts available if AI analysis fails', () => {
-    mocks.session.data = { mode: 'LOCAL' }
+    mocks.session.mode = 'LOCAL'
     mocks.ai.data = { status: 'FAILED', retryable: true }
     const failed = renderToStaticMarkup(<WrongNoteDetailPage />)
     expect(failed).toContain('AI 분석에 실패했습니다.')

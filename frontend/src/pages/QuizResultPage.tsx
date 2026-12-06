@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate, useParams } from '@tanstack/react-router'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useSessionMutation } from '../lib/use-session-mutation'
 import { ErrorState, PageSkeleton } from '../components/AsyncStates'
 import { ChoiceRationale, OtherChoiceRationales } from '../components/ChoiceRationaleReview'
 import { MarkdownContent } from '../components/MarkdownContent'
@@ -182,7 +183,7 @@ function SelfCheckCard({
   onNext: () => void
 }) {
   const queryClient = useQueryClient()
-  const selfCheckMutation = useMutation({
+  const selfCheckMutation = useSessionMutation({
     mutationFn: (correct: boolean) => selfCheckQuizQuestion(quizId, question.questionId, correct),
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: ['quiz-result', quizId] }),
   })
@@ -256,7 +257,7 @@ function QuestionResultCard({ quizId, question, source, defaultOpen = false, has
 }) {
   const navigate = useNavigate({ from: '/quiz/$quizId/result' })
   const retryRequest = useIdempotencyKey()
-  const retryQuestionMutation = useMutation({
+  const retryQuestionMutation = useSessionMutation({
     mutationFn: () => retryWrongQuizQuestion(
       quizId,
       question.questionId,
@@ -400,7 +401,7 @@ export function QuizResultPage() {
   const retryRequest = useIdempotencyKey()
   const [selfCheckIndex, setSelfCheckIndex] = useState(0)
   const resultQuery = useQuery({ queryKey: ['quiz-result', quizId], queryFn: () => getQuizResult(quizId), enabled: Number.isSafeInteger(quizId) && quizId > 0 })
-  const retryMutation = useMutation({
+  const retryMutation = useSessionMutation({
     mutationFn: () => retryWrongQuiz(
       quizId,
       retryRequest.requestIdFor({ operation: 'retry-wrong', quizId }),

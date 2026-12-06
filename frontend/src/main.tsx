@@ -1,9 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { QueryClientProvider } from '@tanstack/react-query'
 import { RouterProvider } from '@tanstack/react-router'
 import { router } from './router'
-import { ApiRequestError } from './lib/http'
+import { createAppQueryClient } from './lib/app-query-client'
+import { authSessionOptions } from './lib/auth-session'
 import { ToastProvider } from './components/toast/ToastProvider'
 import { ThemeProvider } from './components/ThemeProvider'
 import './styles.css'
@@ -54,19 +55,8 @@ import './wrong-note-review-v2.css'
 import './explore-v2.css'
 import './simulation-v2.css'
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      retry: (failureCount, error) => {
-        if (error instanceof ApiRequestError && (error.status === 401 || error.status === 403)) return false
-        return failureCount < 2
-      },
-    },
-    mutations: {
-      retry: false,
-    },
-  },
-})
+const queryClient = createAppQueryClient()
+void queryClient.prefetchQuery(authSessionOptions)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

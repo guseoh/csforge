@@ -1,3 +1,5 @@
+import { getSessionGeneration } from './session-generation'
+
 export type QuizSaveResult<T> =
   | { status: 'saved'; revision: number; value: T }
   | { status: 'superseded'; revision: number }
@@ -53,10 +55,11 @@ export function enqueueLatestQuizSave<T>(
     return existing.promise as Promise<QuizSaveResult<T>>
   }
 
+  const generation = getSessionGeneration()
   const run = async (): Promise<QuizSaveResult<T>> => {
-    if (!isLatestQuizSaveRevision(key, revision)) return { status: 'superseded', revision }
+    if (generation !== getSessionGeneration() || !isLatestQuizSaveRevision(key, revision)) return { status: 'superseded', revision }
     const value = await save()
-    if (!isLatestQuizSaveRevision(key, revision)) return { status: 'superseded', revision }
+    if (generation !== getSessionGeneration() || !isLatestQuizSaveRevision(key, revision)) return { status: 'superseded', revision }
     return { status: 'saved', revision, value }
   }
 

@@ -6,7 +6,10 @@ import { ApiRequestError } from '../lib/http'
 const mocks = vi.hoisted(() => ({
   navigate: vi.fn(),
   mutation: { isPending: false, isError: false, error: null as unknown, variables: null as { id: number } | null, mutate: vi.fn() },
-  options: null as null | { onSuccess?: (quiz: { quizId: number }) => void },
+  options: null as null | {
+    onMutate: () => number
+    onSuccess: (quiz: { quizId: number }, concept: { id: number }, generation: number) => void
+  },
 }))
 
 vi.mock('@tanstack/react-router', () => ({
@@ -61,7 +64,8 @@ describe('RelatedConceptPracticeActions', () => {
 
   it('navigates to the created quiz after practice succeeds', () => {
     renderToStaticMarkup(<RelatedConceptPracticeActions questionId={9} concepts={concepts} />)
-    mocks.options?.onSuccess?.({ quizId: 55 })
+    const options = mocks.options!
+    options.onSuccess({ quizId: 55 }, concepts[0], options.onMutate())
 
     expect(mocks.navigate).toHaveBeenCalledWith({ to: '/quiz/$quizId', params: { quizId: '55' } })
   })
