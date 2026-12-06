@@ -902,6 +902,95 @@ class ContentImportIntegrationTest {
         return HTTP.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + path)).header("Content-Type", "multipart/form-data; boundary=" + boundary).POST(HttpRequest.BodyPublishers.ofByteArray(body)).build(), HttpResponse.BodyHandlers.ofString());
     }
 
+
+    @Test
+    void publicValidatorFollowsImportedRepresentationAndUnpublish() throws Exception {
+        var fixture = sampleParts().subList(0, 2);
+        Part topic = fixture.getFirst();
+        Part original = fixture.getLast();
+        Part concept = new Part(original.name(), original.type(), original.content()
+                .replace("level: 1", "displayOrder: 10\nlevel: 1"));
+        applyCacheFixture(List.of(topic, concept));
+        long conceptId = json(get("/api/public/concepts?area=java")).get("body").get("items").get(0).get("id").asLong();
+        String path = "/api/public/concepts/" + conceptId;
+        var initial = get(path);
+        String tag = initial.headers().firstValue("ETag").orElseThrow();
+        assertEquals(304, get(path, tag).statusCode());
+
+        String revised = concept.content().replace("# Test", "# Updated content");
+        applyCacheFixture(List.of(topic, new Part(concept.name(), concept.type(), revised)));
+        var afterBody = get(path, tag);
+        assertEquals(200, afterBody.statusCode());
+        assertTrue(afterBody.body().contains("Updated content"));
+        String bodyTag = afterBody.headers().firstValue("ETag").orElseThrow();
+        assertNotEquals(tag, bodyTag);
+
+        Part renamedTopic = new Part(topic.name(), topic.type(), topic.content().replace("Test topic", "New topic metadata"));
+        String withReference = revised.replace("\n---\n#", """
+
+                references:
+                  - url: https://example.org/reference
+                    title: Public test reference
+                    type: OFFICIAL
+                ---
+                #
+                """.stripTrailing());
+        applyCacheFixture(List.of(new Part(concept.name(), concept.type(), withReference)));
+        var afterReference = get(path, bodyTag);
+        assertEquals(200, afterReference.statusCode());
+        assertTrue(afterReference.body().contains("Public test reference"));
+        String referenceTag = afterReference.headers().firstValue("ETag").orElseThrow();
+
+        applyCacheFixture(List.of(renamedTopic));
+        var afterMetadata = get(path, referenceTag);
+        assertEquals(200, afterMetadata.statusCode());
+        assertTrue(afterMetadata.body().contains("New topic metadata"));
+        assertTrue(afterMetadata.body().contains("Public test reference"));
+        String metadataTag = afterMetadata.headers().firstValue("ETag").orElseThrow();
+
+        Part neighbor = new Part("neighbor.md", concept.type(), revised
+                .replace("contentKey: test.concept", "contentKey: test.neighbor")
+                .replace("slug: test", "slug: neighbor")
+                .replace("title: Test concept", "title: Neighbor concept")
+                .replace("displayOrder: 10", "displayOrder: 20"));
+        applyCacheFixture(List.of(neighbor));
+        var afterNeighbor = get(path, metadataTag);
+        assertEquals(200, afterNeighbor.statusCode());
+        assertEquals("Neighbor concept", json(afterNeighbor).get("body").get("next").get("title").asText());
+        assertEquals("Neighbor concept",
+                json(afterNeighbor).get("body").get("relatedConcepts").get(0).get("title").asText());
+        String neighborTag = afterNeighbor.headers().firstValue("ETag").orElseThrow();
+        assertEquals(304, get(path, neighborTag).statusCode());
+
+        Part predecessor = new Part("predecessor.md", concept.type(), neighbor.content()
+                .replace("test.neighbor", "test.predecessor")
+                .replace("slug: neighbor", "slug: predecessor")
+                .replace("Neighbor concept", "Previous concept")
+                .replace("displayOrder: 20", "displayOrder: 0"));
+        applyCacheFixture(List.of(predecessor));
+        var afterPredecessor = get(path, neighborTag);
+        assertEquals(200, afterPredecessor.statusCode());
+        assertEquals("Previous concept", json(afterPredecessor).get("body").get("previous").get("title").asText());
+        String latestTag = afterPredecessor.headers().firstValue("ETag").orElseThrow();
+
+        applyCacheFixture(List.of(new Part(concept.name(), concept.type(), withReference.replace("PUBLISHED", "DRAFT"))));
+        var unpublished = get(path, latestTag);
+        assertEquals(404, unpublished.statusCode());
+        assertTrue(unpublished.headers().firstValue("Cache-Control").orElseThrow().contains("no-store"));
+        assertTrue(unpublished.headers().firstValue("ETag").isEmpty());
+    }
+
+    private void applyCacheFixture(List<Part> parts) throws Exception {
+        var preview = json(post("/api/imports/preview", parts, null)).get("body");
+        assertTrue(preview.get("canApply").asBoolean(), preview.toString());
+        assertEquals(200, post("/api/imports/apply", parts, preview.get("previewDigest").asText()).statusCode());
+    }
+
+    private HttpResponse<String> get(String path, String etag) throws Exception {
+        return HTTP.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + path))
+                .header("If-None-Match", etag).GET().build(), HttpResponse.BodyHandlers.ofString());
+    }
+
     private HttpResponse<String> get(String path) throws Exception {
         return HTTP.send(HttpRequest.newBuilder(URI.create("http://localhost:" + port + path)).GET().build(), HttpResponse.BodyHandlers.ofString());
     }

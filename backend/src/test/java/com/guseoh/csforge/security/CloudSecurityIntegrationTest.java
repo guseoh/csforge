@@ -1,15 +1,19 @@
 package com.guseoh.csforge.security;
 
+import static org.hamcrest.Matchers.containsString;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.oidcLogin;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.guseoh.csforge.test.PostgresIntegrationTestSupport;
+import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -257,6 +261,65 @@ class CloudSecurityIntegrationTest {
         mockMvc.perform(get("/api/public/concepts/" + concept)).andExpect(status().isNotFound());
         mockMvc.perform(get("/api/public/search?q=fixture"))
                 .andExpect(jsonPath("$.totalHits").value(0));
+    }
+
+    @Test
+    void revalidatesOnlyCanonicalPublicReadsWithoutIssuingCookies() throws Exception {
+        for (String path : java.util.List.of("/api/public/learning-areas", "/api/public/learning-areas/java")) {
+            var initial = mockMvc.perform(get(path))
+                    .andExpect(status().isOk())
+                    .andExpect(header().string("Cache-Control", "max-age=0, must-revalidate, public"))
+                    .andExpect(header().string("Vary", "Accept"))
+                    .andExpect(header().doesNotExist("Set-Cookie"))
+                    .andExpect(header().doesNotExist("Pragma"))
+                    .andExpect(header().doesNotExist("Expires"))
+                    .andReturn().getResponse();
+            String tag = initial.getHeader("ETag");
+            assertTrue(tag != null && tag.startsWith("W/\""));
+            mockMvc.perform(get(path).header("If-None-Match", "\"unmatched\", " + tag.substring(2)))
+                    .andExpect(status().isNotModified())
+                    .andExpect(header().string("ETag", tag))
+                    .andExpect(header().string("Vary", "Accept"))
+                    .andExpect(header().string("Cache-Control", initial.getHeader("Cache-Control")))
+                    .andExpect(header().doesNotExist("Set-Cookie"))
+                    .andExpect(content().bytes(new byte[0]));
+            mockMvc.perform(get(path).header("If-None-Match", "\"old\""))
+                    .andExpect(status().isOk())
+                    .andExpect(header().string("ETag", tag))
+                    .andExpect(content().bytes(initial.getContentAsByteArray()));
+            mockMvc.perform(get(path).with(allowedLogin()).cookie(new Cookie("XSRF-TOKEN", "test-csrf"))
+                            .header("Authorization", "Bearer test-only"))
+                    .andExpect(status().isOk())
+                    .andExpect(content().bytes(initial.getContentAsByteArray()));
+        }
+
+        for (String path : java.util.List.of("/api/public/learning-areas/java?ignored=1",
+                "/api/public/concepts", "/api/public/learning-areas/java/outline", "/api/public/search/status")) {
+            mockMvc.perform(get(path))
+                    .andExpect(status().isOk())
+                    .andExpect(header().doesNotExist("ETag"))
+                    .andExpect(header().string("Cache-Control", containsString("no-store")));
+        }
+        mockMvc.perform(get("/api/public/learning-areas/java/"))
+                .andExpect(header().string("Cache-Control", containsString("no-store")))
+                .andExpect(header().doesNotExist("ETag"));
+        mockMvc.perform(get("/api/public/learning-areas/does-not-exist").header("If-None-Match", "*"))
+                .andExpect(status().isNotFound())
+                .andExpect(header().string("Cache-Control", containsString("no-store")))
+                .andExpect(header().doesNotExist("ETag"));
+        mockMvc.perform(get("/api/public/learning-areas").accept("application/xml"))
+                .andExpect(status().isNotAcceptable())
+                .andExpect(header().string("Cache-Control", containsString("no-store")));
+        mockMvc.perform(get("/api/learning-areas").header("If-None-Match", "*"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(header().string("Cache-Control", containsString("no-store")));
+        mockMvc.perform(get("/api/learning-areas").with(oidcLogin()))
+                .andExpect(status().isForbidden())
+                .andExpect(header().string("Cache-Control", containsString("no-store")));
+        mockMvc.perform(get("/api/learning-areas").with(allowedLogin()))
+                .andExpect(status().isOk())
+                .andExpect(header().doesNotExist("ETag"))
+                .andExpect(header().string("Cache-Control", containsString("no-store")));
     }
 
     private java.util.Map<String, Long> privateCounts() {
