@@ -1,6 +1,8 @@
 package com.guseoh.csforge.publiccontent.application;
 
 import java.util.List;
+import java.util.Optional;
+import java.util.function.Predicate;
 
 import com.guseoh.csforge.learning.application.ConceptNavigationView;
 import com.guseoh.csforge.learning.application.ConceptSearchCriteria;
@@ -18,6 +20,8 @@ import com.guseoh.csforge.publiccontent.infrastructure.PublicCatalogRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 /** 소유자의 기록 조회나 변경 없이 공개 Reader 데이터를 제공한다. */
@@ -54,6 +58,14 @@ public class PublicLearningQueryService {
             throw new LearningNotFoundException("Learning area not found: " + slug);
         }
         return concepts(new ConceptSearchCriteria(slug, null, null, null, null, null, page, size, ConceptSort.CURRICULUM));
+    }
+
+    /** 조회를 호출한 쪽의 기존 트랜잭션과 무관하게 버전, 공개 여부, 본문을 한 스냅샷에서 읽는다. */
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ, propagation = Propagation.REQUIRES_NEW)
+    public Optional<PublicConceptDetailView> versionedConcept(long id, Predicate<PublicContentVersion> alreadyCurrent) {
+        var version = catalog.conceptVersion(id)
+                .orElseThrow(() -> new LearningNotFoundException("Published concept not found: " + id));
+        return alreadyCurrent.test(version) ? Optional.empty() : Optional.of(concept(id));
     }
 
     public PublicConceptDetailView concept(long id) {

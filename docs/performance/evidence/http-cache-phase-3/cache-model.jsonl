@@ -1,0 +1,10 @@
+{"scenario":"positive TTL hides committed update","edgeRevision":1,"originRevision":2}
+{"scenario":"soft invalidate refresh fails","staleRevision":1,"originStatus":503}
+{"scenario":"soft invalidate serves stale first","first":1,"refreshed":2}
+{"scenario":"purge timeout and unpropagated peer","west":2,"east":1}
+{"scenario":"retry succeeds in one region only","west":null,"east":1}
+{"scenario":"prior in-flight response recaches after hard purge","west":1,"origin":2}
+{"scenario":"duplicate purge and out-of-order delivery with revision floor","west":2,"east":2}
+{"scenario":"lost acknowledgement followed by duplicate retry","west":2}
+{"scenario":"fresh positive TTL can outlive withdrawal","edgeStatus":200,"originStatus":404}
+{"scenario":"foreground read after withdrawal with revision floor","status":404,"retainedEntries":0}

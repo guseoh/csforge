@@ -230,7 +230,7 @@ export function getAvailableConceptIdsForPractice(ids: number[]): Promise<number
 }
 
 export function getConcept(conceptId: number): Promise<ConceptDetail> {
-  return request<ConceptDetail>(`/api/concepts/${conceptId}`)
+  return request<ConceptDetail>(`/api/concepts/${conceptId}`, { cache: 'no-store' })
 }
 
 /** Separate read-only assessment; never changes ConceptProgress. */

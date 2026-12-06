@@ -8,6 +8,10 @@ import com.guseoh.csforge.importcontent.infrastructure.ClasspathCanonicalContent
 import com.guseoh.csforge.test.PostgresIntegrationTestSupport;
 import java.util.*;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.IntStream;
 import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,6 +40,7 @@ class ContentSyncIntegrationTest {
     @Autowired AtomicReference<List<CanonicalContentFile>> input;
     @Autowired ContentImportGuard guard;
     @Autowired org.springframework.transaction.PlatformTransactionManager transactions;
+    @Autowired jakarta.persistence.EntityManager entityManager;
     @Autowired tools.jackson.databind.ObjectMapper json;
     @MockitoSpyBean ContentImportApplyService apply;
     private static final String A = "a".repeat(40), B = "b".repeat(40);
@@ -77,6 +82,60 @@ class ContentSyncIntegrationTest {
         assertEquals(history, jdbc.queryForList("select * from concept_view_history order by id"));
         verifyQuestionHistoryPolicy();
         verifyAllAreaBaselines();
+        verifyMultiBatchRevisionRollback();
+    }
+
+    private void verifyMultiBatchRevisionRollback() throws Exception {
+        var baselineTopic = jdbc.queryForObject(
+                "select manifest from content_sync_checkpoint where scope = 'ALL_TOPICS'", String.class);
+        var existing = packaged.load().stream().filter(f -> f.path().equals("java/topics.json")).findFirst().orElseThrow();
+        var prior = (tools.jackson.databind.node.ArrayNode) json.readTree(existing.content());
+        for (var item : prior) {
+            if (item.path("contentKey").asText().equals("java.core.language-types")) {
+                ((tools.jackson.databind.node.ObjectNode) item).put("title", item.path("title").asText() + " 초기화 검증");
+            }
+        }
+        var files = new ArrayList<CanonicalContentFile>();
+        files.add(new CanonicalContentFile(existing.path(), json.writeValueAsBytes(prior)));
+        IntStream.rangeClosed(1, ImportBatchLimits.MAX_FILES_PER_BATCH + 1).forEach(index -> {
+            String slug = "revision-fixture-" + index;
+            var body = List.of(Map.of("kind", "topic", "areaSlug", "java",
+                    "contentKey", "test." + slug, "slug", slug, "title", slug));
+            files.add(new CanonicalContentFile(slug + "/topics.json", json.writeValueAsBytes(body)));
+        });
+        input.set(files);
+        String digest = ContentSyncAuditDigest.calculate(files);
+        long before = publicRevision();
+        var batches = new AtomicInteger();
+        try (var observer = Executors.newSingleThreadExecutor()) {
+            doAnswer(invocation -> {
+                var result = invocation.callRealMethod();
+                entityManager.flush();
+                assertTrue(publicRevision() > before);
+                assertEquals(before, observer.submit(this::publicRevision).get(10, TimeUnit.SECONDS));
+                if (batches.incrementAndGet() == 2) throw new IllegalStateException("second batch failed after flush");
+                return result;
+            }).when(apply).apply(any(), anyString());
+            var failure = assertThrows(IllegalStateException.class,
+                    () -> sync.synchronize(ContentSyncScope.ALL_TOPICS, B, A, digest, false));
+            assertEquals("second batch failed after flush", failure.getMessage());
+        } finally {
+            reset(apply);
+        }
+        assertEquals(2, batches.get());
+        assertEquals(before, publicRevision());
+        assertEquals(0, jdbc.queryForObject("select count(*) from topic where slug like 'revision-fixture-%'", Integer.class));
+        assertEquals(baselineTopic, jdbc.queryForObject(
+                "select manifest from content_sync_checkpoint where scope = 'ALL_TOPICS'", String.class));
+        assertEquals(ImportBatchLimits.MAX_FILES_PER_BATCH + 1,
+                sync.synchronize(ContentSyncScope.ALL_TOPICS, B, A, digest, false).created());
+        assertEquals(before + ImportBatchLimits.MAX_FILES_PER_BATCH + 1, publicRevision());
+        assertEquals(0, sync.synchronize(ContentSyncScope.ALL_TOPICS, B, B, digest, false).created());
+        assertEquals(before + ImportBatchLimits.MAX_FILES_PER_BATCH + 1, publicRevision());
+    }
+
+    private long publicRevision() {
+        return jdbc.queryForObject("select revision from public_content_revision where id = 1", Long.class);
     }
 
     private void verifyAllAreaBaselines() {

@@ -87,7 +87,7 @@ node docs/performance/fixtures/vercel-phase2/probe.mjs https://<origin>.vercel.a
 | 62초 뒤 일반 조회 | MISS · 200 | 원본의 새 호출 ID | 48B · 308ms |
 | 만료 뒤 응답 재사용 | HIT · 200 | 만료 시 받은 호출 ID 재사용 | 48B · 34ms |
 
-같은 공개 키의 6개 관측 요청(최초, 반복, 쿠키 포함, fresh 조건부, 만료 일반 조회, 만료 후 반복)에서 원본 호출은 2개였다. 별도 Accept와 다른 query string은 각각 MISS였고, 개인 경로는 합성 소유자 200·게스트 401·소유자 200 순으로 모두 새 원본 ID를 반환했다. 개인 응답에는 `private, no-store`가 적용됐다. 기존 공개 캐시에 Authorization 헤더를 추가한 요청은 HIT였다. 비어 있던 다른 공개 키에 Authorization을 보낸 요청은 BYPASS였고 다음 비인증 요청은 같은 원본 ID로 HIT였다. Authorization 헤더나 `BYPASS` 표기만으로 이미 전송된 표현의 재사용 여부를 판단할 수 없다는 관측이다.
+표에서 같은 기본 URL과 기본 Accept에 해당하는 선별 6건(최초, 반복, 쿠키 포함, fresh 조건부, 만료 일반 조회, 만료 후 반복)은 원본을 2회 호출했다. 같은 URL·Accept의 전체 9건에는 Authorization을 붙인 warm 요청, 기본 키 재조회, `Pragma: no-cache` 요청이 추가된다. 전체는 7 HIT(Edge 304 두 건 포함)와 2 MISS·원본 호출이었다. 별도 Accept와 다른 query string은 각각 MISS였고, 개인 경로는 합성 소유자 200·게스트 401·소유자 200 순으로 모두 새 원본 ID를 반환했다. 개인 응답에는 `private, no-store`가 적용됐다. 비어 있던 다른 공개 키에 Authorization을 보낸 요청은 BYPASS였고 다음 비인증 요청은 같은 원본 ID로 HIT였다. Authorization, Pragma 또는 `BYPASS` 표기만으로 이전 표현의 재사용 여부를 판단할 수 없다는 관측이다.
 
 같은 Preview의 trailing slash, 추가 경로, 인코딩된 슬래시 변형은 404였으며 origin ID와 캐시 상태 헤더가 없었다. [경로 변형 JSONL](./evidence/http-cache-phase-2/vercel-path-variants.jsonl)
 

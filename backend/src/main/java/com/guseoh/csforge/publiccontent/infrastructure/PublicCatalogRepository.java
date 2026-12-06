@@ -7,6 +7,7 @@ import com.guseoh.csforge.learning.application.ConceptSort;
 import com.guseoh.csforge.learning.domain.LearningArea;
 import com.guseoh.csforge.publiccontent.application.PublicAreaSummaryView;
 import com.guseoh.csforge.publiccontent.application.PublicConceptItemView;
+import com.guseoh.csforge.publiccontent.application.PublicContentVersion;
 import com.guseoh.csforge.publiccontent.application.PublicTopicView;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
@@ -24,6 +25,16 @@ public class PublicCatalogRepository {
               and t.active = true and a.active = true
             """;
     private final EntityManager entityManager;
+
+    public java.util.Optional<PublicContentVersion> conceptVersion(long id) {
+        return entityManager.createQuery("""
+                select new com.guseoh.csforge.publiccontent.application.PublicContentVersion(r.generation, r.revision)
+                from PublicContentRevision r, Concept c join c.topic t join t.learningArea a
+                where r.id = 1 and c.id = :id
+                  and c.status = com.guseoh.csforge.learning.domain.ContentStatus.PUBLISHED
+                  and t.active = true and a.active = true
+                """, PublicContentVersion.class).setParameter("id", id).getResultList().stream().findFirst();
+    }
 
     public List<PublicAreaSummaryView> areas() {
         return entityManager.createQuery("""

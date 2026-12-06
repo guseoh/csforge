@@ -62,6 +62,10 @@ class ContentSyncRoleIntegrationTest {
         assertEquals(Boolean.TRUE, jdbc.queryForObject("SELECT has_sequence_privilege('csforge_content_sync','public.concept_id_seq','USAGE')", Boolean.class));
         assertEquals(Boolean.TRUE, jdbc.queryForObject("SELECT has_table_privilege('csforge_content_sync','public.question_choice','DELETE')", Boolean.class));
         assertEquals(Boolean.TRUE, jdbc.queryForObject("SELECT has_table_privilege('csforge_content_sync','public.question_concept','INSERT')", Boolean.class));
+        assertFalse(jdbc.queryForObject("""
+                select has_table_privilege('csforge_content_sync', 'public.public_content_revision', 'UPDATE')
+                    or has_function_privilege('csforge_content_sync', 'public.advance_public_content_revision()', 'EXECUTE')
+                """, Boolean.class));
 
         verifyCanonicalSyncWorksUnderRestrictedRole();
     }
@@ -101,9 +105,11 @@ class ContentSyncRoleIntegrationTest {
         System.arraycopy(suffix, 0, changedContent, concept.content().length, suffix.length);
         var changedConcept = new CanonicalContentFile(concept.path(), changedContent);
         sourceFiles.set(List.of(changedConcept));
+        long beforeConcept = publicRevision();
         var conceptUpdate = restricted(() -> contentSync.synchronize(ContentSyncScope.ALL_CONCEPTS, "b".repeat(40), "a".repeat(40),
                 ContentSyncAuditDigest.calculate(sourceFiles.get()), false));
         assertEquals(1, conceptUpdate.updated());
+        assertTrue(publicRevision() > beforeConcept);
 
         sourceFiles.set(List.of(selectedQuestionFile));
         var initialized = restricted(() -> questionSync.synchronize("a".repeat(40), "",
@@ -134,6 +140,10 @@ class ContentSyncRoleIntegrationTest {
         assertEquals(attempts, jdbc.queryForList("select * from attempt order by id"));
         assertNotEquals(question.get("explanationMarkdown").asText(), jdbc.queryForObject(
                 "select explanation_markdown from question where content_key = ?", String.class, key));
+    }
+
+    private long publicRevision() {
+        return jdbc.queryForObject("select revision from public_content_revision where id = 1", Long.class);
     }
 
     private void seed(CanonicalContentFile file) {

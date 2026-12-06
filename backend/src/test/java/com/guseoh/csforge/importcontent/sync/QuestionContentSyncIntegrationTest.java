@@ -53,6 +53,7 @@ class QuestionContentSyncIntegrationTest {
         var q2 = (ObjectNode) original.get(1).deepCopy();
         var q3 = (ObjectNode) original.get(2).deepCopy();
         var baseline = questionFile(q1, q2, q3);
+        long publicRevision = jdbc.queryForObject("select revision from public_content_revision where id = 1", Long.class);
         seed(baseline);
 
         String key1 = q1.get("contentKey").asText();
@@ -79,6 +80,7 @@ class QuestionContentSyncIntegrationTest {
                 + "where question_id = (select id from question where content_key = ?) and choice_key = 'B'", String.class, key2));
         assertNotEquals(q3.get("explanationMarkdown").asText(), questionValue(key3, "explanation_markdown"));
         assertEquals(attemptsBefore, jdbc.queryForList("select * from attempt order by id"));
+        assertEquals(publicRevision, jdbc.queryForObject("select revision from public_content_revision where id = 1", Long.class));
 
         q1.put("promptMarkdown", q1.get("promptMarkdown").asText() + " 다음 canonical 변경");
         q2.put("explanationMarkdown", q2.get("explanationMarkdown").asText() + " 충돌 확인");
