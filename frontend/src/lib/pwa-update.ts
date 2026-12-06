@@ -11,24 +11,32 @@ export async function applyPwaUpdate(options: {
   getSafety: () => AppUpdateSafetySnapshot
   flushQuizSaves: () => Promise<boolean>
   activateUpdate: () => Promise<void>
+  reload: () => void
 }) {
-  const initialSafety = options.getSafety()
-  const initialBlocker = getAppUpdateBlocker(initialSafety)
-  if (initialBlocker) return { status: 'blocked' as const, blocker: initialBlocker }
-
-  if (initialSafety.quizSavePending > 0 && !await options.flushQuizSaves()) {
-    return { status: 'save-failed' as const }
+  async function prepareReload() {
+    const blocker = getAppUpdateBlocker(options.getSafety())
+    if (blocker) return { status: 'blocked' as const, blocker }
+    // Always consult registered flushers: a newly edited answer may not yet
+    // be reflected in React's published pending-count snapshot.
+    if (!await options.flushQuizSaves()) return { status: 'save-failed' as const }
+    const latestBlocker = getAppUpdateBlocker(options.getSafety())
+    return latestBlocker ? { status: 'blocked' as const, blocker: latestBlocker } : null
   }
 
-  const latestBlocker = getAppUpdateBlocker(options.getSafety())
-  if (latestBlocker) return { status: 'blocked' as const, blocker: latestBlocker }
-
+  const beforeActivation = await prepareReload()
+  if (beforeActivation) return beforeActivation
   try {
     await options.activateUpdate()
-    return { status: 'applied' as const }
   } catch {
     return { status: 'activation-failed' as const }
   }
+
+  // Worker activation is asynchronous. New work can start while it is waiting.
+  // Activating a worker does not itself authorize discarding the current page.
+  const beforeReload = await prepareReload()
+  if (beforeReload) return beforeReload
+  options.reload()
+  return { status: 'applied' as const }
 }
 
 /**

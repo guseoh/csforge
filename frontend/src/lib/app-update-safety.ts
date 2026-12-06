@@ -45,9 +45,11 @@ export function subscribeToAppUpdateSafety(listener: () => void) {
 }
 
 export async function flushPendingQuizSaves() {
-  const flushers = Array.from(signals.values())
-    .filter((signal) => (signal.quizSavePending ?? 0) > 0 && signal.flushQuizSaves)
-    .map((signal) => signal.flushQuizSaves!)
+  const currentSignals = Array.from(signals.values())
+  if (currentSignals.some(signal => (signal.quizSavePending ?? 0) > 0 && !signal.flushQuizSaves)) {
+    return false
+  }
+  const flushers = currentSignals.flatMap(signal => signal.flushQuizSaves ? [signal.flushQuizSaves] : [])
   try {
     await Promise.all(flushers.map((flush) => flush()))
     return true

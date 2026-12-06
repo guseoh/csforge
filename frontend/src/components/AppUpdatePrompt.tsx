@@ -19,6 +19,9 @@ export function AppUpdatePrompt() {
   const reminderTimerRef = useRef<number | undefined>(undefined)
   const [dismissed, setDismissed] = useState(false)
   const [applying, setApplying] = useState(false)
+  const applyingRef = useRef(false)
+  const activatedRef = useRef(false)
+  const [readyToReload, setReadyToReload] = useState(false)
   const [applyError, setApplyError] = useState<string | null>(null)
   const [releaseMismatch, setReleaseMismatch] = useState(false)
   const safety = useSyncExternalStore(
@@ -35,7 +38,7 @@ export function AppUpdatePrompt() {
   })
 
   const [verifyReleaseIdentity] = useState(() => createReleaseIdentityCheck(
-    __CSFORGE_CLIENT_SHA__,
+    typeof __CSFORGE_CLIENT_SHA__ === 'undefined' ? 'UNKNOWN' : __CSFORGE_CLIENT_SHA__,
     mismatch => {
       setReleaseMismatch(mismatch)
       if (mismatch) void registrationRef.current?.update().catch(() => {})
@@ -79,7 +82,7 @@ export function AppUpdatePrompt() {
     if (reminderTimerRef.current !== undefined) window.clearTimeout(reminderTimerRef.current)
   }, [])
 
-  if (!shouldShowAppUpdatePrompt(updateReady || releaseMismatch, dismissed)) return null
+  if (!shouldShowAppUpdatePrompt(updateReady || releaseMismatch || readyToReload, dismissed)) return null
 
   const blocker = getAppUpdateBlocker(safety)
   const blockerMessage = blocker === 'quiz-save-failed'
@@ -94,15 +97,18 @@ export function AppUpdatePrompt() {
   // not trigger the Workbox "controlling" event that normally reloads this tab.
   // Wait for the waiting worker to activate, then reload ONLY the accepting tab.
   const activateReadyUpdate = async () => {
+    if (activatedRef.current) return
     const registration = registrationRef.current ?? await navigator.serviceWorker?.getRegistration()
     const waiting = registration?.waiting
     if (!waiting) throw new Error('No waiting service worker to activate')
     await activateWaitingWorker(waiting, () => updateServiceWorker(true))
-    window.location.reload()
+    activatedRef.current = true
+    setReadyToReload(true)
   }
 
   const applyUpdate = async () => {
-    if (applying) return
+    if (applyingRef.current) return
+    applyingRef.current = true
     setApplyError(null)
     setApplying(true)
     try {
@@ -110,6 +116,7 @@ export function AppUpdatePrompt() {
         getSafety: getAppUpdateSafetySnapshot,
         flushQuizSaves: flushPendingQuizSaves,
         activateUpdate: activateReadyUpdate,
+        reload: () => window.location.reload(),
       })
       if (result.status === 'blocked') setApplyError(messageForBlocker(result.blocker))
       if (result.status === 'save-failed') setApplyError('저장하지 못한 답안이 있습니다. 먼저 다시 저장해 주세요.')
@@ -117,6 +124,7 @@ export function AppUpdatePrompt() {
     } catch {
       setApplyError('업데이트 적용 중 오류가 발생했습니다. 현재 작업을 저장하고 다시 시도해 주세요.')
     } finally {
+      applyingRef.current = false
       setApplying(false)
     }
   }
@@ -130,7 +138,7 @@ export function AppUpdatePrompt() {
   return (
     <aside className="app-update-prompt" aria-labelledby="app-update-heading" aria-live="polite">
       <div className="app-update-copy">
-        <strong id="app-update-heading">{updateReady ? '새 버전이 준비되었습니다.' : '현재 앱과 배포 버전이 다릅니다.'}</strong>
+        <strong id="app-update-heading">{updateReady || readyToReload ? '새 버전이 준비되었습니다.' : '현재 앱과 배포 버전이 다릅니다.'}</strong>
         <span>{releaseMismatch
           ? '이전 앱에서는 새로운 학습 도식이 JSON 텍스트로 표시될 수 있습니다. 저장 중인 작업을 마친 뒤 최신 버전을 적용하세요.'
           : '현재 작업을 저장한 뒤 업데이트할 수 있습니다.'}</span>
@@ -139,7 +147,7 @@ export function AppUpdatePrompt() {
         {applyError && !blockerMessage && <span className="error-text" role="alert">{applyError}</span>}
       </div>
       <div className="app-update-actions">
-        {updateReady ? <button className="primary-button" type="button" disabled={applying || Boolean(blocker)} onClick={() => void applyUpdate()}>
+        {updateReady || readyToReload ? <button className="primary-button" type="button" disabled={applying || Boolean(blocker)} onClick={() => void applyUpdate()}>
           {applying ? '저장 후 업데이트 중…' : '업데이트 적용'}
         </button> : <button className="primary-button" type="button" onClick={() => {
           void registrationRef.current?.update().catch(() => {})

@@ -36,6 +36,18 @@ describe('app update safety', () => {
     expect(getAppUpdateSafetySnapshot()).toMatchObject({ noteDirty: 1, notePending: 1 })
   })
 
+  it('consults a registered flusher even before React reports pending answers', async () => {
+    const flush = vi.fn(async () => {})
+    setAppUpdateSafetySignal('test-quiz', { quizSavePending: 0, flushQuizSaves: flush })
+    await expect(flushPendingQuizSaves()).resolves.toBe(true)
+    expect(flush).toHaveBeenCalledOnce()
+  })
+
+  it('fails closed if pending answers have no registered flusher', async () => {
+    setAppUpdateSafetySignal('test-quiz', { quizSavePending: 1 })
+    await expect(flushPendingQuizSaves()).resolves.toBe(false)
+  })
+
   it('keeps update blocked when a quiz save flush fails', async () => {
     setAppUpdateSafetySignal('test-quiz', {
       quizSavePending: 1,

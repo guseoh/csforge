@@ -17,3 +17,11 @@ Vitest 회귀를 추가했다: 요청 합치기, 완료 후 재요청, 유효한
 ## 남은 Phase 5 범위
 
 실제 서로 다른 SHA의 PWA update/lazy chunk/오프라인 복구, Quiz·Note draft 및 update 경합, API timeout/retry/인증 오류·복구, V22 운영 계약의 검증 및 미채택 SSR pilot 경계. 이번 변경은 전체 Phase 5 완료를 의미하지 않는다.
+
+## 2차 변경 — CI 회귀 및 업데이트 활성화 경합
+
+첫 HEAD a39ef84a의 [Repository Validation](https://github.com/guseoh/csforge/actions/runs/47645634725)은 Frontend validation에서 실패했다. 로그의 AppUpdatePrompt 테스트 2건은 ReferenceError: __CSFORGE_CLIENT_SHA__ is not defined였다. build-time define을 렌더 시점에 사용하면서 테스트 환경에 정의되지 않은 상수를 읽은 회귀다. typeof 검사 후 UNKNOWN fallback을 적용한다. Visual QA 및 backend 검증은 성공했다.
+
+Worker 활성화와 실제 reload를 분리했다. 기존에는 활성화 전 한 번만 저장 상태를 검사했으나 비동기 활성화 중 새 Quiz 편집/제출/Import가 시작될 수 있다. 활성화 전후 flush 및 blocker 확인을 수행하며 실패하면 현재 탭을 유지한다. 활성화된 worker는 다시 활성화하지 않고 사용자가 재시도할 수 있다. 클릭 중복은 ref로 차단한다. 등록된 Quiz flusher는 pending count가 0이어도 호출하여 React snapshot의 지연을 줄이고, pending인데 flusher가 없으면 실패로 판단한다. 이는 UI snapshot 기반 보수적 방어이며 전역 원자적 잠금, 서버 롤백 또는 다중 탭 저장 동기화를 보장하지 않는다. Note의 기존 브라우저 draft 정책 유지. 실제 구/신 빌드, 브라우저 저장 복구, 활성화 중 자산 정리 및 매우 짧은 React effect 게시 경합은 후속 검증 대상.
+
+회귀 테스트를 추가했으며 최신 CI 성공 전 완료로 판단하지 않는다.
