@@ -1,0 +1,63 @@
+name: PWA release recovery QA
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'frontend/src/lib/use-pwa-registration*'
+      - 'frontend/src/lib/pwa-update*'
+      - 'frontend/src/components/AppUpdatePrompt*'
+      - 'frontend/scripts/pwa-release-browser-qa.mjs'
+      - '.github/workflows/pwa-release-recovery-qa.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: head
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Build actual base and head artifacts with their own identities
+        run: |
+          set -euo pipefail
+          for side in base head; do
+            npm ci --prefix "$side/frontend"
+            VERCEL_GIT_COMMIT_SHA="$(git -C "$side" rev-parse HEAD)" npm run build --prefix "$side/frontend"
+          done
+      - name: Install isolated Chromium QA tooling
+        working-directory: head/frontend
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.65.1
+          npx playwright install --with-deps chromium
+      - name: Verify release transitions and draft recovery
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/pwa-release
+          node head/frontend/scripts/ui-mock-api.mjs --port 8080 > artifacts/pwa-release/mock.log 2>&1 &
+          mock_pid=$!
+          trap 'kill "$mock_pid" || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8080/api/auth/session >/dev/null; then break; fi
+            sleep 1
+          done
+          cd head/frontend
+          node scripts/pwa-release-browser-qa.mjs ../../base/frontend/dist dist ../../artifacts/pwa-release
+      - name: Preserve browser results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: pwa-release-recovery-${{ github.event.pull_request.head.sha }}
+          path: artifacts/pwa-release
+          retention-days: 14

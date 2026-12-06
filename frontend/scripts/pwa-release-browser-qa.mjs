@@ -1,0 +1,172 @@
+// Real production-mode bundles and Chromium SW; synthetic API, no production traffic.
+import assert from 'node:assert/strict'
+import { createServer } from 'node:http'
+import { readFile, mkdir, writeFile } from 'node:fs/promises'
+import { resolve, extname, sep } from 'node:path'
+import { chromium } from 'playwright'
+
+const [oldDir, newDir, outDir] = process.argv.slice(2).map(value => resolve(value))
+assert(oldDir && newDir && outDir, 'Usage: node scripts/pwa-release-browser-qa.mjs OLD_DIST NEW_DIST OUT')
+const oldSha = JSON.parse(await readFile(resolve(oldDir, 'build-info.json'), 'utf8')).sourceSha
+const newSha = JSON.parse(await readFile(resolve(newDir, 'build-info.json'), 'utf8')).sourceSha
+assert.match(oldSha, /^[0-9a-f]{40}$/)
+assert.match(newSha, /^[0-9a-f]{40}$/)
+assert.notEqual(oldSha, newSha)
+await mkdir(outDir, { recursive: true })
+let dist = oldDir
+let failWrites = false
+const evidence = []
+const now = '2026-12-06T00:00:00Z'
+const saved = { note: '', answer: null }
+const types = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.png': 'image/png' }
+function json(res, status, body) {
+  res.writeHead(status, { 'content-type': 'application/json', 'cache-control': 'no-store' })
+  res.end(body === undefined ? '' : JSON.stringify(body))
+}
+const server = createServer(async (req, res) => {
+  try {
+    const path = new URL(req.url, 'http://localhost').pathname
+    if (path.startsWith('/api/')) {
+      if (req.method === 'PUT' && (path === '/api/concepts/1/note' || /^\/api\/quizzes\/41\/questions\/\d+\/answer$/.test(path))) {
+        const chunks = []
+        for await (const chunk of req) chunks.push(chunk)
+        const body = JSON.parse(Buffer.concat(chunks).toString())
+        if (failWrites) return json(res, 503, { message: 'fixture write unavailable' })
+        if (path.endsWith('/note')) {
+          saved.note = body.content
+          return json(res, 200, { id: 1, content: saved.note, updatedAt: now })
+        }
+        saved.answer = { ...body, answeredAt: now }
+        return json(res, 200, saved.answer)
+      }
+      const upstream = await fetch('http://127.0.0.1:8080' + req.url, { method: req.method })
+      if (req.method === 'GET' && (path === '/api/quizzes/41' || path === '/api/concepts/1') && upstream.ok) {
+        const data = await upstream.json()
+        if (path.endsWith('/41')) {
+          data.lastPosition = 0
+          data.questions[0] = { ...data.questions[0], questionType: 'SHORT_ANSWER', choices: [], answer: saved.answer }
+        } else if (saved.note) {
+          data.personalNote = { id: 1, content: saved.note, updatedAt: now }
+        }
+        return json(res, 200, data)
+      }
+      res.writeHead(upstream.status, { 'content-type': upstream.headers.get('content-type') ?? 'application/json', 'cache-control': 'no-store' })
+      return res.end(Buffer.from(await upstream.arrayBuffer()))
+    }
+    const relative = decodeURIComponent(path).replace(/^\/+/, '')
+    const file = resolve(dist, relative || 'index.html')
+    if (!file.startsWith(dist + sep)) return json(res, 400, {})
+    let content
+    let served = file
+    try { content = await readFile(file) } catch {
+      if (extname(file)) return json(res, 404, {})
+      served = resolve(dist, 'index.html')
+      content = await readFile(served)
+    }
+    res.writeHead(200, { 'content-type': types[extname(served)] ?? 'application/octet-stream', 'cache-control': 'no-store' })
+    res.end(content)
+  } catch (error) {
+    if (!res.headersSent) json(res, 502, { message: String(error) })
+    else res.destroy()
+  }
+})
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+const origin = 'http://127.0.0.1:' + server.address().port
+const browser = await chromium.launch({ headless: true })
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'allow' })
+context.setDefaultTimeout(25_000)
+const record = (scenario, details = {}) => {
+  const entry = { scenario, oldSha, newSha, ...details }
+  evidence.push(entry)
+  console.log(JSON.stringify(entry))
+}
+const ready = async page => {
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await page.reload()
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller))
+  await page.getByRole('heading', { name: '오늘의 학습', exact: true }).waitFor()
+}
+async function checkForWaiting(page) {
+  await page.evaluate(async () => { const reg = await navigator.serviceWorker.getRegistration(); await reg.update() })
+  await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.waiting?.state === 'installed')
+}
+const update = page => page.getByRole('button', { name: '업데이트 적용', exact: true })
+const noteInput = async page => {
+  await page.getByRole('button', { name: /✎ 노트/ }).click()
+  return page.getByRole('textbox', { name: '개인 노트' })
+}
+try {
+  const first = await context.newPage()
+  await first.goto(origin)
+  await ready(first)
+  assert.equal(await first.evaluate(async () => (await (await fetch('/build-info.json', { cache: 'no-store' })).json()).sourceSha), oldSha)
+  record('old-build-controlled')
+  dist = newDir
+  await checkForWaiting(first)
+  await update(first).waitFor()
+  await Promise.all([first.waitForEvent('load'), update(first).click()])
+  await first.getByRole('heading', { name: '오늘의 학습', exact: true }).waitFor()
+  assert.equal(await first.evaluate(async () => (await (await fetch('/build-info.json', { cache: 'no-store' })).json()).sourceSha), newSha)
+  // A second update probe must find no waiting worker after a successful transition.
+  await first.waitForFunction(async () => {
+    const reg = await navigator.serviceWorker.getRegistration()
+    return reg?.active?.state === 'activated' && !reg.waiting
+  })
+  record('old-to-new-worker-activation')
+
+  // Exercise native registration on a new-build tab, then use the previous artifact
+  // as the next deployment. The rollback direction still uses two real SHA bundles.
+  await first.close()
+  const page = await context.newPage()
+  await page.goto(origin + '/concepts/1')
+  const note = await noteInput(page)
+  failWrites = true
+  await note.fill('phase5-note-offline')
+  await page.waitForFunction(() => localStorage.getItem('csforge:concept:1:note-draft') === 'phase5-note-offline')
+  await page.getByRole('button', { name: '다시 저장', exact: true }).waitFor()
+  await context.setOffline(true)
+  assert.equal(await page.evaluate(() => navigator.onLine), false)
+  assert.equal(await note.inputValue(), 'phase5-note-offline')
+  await context.setOffline(false)
+  dist = oldDir
+  await checkForWaiting(page)
+  await update(page).waitFor()
+  await Promise.all([page.waitForEvent('load'), update(page).click()])
+  const restoredNote = await noteInput(page)
+  assert.equal(await restoredNote.inputValue(), 'phase5-note-offline')
+  failWrites = false
+  await page.getByRole('button', { name: '다시 저장', exact: true }).waitFor()
+  await page.getByRole('button', { name: '다시 저장', exact: true }).click()
+  await page.waitForFunction(() => localStorage.getItem('csforge:concept:1:note-draft') === null)
+  assert.equal(saved.note, 'phase5-note-offline')
+  record('note-draft-survives-native-worker-update-and-reconnect')
+  await page.close()
+
+  const quiz = await context.newPage()
+  await quiz.goto(origin + '/quiz/41')
+  const answer = quiz.getByRole('textbox', { name: '문제 답안' })
+  failWrites = true
+  await answer.fill('phase5-quiz-offline')
+  const hasDraft = () => Object.keys(localStorage).some(key => key.startsWith('csforge:quiz:41:question:') && JSON.parse(localStorage.getItem(key)).answerText === 'phase5-quiz-offline')
+  await quiz.waitForFunction(hasDraft)
+  await context.setOffline(true)
+  assert.equal(await answer.inputValue(), 'phase5-quiz-offline')
+  await context.setOffline(false)
+  failWrites = false
+  await quiz.reload()
+  await answer.waitFor()
+  assert.equal(await answer.inputValue(), 'phase5-quiz-offline')
+  await quiz.waitForFunction(() => !Object.keys(localStorage).some(key => key.startsWith('csforge:quiz:41:question:')))
+  assert.equal(saved.answer?.answerText, 'phase5-quiz-offline')
+  record('quiz-draft-survives-offline-and-reload')
+  await quiz.close()
+} catch (error) {
+  record('failure', { message: String(error) })
+  for (const page of context.pages()) await page.screenshot({ path: resolve(outDir, 'failure.png') }).catch(() => {})
+  throw error
+} finally {
+  await writeFile(resolve(outDir, 'results.jsonl'), evidence.map(value => JSON.stringify(value)).join('\n') + '\n')
+  await context.close()
+  await browser.close()
+  server.close()
+}

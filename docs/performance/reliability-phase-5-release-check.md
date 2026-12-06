@@ -39,3 +39,7 @@ Worker 활성화와 실제 reload를 분리했다. 기존에는 활성화 전 �
 ## CI 교정 — Vite 환경 타입
 
 HEAD aa89cfef의 Repository Validation 47653354851 및 Visual QA 47653354863은 `import.meta.env.PROD`의 타입 선언 누락(TS2339)으로 실패했다. 기존 vite-env.d.ts에는 vite-plugin-pwa/client만 참조되어 있었다. 표준 vite/client 타입 참조를 추가하고 runtime gate는 그대로 유지한다.
+
+## 실제 SHA 브라우저 회귀 harness
+
+PWA release recovery QA는 PR base/head를 별도 checkout하고 각 SHA를 VERCEL_GIT_COMMIT_SHA에 넣어 실제 production-mode dist를 생성한다. 동일 loopback origin에서 정적 파일 공급 디렉터리를 바꾸고 Chromium의 실제 Service Worker 설치·대기·활성화·탭 reload를 확인한다. 기존 mock API를 사용하되 Quiz/Note 저장은 실패/복구를 제어하는 합성 상태를 사용한다. old→new 전환, new→old 전환 중 Note draft 복구, Quiz offline/reload 복구를 자동 검증 대상으로 추가했다. 결과 JSONL/실패 screenshot을 CI artifact로 남긴다. 실제 운영 배포·OAuth·Spring 저장 트랜잭션·다중 탭 동시 편집·lazy chunk 실패·HTTP 실제 timeout 검증은 아직 별도 범위다. harness 작성 시점에는 실행 전이며 최신 workflow 결과를 확인해야 한다.
