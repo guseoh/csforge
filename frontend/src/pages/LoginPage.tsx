@@ -29,7 +29,7 @@ export function LoginPage() {
   }, [loginOutcome, navigate, session, status])
 
   let variant: AuthPanelVariant = 'sign-in'
-  if (status === 'checking' || retrying || status === 'authenticated') variant = 'checking'
+  if (status === 'checking' || status === 'authenticated') variant = 'checking'
   else if (session?.deniedAccount) variant = 'denied'
   else if (status === 'error') variant = 'session-error'
   else if (loginOutcome && loginOutcome !== 'cancelled') variant = 'oauth-failed'
@@ -46,6 +46,7 @@ export function LoginPage() {
             titleId="login-title"
             deniedAccount={session?.deniedAccount}
             onRetrySession={retry}
+            retryingSession={retrying}
           />
         </div>
       </section>

@@ -18,9 +18,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const { pathname, href } = useLocation()
   const { showToast } = useToast()
   const [loginRequest, setLoginRequest] = useState<LoginRequest | null>(null)
-  const { data, isError, isFetching, refetch } = useQuery(authSessionOptions)
-  const session = isError ? undefined : data
-  const status = isError ? 'error' : !session ? 'checking' : session.authenticated ? 'authenticated' : 'anonymous'
+  const { data, errorUpdatedAt, isError, isFetching, refetch } = useQuery(authSessionOptions)
+  // Without cached data, a retry changes the query to pending. Keep the public fallback mounted.
+  const sessionFailed = isError || (!data && errorUpdatedAt > 0)
+  const session = sessionFailed ? undefined : data
+  const status = sessionFailed ? 'error' : !session ? 'checking' : session.authenticated ? 'authenticated' : 'anonymous'
   const authenticated = status === 'authenticated'
 
   useEffect(() => {
@@ -45,8 +47,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const retry = useCallback(() => void refetch({ cancelRefetch: false }), [refetch])
   const sessionContext = useMemo(() => session
     ? { status: session.authenticated ? 'authenticated' as const : 'anonymous' as const, session, retry, retrying: false }
-    : { status: isError ? 'error' as const : 'checking' as const, session, retry, retrying: isError && isFetching },
-  [session, isError, retry, isFetching])
+    : { status: sessionFailed ? 'error' as const : 'checking' as const, session, retry, retrying: sessionFailed && isFetching },
+  [session, sessionFailed, retry, isFetching])
   const activeLogin = status === 'anonymous'
     ? loginRequest ?? (isPublicPage(pathname) ? null : { destination: href, action: loginActionForPath(pathname) })
     : null
