@@ -1,0 +1,5 @@
+{"Path":"/build-info.json","Status":200,"Cache":"public, must-revalidate, max-age=0","Etag":"\"2f4371a404e3a0fba886d368ec91f92f\"","Vary":"","CookieNames":"","Vercel":"MISS","Bytes":56,"ClientMs":644,"Source":"d399d16627f839a14a2d23ea71efea5fd27de21f"}
+{"Path":"/api/public/learning-areas","Status":200,"Cache":"no-store, must-revalidate, no-cache, max-age=0","Etag":"","Vary":"","CookieNames":"XSRF-TOKEN","Vercel":"MISS","Bytes":2687,"ClientMs":529,"Source":null}
+{"Path":"/api/public/learning-areas/java","Status":200,"Cache":"no-store, must-revalidate, no-cache, max-age=0","Etag":"","Vary":"","CookieNames":"XSRF-TOKEN","Vercel":"MISS","Bytes":4499,"ClientMs":649,"Source":null}
+{"Path":"/api/auth/session","Status":200,"Cache":"no-store, must-revalidate, no-cache, max-age=0","Etag":"","Vary":"","CookieNames":"XSRF-TOKEN","Vercel":"MISS","Bytes":72,"ClientMs":373,"Source":null}
+{"Path":"/api/public/concepts/345","Status":200,"Cache":"no-store, must-revalidate, no-cache, max-age=0","Etag":"","Vary":"","CookieNames":"XSRF-TOKEN","Vercel":"MISS","Bytes":6563,"ClientMs":597.0,"Source":null}

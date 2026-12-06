@@ -355,18 +355,22 @@ class CloudSecurityIntegrationTest {
                 .andExpect(status().is3xxRedirection())
                 .andExpect(header().string("Cache-Control", containsString("no-store")));
 
-        try (var client = HttpClient.newHttpClient()) {
-            String sessionCookie = storeOwnerCookie(sessions);
+        try (var client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).build()) {
             String origin = "http://127.0.0.1:" + port;
-            var ownedSession = client.send(HttpRequest.newBuilder(URI.create(origin + "/api/auth/session"))
-                    .header("Cookie", sessionCookie).GET().build(), HttpResponse.BodyHandlers.ofString());
+            var sessionUri = URI.create(origin + "/api/auth/session");
+            var guestSession = client.send(HttpRequest.newBuilder(sessionUri).GET().build(),
+                    HttpResponse.BodyHandlers.discarding());
+            assertEquals(200, guestSession.statusCode());
+            String csrfCookie = guestSession.headers().allValues("Set-Cookie").stream()
+                    .filter(header -> header.startsWith("XSRF-TOKEN="))
+                    .findFirst().orElseThrow(() -> new AssertionError("Session bootstrap did not issue a CSRF cookie"))
+                    .split(";", 2)[0];
+            String sessionCookie = storeOwnerCookie(sessions);
+            var ownedSession = client.send(HttpRequest.newBuilder(sessionUri)
+                    .header("Cookie", sessionCookie + "; " + csrfCookie).GET().build(), HttpResponse.BodyHandlers.ofString());
             assertEquals(200, ownedSession.statusCode());
             assertTrue(ownedSession.body().contains("\"authenticated\":true"));
             assertTrue(ownedSession.headers().firstValue("Cache-Control").orElseThrow().contains("no-store"));
-            String csrfCookie = ownedSession.headers().allValues("Set-Cookie").stream()
-                    .filter(header -> header.startsWith("XSRF-TOKEN="))
-                    .findFirst().orElseThrow(() -> new AssertionError("Authenticated session did not issue a CSRF cookie"))
-                    .split(";", 2)[0];
 
             var publicUri = URI.create(origin + "/api/public/learning-areas/java");
             var guest = client.send(HttpRequest.newBuilder(publicUri).GET().build(), HttpResponse.BodyHandlers.ofString());
