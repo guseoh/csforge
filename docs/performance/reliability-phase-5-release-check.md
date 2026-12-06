@@ -29,3 +29,5 @@ Worker 활성화와 실제 reload를 분리했다. 기존에는 활성화 전 �
 ## 3차 변경 — 읽기 요청 실패 경계
 
 공통 HTTP request에 GET/HEAD 기본 12초 제한을 추가했다. 기존 auth 8초 및 호출자가 제공한 취소/시간 제한은 우선한다. 쓰기 요청에는 새 제한을 일괄 적용하지 않는다. timeout 또는 연결 단절 후 서버 커밋 여부를 클라이언트가 알 수 없기 때문이다. TanStack Query 기본 retry는 최대 2회, HTTP 408/500/502/503/504 및 TypeError/TimeoutError만 대상으로 제한한다. 4xx(408 제외), 429, 인증 세대 변경, 명시적 abort, JSON 구문 오류는 자동 재시도하지 않는다. 429 Retry-After 자동 처리나 개별 장시간 읽기 SLA는 도입하지 않는다. Session query retry=false와 Mutation retry=false 유지. GET 12초는 검증용 초기 정책으로 운영 SLA가 아니며 최대 3번 시도 및 backoff 전체 deadline과는 구분한다. TypeError는 브라우저 네트워크 오류의 일반 표현으로 다른 TypeError와 완전히 구분할 수 없다. 회귀 테스트를 추가했다. 실제 장애 주입, 느린 DB/네트워크 및 응답 중단 측정은 후속 검증한다.
+
+중간 HEAD bc295e63의 [Visual QA](https://github.com/guseoh/csforge/actions/runs/47652891188)는 새 reload 콜백이 기존 세 테스트에서 누락되어 TS2345로 실패했다. 기존 테스트 호출부 전체를 새 계약에 맞춰 교정했다. 최신 HEAD CI가 최종 근거다.

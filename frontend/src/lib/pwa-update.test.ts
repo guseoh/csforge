@@ -40,11 +40,13 @@ describe('PWA update flow', () => {
       getSafety: () => ({ ...safeState, quizSaveFailures: 1 }),
       flushQuizSaves,
       activateUpdate,
+      reload: vi.fn(),
     })
     const activeImport = await applyPwaUpdate({
       getSafety: () => ({ ...safeState, importApplying: 1 }),
       flushQuizSaves,
       activateUpdate,
+      reload: vi.fn(),
     })
 
     expect(failedSave).toEqual({ status: 'blocked', blocker: 'quiz-save-failed' })
@@ -65,6 +67,7 @@ describe('PWA update flow', () => {
     expect(result).toEqual({ status: 'save-failed' })
     expect(activateUpdate).not.toHaveBeenCalled()
   })
+
   it('does not reload if an import starts during worker activation', async () => {
     let state = safeState
     const reload = vi.fn()
