@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useSearch } from '@tanstack/react-router'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
+import { useSessionMutation } from '../lib/use-session-mutation'
 import { EmptyState, ErrorState, PageSkeleton } from '../components/AsyncStates'
 import { useToast } from '../components/toast/ToastProvider'
 import { createReviewQuiz, getReviews, getReviewSummary, type ReviewListItem } from '../lib/review-api'
@@ -72,7 +73,7 @@ export function ReviewPage() {
     page: search.page,
     size: 20,
   }) })
-  const create = useMutation({
+  const create = useSessionMutation({
     mutationFn: (count: number) => createReviewQuiz(count, reviewCreationRequest.requestIdFor({ operation: 'review-quiz', count })),
     onSuccess: (quiz) => {
       reviewCreationRequest.clear()

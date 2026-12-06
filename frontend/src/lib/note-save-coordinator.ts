@@ -1,3 +1,5 @@
+import { getSessionGeneration } from './session-generation'
+
 let nextRevision = 0
 const latestRevisionByKey = new Map<string, number>()
 const pendingSaves = new Map<string, Promise<unknown>>()
@@ -30,10 +32,11 @@ export function enqueueLatestNoteSave<T>(
   revision: number,
   save: () => Promise<T>,
 ): Promise<NoteSaveResult<T>> {
+  const generation = getSessionGeneration()
   const run = async (): Promise<NoteSaveResult<T>> => {
-    if (!isLatestNoteSaveRevision(key, revision)) return { status: 'superseded' }
+    if (generation !== getSessionGeneration() || !isLatestNoteSaveRevision(key, revision)) return { status: 'superseded' }
     const value = await save()
-    if (!isLatestNoteSaveRevision(key, revision)) return { status: 'superseded' }
+    if (generation !== getSessionGeneration() || !isLatestNoteSaveRevision(key, revision)) return { status: 'superseded' }
     return { status: 'saved', value }
   }
   const previous = pendingSaves.get(key)

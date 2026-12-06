@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { saveQuizAnswer, saveQuizPosition, type QuizSavedAnswer, type QuizSession } from './quiz-api'
 import { clearAppUpdateSafetySignal, setAppUpdateSafetySignal } from './app-update-safety'
+import { getSessionGeneration } from './session-generation'
 import {
   beginQuizSaveRevision,
   enqueueLatestQuizSave,
@@ -27,6 +28,7 @@ interface QuizSessionPersistenceOptions {
 }
 
 export function useQuizSessionPersistence({ quizId, session, expired }: QuizSessionPersistenceOptions) {
+  const generation = useRef(getSessionGeneration()).current
   const [position, setPosition] = useState(0)
   const [drafts, setDrafts] = useState<Record<number, QuizDraftAnswer>>({})
   const [saveStates, setSaveStates] = useState<Record<number, QuizAnswerSaveState>>({})
@@ -100,7 +102,7 @@ export function useQuizSessionPersistence({ quizId, session, expired }: QuizSess
   const draft = question ? drafts[question.questionId] ?? emptyQuizDraft : emptyQuizDraft
 
   const persistLatestAnswer = useCallback(async (questionId: number): Promise<boolean> => {
-    if (sessionStatusRef.current !== 'IN_PROGRESS' || expiredRef.current) return false
+    if (generation !== getSessionGeneration() || sessionStatusRef.current !== 'IN_PROGRESS' || expiredRef.current) return false
     while (dirtyQuestionsRef.current.has(questionId)) {
       const answer = draftsRef.current[questionId]
       if (!answer) return false
@@ -120,6 +122,7 @@ export function useQuizSessionPersistence({ quizId, session, expired }: QuizSess
             reviewNeeded: answer.reviewNeeded,
           }),
         )
+        if (generation !== getSessionGeneration()) return false
         if (result.status === 'superseded') continue
 
         if (
@@ -136,27 +139,29 @@ export function useQuizSessionPersistence({ quizId, session, expired }: QuizSess
         }
         return true
       } catch {
+        if (generation !== getSessionGeneration()) return false
         if (revisionsRef.current.get(questionId) !== revision) continue
         setSaveStates((current) => ({ ...current, [questionId]: 'error' }))
         return false
       }
     }
     return true
-  }, [quizId, storage])
+  }, [generation, quizId, storage])
 
   const persistLatestAnswerRef = useRef(persistLatestAnswer)
   persistLatestAnswerRef.current = persistLatestAnswer
 
   const persistLatestPosition = useCallback((nextPosition: number) => {
+    if (generation !== getSessionGeneration()) return
     const key = `quiz:${quizId}:position`
     const revision = beginQuizSaveRevision(key)
     positionRevisionRef.current = revision
     void enqueueLatestQuizSave(key, revision, () => saveQuizPosition(quizId, nextPosition)).then((result) => {
-      if (positionRevisionRef.current === revision && result.status === 'saved') setPositionSaveError(false)
+      if (generation === getSessionGeneration() && positionRevisionRef.current === revision && result.status === 'saved') setPositionSaveError(false)
     }, () => {
-      if (positionRevisionRef.current === revision) setPositionSaveError(true)
+      if (generation === getSessionGeneration() && positionRevisionRef.current === revision) setPositionSaveError(true)
     })
-  }, [quizId])
+  }, [generation, quizId])
 
   useEffect(() => {
     if (saveTimerRef.current !== undefined) window.clearTimeout(saveTimerRef.current)

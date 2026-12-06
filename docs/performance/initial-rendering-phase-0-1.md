@@ -2,7 +2,7 @@
 
 Phase 0~1 · 2026-12-06 · [PR #359](https://github.com/guseoh/csforge/pull/359)
 
-기준선은 `c6d108cf`, 측정한 구현은 `c4b70cf4`다. 이 기록은 해당 커밋의 구현과 검증 결과를 설명한다. Phase 2~6의 후보는 제안 상태다. [설계 분석 CSK-0001](https://github.com/guseoh/cs/blob/wiki/csforge-hybrid-rendering-20261206/Wiki/knowledge/CSK-0001.md)
+기준선은 `c6d108cf`, 측정한 구현은 `c4b70cf4`다. 이 기록은 해당 커밋의 구현과 검증 결과를 설명한다. Phase 2~6의 후보는 제안 상태다. [설계 분석 CSK-0001](https://github.com/guseoh/cs/blob/main/Wiki/knowledge/CSK-0001.md)
 
 ## 해결한 문제
 
@@ -22,7 +22,7 @@ Phase 0~1 · 2026-12-06 · [PR #359](https://github.com/guseoh/csforge/pull/359)
 | [app-query-client.ts](../../frontend/src/lib/app-query-client.ts), [auth-api.ts](../../frontend/src/lib/auth-api.ts), [search-api.ts](../../frontend/src/lib/search-api.ts) | 401 오류 코드 전달과 세션 만료 처리, 인증 요청 8초 제한 |
 | [LoginPage.tsx](../../frontend/src/pages/LoginPage.tsx), [WrongNotesPage.tsx](../../frontend/src/pages/WrongNotesPage.tsx), [WrongNoteDetailPage.tsx](../../frontend/src/pages/WrongNoteDetailPage.tsx) | 추가 세션 요청을 제거하고 공유 상태 사용 |
 
-## 기술 선택과 대안
+## 초기 구현의 기술 선택과 대안
 
 | 선택지 | 판단과 트레이드오프 |
 |---|---|
@@ -77,3 +77,58 @@ Windows 데스크톱 Chrome에서 Playwright 1.65.1로 측정했다. 각 커밋�
 - Phase 6 — Phase 0의 기준선과 구현된 실험의 결과를 비교해 성능·비용·복잡도와 ADR 후보를 기록한다.
 
 각 후속 Phase에서 PR 본문은 문제·변경·판정·결과를 요약하고 관련 문서에 연결한다. 문서에는 기준/실험 커밋과 코드 책임, 전후 흐름, 대안과 기각 이유, 환경·데이터·반복 수·원본 측정값, 장애 및 경합 시나리오와 결과를 남긴다. 구현한 사실, 실측, 가설, 미검증 항목을 구별하고 실패한 실험은 원인과 재검증 결과를 함께 남긴다.
+
+## PR #359 리뷰 반영
+
+이 절은 초기 구현 기록에 이은 리뷰 수정 근거다.
+
+초기 구현의 요청 공유와 본문 경계는 유지했다. 성공한 클라우드 세션은 60초 동안 신선한 상태로 사용하고, 오래된 상태에서 탭이 다시 보이거나 연결이 복구되면 동일한 키로 세션을 확인한다. 이전 확인에 실패했다면 탭 전환·재연결 또는 버튼으로 다시 확인한다. 이전에 확인한 소유자 화면은 백그라운드 재검증이 진행되는 동안 유지한다. 재검증이 비로그인·거부 계정·실패를 반환하면 개인 화면을 내리고 앱 캐시를 제거한다. LOCAL 성공 응답은 포커스·재연결 재검증 대상에서 제외한다.
+
+| 검토한 선택지 | 판단과 트레이드오프 |
+|---|---|
+| 무기한 세션 캐시와 다음 개인 API의 401만 감지 | 초기 요청은 적지만 유휴 탭의 개인 화면이 계속 남을 수 있다. |
+| 60초 신선도 + 오래된 탭 포커스·재연결에서 재검증 | 채택했다. 최초 조회를 공유하면서 세션을 다시 확인할 기회를 만든다. 탭 간 즉시 전파나 고정 주기 폴링은 추가하지 않았으므로 계속 열린 탭은 다음 트리거 또는 개인 API의 401을 기다린다. |
+| Query·Mutation 오류 콜백에서만 만료 처리 | 노트와 퀴즈 자동 저장처럼 훅 바깥에서 직접 호출하는 API를 놓친다. 같은 출처의 개인 API가 반환하는 Spring의 `401 UNAUTHENTICATED`를 공통 HTTP 계층에서 처리한다. 403과 LOCAL 동작은 유지한다. |
+| 로그아웃 때 캐시 제거만 수행 | 이미 시작한 응답의 완료 콜백은 남는다. 세션 세대를 확인해 이전 응답의 캐시 업데이트·이동·초안 삭제를 차단한다. 서버에서 완료한 변경은 남을 수 있으므로 다시 인증한 후 서버 상태를 재조회하고 로컬 초안을 복구한다. |
+
+[app-query-client.ts](../../frontend/src/lib/app-query-client.ts)는 세션 상태의 전환을 관찰하고, [http.ts](../../frontend/src/lib/http.ts)는 요청 시 확인한 세션이 응답 시점에도 유효한지 검사한다. [use-session-mutation.ts](../../frontend/src/lib/use-session-mutation.ts)는 사용자 입력에 따른 Mutation의 세대와 완료 시점을 검증한다. 노트 및 퀴즈 저장 코디네이터는 대기열에 있던 이전 세션의 작업을 보내거나 이전 완료를 새 초안의 확인으로 처리하지 않는다. 초안은 기존 로컬 저장 키에 유지한다. 브라우저가 받기 전에 서버가 상태를 확정했는지는 클라이언트에서 판정할 수 없다.
+
+회귀 테스트는 60초 이내 포커스에서 세션 1회 유지, 오래된 탭의 로그아웃·로그인 반영, 재연결과 세션 오류에서 복구, TanStack Query를 거치지 않는 노트·퀴즈 답안·위치 저장의 401, 직접 검색의 401, LOCAL·403 예외, 로그아웃 후 오래된 응답과 Mutation 완료를 검사한다. 실제 OAuth 교환, 운영 지연, 백엔드 확정 작업의 취소, 탭 간 즉시 전파는 이 검증 범위에 포함되지 않는다. [세션 회귀 테스트](../../frontend/src/lib/app-query-client.test.ts) · [Mutation 경합 테스트](../../frontend/src/lib/use-session-mutation.test.ts) · [브라우저 검증 코드](../../frontend/scripts/auth-review-browser-qa.mjs)
+
+### 재현 절차
+
+Node.js 22와 Chrome을 사용한다. 기준선 `c6d108cf`와 측정할 PR 커밋을 각각 체크아웃한다. 두 체크아웃의 `frontend`에서 아래를 실행해 빌드에 실제 Git SHA를 남긴다.
+
+```powershell
+npm ci
+$env:VERCEL_GIT_COMMIT_SHA = git rev-parse HEAD
+npm run build
+```
+
+PR 체크아웃의 `frontend`에서 기존 브라우저 QA와 같은 의존성을 준비하고 기준선과 PR 빌드를 각각 측정한다. `$baselineFrontend`는 별도 기준선 체크아웃의 `frontend` 절대 경로다. 스크립트는 빌드에 들어 있는 SHA가 인수와 일치하는지 확인한다.
+
+```powershell
+npm install --no-save --ignore-scripts playwright@1.65.1
+$baselineSha = git -C $baselineFrontend rev-parse HEAD
+$reviewSha = git rev-parse HEAD
+node scripts/initial-rendering-perf.mjs (Join-Path $baselineFrontend 'dist') $baselineSha > baseline.jsonl
+node scripts/initial-rendering-perf.mjs dist $reviewSha > review.jsonl
+```
+
+고정 fixture, 1440×900, 새 컨텍스트, 30/850ms 지연과 로그인 여부별 5회 실행을 스크립트에 포함했다. JSONL의 `waterfall`은 경로, 시작, 종료, 응답 시간 순서다. `shell`은 헤더 DOM 시점이다. 최종 SHA의 재측정 수치와 초기 요청 수는 [PR #359](https://github.com/guseoh/csforge/pull/359)에 기록한다. [측정 코드와 fixture](../../frontend/scripts/initial-rendering-perf.mjs)
+
+자동 저장·로그아웃 경합을 브라우저에서 재현하려면 같은 `frontend` 디렉터리에서 아래 세 명령을 각각 별도 터미널에서 실행한다.
+
+```powershell
+node scripts/ui-mock-api.mjs --port 18149
+```
+
+```powershell
+$env:VITE_API_PROXY_TARGET = 'http://127.0.0.1:18149'
+npm run preview -- --host 127.0.0.1 --port 18150 --strictPort
+```
+
+```powershell
+$env:UI_QA_ORIGIN = 'http://127.0.0.1:18150'
+node scripts/auth-review-browser-qa.mjs
+```

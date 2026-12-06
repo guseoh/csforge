@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { useMutation } from '@tanstack/react-query'
+import { useSessionMutation } from './use-session-mutation'
 import { clearAppUpdateSafetySignal, setAppUpdateSafetySignal } from './app-update-safety'
+import { getSessionGeneration } from './session-generation'
 import {
   beginNoteSaveRevision,
   enqueueLatestNoteSave,
@@ -16,6 +17,7 @@ interface WrongNotePersistenceOptions {
 }
 
 export function useWrongNotePersistence({ id, detail }: WrongNotePersistenceOptions) {
+  const generation = useRef(getSessionGeneration()).current
   const [note, setNote] = useState('')
   const [dirty, setDirty] = useState(false)
   const noteRef = useRef('')
@@ -28,7 +30,7 @@ export function useWrongNotePersistence({ id, detail }: WrongNotePersistenceOpti
   const draftKey = `csforge:wrong-note:${id}:draft`
   const saveKey = `wrong-note:${id}`
 
-  const noteMutation = useMutation({
+  const noteMutation = useSessionMutation({
     mutationFn: ({ content, revision }: { content: string; revision: number }) =>
       enqueueLatestNoteSave(saveKey, revision, () => saveWrongNote(id, content)),
     onSuccess: (result) => {
@@ -67,6 +69,7 @@ export function useWrongNotePersistence({ id, detail }: WrongNotePersistenceOpti
   }, [dirty, id, noteMutation.isPending])
 
   saveRef.current = () => {
+    if (generation !== getSessionGeneration()) return
     const content = noteRef.current
     const revision = revisionRef.current
     if (!dirtyRef.current || savingRef.current || revision === 0) return
@@ -104,7 +107,7 @@ export function useWrongNotePersistence({ id, detail }: WrongNotePersistenceOpti
     }
     const pagehide = () => {
       pageHidingRef.current = true
-      if (!dirtyRef.current || !Number.isSafeInteger(id)) return
+      if (generation !== getSessionGeneration() || !dirtyRef.current || !Number.isSafeInteger(id)) return
       const content = noteRef.current
       const revision = revisionRef.current
       window.localStorage.setItem(draftKey, content)
@@ -129,7 +132,7 @@ export function useWrongNotePersistence({ id, detail }: WrongNotePersistenceOpti
       window.removeEventListener('pagehide', pagehide)
       window.removeEventListener('pageshow', pageshow)
     }
-  }, [draftKey, id, saveKey])
+  }, [draftKey, generation, id, saveKey])
 
   useEffect(() => {
     if (!dirty) return

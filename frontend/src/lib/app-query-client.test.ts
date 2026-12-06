@@ -1,15 +1,30 @@
-import { QueryObserver } from '@tanstack/react-query'
+import { focusManager, onlineManager, QueryObserver } from '@tanstack/react-query'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createAppQueryClient } from './app-query-client'
-import { authSessionOptions } from './auth-session'
-import { ApiRequestError } from './http'
+import { authSessionOptions, clearCloudSession, SESSION_STALE_MS } from './auth-session'
+import { setPrivateRequestSession } from './http'
+import { savePersonalNote } from './learning-api'
+import { saveQuizAnswer, saveQuizPosition } from './quiz-api'
+import { getSearchStatus } from './search-api'
+import { SessionChangedError } from './session-generation'
 
 const owner = { authenticated: true, mode: 'CLOUD', email: 'owner@example.test' } as const
+const guest = { authenticated: false, mode: 'CLOUD', email: null } as const
+const denied = { ...guest, deniedAccount: 'o***@example.test' }
+const noteDraft = { text: 'private' }
+const answer = { answerText: 'draft', selectedChoiceKey: null, reviewNeeded: false }
 
-afterEach(() => vi.unstubAllGlobals())
+function expiredResponse() {
+  return Response.json({ code: 'UNAUTHENTICATED' }, { status: 401 })
+}
+
+afterEach(() => {
+  setPrivateRequestSession(undefined)
+  vi.unstubAllGlobals()
+})
 
 describe('app session query', () => {
-  it('shares the startup request with the observer and reuses the resolved session', async () => {
+  it('shares the startup request with the observer and reuses the resolved session while fresh', async () => {
     const fetchSession = vi.fn(() => Promise.resolve(Response.json(owner)))
     vi.stubGlobal('fetch', fetchSession)
     const client = createAppQueryClient()
@@ -28,20 +43,58 @@ describe('app session query', () => {
     }
   })
 
-  it('keeps a failed session check distinct from anonymous and allows an explicit retry', async () => {
+  it.each([
+    { restart: 'focus', transition: (active: boolean) => focusManager.setFocused(active), initial: owner, next: guest },
+    { restart: 'focus', transition: (active: boolean) => focusManager.setFocused(active), initial: guest, next: owner },
+    { restart: 'reconnect', transition: (active: boolean) => onlineManager.setOnline(active), initial: owner, next: denied },
+  ])('rechecks a stale cloud session on $restart from $initial to $next', async ({ transition, initial, next }) => {
+    const fetchSession = vi.fn(() => Promise.resolve(Response.json(next)))
+    vi.stubGlobal('fetch', fetchSession)
+    const client = createAppQueryClient()
+    client.mount()
+    client.setQueryData(authSessionOptions.queryKey, initial)
+    if (initial.authenticated) client.setQueryData(['personal-note', 3], noteDraft)
+    const observer = new QueryObserver(client, authSessionOptions)
+    const unsubscribe = observer.subscribe(() => {})
+
+    try {
+      transition(false)
+      transition(true)
+      await Promise.resolve()
+      expect(fetchSession).not.toHaveBeenCalled()
+
+      client.setQueryData(authSessionOptions.queryKey, initial, { updatedAt: Date.now() - SESSION_STALE_MS - 1 })
+      transition(false)
+      transition(true)
+      await vi.waitFor(() => expect(observer.getCurrentResult().data).toEqual(next))
+      expect(fetchSession).toHaveBeenCalledTimes(1)
+      if (!next.authenticated) expect(client.getQueryData(['personal-note', 3])).toBeUndefined()
+    } finally {
+      unsubscribe()
+      client.unmount()
+      client.clear()
+      transition(true)
+    }
+  })
+
+  it('keeps a failed recheck separate from anonymous, purges personal queries, and allows retry', async () => {
     const fetchSession = vi.fn()
       .mockRejectedValueOnce(new TypeError('offline'))
       .mockResolvedValueOnce(Response.json(owner))
     vi.stubGlobal('fetch', fetchSession)
     const client = createAppQueryClient()
-    await client.prefetchQuery(authSessionOptions)
+    client.setQueryData(authSessionOptions.queryKey, owner)
+    client.setQueryData(['personal-note', 3], noteDraft)
     const observer = new QueryObserver(client, authSessionOptions)
     const unsubscribe = observer.subscribe(() => {})
 
     try {
+      await observer.refetch()
       expect(observer.getCurrentResult().isError).toBe(true)
-      expect(observer.getCurrentResult().data).toBeUndefined()
+      expect(client.getQueryData(['personal-note', 3])).toBeUndefined()
+      await expect(savePersonalNote(3, 'draft')).rejects.toBeInstanceOf(SessionChangedError)
       expect(fetchSession).toHaveBeenCalledTimes(1)
+
       await observer.refetch()
       expect(observer.getCurrentResult().data).toEqual(owner)
       expect(fetchSession).toHaveBeenCalledTimes(2)
@@ -51,34 +104,66 @@ describe('app session query', () => {
     }
   })
 
-  it.each(['query', 'mutation'] as const)('clears personal data on an expired cloud session from a %s', async (operation) => {
+  it.each([
+    { name: 'direct personal note save', send: () => savePersonalNote(3, 'draft') },
+    { name: 'direct quiz answer save', send: () => saveQuizAnswer(41, 9, answer) },
+    { name: 'direct quiz position save', send: () => saveQuizPosition(41, 2) },
+    { name: 'search', send: () => getSearchStatus() },
+  ])('expires the owner account from a 401 on $name', async ({ send }) => {
+    vi.stubGlobal('fetch', vi.fn(async () => expiredResponse()))
     const client = createAppQueryClient()
     client.setQueryData(authSessionOptions.queryKey, owner)
-    client.setQueryData(['personal-note', 3], { text: 'private' })
-    const rejectSession = () => Promise.reject(new ApiRequestError('expired', 401, 'UNAUTHENTICATED'))
-    const failedRequest = operation === 'query'
-      ? client.fetchQuery({ queryKey: ['review'], queryFn: rejectSession })
-      : client.getMutationCache().build(client, { mutationFn: rejectSession }).execute(undefined)
+    client.setQueryData(['personal-note', 3], noteDraft)
 
-    await expect(failedRequest).rejects.toMatchObject({ status: 401 })
-    expect(client.getQueryData(authSessionOptions.queryKey)).toMatchObject({ authenticated: false, mode: 'CLOUD', email: null })
+    await expect(send()).rejects.toMatchObject({ status: 401 })
+    expect(client.getQueryData(authSessionOptions.queryKey)).toMatchObject(guest)
     expect(client.getQueryData(['personal-note', 3])).toBeUndefined()
     client.clear()
   })
 
   it.each([
-    { mode: 'CLOUD', status: 403, code: 'ACCESS_DENIED' },
-    { mode: 'LOCAL', status: 401, code: 'UNAUTHENTICATED' },
-  ] as const)('preserves the $mode session after $status $code', async ({ mode, status, code }) => {
+    { mode: 'CLOUD', status: 403, code: 'ACCESS_DENIED', publicOnly: false },
+    { mode: 'LOCAL', status: 401, code: 'UNAUTHENTICATED', publicOnly: false },
+    { mode: 'CLOUD', status: 401, code: 'UNAUTHENTICATED', publicOnly: true },
+  ] as const)('preserves the $mode session after $status $code (public $publicOnly)', async ({ mode, status, code, publicOnly }) => {
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ code }, { status })))
     const client = createAppQueryClient()
     const session = { ...owner, mode }
     client.setQueryData(authSessionOptions.queryKey, session)
 
-    await expect(client.fetchQuery({
-      queryKey: ['review'],
-      queryFn: () => Promise.reject(new ApiRequestError('rejected', status, code)),
-    })).rejects.toMatchObject({ status })
+    await expect(getSearchStatus(publicOnly)).rejects.toMatchObject({ status })
     expect(client.getQueryData(authSessionOptions.queryKey)).toEqual(session)
+    client.clear()
+  })
+
+  it.each([204, 401])('ignores a late private %s from the previous session after logout and re-login', async (status) => {
+    let finish!: (response: Response) => void
+    vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>((resolve) => { finish = resolve })))
+    const client = createAppQueryClient()
+    client.setQueryData(authSessionOptions.queryKey, owner)
+
+    const pending = saveQuizPosition(41, 2)
+    clearCloudSession(client)
+    client.setQueryData(authSessionOptions.queryKey, owner)
+    finish(status === 401 ? expiredResponse() : new Response(null, { status }))
+
+    await expect(pending).rejects.toBeInstanceOf(SessionChangedError)
+    expect(client.getQueryData(authSessionOptions.queryKey)).toEqual(owner)
+    client.clear()
+  })
+
+  it('does not restore the owner from a recheck that started before logout', async () => {
+    let finish!: (response: Response) => void
+    vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>((resolve) => { finish = resolve })))
+    const client = createAppQueryClient()
+    client.setQueryData(authSessionOptions.queryKey, owner, { updatedAt: Date.now() - SESSION_STALE_MS - 1 })
+    const pending = client.prefetchQuery(authSessionOptions)
+
+    clearCloudSession(client)
+    finish(Response.json(owner))
+    await pending
+
+    expect(client.getQueryData(authSessionOptions.queryKey)).toMatchObject(guest)
     client.clear()
   })
 })

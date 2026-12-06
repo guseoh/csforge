@@ -197,8 +197,8 @@ function AuthActions({ onClose }: { onClose: () => void }) {
     mutationFn: logout,
     onSuccess: () => {
       onClose()
-      void navigate({ to: '/', replace: true })
       clearCloudSession(queryClient)
+      void navigate({ to: '/', replace: true })
     },
   })
 

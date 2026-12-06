@@ -35,10 +35,12 @@ describe('QuestionPracticeAction', () => {
 
     const options = mocks.options as {
       mutationFn: (questionId: number) => Promise<unknown>
-      onSuccess: (quiz: { quizId: number }) => void
+      onMutate: () => number
+      onSuccess: (quiz: { quizId: number }, questionId: number, generation: number) => void
     }
+    const generation = options.onMutate()
     await options.mutationFn(42)
-    options.onSuccess({ quizId: 55 })
+    options.onSuccess({ quizId: 55 }, 42, generation)
 
     expect(mocks.practiceQuestion).toHaveBeenCalledWith(42, expect.stringMatching(/^[0-9a-f-]{36}$/i))
     expect(mocks.navigate).toHaveBeenCalledWith({ to: '/quiz/$quizId', params: { quizId: '55' } })

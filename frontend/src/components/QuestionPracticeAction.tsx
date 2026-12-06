@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { useMutation } from '@tanstack/react-query'
+import { useSessionMutation } from '../lib/use-session-mutation'
 import { useNavigate } from '@tanstack/react-router'
 import { practiceQuestion } from '../lib/quiz-api'
 import { useIdempotencyKey } from '../lib/use-idempotency-key'
@@ -8,7 +8,7 @@ import { useIdempotencyKey } from '../lib/use-idempotency-key'
 export function QuestionPracticeAction({ questionId, title }: { questionId: number; title?: ReactNode }) {
   const navigate = useNavigate()
   const creationRequest = useIdempotencyKey()
-  const practiceMutation = useMutation({
+  const practiceMutation = useSessionMutation({
     mutationFn: (id: number) => practiceQuestion(
       id,
       creationRequest.requestIdFor({ operation: 'question-practice', questionId: id }),

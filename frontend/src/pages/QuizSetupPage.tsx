@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { Link, useLocation, useNavigate, useSearch } from '@tanstack/react-router'
-import { useMutation, useQueries, useQuery } from '@tanstack/react-query'
+import { useQueries, useQuery } from '@tanstack/react-query'
+import { useSessionMutation } from '../lib/use-session-mutation'
 import { ErrorState, PageSkeleton } from '../components/AsyncStates'
 import { SavedQuizSets } from '../components/SavedQuizSets'
 import {
@@ -184,7 +185,7 @@ export function QuizSetupPage() {
   const questionCountAvailable = availabilityQuery.data?.availableCount
   const effectiveCount = effectiveQuizCount(settings.count, questionCountAvailable, settings.concepts.length > 0)
   const pendingCreateRequestRef = useRef<{ signature: string; payload: QuizSetupPayload } | null>(null)
-  const createMutation = useMutation({
+  const createMutation = useSessionMutation({
     mutationFn: () => {
       const signature = JSON.stringify({ operation: 'standard-quiz', settings })
       if (pendingCreateRequestRef.current?.signature !== signature) {

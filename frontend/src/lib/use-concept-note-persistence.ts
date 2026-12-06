@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { clearAppUpdateSafetySignal, setAppUpdateSafetySignal } from './app-update-safety'
+import { getSessionGeneration } from './session-generation'
 import { savePersonalNote, type ConceptDetail } from './learning-api'
 import {
   conceptNoteDraftKey,
@@ -18,6 +19,7 @@ type NoteState = 'saved' | 'saving' | 'error'
 
 export function useConceptNotePersistence(conceptId: number, serverContent: string) {
   const queryClient = useQueryClient()
+  const generation = useRef(getSessionGeneration()).current
   const draftKey = conceptNoteDraftKey(conceptId)
   const saveKey = `concept:${conceptId}`
   const [initial] = useState(() => selectRecoverableNote(
@@ -49,6 +51,7 @@ export function useConceptNotePersistence(conceptId: number, serverContent: stri
   }, [conceptId, noteState])
 
   saveRef.current = () => {
+    if (generation !== getSessionGeneration()) return
     const content = noteRef.current
     const revision = revisionRef.current
     if (!dirtyRef.current || savingRef.current || revision === 0) return
@@ -63,6 +66,7 @@ export function useConceptNotePersistence(conceptId: number, serverContent: stri
     if (mountedRef.current) setNoteState('saving')
     let retry = false
     void enqueueLatestNoteSave(saveKey, revision, () => savePersonalNote(conceptId, content)).then((result) => {
+      if (generation !== getSessionGeneration()) return
       if (result.status === 'superseded') {
         retry = dirtyRef.current && isLatestNoteSaveRevision(saveKey, revisionRef.current)
         return
@@ -84,6 +88,7 @@ export function useConceptNotePersistence(conceptId: number, serverContent: stri
         setNoteState('error')
       }
     }, () => {
+      if (generation !== getSessionGeneration()) return
       if (revisionRef.current !== revision && isLatestNoteSaveRevision(saveKey, revisionRef.current)) {
         retry = true
       } else if (isLatestNoteSaveRevision(saveKey, revision) && mountedRef.current) {
@@ -91,7 +96,7 @@ export function useConceptNotePersistence(conceptId: number, serverContent: stri
       }
     }).finally(() => {
       savingRef.current = false
-      if (retry) queueMicrotask(() => saveRef.current())
+      if (retry && generation === getSessionGeneration()) queueMicrotask(() => saveRef.current())
     })
   }
 
@@ -133,7 +138,7 @@ export function useConceptNotePersistence(conceptId: number, serverContent: stri
       pageHidingRef.current = true
       if (timerRef.current !== undefined) window.clearTimeout(timerRef.current)
       timerRef.current = undefined
-      if (!dirtyRef.current) return
+      if (generation !== getSessionGeneration() || !dirtyRef.current) return
       const content = noteRef.current
       const revision = revisionRef.current
       window.localStorage.setItem(draftKey, content)
@@ -160,7 +165,7 @@ export function useConceptNotePersistence(conceptId: number, serverContent: stri
       window.removeEventListener('pagehide', pagehide)
       window.removeEventListener('pageshow', pageshow)
     }
-  }, [conceptId, draftKey, saveKey])
+  }, [conceptId, draftKey, generation, saveKey])
 
   const flushNote = () => {
     if (timerRef.current !== undefined) window.clearTimeout(timerRef.current)

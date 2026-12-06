@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from '@tanstack/react-router'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useSessionMutation } from '../lib/use-session-mutation'
 import { EmptyState, ErrorState, PageSkeleton } from '../components/AsyncStates'
 import { ConceptArticleToc, CompactConceptArticleToc, useConceptArticleToc, type ArticleTocProps } from '../components/ConceptArticleToc'
 import { Drawer } from '../components/Drawer'
@@ -220,7 +221,7 @@ function ConceptContent({ data, conceptId, tocProps }: { data: ConceptDetailMode
 function BookmarkButton({ conceptId, bookmarked }: { conceptId: number; bookmarked: boolean }) {
   const queryClient = useQueryClient()
   const { showToast } = useToast()
-  const mutation = useMutation({
+  const mutation = useSessionMutation({
     mutationFn: () => updateConceptProgress(conceptId, { bookmarked: !bookmarked }),
     onSuccess: () => {
       showToast('success', bookmarked ? '북마크를 해제했습니다.' : '북마크에 추가했습니다.')
@@ -256,7 +257,7 @@ function ProgressActionButton({
 }) {
   const queryClient = useQueryClient()
   const { showToast } = useToast()
-  const mutation = useMutation({
+  const mutation = useSessionMutation({
     mutationFn: () => updateConceptProgress(conceptId, { status }),
     onSuccess: () => {
       showToast('success', status === 'COMPLETED' ? '완료 상태를 저장했습니다.' : '복습 필요 상태를 저장했습니다.')
@@ -292,7 +293,7 @@ export function ConceptPage() {
     queryFn: () => getConcept(conceptId),
     enabled: Number.isSafeInteger(conceptId) && conceptId > 0,
   })
-  const viewMutation = useMutation({
+  const viewMutation = useSessionMutation({
     mutationFn: () => recordConceptView(conceptId),
     onSuccess: (progress) => {
       queryClient.setQueryData<ConceptDetailModel>(['concept', conceptId], (current) =>

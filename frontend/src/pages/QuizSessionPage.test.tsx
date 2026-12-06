@@ -101,10 +101,11 @@ describe('QuizSessionPage submit recovery', () => {
 
     const options = mocks.mutationOptions as {
       mutationFn: () => Promise<unknown>
-      onError: () => Promise<void>
+      onMutate: () => number
+      onError: (error: Error, variables: undefined, generation: number) => Promise<void>
     }
     await expect(options.mutationFn()).rejects.toThrow('response lost')
-    await options.onError()
+    await options.onError(new Error('response lost'), undefined, options.onMutate())
 
     expect(mocks.getQuizResult).toHaveBeenCalledWith(41)
     expect(mocks.persistence && (mocks.persistence as { clearLocalDrafts: ReturnType<typeof vi.fn> }).clearLocalDrafts).toHaveBeenCalled()

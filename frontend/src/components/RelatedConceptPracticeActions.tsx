@@ -1,5 +1,5 @@
 import { Link, useNavigate } from '@tanstack/react-router'
-import { useMutation } from '@tanstack/react-query'
+import { useSessionMutation } from '../lib/use-session-mutation'
 import { ApiRequestError } from '../lib/http'
 import { practiceRelatedConceptQuiz, type QuizConcept } from '../lib/quiz-api'
 import { useIdempotencyKey } from '../lib/use-idempotency-key'
@@ -18,7 +18,7 @@ export function RelatedConceptPracticeActions({
 }) {
   const navigate = useNavigate()
   const creationRequest = useIdempotencyKey()
-  const practiceMutation = useMutation({
+  const practiceMutation = useSessionMutation({
     mutationFn: (concept: QuizConcept) => practiceRelatedConceptQuiz(
       questionId,
       concept.id,

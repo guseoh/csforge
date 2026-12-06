@@ -1,5 +1,6 @@
 import { Link, useNavigate, useParams } from '@tanstack/react-router'
-import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useSessionMutation } from '../lib/use-session-mutation'
 import { ErrorState, PageSkeleton } from '../components/AsyncStates'
 import { ChoiceRationale, OtherChoiceRationales } from '../components/ChoiceRationaleReview'
 import { MarkdownContent } from '../components/MarkdownContent'
@@ -72,7 +73,7 @@ export function WrongNoteDetailPage() {
   })
   const { note, dirty, updateNote, noteMutation, retryNoteSave } = useWrongNotePersistence({ id, detail: detail.data })
   const retryRequest = useIdempotencyKey()
-  const retryMutation = useMutation({
+  const retryMutation = useSessionMutation({
     mutationFn: () => retryWrongNote(
       id,
       retryRequest.requestIdFor({ operation: 'wrong-note-retry', questionId: id }),
@@ -83,15 +84,15 @@ export function WrongNoteDetailPage() {
     },
     onError: () => showToast('error', '이 문제를 다시 시작하지 못했습니다.'),
   })
-  const aiRequestMutation = useMutation({
+  const aiRequestMutation = useSessionMutation({
     mutationFn: () => requestWrongNoteAiAnalysis(id),
     onSuccess: () => void aiAnalysis.refetch(),
   })
-  const aiRetryMutation = useMutation({
+  const aiRetryMutation = useSessionMutation({
     mutationFn: () => retryWrongNoteAiAnalysis(id),
     onSuccess: () => void aiAnalysis.refetch(),
   })
-  const reasonMutation = useMutation({
+  const reasonMutation = useSessionMutation({
     mutationFn: (nextReason: WrongReasonCategory | null) => saveWrongNoteReason(id, nextReason),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: ['wrong-note', id] })
