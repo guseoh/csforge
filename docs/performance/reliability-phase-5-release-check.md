@@ -35,3 +35,7 @@ Worker 활성화와 실제 reload를 분리했다. 기존에는 활성화 전 �
 ## 4차 변경 — Service Worker 등록과 reload 책임 통합
 
 설치 버전 [vite-plugin-pwa v0.21.2 register.ts](https://github.com/vite-pwa/vite-plugin-pwa/blob/v0.21.2/src/client/build/register.ts)를 확인했다. prompt 모드에서도 waiting 이벤트에서 Workbox controlling 리스너를 추가하며 event.isUpdate일 때 window.location.reload()를 직접 호출한다. clientsClaim=false만으로 이 경로가 발생하지 않는다고 보장할 수 없다. 따라서 기존 가상 registerSW를 제거하고 production에서 native navigator.serviceWorker.register('/sw.js')로 등록한다. VitePWA injectRegister=false, 기존 generateSW 및 prompt/skipWaiting=false/clientsClaim=false/manifest/precaching 유지. 설치·대기 worker의 상태만 관찰하고 사용자 승인 시 대기 worker에 SKIP_WAITING 메시지를 전송한다. 등록 실패는 일반 온라인 앱을 막지 않으며 상태 리스너는 cleanup한다. 기존 Worker의 이전 탭 동작, 첫 설치/업데이트/다중 탭, 실제 구·신 SHA 및 PWA 설치 상태는 실제 브라우저 검증 대상이다. 단위 테스트는 waiting 상태 발견/활성화 후 해제/cleanup을 검사한다.
+
+## CI 교정 — Vite 환경 타입
+
+HEAD aa89cfef의 Repository Validation 47653354851 및 Visual QA 47653354863은 `import.meta.env.PROD`의 타입 선언 누락(TS2339)으로 실패했다. 기존 vite-env.d.ts에는 vite-plugin-pwa/client만 참조되어 있었다. 표준 vite/client 타입 참조를 추가하고 runtime gate는 그대로 유지한다.
