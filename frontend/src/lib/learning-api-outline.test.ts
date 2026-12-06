@@ -4,7 +4,7 @@ const mocks = vi.hoisted(() => ({ request: vi.fn() }))
 
 vi.mock('./http', () => ({ request: mocks.request }))
 
-import { getLearningAreaOutline } from './learning-api'
+import { getConcept, getLearningAreaOutline } from './learning-api'
 
 describe('getLearningAreaOutline', () => {
   beforeEach(() => mocks.request.mockReset())
@@ -16,4 +16,9 @@ describe('getLearningAreaOutline', () => {
     await expect(getLearningAreaOutline('java', 2)).resolves.toBe(page)
     expect(mocks.request).toHaveBeenCalledWith('/api/learning-areas/java/outline?page=2&size=200')
   })
+})
+
+it('reads private Concept detail without using the browser HTTP cache', async () => {
+  await getConcept(42)
+  expect(mocks.request).toHaveBeenLastCalledWith('/api/concepts/42', { cache: 'no-store' })
 })

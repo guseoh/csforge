@@ -104,6 +104,7 @@ export function ImportPage() {
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['learning-areas'] }),
         queryClient.invalidateQueries({ queryKey: ['learning-area'] }),
+        queryClient.invalidateQueries({ queryKey: ['learning-area-understanding'] }),
         queryClient.invalidateQueries({ queryKey: ['concepts'] }),
         queryClient.invalidateQueries({ queryKey: ['concept'] }),
         queryClient.invalidateQueries({ queryKey: ['concept-understanding'] }),

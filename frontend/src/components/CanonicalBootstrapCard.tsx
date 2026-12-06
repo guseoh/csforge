@@ -18,6 +18,7 @@ export function CanonicalBootstrapCard({ readyAction = 'hide' }: CanonicalBootst
       void queryClient.invalidateQueries({ queryKey: ['dashboard'] })
       void queryClient.invalidateQueries({ queryKey: ['learning-areas'] })
       void queryClient.invalidateQueries({ queryKey: ['learning-area'] })
+      void queryClient.invalidateQueries({ queryKey: ['learning-area-understanding'] })
       void queryClient.invalidateQueries({ queryKey: ['concepts'] })
       void queryClient.invalidateQueries({ queryKey: ['concept'] })
       void queryClient.invalidateQueries({ queryKey: ['concept-understanding'] })
