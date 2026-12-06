@@ -89,13 +89,15 @@ node docs/performance/fixtures/vercel-phase2/probe.mjs https://<origin>.vercel.a
 
 같은 공개 키의 6개 관측 요청(최초, 반복, 쿠키 포함, fresh 조건부, 만료 일반 조회, 만료 후 반복)에서 원본 호출은 2개였다. 별도 Accept와 다른 query string은 각각 MISS였고, 개인 경로는 합성 소유자 200·게스트 401·소유자 200 순으로 모두 새 원본 ID를 반환했다. 개인 응답에는 `private, no-store`가 적용됐다. 기존 공개 캐시에 Authorization 헤더를 추가한 요청은 HIT였다. 비어 있던 다른 공개 키에 Authorization을 보낸 요청은 BYPASS였고 다음 비인증 요청은 같은 원본 ID로 HIT였다. Authorization 헤더나 `BYPASS` 표기만으로 이미 전송된 표현의 재사용 여부를 판단할 수 없다는 관측이다.
 
+같은 Preview의 trailing slash, 추가 경로, 인코딩된 슬래시 변형은 404였으며 origin ID와 캐시 상태 헤더가 없었다. [경로 변형 JSONL](./evidence/http-cache-phase-2/vercel-path-variants.jsonl)
+
 Preview fixture에는 DB가 없어 실측 SQL은 로컬 원본 실험에만 해당한다. 향후 실제 CDN HIT가 같은 원본 요청을 피한다면 그 요청의 SQL도 피할 수 있다. 운영의 HIT 비율, 원본 SQL 감소량, 지연 절감률은 실측하지 않았다.
 
 ### 회귀, 실패와 남은 검증
 
 - Spring 통합 테스트로 같은 약한 태그와 다른 태그, 빈 304, 참조·본문·주제명·이전/다음·관련 개념 변경과 게시 철회, 인증/비인증 공개 바이트 동일, 쿠키·쿼리·경로 구분과 401·403·404·406의 캐시 경계를 검증했다. 500과 쿠키 발급 응답의 캐시 차단은 필터 테스트에서 검증했다.
 - 공개 GET에서 새 토큰 쿠키가 없고, 세션 부트스트랩에서 얻은 쿠키와 헤더를 함께 보내야 로그아웃할 수 있음을 확인했다. Docker의 실제 JDBC 세션에 합성 OIDC 소유자를 준비해 HTTP에서 검증했다. 실제 Google 토큰 교환은 미검증이다.
-- 최초 CSRF 검사는 MockMvc 쿠키 객체에 의존했고, 다음 시도는 MockMvc에서 얻은 세션을 실제 HTTP에 그대로 전달했다. 실제 Spring Session 저장소에 세션을 준비하고, 독립적인 HTTP/1.1 요청으로 부트스트랩 쿠키와 로그아웃을 검증하는 방식으로 수정했다.
+- 최초 CSRF 검사는 MockMvc 쿠키 객체에 의존했고, 다음 시도는 MockMvc에서 얻은 세션을 실제 HTTP에 그대로 전달했다. CI에서는 MockMvc의 csrf()가 같은 컨텍스트의 CsrfFilter 저장소를 테스트용 HttpSession 저장소로 교체해 실행 순서에 따라 토큰 쿠키가 누락됐다. 쿠키 검사를 MockMvc 설정이 없는 별도 Spring 컨텍스트로 옮겨 실제 JDBC 세션과 HTTP로 검증했다.
 - 첫 Preview 스크립트는 모든 응답에 원본 ID가 있다고 가정해 Edge 304에서 중단됐다. 304 자체와 `x-vercel-cache`, 원본 ID가 있는 원본 304를 구별해 재실행했다.
 - 로컬 프런트엔드 전체 테스트의 5초짜리 Java 시각화 검사 한 건이 동시 검증 중 타임아웃됐다. 순차 재실행에서 121개 파일·1,119개 테스트가 통과했다.
 - 운영에는 60초 TTL, stale 응답, 무효화를 적용하지 않았다. Phase 3에서 게시 철회와 Import 정합성, 실제 rewrite의 운영 적용 경계, Authorization의 관측 결과를 다시 검토한다. 운영에는 소량의 읽기 표본만 수집했다.
