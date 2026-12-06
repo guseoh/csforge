@@ -3,16 +3,10 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const mocks = vi.hoisted(() => ({
   needRefresh: false,
-  offlineReady: false,
-  updateServiceWorker: vi.fn(async () => {}),
 }))
 
-vi.mock('virtual:pwa-register/react', () => ({
-  useRegisterSW: () => ({
-    needRefresh: [mocks.needRefresh, vi.fn()],
-    offlineReady: [mocks.offlineReady, vi.fn()],
-    updateServiceWorker: mocks.updateServiceWorker,
-  }),
+vi.mock('../lib/use-pwa-registration', () => ({
+  usePwaRegistration: () => mocks.needRefresh,
 }))
 
 vi.mock('@tanstack/react-router', () => ({
@@ -24,12 +18,9 @@ import { AppUpdatePrompt } from './AppUpdatePrompt'
 describe('AppUpdatePrompt', () => {
   beforeEach(() => {
     mocks.needRefresh = false
-    mocks.offlineReady = false
-    mocks.updateServiceWorker.mockClear()
   })
 
   it('does not show an update prompt for offline ready or when no update is waiting', () => {
-    mocks.offlineReady = true
     expect(renderToStaticMarkup(<AppUpdatePrompt />)).toBe('')
   })
 

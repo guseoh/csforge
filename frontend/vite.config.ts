@@ -27,6 +27,8 @@ export default defineConfig({
     },
     VitePWA({
       registerType: 'prompt',
+      // AppUpdatePrompt owns registration and the guarded reload; no injected reload handler.
+      injectRegister: false,
       workbox: {
         // Read the active release identity from the network, never from an old SW precache.
         globIgnores: ['**/build-info.json'],

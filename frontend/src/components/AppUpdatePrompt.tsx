@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useLocation } from '@tanstack/react-router'
-import { useRegisterSW } from 'virtual:pwa-register/react'
+import { usePwaRegistration } from '../lib/use-pwa-registration'
 import {
   flushPendingQuizSaves,
   getAppUpdateBlocker,
@@ -29,13 +29,10 @@ export function AppUpdatePrompt() {
     getAppUpdateSafetySnapshot,
     getAppUpdateSafetySnapshot,
   )
-  const onRegisteredSW = useCallback((_scriptUrl: string, registration: ServiceWorkerRegistration | undefined) => {
+  const onRegistered = useCallback((registration: ServiceWorkerRegistration) => {
     registrationRef.current = registration
   }, [])
-  const { needRefresh: [updateReady], updateServiceWorker } = useRegisterSW({
-    immediate: true,
-    onRegisteredSW,
-  })
+  const updateReady = usePwaRegistration(onRegistered)
 
   const [verifyReleaseIdentity] = useState(() => createReleaseIdentityCheck(
     typeof __CSFORGE_CLIENT_SHA__ === 'undefined' ? 'UNKNOWN' : __CSFORGE_CLIENT_SHA__,
@@ -93,15 +90,14 @@ export function AppUpdatePrompt() {
         ? '콘텐츠 반영이 끝난 뒤 업데이트할 수 있습니다.'
         : null
 
-  // The generated SW intentionally uses clientsClaim=false, so an activated update will
-  // not trigger the Workbox "controlling" event that normally reloads this tab.
-  // Wait for the waiting worker to activate, then reload ONLY the accepting tab.
+  // No virtual registerSW controlling handler: only the guarded reload below
+  // may reload this tab. Other tabs must make their own safe update decision.
   const activateReadyUpdate = async () => {
     if (activatedRef.current) return
     const registration = registrationRef.current ?? await navigator.serviceWorker?.getRegistration()
     const waiting = registration?.waiting
     if (!waiting) throw new Error('No waiting service worker to activate')
-    await activateWaitingWorker(waiting, () => updateServiceWorker(true))
+    await activateWaitingWorker(waiting, async () => { waiting.postMessage({ type: 'SKIP_WAITING' }) })
     activatedRef.current = true
     setReadyToReload(true)
   }
