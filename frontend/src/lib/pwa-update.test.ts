@@ -59,6 +59,7 @@ describe('PWA update flow', () => {
       getSafety: () => ({ ...safeState, quizSavePending: 1 }),
       flushQuizSaves: async () => false,
       activateUpdate,
+      reload: vi.fn(),
     })
 
     expect(result).toEqual({ status: 'save-failed' })

@@ -12,6 +12,18 @@ export class ApiRequestError extends Error {
   }
 }
 
+const READ_TIMEOUT_MS = 12_000
+
+/** Bound read requests only; a write timeout cannot tell whether the server committed. */
+function readRequestSignal(input: RequestInfo | URL, init?: RequestInit) {
+  const source = input instanceof Request ? input : undefined
+  const method = (init?.method ?? source?.method ?? 'GET').toUpperCase()
+  const callerSignal = init?.signal ?? source?.signal
+  if (method !== 'GET' && method !== 'HEAD') return callerSignal
+  if (callerSignal) return callerSignal
+  return AbortSignal.timeout(READ_TIMEOUT_MS)
+}
+
 let privateRequestSession: { isConfirmed: () => boolean; onExpired: () => void } | undefined
 
 export function setPrivateRequestSession(session: typeof privateRequestSession) {
@@ -35,6 +47,7 @@ export async function request<T>(input: RequestInfo | URL, init?: RequestInit): 
     ...init,
     credentials: init?.credentials ?? 'same-origin',
     headers,
+    signal: readRequestSignal(input, init),
   })
   if (session) requireCurrentSession(generation)
   if (!response.ok) {

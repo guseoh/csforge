@@ -1,8 +1,8 @@
 import { focusManager, onlineManager, QueryObserver } from '@tanstack/react-query'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createAppQueryClient } from './app-query-client'
+import { createAppQueryClient, shouldRetryRead } from './app-query-client'
 import { authSessionOptions, clearCloudSession, SESSION_STALE_MS } from './auth-session'
-import { setPrivateRequestSession } from './http'
+import { ApiRequestError, setPrivateRequestSession } from './http'
 import { savePersonalNote } from './learning-api'
 import { saveQuizAnswer, saveQuizPosition } from './quiz-api'
 import { getSearchStatus } from './search-api'
@@ -164,6 +164,33 @@ describe('app session query', () => {
     await pending
 
     expect(client.getQueryData(authSessionOptions.queryKey)).toMatchObject(guest)
+    client.clear()
+  })
+})
+
+describe('read retry policy', () => {
+  it.each([400, 401, 403, 404, 405, 406, 409, 422, 429])('does not retry HTTP %s', status => {
+    expect(shouldRetryRead(0, new ApiRequestError('failed', status))).toBe(false)
+  })
+
+  it.each([408, 500, 502, 503, 504])('retries transient HTTP %s at most twice', status => {
+    const error = new ApiRequestError('failed', status)
+    expect(shouldRetryRead(0, error)).toBe(true)
+    expect(shouldRetryRead(1, error)).toBe(true)
+    expect(shouldRetryRead(2, error)).toBe(false)
+  })
+
+  it('distinguishes network failures and deadlines from cancellation and invalid JSON', () => {
+    expect(shouldRetryRead(0, new TypeError('network'))).toBe(true)
+    expect(shouldRetryRead(0, new DOMException('timeout', 'TimeoutError'))).toBe(true)
+    expect(shouldRetryRead(0, new DOMException('cancelled', 'AbortError'))).toBe(false)
+    expect(shouldRetryRead(0, new SyntaxError('invalid JSON'))).toBe(false)
+    expect(shouldRetryRead(0, new SessionChangedError())).toBe(false)
+  })
+
+  it('leaves automatic mutation retry disabled', () => {
+    const client = createAppQueryClient()
+    expect(client.getDefaultOptions().mutations?.retry).toBe(false)
     client.clear()
   })
 })

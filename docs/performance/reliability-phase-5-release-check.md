@@ -25,3 +25,7 @@ Vitest 회귀를 추가했다: 요청 합치기, 완료 후 재요청, 유효한
 Worker 활성화와 실제 reload를 분리했다. 기존에는 활성화 전 한 번만 저장 상태를 검사했으나 비동기 활성화 중 새 Quiz 편집/제출/Import가 시작될 수 있다. 활성화 전후 flush 및 blocker 확인을 수행하며 실패하면 현재 탭을 유지한다. 활성화된 worker는 다시 활성화하지 않고 사용자가 재시도할 수 있다. 클릭 중복은 ref로 차단한다. 등록된 Quiz flusher는 pending count가 0이어도 호출하여 React snapshot의 지연을 줄이고, pending인데 flusher가 없으면 실패로 판단한다. 이는 UI snapshot 기반 보수적 방어이며 전역 원자적 잠금, 서버 롤백 또는 다중 탭 저장 동기화를 보장하지 않는다. Note의 기존 브라우저 draft 정책 유지. 실제 구/신 빌드, 브라우저 저장 복구, 활성화 중 자산 정리 및 매우 짧은 React effect 게시 경합은 후속 검증 대상.
 
 회귀 테스트를 추가했으며 최신 CI 성공 전 완료로 판단하지 않는다.
+
+## 3차 변경 — 읽기 요청 실패 경계
+
+공통 HTTP request에 GET/HEAD 기본 12초 제한을 추가했다. 기존 auth 8초 및 호출자가 제공한 취소/시간 제한은 우선한다. 쓰기 요청에는 새 제한을 일괄 적용하지 않는다. timeout 또는 연결 단절 후 서버 커밋 여부를 클라이언트가 알 수 없기 때문이다. TanStack Query 기본 retry는 최대 2회, HTTP 408/500/502/503/504 및 TypeError/TimeoutError만 대상으로 제한한다. 4xx(408 제외), 429, 인증 세대 변경, 명시적 abort, JSON 구문 오류는 자동 재시도하지 않는다. 429 Retry-After 자동 처리나 개별 장시간 읽기 SLA는 도입하지 않는다. Session query retry=false와 Mutation retry=false 유지. GET 12초는 검증용 초기 정책으로 운영 SLA가 아니며 최대 3번 시도 및 backoff 전체 deadline과는 구분한다. TypeError는 브라우저 네트워크 오류의 일반 표현으로 다른 TypeError와 완전히 구분할 수 없다. 회귀 테스트를 추가했다. 실제 장애 주입, 느린 DB/네트워크 및 응답 중단 측정은 후속 검증한다.
