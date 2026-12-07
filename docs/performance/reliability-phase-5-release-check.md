@@ -47,3 +47,9 @@ PWA release recovery QA는 PR base/head를 별도 checkout하고 각 SHA를 VERC
 ## 2026-12-07 Phase 4 병합과 PWA 브라우저 실패 교정
 
 Phase 4 #365가 0bf08811로 squash merge됐다. Phase 5를 최신 main과 통합하며 유일한 중복 변경 파일 vite.config.ts의 Pilot mode/SSR routing/denylist를 보존하고 injectRegister=false를 결합한다. 7eceef85의 Repository Validation, Visual QA, Vercel은 성공했으나 PWA QA 47657147976은 old-build-controlled 및 old-to-new-worker-activation 기록 이후 Note rollback의 load 대기에서 실패했다. 실패 artifact 15990687590의 실제 screenshot에서 개인 노트 native modal dialog가 열린 채였음을 확인했다. Drawer.tsx는 showModal()을 사용하므로 배경 업데이트 버튼 클릭을 막을 수 있다. 원인 후보인 테스트 순서를 교정하여 노트 닫기 및 draft 보존 assertion 후 업데이트 버튼을 누른다. 기존 reload/draft assertion을 제거하지 않는다. 추가로 network build-info 외에 실제 index entry script 경로를 비교하고 worker 상태 및 prompt를 실패 시 기록한다. 이 교정의 통과 여부는 새 통합 HEAD CI에서 확인해야 한다. Phase 5는 미완료다.
+
+## 2026-12-07 재검증 실패 — 복원 자동 저장과 테스트 순서 경합
+
+통합 HEAD 5888ef16의 [PWA recovery QA 47740012370](https://github.com/guseoh/csforge/actions/runs/47740012370)에서 실제 old/new JS entry 전환을 통과했다. 실패 위치는 pwa-release-browser-qa.mjs:165의 다시 저장 버튼 대기다. 그보다 앞선 rollback entry 및 복원된 note 내용 assertion은 성공했다. [실패 artifact 16026060438](https://github.com/guseoh/csforge/actions/runs/47740012370/artifacts/16026060438)의 screenshot에는 정확한 초안 phase5-note-offline과 저장됨 상태가 보였다. useConceptNotePersistence는 dirty draft 복원 시 800ms 뒤 자동 저장을 예약한다. 기존 테스트가 failWrites=false로 먼저 복구한 후 오류 전용 다시 저장 버튼을 기다렸으므로, 정상 자동 저장 성공으로 버튼이 나타나지 않아 timeout이 발생했다. 제품의 update/restore 동작은 이 실패의 원인이 아니다.
+
+테스트를 명시적 상태 순서로 교정한다. rollback과 초안 복원을 확인하고 장애를 유지한 채 복원 후 자동 저장 실패 UI 및 저장되지 않은 fixture 상태·localStorage draft를 확인한다. 이후에만 장애를 해제하고 다시 저장 클릭, 실제 PUT 200 응답 본문, fixture 서버의 저장 내용, localStorage 정리를 모두 검증한다. 별도 중간 JSONL 증거를 추가했다. sleep 증가·assertion 제거·실패 무시는 사용하지 않았다. 제품 구현은 변경하지 않는다. 최신 SHA CI 결과 전에는 최종 통과나 Phase 5 완료로 표시하지 않는다.

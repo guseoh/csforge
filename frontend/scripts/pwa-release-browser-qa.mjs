@@ -161,12 +161,26 @@ try {
   await assertLoadedEntry(page, oldEntry)
   const restoredNote = await noteInput(page)
   assert.equal(await restoredNote.inputValue(), 'phase5-note-offline')
+  record('rollback-entry-and-note-restored', { entry: oldEntry })
+
+  // Recovery automatically schedules a save. Keep the outage active until that
+  // save has failed; otherwise autosave may succeed and no retry button exists.
+  const retryNote = page.getByRole('button', { name: '다시 저장', exact: true })
+  await retryNote.waitFor()
+  assert.equal(saved.note, '')
+  assert.equal(await page.evaluate(() => localStorage.getItem('csforge:concept:1:note-draft')), 'phase5-note-offline')
+  record('restored-note-save-failed-draft-retained')
+
   failWrites = false
-  await page.getByRole('button', { name: '다시 저장', exact: true }).waitFor()
-  await page.getByRole('button', { name: '다시 저장', exact: true }).click()
+  const noteSaved = page.waitForResponse(response =>
+    new URL(response.url()).pathname === '/api/concepts/1/note'
+      && response.request().method() === 'PUT' && response.status() === 200,
+  )
+  await retryNote.click()
+  assert.equal((await (await noteSaved).json()).content, 'phase5-note-offline')
   await page.waitForFunction(() => localStorage.getItem('csforge:concept:1:note-draft') === null)
   assert.equal(saved.note, 'phase5-note-offline')
-  record('note-draft-survives-native-worker-update-and-reconnect')
+  record('note-draft-survives-native-worker-update-and-reconnect', { saved: true, draftCleared: true })
   await page.close()
 
   const quiz = await context.newPage()
