@@ -62,6 +62,7 @@ export function AppUpdatePrompt() {
     }
     window.addEventListener('focus', checkForUpdate)
     window.addEventListener('online', checkForUpdate)
+    navigator.serviceWorker?.addEventListener('controllerchange', checkReleaseIdentity)
     const interval = window.setInterval(() => {
       if (document.visibilityState === 'visible') {
         void registrationRef.current?.update().catch(() => {})
@@ -71,6 +72,7 @@ export function AppUpdatePrompt() {
     return () => {
       window.removeEventListener('focus', checkForUpdate)
       window.removeEventListener('online', checkForUpdate)
+      navigator.serviceWorker?.removeEventListener('controllerchange', checkReleaseIdentity)
       window.clearInterval(interval)
     }
   }, [checkReleaseIdentity])
@@ -96,8 +98,15 @@ export function AppUpdatePrompt() {
     if (activatedRef.current) return
     const registration = registrationRef.current ?? await navigator.serviceWorker?.getRegistration()
     const waiting = registration?.waiting
-    if (!waiting) throw new Error('No waiting service worker to activate')
-    await activateWaitingWorker(waiting, async () => { waiting.postMessage({ type: 'SKIP_WAITING' }) })
+    if (waiting) {
+      await activateWaitingWorker(waiting, async () => { waiting.postMessage({ type: 'SKIP_WAITING' }) })
+    } else if (registration?.active?.state === 'activating') {
+      await activateWaitingWorker(registration.active, async () => {})
+    } else if (!releaseMismatch || registration?.installing) {
+      throw new Error('No ready service worker or confirmed release mismatch')
+    }
+    // Another tab may already have activated the release. A confirmed mismatch
+    // can be recovered by a user-selected guarded reload without a waiting worker.
     activatedRef.current = true
     setReadyToReload(true)
   }
@@ -143,9 +152,10 @@ export function AppUpdatePrompt() {
         {applyError && !blockerMessage && <span className="error-text" role="alert">{applyError}</span>}
       </div>
       <div className="app-update-actions">
-        {updateReady || readyToReload ? <button className="primary-button" type="button" disabled={applying || Boolean(blocker)} onClick={() => void applyUpdate()}>
-          {applying ? '저장 후 업데이트 중…' : '업데이트 적용'}
-        </button> : <button className="primary-button" type="button" onClick={() => {
+        <button className="primary-button" type="button" disabled={applying || Boolean(blocker)} onClick={() => void applyUpdate()}>
+          {applying ? '저장 후 업데이트 중…' : updateReady || readyToReload ? '업데이트 적용' : '앱 새로고침'}
+        </button>
+        {releaseMismatch && !updateReady && !readyToReload && <button className="text-button" type="button" disabled={applying} onClick={() => {
           void registrationRef.current?.update().catch(() => {})
           void checkReleaseIdentity()
         }}>업데이트 다시 확인</button>}

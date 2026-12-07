@@ -202,6 +202,67 @@ try {
   record('quiz-draft-survives-offline-and-reload')
   await quiz.close()
 
+  // Both tabs run the new native-registration bundle. Only the first accepts
+  // the rollback; the sibling retains a failed Quiz draft until it opts in.
+  dist = newDir
+  const multiContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'allow' })
+  multiContext.setDefaultTimeout(25_000)
+  try {
+    const initiator = await multiContext.newPage()
+    await initiator.goto(origin)
+    await ready(initiator)
+    await assertLoadedEntry(initiator, newEntry)
+    const sibling = await multiContext.newPage()
+    await sibling.goto(origin + '/quiz/41')
+    await assertLoadedEntry(sibling, newEntry)
+    const siblingAnswer = sibling.getByRole('textbox', { name: '문제 답안' })
+    await siblingAnswer.waitFor()
+    failWrites = true
+    await siblingAnswer.fill('phase5-other-tab-unsaved')
+    const retryAnswer = sibling.getByRole('button', { name: '저장 실패 · 다시 저장', exact: true })
+    await retryAnswer.waitFor()
+    await sibling.evaluate(() => { window.__phase5DocumentMarker = 'other-tab' })
+    const siblingHasDraft = () => Object.keys(localStorage).some(key =>
+      key.startsWith('csforge:quiz:41:question:') && JSON.parse(localStorage.getItem(key)).answerText === 'phase5-other-tab-unsaved')
+    assert.equal(await sibling.evaluate(siblingHasDraft), true)
+
+    dist = oldDir
+    await initiator.bringToFront()
+    await checkForWaiting(initiator)
+    await update(initiator).waitFor()
+    await Promise.all([initiator.waitForEvent('load'), update(initiator).click()])
+    await assertLoadedEntry(initiator, oldEntry)
+    await initiator.getByRole('heading', { name: '오늘의 학습', exact: true }).waitFor()
+    await sibling.bringToFront()
+    // Explicitly dispatch focus if the headless environment does not deliver it.
+    await sibling.evaluate(() => window.dispatchEvent(new Event('focus')))
+    const siblingReload = sibling.getByRole('button', { name: /^(앱 새로고침|업데이트 적용)$/ })
+    await siblingReload.waitFor()
+    assert.equal(await siblingReload.isDisabled(), true)
+    await assertLoadedEntry(sibling, newEntry)
+    assert.equal(await sibling.evaluate(() => window.__phase5DocumentMarker), 'other-tab')
+    assert.equal(await siblingAnswer.inputValue(), 'phase5-other-tab-unsaved')
+    assert.equal(await sibling.evaluate(siblingHasDraft), true)
+    record('other-tab-activation-no-reload-and-quiz-blocked')
+
+    failWrites = false
+    await retryAnswer.click()
+    await sibling.waitForFunction(() => !Object.keys(localStorage).some(key => key.startsWith('csforge:quiz:41:question:')))
+    assert.equal(saved.answer?.answerText, 'phase5-other-tab-unsaved')
+    await Promise.all([sibling.waitForEvent('load'), siblingReload.click()])
+    await assertLoadedEntry(sibling, oldEntry)
+    await siblingAnswer.waitFor()
+    assert.equal(await siblingAnswer.inputValue(), 'phase5-other-tab-unsaved')
+    assert.equal(await sibling.evaluate(() => window.__phase5DocumentMarker), undefined)
+    record('other-tab-explicit-recovery-after-quiz-save')
+  } catch (error) {
+    for (const tab of multiContext.pages()) await tab.screenshot({ path: resolve(outDir, 'multi-tab-failure.png') }).catch(() => {})
+    throw error
+  } finally {
+    failWrites = false
+    await multiContext.close()
+  }
+
   // Fault injection into the actual new bundle; disable SW interception here
   // so the dynamic module request reaches the controlled network failure.
   dist = newDir
@@ -227,7 +288,8 @@ try {
     await tab.unroute('**/assets/ReviewPage-*.js')
     await Promise.all([tab.waitForEvent('load'), recovery.click()])
     await assertLoadedEntry(tab, newEntry)
-    await tab.waitForFunction(() => !document.querySelector('.route-state-error') && Boolean(document.querySelector('.main-content')))
+    await tab.getByRole('heading', { name: '복습', exact: true }).waitFor()
+    assert.equal(await tab.locator('.route-state-error').count(), 0)
     assert.equal(await tab.evaluate(() => window.__phase5DocumentMarker), undefined)
     record('lazy-module-explicit-recovery')
   } catch (error) {

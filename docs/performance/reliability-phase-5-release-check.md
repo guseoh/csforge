@@ -59,3 +59,9 @@ Phase 4 #365가 0bf08811로 squash merge됐다. Phase 5를 최신 main과 통합
 HEAD 8d2e193b의 [PWA QA 47740809206](https://github.com/guseoh/csforge/actions/runs/47740809206)에서 old/new JS entry 전환, rollback entry 및 note 복원, 장애 중 초안 유지, PUT 200·draft 제거, Quiz offline/reload의 여섯 JSONL scenario가 모두 성공했다. [Artifact 16025512927](https://github.com/guseoh/csforge/actions/runs/47740809206/artifacts/16025512927). Repository Validation 47740809413, Visual QA 47740809236 및 Vercel도 success. 단, Quiz 복구는 rollback 후 base build에서 수행했으며 새 코드의 다중 탭·lazy chunk까지 검증한 것은 아니다.
 
 설치된 TanStack Router v1.132.0의 [lazyRouteComponent.tsx](https://github.com/TanStack/router/blob/v1.132.0/packages/react-router/src/lazyRouteComponent.tsx)를 직접 확인했다. module-not-found 에러에서 sessionStorage marker를 기록하고 render 중 window.location.reload()를 실행한다. 기존 RouteErrorPage와 PWA 저장 보호를 우회할 수 있다. 19개 lazy importer는 chunk 오류를 원인(cause)을 보존한 RouteModuleLoadError로 감싸고 기존 Router preload contract를 유지한다. Error boundary는 배포 변경을 단정하지 않고 연결 확인/명시적 복구를 안내한다. reload는 기존 applyPwaUpdate의 전후 저장 검사와 waiting worker 활성화 경계를 재사용한다. 에러 경계에서 이미 unmount된 작업이나 다른 탭의 서버 commit을 원자적으로 보호한다고 주장하지 않는다. 단위 테스트와 실제 head 빌드의 route module 404 주입→동일 document 유지→명시적 클릭 복구 브라우저 테스트를 추가했다. 최신 CI 및 실제 장애 테스트 결과 확인 필요. SSR Pilot preload 동작과 운영 CSR을 그대로 유지한다.
+
+## 다중 탭 활성화와 명시적 복구
+
+다른 탭에서 Worker 활성화가 끝나면 기존 탭에는 waiting worker가 없어 release mismatch 표시만 남을 수 있다. 기존 재확인 버튼만으로는 최신 화면 전환이 불가능할 수 있으므로, 검증된 mismatch에서 사용자가 선택하는 guarded reload 경로를 추가했다. controllerchange는 release identity 확인만 요청하고 reload를 호출하지 않는다. 다른 탭의 활성화 중이면 완료를 기다리며, 설치 중에는 안전하게 재시도를 요구한다. 최신 Worker나 서버 가용성을 보장하는 것은 아니며 reload 후에도 drift이면 다시 확인할 수 있다.
+
+실제 head artifact를 사용하는 두 Chromium 탭에서 Quiz 저장 실패와 draft 보존, 한 탭의 rollback 승인, 다른 탭의 document/entry 보존과 update blocker, 저장 성공 이후 명시적 reload와 서버 답안 복원 테스트를 추가했다. 같은 노트/답안을 두 탭에서 동시 편집하는 동기화 문제는 범위 밖이다. 기존 old→new, rollback, note/quiz recovery 테스트를 유지한다. 새 CI 결과가 최종 근거다.
