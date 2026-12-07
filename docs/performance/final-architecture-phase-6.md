@@ -65,3 +65,24 @@ Reader는 실제 두 CSR artifact를 **공통 final Spring/PostgreSQL**에 연�
 각 n=10, ON delta 1/50/200, OFF delta 0. 실제 canonical bootstrap 50개 변경 복구 ON 1292.748/977.016ms, OFF 1141.752/1057.767ms; WAL ON 294728/294160, OFF 291400/289736B. n=2/arm 및 전체 bootstrap 변동이 커 인과/절대 처리량 판단 불가. disjoint DML OFF blocked=false 1.442ms, ON blocked=true 20.795ms; 관찰용 poll/release가 ON 시간에 포함, 일반 lock 대기 분포가 아니다. 200개 batch의 추가 wall ~1.60ms와 WAL ~13.2KB는 이 격리 조건의 관측값. trigger는 concept UPDATE 하나만 비교했다. 별도의 실제 origin 363개 [raw](./phase6/evidence/origin-47751715978.jsonl)도 stdout에서 보존했다.
 
 기준선 측정 자체를 실패시키면 기존 부채와 신규 regression을 구분할 수 없다. 기본 opt-in audit의 기존 hard assertion은 그대로 유지한다. 먼저 전체 report를 남기고, 두 고정 SHA를 명시한 comparative audit에서만 기존 budget 위반을 경고/보고한다. 동일 두 report를 비교하는 독립 gate가 모든 route의 SQL·중복 SQL shape 증가, 신규 budget 위반, 누락된 route를 실패시킨다. 두 SHA 모두 이미 기존 한도를 초과하면 그 항목은 현재/역사적 부채로 명시하고 기존 기준을 충족했다고 보고하지 않는다. 이후 실제 결과를 근거로 필요한 수정 또는 별도 후속 범위를 판정한다. 제품 코드 변경 없음. 새 비교 실행 전 final 결과 미확인.
+
+## Reader cold/warm 실측 (47751715978)
+
+[Reader job](https://github.com/guseoh/csforge/actions/runs/47751715978/job/146405831185) 성공. stdout의 동일한 행이 Gradle 및 cat에서 2회 출력되어 key(SHA, iteration, delay, owner, warm)별 완전 동일 중복만 제거했다. [80개 raw](./phase6/evidence/reader-47751715978.jsonl) 및 [집계](./phase6/evidence/reader-47751715978-summary.json), [artifact 16030871200](https://github.com/guseoh/csforge/actions/runs/47751715978/artifacts/16030871200). 두 frontend의 공통 origin은 final SHA이며 각 조건 n=5.
+
+| auth/사용자/cache | baseline LCP ms | final LCP ms |
+| --- | ---: | ---: |
+| 30 guest cold | 524 | 528 |
+| 30 guest warm | 436 | 416 |
+| 30 owner cold | 572 | 564 |
+| 30 owner warm | 464 | 460 |
+| 850 guest cold | 1344 | 1324 |
+| 850 guest warm | 1256 | 1240 |
+| 850 owner cold | 1384 | 1356 |
+| 850 owner warm | 1292 | 1272 |
+
+850 guest cold heading 1295.4→1275ms, owner 1325.1→1300ms. Guest origin calls 3→2, owner 5→4, CLS .02083→0, FCP 증가(예: guest 850 cold 88→120ms). warm JS network bytes p50=0, guest cold public GET 200/warm304, private GET 200. 기존 빌드도 final origin의 HTTP 캐시를 사용하므로 이 실험의 304는 Phase 0 backend의 304 지원을 증명하지 않는다. 브라우저 측 성능 차이는 작으며 운영 사용자 분포/INP/비용 추정에 사용할 수 없다.
+
+## ADR 후보 — 최종 비교 후 확정
+
+[최종 아키텍처 ADR 초안](./phase6/architecture-adr.md)을 추가했다. 기존 운영 구현을 유지하는 판단, 채택하지 않은 대안 및 재검토 trigger를 구체화한다. Daily comparison의 새 결과와 기존 부채 처리, 최신 전체 CI 확인 및 사용자 병합 승인 전 최종 accepted/완료로 표시하지 않는다.
