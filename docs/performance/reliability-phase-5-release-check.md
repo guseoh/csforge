@@ -65,3 +65,11 @@ HEAD 8d2e193b의 [PWA QA 47740809206](https://github.com/guseoh/csforge/actions/
 다른 탭에서 Worker 활성화가 끝나면 기존 탭에는 waiting worker가 없어 release mismatch 표시만 남을 수 있다. 기존 재확인 버튼만으로는 최신 화면 전환이 불가능할 수 있으므로, 검증된 mismatch에서 사용자가 선택하는 guarded reload 경로를 추가했다. controllerchange는 release identity 확인만 요청하고 reload를 호출하지 않는다. 다른 탭의 활성화 중이면 완료를 기다리며, 설치 중에는 안전하게 재시도를 요구한다. 최신 Worker나 서버 가용성을 보장하는 것은 아니며 reload 후에도 drift이면 다시 확인할 수 있다.
 
 실제 head artifact를 사용하는 두 Chromium 탭에서 Quiz 저장 실패와 draft 보존, 한 탭의 rollback 승인, 다른 탭의 document/entry 보존과 update blocker, 저장 성공 이후 명시적 reload와 서버 답안 복원 테스트를 추가했다. 같은 노트/답안을 두 탭에서 동시 편집하는 동기화 문제는 범위 밖이다. 기존 old→new, rollback, note/quiz recovery 테스트를 유지한다. 새 CI 결과가 최종 근거다.
+
+## 2026-12-07 — API 및 인증 장애 주입
+
+4d4b180f의 전체 CI 및 PWA QA 47742572775 통과, 실제 브라우저 10개 scenario 확인 (artifact 16027060178). Phase 5 운영 SSR/positive TTL 보류 유지. 기존 HTTP 12초 읽기 deadline과 최대 두 번의 일시 오류 retry, 인증 8초·retry=false, mutation retry=false를 바꾸지 않는다.
+
+AuthController/AuthSessionResponse의 LOCAL/owner/anonymous/denied 계약에 따라 frontend getAuthSession에 runtime shape/상태 조합 검증을 추가했다. 문자열 authenticated, 잘못된 mode, owner email 누락 등 잘못된 200 응답은 error이며 anonymous나 owner로 추정하지 않는다. 서버 인증 권한 검사를 대체하지 않는다. 기존 auth query error 시 private cache/generation 정리 동작을 유지한다.
+
+기존 실제 base/head PWA harness의 마지막에 head 생산 빌드 + 별도 Chromium context(SW 차단) + loopback HTTP fault 주입을 추가했다. 실제 503 2회→200, 404→수동 retry, 12초 hang→connection close/재시도, private response 중도 disconnect, auth 8초 hang→잘못된 200→명시적 재확인, owner session 503→public fallback→새로운 private query, private 401→재인증, note 503→draft 보존 및 수동 retry를 검사한다. 서버 요청 시각·종료 시각·요청 횟수 및 결과 JSONL을 보존한다. API는 합성 origin이고 Google OAuth나 PostgreSQL 장애의 운영 실측이 아니다. 새로운 테스트는 작성했으나 이 커밋의 CI 결과를 확인하기 전 통과로 판단하지 않는다.

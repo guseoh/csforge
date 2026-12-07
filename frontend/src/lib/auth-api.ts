@@ -10,8 +10,25 @@ export type AuthSession = {
 
 const SESSION_TIMEOUT_MS = 8_000
 
-export function getAuthSession() {
-  return request<AuthSession>('/api/auth/session', { cache: 'no-store', signal: AbortSignal.timeout(SESSION_TIMEOUT_MS) })
+/** Reject an invalid session payload before it can grant access to the private UI. */
+export function parseAuthSession(value: unknown): AuthSession {
+  if (!value || typeof value !== 'object') throw new Error('Invalid auth session response')
+  const { authenticated, mode, email, deniedAccount } = value as Record<string, unknown>
+  if (typeof authenticated !== 'boolean'
+    || (mode !== 'LOCAL' && mode !== 'CLOUD')
+    || (email !== null && typeof email !== 'string')
+    || (deniedAccount !== undefined && deniedAccount !== null && typeof deniedAccount !== 'string')
+    || (mode === 'LOCAL' && (!authenticated || email !== null || deniedAccount != null))
+    || (mode === 'CLOUD' && authenticated && (typeof email !== 'string' || !email.trim() || deniedAccount != null))
+    || (mode === 'CLOUD' && !authenticated && email !== null)) {
+    throw new Error('Invalid auth session response')
+  }
+  return { authenticated, mode, email, ...(deniedAccount !== undefined ? { deniedAccount } : {}) }
+}
+
+export async function getAuthSession() {
+  const value = await request<unknown>('/api/auth/session', { cache: 'no-store', signal: AbortSignal.timeout(SESSION_TIMEOUT_MS) })
+  return parseAuthSession(value)
 }
 
 export function logout() {

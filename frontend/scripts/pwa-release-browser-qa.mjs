@@ -27,6 +27,10 @@ async function assertLoadedEntry(page, entry) {
 await mkdir(outDir, { recursive: true })
 let dist = oldDir
 let failWrites = false
+// Controlled HTTP faults on a single loopback origin; no production requests.
+let apiSession = null
+const apiFaults = new Map()
+const apiRequests = []
 const evidence = []
 const now = '2026-12-06T00:00:00Z'
 const saved = { note: '', answer: null }
@@ -39,6 +43,25 @@ const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url, 'http://localhost').pathname
     if (path.startsWith('/api/')) {
+      const method = req.method
+      const key = method + ' ' + path
+      const fault = apiFaults.get(key)?.shift()
+      const entry = { method, path, at: performance.now(), fault: fault?.kind ?? null }
+      apiRequests.push(entry)
+      if (fault?.kind === 'status') return json(res, fault.status, fault.body ?? { message: 'injected HTTP failure' })
+      if (fault?.kind === 'hang') {
+        // Keep headers/body open until the real browser's fetch deadline aborts.
+        res.on('close', () => { entry.closedAt = performance.now() })
+        return
+      }
+      if (fault?.kind === 'disconnect') {
+        res.writeHead(200, { 'content-type': 'application/json', 'content-length': '128', 'cache-control': 'no-store' })
+        res.flushHeaders()
+        res.write('{"partial":')
+        setTimeout(() => res.destroy(), 50)
+        return
+      }
+      if (path === '/api/auth/session' && apiSession !== null) return json(res, 200, apiSession)
       if (req.method === 'PUT' && (path === '/api/concepts/1/note' || /^\/api\/quizzes\/41\/questions\/\d+\/answer$/.test(path))) {
         const chunks = []
         for await (const chunk of req) chunks.push(chunk)
@@ -298,6 +321,144 @@ try {
   } finally {
     await chunkContext.close()
   }
+  // Exercise the actual production bundle and fetch implementation without SW.
+  // HTTP status/timeout/socket faults are injected at the local HTTP server.
+  const guestSession = { authenticated: false, mode: 'CLOUD', email: null }
+  const ownerSession = { authenticated: true, mode: 'CLOUD', email: 'owner@example.test' }
+  const apiPath = '/api/public/learning-areas'
+  const attempts = (path, method = 'GET') => apiRequests.filter(row => row.path === path && row.method === method)
+  const setFaults = (path, faults, method = 'GET') => apiFaults.set(method + ' ' + path, [...faults])
+  const faultStatus = status => ({ kind: 'status', status })
+  const publicHome = tab => tab.getByRole('heading', { name: 'CS·백엔드 개념을 읽고 연결하세요', exact: true })
+  const ownerHome = tab => tab.getByRole('heading', { name: '오늘의 학습', exact: true })
+  const sessionNotice = tab => tab.locator('.session-notice')
+  const privateCalls = () => apiRequests.filter(row => !row.path.startsWith('/api/auth/') && !row.path.startsWith('/api/public/'))
+  async function apiScenario(name, run) {
+    apiFaults.clear()
+    apiRequests.length = 0
+    apiSession = guestSession
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' })
+    ctx.setDefaultTimeout(35_000)
+    const tab = await ctx.newPage()
+    try {
+      await run(tab, ctx)
+      record(name, { attempts: apiRequests.map(({ method, path, fault, at, closedAt }) => ({ method, path, fault, at, ...(closedAt === undefined ? {} : { closedAt }) })) })
+    } catch (error) {
+      await tab.screenshot({ path: resolve(outDir, name + '-failure.png') }).catch(() => {})
+      record(name + '-diagnostic', { error: String(error), attempts: apiRequests })
+      throw error
+    } finally {
+      await ctx.close()
+      apiSession = null
+      apiFaults.clear()
+    }
+  }
+  await apiScenario('public-503-retries-then-recovers', async tab => {
+    setFaults(apiPath, [faultStatus(503), faultStatus(503)])
+    await tab.goto(origin)
+    await publicHome(tab).waitFor()
+    assert.equal(attempts(apiPath).length, 3)
+    assert.deepEqual(attempts(apiPath).map(row => row.fault), ['status', 'status', null])
+    assert.equal(privateCalls().length, 0)
+  })
+  await apiScenario('public-404-no-automatic-retry', async tab => {
+    setFaults(apiPath, [faultStatus(404)])
+    await tab.goto(origin)
+    const retry = tab.locator('.error-state').getByRole('button', { name: '다시 시도', exact: true })
+    await retry.waitFor()
+    assert.equal(attempts(apiPath).length, 1)
+    await retry.click()
+    await publicHome(tab).waitFor()
+    assert.equal(attempts(apiPath).length, 2)
+  })
+  await apiScenario('public-read-real-12s-deadline', async tab => {
+    setFaults(apiPath, [{ kind: 'hang' }])
+    await tab.goto(origin)
+    await publicHome(tab).waitFor()
+    const rows = attempts(apiPath)
+    assert.equal(rows.length, 2)
+    assert(rows[1].at - rows[0].at >= 11_500, 'read retried before the configured deadline')
+    assert(rows[0].closedAt !== undefined, 'browser did not close the hanging response')
+  })
+  await apiScenario('private-read-disconnected-response-recovers', async tab => {
+    apiSession = ownerSession
+    setFaults('/api/dashboard', [{ kind: 'disconnect' }])
+    await tab.goto(origin)
+    await ownerHome(tab).waitFor()
+    assert.equal(attempts('/api/dashboard').length, 2)
+  })
+  await apiScenario('auth-timeout-invalid-response-and-retry', async tab => {
+    setFaults('/api/auth/session', [{ kind: 'hang' }, { kind: 'status', status: 200, body: { authenticated: 'false', mode: 'CLOUD', email: null } }])
+    await tab.goto(origin)
+    await sessionNotice(tab).waitFor()
+    await publicHome(tab).waitFor()
+    assert.equal(attempts('/api/auth/session').length, 1)
+    assert.equal(privateCalls().length, 0)
+    assert(attempts('/api/auth/session')[0].closedAt - attempts('/api/auth/session')[0].at >= 7500)
+    const retry = sessionNotice(tab).getByRole('button', { name: '다시 확인', exact: true })
+    await retry.click()
+    await retry.waitFor()
+    assert.equal(attempts('/api/auth/session').length, 2)
+    assert.equal(privateCalls().length, 0)
+    apiSession = ownerSession
+    await retry.click()
+    await ownerHome(tab).waitFor()
+    assert.equal(attempts('/api/auth/session').length, 3)
+  })
+  await apiScenario('owner-session-recheck-503-hides-private-screen', async tab => {
+    apiSession = ownerSession
+    await tab.goto(origin)
+    await ownerHome(tab).waitFor()
+    setFaults('/api/auth/session', [faultStatus(503)])
+    const now = await tab.evaluate(() => Date.now())
+    await tab.clock.setFixedTime(now + 61_000)
+    await tab.evaluate(() => {
+      for (const value of ['hidden', 'visible']) {
+        Object.defineProperty(document, 'visibilityState', { configurable: true, value })
+        window.dispatchEvent(new Event('visibilitychange'))
+      }
+    })
+    await sessionNotice(tab).waitFor()
+    await publicHome(tab).waitFor()
+    assert.equal(await ownerHome(tab).count(), 0)
+    assert.equal(attempts('/api/auth/session').length, 2)
+    await sessionNotice(tab).getByRole('button', { name: '다시 확인', exact: true }).click()
+    await ownerHome(tab).waitFor()
+    assert.equal(attempts('/api/auth/session').length, 3)
+    assert(attempts('/api/dashboard').length >= 2, 'personal data must be loaded anew')
+  })
+  await apiScenario('private-401-expiry-and-reauthentication', async tab => {
+    apiSession = ownerSession
+    setFaults('/api/dashboard', [{ kind: 'status', status: 401, body: { code: 'UNAUTHENTICATED' } }])
+    await tab.goto(origin)
+    await publicHome(tab).waitFor()
+    assert.equal(attempts('/api/dashboard').length, 1)
+    assert.equal(await ownerHome(tab).count(), 0)
+    const now = await tab.evaluate(() => Date.now())
+    await tab.clock.setFixedTime(now + 61_000)
+    await tab.evaluate(() => {
+      window.dispatchEvent(new Event('offline'))
+      window.dispatchEvent(new Event('online'))
+    })
+    await ownerHome(tab).waitFor()
+    assert.equal(attempts('/api/dashboard').length, 2)
+  })
+  await apiScenario('failed-note-write-is-not-replayed', async tab => {
+    apiSession = ownerSession
+    await tab.goto(origin + '/concepts/1')
+    const input = await noteInput(tab)
+    const notePath = '/api/concepts/1/note'
+    setFaults(notePath, [faultStatus(503)], 'PUT')
+    await input.fill('phase5-api-write-recovery')
+    const retry = tab.getByRole('button', { name: '다시 저장', exact: true })
+    await retry.waitFor()
+    assert.equal(attempts(notePath, 'PUT').length, 1)
+    assert.equal(await tab.evaluate(() => localStorage.getItem('csforge:concept:1:note-draft')), 'phase5-api-write-recovery')
+    await retry.click()
+    await tab.waitForFunction(() => localStorage.getItem('csforge:concept:1:note-draft') === null)
+    assert.equal(attempts(notePath, 'PUT').length, 2)
+    assert.equal(saved.note, 'phase5-api-write-recovery')
+  })
 } catch (error) {
   record('failure', { message: String(error) })
   for (const page of context.pages()) await page.screenshot({ path: resolve(outDir, 'failure.png') }).catch(() => {})

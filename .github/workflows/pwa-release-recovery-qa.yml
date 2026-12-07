@@ -6,6 +6,10 @@ on:
     paths:
       - 'frontend/src/lib/use-pwa-registration*'
       - 'frontend/src/lib/pwa-update*'
+      - 'frontend/src/lib/auth-api*'
+      - 'frontend/src/lib/auth-session*'
+      - 'frontend/src/lib/http*'
+      - 'frontend/src/lib/app-query-client*'
       - 'frontend/src/lib/route-errors*'
       - 'frontend/src/router.tsx'
       - 'frontend/src/components/AppUpdatePrompt*'
