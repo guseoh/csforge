@@ -20,3 +20,34 @@
 Phase 3 revision trigger의 격리 쓰기 비용·lock/WAL, 실제 warm/Reader 및 daily flow, 운영 read-only smoke, 이전 Phase 결과 교차 검토, owner/guest와 early304 민감도 분석, 최종 ADR은 첫 측정 결과 이후 별도 반영한다. 운영 요청 비율·비용·INP를 확인할 수 없는 경우 미검증으로 남긴다. 현재 운영 CSR 유지, 선조회 CSR 후보, SSR/SSG/ISR 및 positive TTL 보류. 실제 프로덕션 설정/인프라 추가 없음. 이 문서는 실험 계획이며 아직 측정 완료나 최종 ADR을 뜻하지 않는다.
 
 [Phase 0–1](./initial-rendering-phase-0-1.md) · [Phase 2](./public-http-cache-phase-2.md) · [Phase 3](./content-consistency-phase-3.md) · [Phase 4](./hybrid-rendering-phase-4.md) · [Phase 5](./reliability-phase-5-release-check.md)
+
+## 첫 실측 결과 — 2026-12-07
+
+[Workflow 47750012330](https://github.com/guseoh/csforge/actions/runs/47750012330) browser/origin 성공. [Browser 80건 raw](./phase6/evidence/initial-browser.jsonl), [Browser summary](./phase6/evidence/initial-browser-summary.json), [Origin summary](./phase6/evidence/initial-origin-summary.json). [Browser artifact 16030340936](https://github.com/guseoh/csforge/actions/runs/47750012330/artifacts/16030340936), [Origin raw artifact 16029911277](https://github.com/guseoh/csforge/actions/runs/47750012330/artifacts/16029911277). Browser raw는 실제 job stdout에서 추출, Origin은 CI 집계 stdout을 보존했으며 363개 raw는 artifact에 남아 있다. 다음 실행은 raw origin JSONL도 stdout에 출력한다.
+
+| 조건 (ms) | Header baseline → final | FCP | LCP | CLS |
+| --- | --- | --- | --- | --- |
+| guest 30 | 95 → 58 | 66 → 80 | 424 → 408 | .02083 → 0 |
+| owner 30 | 94 → 59 | 64 → 76 | 420 → 408 | .02083 → 0 |
+| guest 850 | 914.5 → 57 | 64 → 76 | 1238 → 1220 | .02083 → 0 |
+| owner 850 | 914 → 57.5 | 64 → 76 | 1240 → 1224 | .02083 → 0 |
+
+각 조건 n=10, auth 2→1; guest API 3→2, owner 4→3. Header는 DOM marker이며 LCP나 완전한 사용 가능 시점은 아니다. 850ms guest Header 93.8% 단축, LCP 18ms 단축. FCP 12~14ms 악화도 함께 보고한다. HTML 906B 동일, JS bytes 705612→705366 guest, 438140→437806 owner; 이 값은 encoded body이지 전체 전송 비용이 아니다.
+
+| Concept 348 | baseline | shallow | final |
+| --- | ---: | ---: | ---: |
+| full SQL | 5 | 5 | 6 |
+| conditional SQL | 5 | 5 | 1 |
+| conditional status | 200 | 304 | 304 |
+| conditional body bytes | 6563 | 0 | 0 |
+| conditional JSON writes | 1 | 1 | 0 |
+| conditional median ms | 10.020 | 8.769 | 5.281 |
+| full median ms | 9.579 | 8.670 | 11.806 |
+
+각 n=20; unrelated Spring area update 뒤 Shallow 304, final 200으로 global revision의 false invalidation 확인. list/area shallow 조건부 응답은 body 0, SQL 1/2 및 JSON write 1 그대로. 서로 다른 JVM의 elapsed는 절대 인과 추정이 아니다. 실제 traffic 비율이 없으므로 Concept SQL 기대값은 session/인증 없이 early304가 가능한 전체 조회 비율 p에서 6−5p; Shallow 5 대비 p>20%일 때만 이 지표가 개선된다. 늦은 304도 6 SQL이므로 단순 304 비율을 p로 대체하지 않는다. 운영 positive TTL을 도입할 이유가 되지 않는다.
+
+## 후속 실험
+
+RevisionWriteAuditTest는 동일 disposable PG에서 **concept_public_revision_update만** on/off ABBA로 바꾼다. 고정 길이 title 변경 1/50/200개 batch 각 block 5회(60건), 실제 canonical bootstrap으로 50개 변경을 되돌리는 ABBA 4건, 별도 행 동시 갱신에서 pg_blocking_pids로 singleton lock 확인 2건. WAL은 cluster-wide insert LSN 차이(배경 WAL·checkpoint 포함 가능), 시간은 JDBC 호출/commit 또는 전체 bootstrap 벽시계. import guard를 우회하는 disjoint DML lock 실험은 메커니즘 확인이지 실제 사용자 동시 import 부하가 아니다. 다른 trigger는 유지하므로 V22 전체 비용의 상한/정확한 총합은 아니다. on/off는 test only, finally 재활성화 및 generation 회전. 실제 canonical 데이터 변경은 disposable DB에만 발생한다.
+
+Reader는 실제 두 CSR artifact를 **공통 final Spring/PostgreSQL**에 연결하여 frontend 차이와 HTTP cache cold/warm을 구분한다. 5회, 30/850ms, guest/owner, cold/reload, 80건. 실제 backend의 단계별 변화는 별도 363건 origin 결과 참조. 테스트 전용 세션이며 Google OAuth가 아니다. owner view 기록이 같은 격리 DB에 누적될 수 있어 완전한 독립 데이터셋이 아니다. browser HTTP cache는 유지하되 SW 차단, hashed assets cache-control 적용, root HTML no-store. 기존 daily route audit를 baseline/final에 동일 파일로 적용하여 20/100 history의 조회 boundedness와 response/latency를 비교한다. 새 workflow 성공 전 후속 결과를 주장하지 않는다. 제품 코드·운영 설정은 변경하지 않는다.

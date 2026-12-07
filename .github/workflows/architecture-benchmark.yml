@@ -7,6 +7,9 @@ on:
       - '.github/workflows/architecture-benchmark.yml'
       - 'frontend/scripts/final-architecture-benchmark.mjs'
       - 'docs/performance/phase6/**'
+      - 'frontend/scripts/final-reader-benchmark.mjs'
+      - 'backend/src/test/java/com/guseoh/csforge/performance/RevisionWriteAuditTest.java'
+      - 'backend/src/test/java/com/guseoh/csforge/security/FinalReaderAuditTest.java'
   workflow_dispatch:
 
 permissions:
@@ -115,6 +118,7 @@ jobs:
               CSFORGE_HTTP_CACHE_PROBE=1 CSFORGE_BUILD_SHA="$(git rev-parse HEAD)" ./gradlew test --tests '*PublicHttpCacheAuditTest' --no-daemon --console=plain
             ) 2>&1 | tee "evidence/origin/$side.log"
             cp "$side/backend/build/reports/http-cache-origin.jsonl" "evidence/origin/$side.jsonl"
+            cat "evidence/origin/$side.jsonl"
           done
           python3 harness/docs/performance/phase6/summarize.py origin evidence/origin | tee evidence/origin/summary.json
       - uses: actions/upload-artifact@v6
@@ -122,4 +126,123 @@ jobs:
         with:
           name: phase6-origin-evidence
           path: evidence/origin
+          retention-days: 30
+  writes-and-daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: harness
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.BASELINE_SHA }}
+          path: baseline
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.FINAL_SHA }}
+          path: final
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Compare canonical write overhead and daily route audits
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/writes-and-daily
+          java -version 2> evidence/writes-and-daily/environment.txt
+          uname -a >> evidence/writes-and-daily/environment.txt
+          lscpu >> evidence/writes-and-daily/environment.txt
+          git -C harness rev-parse HEAD >> evidence/writes-and-daily/environment.txt
+          audit=src/test/java/com/guseoh/csforge/performance/RevisionWriteAuditTest.java
+          cp "harness/backend/$audit" "final/backend/$audit"
+          (
+            cd final/backend
+            chmod +x gradlew
+            CSFORGE_REVISION_WRITE_PROBE=1 CSFORGE_BUILD_SHA="$FINAL_SHA" ./gradlew test --tests '*RevisionWriteAuditTest' --no-daemon --console=plain
+          ) 2>&1 | tee evidence/writes-and-daily/revision.log
+          cp final/backend/build/reports/revision-write-audit.jsonl evidence/writes-and-daily/
+          cat evidence/writes-and-daily/revision-write-audit.jsonl
+          for side in baseline final; do
+            test "$(git -C "$side" rev-parse HEAD:content)" = "$CONTENT_TREE"
+            audit=src/test/java/com/guseoh/csforge/performance/DailyRouteQueryAuditTest.java
+            cp "harness/backend/$audit" "$side/backend/$audit"
+            (
+              cd "$side/backend"
+              chmod +x gradlew
+              CSFORGE_PERF_AUDIT=1 ./gradlew test --tests '*DailyRouteQueryAuditTest' --no-daemon --console=plain
+            ) 2>&1 | tee "evidence/writes-and-daily/$side.log"
+            cp "$side/backend/build/reports/daily-route-query-audit.md" "evidence/writes-and-daily/$side-daily.md"
+            cp "$side/backend/build/reports/daily-route-search-count-plan.md" "evidence/writes-and-daily/$side-search.md"
+            cat "evidence/writes-and-daily/$side-daily.md"
+          done
+      - uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: phase6-writes-daily-evidence
+          path: evidence/writes-and-daily
+          retention-days: 30
+  reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: harness
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.BASELINE_SHA }}
+          path: baseline
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.FINAL_SHA }}
+          path: final
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Build pinned CSR artifacts
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/reader
+          for side in baseline final; do
+            test "$(git -C "$side" rev-parse HEAD:content)" = "$CONTENT_TREE"
+            npm ci --prefix "$side/frontend"
+            VERCEL_GIT_COMMIT_SHA="$(git -C "$side" rev-parse HEAD)" npm run build --prefix "$side/frontend"
+          done
+          node --version > evidence/reader/environment.txt
+          java -version 2>> evidence/reader/environment.txt
+          uname -a >> evidence/reader/environment.txt
+          lscpu >> evidence/reader/environment.txt
+          git -C harness rev-parse HEAD >> evidence/reader/environment.txt
+      - name: Prepare browser harness
+        working-directory: harness/frontend
+        run: |
+          npm ci
+          npm install --no-save --ignore-scripts playwright@1.65.1
+          npx playwright install --with-deps chromium
+      - name: Compare both frontends on one real final Spring origin
+        run: |
+          set -euo pipefail
+          audit=src/test/java/com/guseoh/csforge/security/FinalReaderAuditTest.java
+          cp "harness/backend/$audit" "final/backend/$audit"
+          export CSFORGE_READER_SCRIPT="$PWD/harness/frontend/scripts/final-reader-benchmark.mjs"
+          export CSFORGE_BASE_DIST="$PWD/baseline/frontend/dist"
+          export CSFORGE_FINAL_DIST="$PWD/final/frontend/dist"
+          (
+            cd final/backend
+            chmod +x gradlew
+            CSFORGE_READER_BENCHMARK=1 ./gradlew test --tests '*FinalReaderAuditTest' --no-daemon --console=plain
+          ) 2>&1 | tee evidence/reader/run.log
+          cp final/backend/build/reports/final-reader/reader.jsonl evidence/reader/
+          test "$(wc -l < evidence/reader/reader.jsonl)" -eq 80
+          cat evidence/reader/reader.jsonl
+      - uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: phase6-reader-evidence
+          path: evidence/reader
           retention-days: 30

@@ -1,0 +1,1073 @@
+[
+  {
+    "group": [
+      "2998f6ab742f29ca0f263ae07abbdd07d698b49f",
+      "/api/public/concepts/348",
+      "after-unrelated-change"
+    ],
+    "metrics": {
+      "status": {
+        "n": 1,
+        "min": 200,
+        "median": 200,
+        "p95_nearest_rank": 200,
+        "max": 200
+      },
+      "hibernateSql": {
+        "n": 1,
+        "min": 6,
+        "median": 6,
+        "p95_nearest_rank": 6,
+        "max": 6
+      },
+      "bodyBytes": {
+        "n": 1,
+        "min": 6563,
+        "median": 6563,
+        "p95_nearest_rank": 6563,
+        "max": 6563
+      },
+      "elapsedMs": {
+        "n": 1,
+        "min": 9.266339,
+        "median": 9.266339,
+        "p95_nearest_rank": 9.266339,
+        "max": 9.266339
+      },
+      "jsonWrites": {
+        "n": 1,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 1,
+        "min": 0.28352,
+        "median": 0.28352,
+        "p95_nearest_rank": 0.28352,
+        "max": 0.28352
+      }
+    }
+  },
+  {
+    "group": [
+      "2998f6ab742f29ca0f263ae07abbdd07d698b49f",
+      "/api/public/concepts/348",
+      "conditional"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 304,
+        "median": 304,
+        "p95_nearest_rank": 304,
+        "max": 304
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 0,
+        "median": 0,
+        "p95_nearest_rank": 0,
+        "max": 0
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 4.135183,
+        "median": 5.2806155,
+        "p95_nearest_rank": 10.89741,
+        "max": 10.918709
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 0,
+        "median": 0,
+        "p95_nearest_rank": 0,
+        "max": 0
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0,
+        "median": 0,
+        "p95_nearest_rank": 0,
+        "max": 0
+      }
+    }
+  },
+  {
+    "group": [
+      "2998f6ab742f29ca0f263ae07abbdd07d698b49f",
+      "/api/public/concepts/348",
+      "full"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 200,
+        "median": 200,
+        "p95_nearest_rank": 200,
+        "max": 200
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 6,
+        "median": 6,
+        "p95_nearest_rank": 6,
+        "max": 6
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 6563,
+        "median": 6563,
+        "p95_nearest_rank": 6563,
+        "max": 6563
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 9.422792,
+        "median": 11.806405,
+        "p95_nearest_rank": 17.189256,
+        "max": 21.622134
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.231503,
+        "median": 0.334515,
+        "p95_nearest_rank": 0.795407,
+        "max": 0.879736
+      }
+    }
+  },
+  {
+    "group": [
+      "2998f6ab742f29ca0f263ae07abbdd07d698b49f",
+      "/api/public/learning-areas",
+      "conditional"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 304,
+        "median": 304,
+        "p95_nearest_rank": 304,
+        "max": 304
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 0,
+        "median": 0,
+        "p95_nearest_rank": 0,
+        "max": 0
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 3.950167,
+        "median": 5.52405,
+        "p95_nearest_rank": 6.87868,
+        "max": 7.200155
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.092553,
+        "median": 0.1609305,
+        "p95_nearest_rank": 0.250859,
+        "max": 0.280885
+      }
+    }
+  },
+  {
+    "group": [
+      "2998f6ab742f29ca0f263ae07abbdd07d698b49f",
+      "/api/public/learning-areas",
+      "full"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 200,
+        "median": 200,
+        "p95_nearest_rank": 200,
+        "max": 200
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 2687,
+        "median": 2687,
+        "p95_nearest_rank": 2687,
+        "max": 2687
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 3.928577,
+        "median": 4.949892,
+        "p95_nearest_rank": 8.063537,
+        "max": 8.895134
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.09628,
+        "median": 0.19178299999999998,
+        "p95_nearest_rank": 0.290653,
+        "max": 0.309098
+      }
+    }
+  },
+  {
+    "group": [
+      "2998f6ab742f29ca0f263ae07abbdd07d698b49f",
+      "/api/public/learning-areas/java",
+      "conditional"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 304,
+        "median": 304,
+        "p95_nearest_rank": 304,
+        "max": 304
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 2,
+        "median": 2,
+        "p95_nearest_rank": 2,
+        "max": 2
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 0,
+        "median": 0,
+        "p95_nearest_rank": 0,
+        "max": 0
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 4.302697,
+        "median": 6.104882,
+        "p95_nearest_rank": 8.132147,
+        "max": 9.216716
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.132799,
+        "median": 0.194549,
+        "p95_nearest_rank": 0.241983,
+        "max": 0.268032
+      }
+    }
+  },
+  {
+    "group": [
+      "2998f6ab742f29ca0f263ae07abbdd07d698b49f",
+      "/api/public/learning-areas/java",
+      "full"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 200,
+        "median": 200,
+        "p95_nearest_rank": 200,
+        "max": 200
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 2,
+        "median": 2,
+        "p95_nearest_rank": 2,
+        "max": 2
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 4499,
+        "median": 4499,
+        "p95_nearest_rank": 4499,
+        "max": 4499
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 4.179907,
+        "median": 5.8545985,
+        "p95_nearest_rank": 8.525936,
+        "max": 9.238547
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.128,
+        "median": 0.184846,
+        "p95_nearest_rank": 0.236091,
+        "max": 0.267891
+      }
+    }
+  },
+  {
+    "group": [
+      "94aa65f5246882e6c6eef91256e06330f6a2b962",
+      "/api/public/concepts/348",
+      "after-unrelated-change"
+    ],
+    "metrics": {
+      "status": {
+        "n": 1,
+        "min": 304,
+        "median": 304,
+        "p95_nearest_rank": 304,
+        "max": 304
+      },
+      "hibernateSql": {
+        "n": 1,
+        "min": 5,
+        "median": 5,
+        "p95_nearest_rank": 5,
+        "max": 5
+      },
+      "bodyBytes": {
+        "n": 1,
+        "min": 0,
+        "median": 0,
+        "p95_nearest_rank": 0,
+        "max": 0
+      },
+      "elapsedMs": {
+        "n": 1,
+        "min": 6.316431,
+        "median": 6.316431,
+        "p95_nearest_rank": 6.316431,
+        "max": 6.316431
+      },
+      "jsonWrites": {
+        "n": 1,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 1,
+        "min": 0.136716,
+        "median": 0.136716,
+        "p95_nearest_rank": 0.136716,
+        "max": 0.136716
+      }
+    }
+  },
+  {
+    "group": [
+      "94aa65f5246882e6c6eef91256e06330f6a2b962",
+      "/api/public/concepts/348",
+      "conditional"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 304,
+        "median": 304,
+        "p95_nearest_rank": 304,
+        "max": 304
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 5,
+        "median": 5,
+        "p95_nearest_rank": 5,
+        "max": 5
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 0,
+        "median": 0,
+        "p95_nearest_rank": 0,
+        "max": 0
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 7.440886,
+        "median": 8.76928,
+        "p95_nearest_rank": 12.152479,
+        "max": 16.07454
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.129602,
+        "median": 0.204237,
+        "p95_nearest_rank": 0.288429,
+        "max": 0.361386
+      }
+    }
+  },
+  {
+    "group": [
+      "94aa65f5246882e6c6eef91256e06330f6a2b962",
+      "/api/public/concepts/348",
+      "full"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 200,
+        "median": 200,
+        "p95_nearest_rank": 200,
+        "max": 200
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 5,
+        "median": 5,
+        "p95_nearest_rank": 5,
+        "max": 5
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 6563,
+        "median": 6563,
+        "p95_nearest_rank": 6563,
+        "max": 6563
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 6.637353,
+        "median": 8.6704895,
+        "p95_nearest_rank": 13.743304,
+        "max": 21.593994
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.135914,
+        "median": 0.180753,
+        "p95_nearest_rank": 0.292887,
+        "max": 0.730286
+      }
+    }
+  },
+  {
+    "group": [
+      "94aa65f5246882e6c6eef91256e06330f6a2b962",
+      "/api/public/learning-areas",
+      "conditional"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 304,
+        "median": 304,
+        "p95_nearest_rank": 304,
+        "max": 304
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 0,
+        "median": 0,
+        "p95_nearest_rank": 0,
+        "max": 0
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 4.06338,
+        "median": 6.561446,
+        "p95_nearest_rank": 8.307739,
+        "max": 8.491231
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.10187,
+        "median": 0.2036655,
+        "p95_nearest_rank": 0.30499,
+        "max": 0.352269
+      }
+    }
+  },
+  {
+    "group": [
+      "94aa65f5246882e6c6eef91256e06330f6a2b962",
+      "/api/public/learning-areas",
+      "full"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 200,
+        "median": 200,
+        "p95_nearest_rank": 200,
+        "max": 200
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 2687,
+        "median": 2687,
+        "p95_nearest_rank": 2687,
+        "max": 2687
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 3.691707,
+        "median": 6.442017,
+        "p95_nearest_rank": 9.249686,
+        "max": 9.326452
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.096791,
+        "median": 0.19077149999999998,
+        "p95_nearest_rank": 0.273782,
+        "max": 0.308086
+      }
+    }
+  },
+  {
+    "group": [
+      "94aa65f5246882e6c6eef91256e06330f6a2b962",
+      "/api/public/learning-areas/java",
+      "conditional"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 304,
+        "median": 304,
+        "p95_nearest_rank": 304,
+        "max": 304
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 2,
+        "median": 2,
+        "p95_nearest_rank": 2,
+        "max": 2
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 0,
+        "median": 0,
+        "p95_nearest_rank": 0,
+        "max": 0
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 4.269214,
+        "median": 5.2566895,
+        "p95_nearest_rank": 8.076154,
+        "max": 8.424615
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.099796,
+        "median": 0.1803225,
+        "p95_nearest_rank": 0.245398,
+        "max": 0.270535
+      }
+    }
+  },
+  {
+    "group": [
+      "94aa65f5246882e6c6eef91256e06330f6a2b962",
+      "/api/public/learning-areas/java",
+      "full"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 200,
+        "median": 200,
+        "p95_nearest_rank": 200,
+        "max": 200
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 2,
+        "median": 2,
+        "p95_nearest_rank": 2,
+        "max": 2
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 4499,
+        "median": 4499,
+        "p95_nearest_rank": 4499,
+        "max": 4499
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 4.139314,
+        "median": 5.434038,
+        "p95_nearest_rank": 6.952673,
+        "max": 7.298702
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.110687,
+        "median": 0.170544,
+        "p95_nearest_rank": 0.25671,
+        "max": 0.27269
+      }
+    }
+  },
+  {
+    "group": [
+      "c6d108cff8224c531d5d82e148ef35d9055075e0",
+      "/api/public/concepts/348",
+      "after-unrelated-change"
+    ],
+    "metrics": {
+      "status": {
+        "n": 1,
+        "min": 200,
+        "median": 200,
+        "p95_nearest_rank": 200,
+        "max": 200
+      },
+      "hibernateSql": {
+        "n": 1,
+        "min": 5,
+        "median": 5,
+        "p95_nearest_rank": 5,
+        "max": 5
+      },
+      "bodyBytes": {
+        "n": 1,
+        "min": 6563,
+        "median": 6563,
+        "p95_nearest_rank": 6563,
+        "max": 6563
+      },
+      "elapsedMs": {
+        "n": 1,
+        "min": 6.910862,
+        "median": 6.910862,
+        "p95_nearest_rank": 6.910862,
+        "max": 6.910862
+      },
+      "jsonWrites": {
+        "n": 1,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 1,
+        "min": 0.153277,
+        "median": 0.153277,
+        "p95_nearest_rank": 0.153277,
+        "max": 0.153277
+      }
+    }
+  },
+  {
+    "group": [
+      "c6d108cff8224c531d5d82e148ef35d9055075e0",
+      "/api/public/concepts/348",
+      "conditional"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 200,
+        "median": 200,
+        "p95_nearest_rank": 200,
+        "max": 200
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 5,
+        "median": 5,
+        "p95_nearest_rank": 5,
+        "max": 5
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 6563,
+        "median": 6563,
+        "p95_nearest_rank": 6563,
+        "max": 6563
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 7.875337,
+        "median": 10.0203405,
+        "p95_nearest_rank": 13.206653,
+        "max": 14.741004
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.21396,
+        "median": 0.287383,
+        "p95_nearest_rank": 0.414856,
+        "max": 0.43822
+      }
+    }
+  },
+  {
+    "group": [
+      "c6d108cff8224c531d5d82e148ef35d9055075e0",
+      "/api/public/concepts/348",
+      "full"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 200,
+        "median": 200,
+        "p95_nearest_rank": 200,
+        "max": 200
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 5,
+        "median": 5,
+        "p95_nearest_rank": 5,
+        "max": 5
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 6563,
+        "median": 6563,
+        "p95_nearest_rank": 6563,
+        "max": 6563
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 7.236122,
+        "median": 9.5793,
+        "p95_nearest_rank": 12.755509,
+        "max": 16.505917
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.178975,
+        "median": 0.300698,
+        "p95_nearest_rank": 0.389619,
+        "max": 1.609091
+      }
+    }
+  },
+  {
+    "group": [
+      "c6d108cff8224c531d5d82e148ef35d9055075e0",
+      "/api/public/learning-areas",
+      "conditional"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 200,
+        "median": 200,
+        "p95_nearest_rank": 200,
+        "max": 200
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 2687,
+        "median": 2687,
+        "p95_nearest_rank": 2687,
+        "max": 2687
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 4.274642,
+        "median": 6.126503,
+        "p95_nearest_rank": 8.262671,
+        "max": 8.773084
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.113472,
+        "median": 0.20179249999999999,
+        "p95_nearest_rank": 0.331681,
+        "max": 0.72158
+      }
+    }
+  },
+  {
+    "group": [
+      "c6d108cff8224c531d5d82e148ef35d9055075e0",
+      "/api/public/learning-areas",
+      "full"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 200,
+        "median": 200,
+        "p95_nearest_rank": 200,
+        "max": 200
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 2687,
+        "median": 2687,
+        "p95_nearest_rank": 2687,
+        "max": 2687
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 4.655298,
+        "median": 6.515504999999999,
+        "p95_nearest_rank": 8.595063,
+        "max": 10.189407
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.109144,
+        "median": 0.1934875,
+        "p95_nearest_rank": 0.257953,
+        "max": 0.291886
+      }
+    }
+  },
+  {
+    "group": [
+      "c6d108cff8224c531d5d82e148ef35d9055075e0",
+      "/api/public/learning-areas/java",
+      "conditional"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 200,
+        "median": 200,
+        "p95_nearest_rank": 200,
+        "max": 200
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 2,
+        "median": 2,
+        "p95_nearest_rank": 2,
+        "max": 2
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 4499,
+        "median": 4499,
+        "p95_nearest_rank": 4499,
+        "max": 4499
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 3.746732,
+        "median": 5.209424500000001,
+        "p95_nearest_rank": 6.862502,
+        "max": 7.206287
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.108293,
+        "median": 0.138855,
+        "p95_nearest_rank": 0.196798,
+        "max": 0.553415
+      }
+    }
+  },
+  {
+    "group": [
+      "c6d108cff8224c531d5d82e148ef35d9055075e0",
+      "/api/public/learning-areas/java",
+      "full"
+    ],
+    "metrics": {
+      "status": {
+        "n": 20,
+        "min": 200,
+        "median": 200,
+        "p95_nearest_rank": 200,
+        "max": 200
+      },
+      "hibernateSql": {
+        "n": 20,
+        "min": 2,
+        "median": 2,
+        "p95_nearest_rank": 2,
+        "max": 2
+      },
+      "bodyBytes": {
+        "n": 20,
+        "min": 4499,
+        "median": 4499,
+        "p95_nearest_rank": 4499,
+        "max": 4499
+      },
+      "elapsedMs": {
+        "n": 20,
+        "min": 3.596809,
+        "median": 5.572677499999999,
+        "p95_nearest_rank": 8.521887,
+        "max": 10.01528
+      },
+      "jsonWrites": {
+        "n": 20,
+        "min": 1,
+        "median": 1,
+        "p95_nearest_rank": 1,
+        "max": 1
+      },
+      "jsonWriteMs": {
+        "n": 20,
+        "min": 0.121278,
+        "median": 0.156092,
+        "p95_nearest_rank": 0.204332,
+        "max": 0.755854
+      }
+    }
+  }
+]
