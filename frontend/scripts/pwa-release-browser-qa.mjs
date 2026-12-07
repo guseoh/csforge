@@ -201,6 +201,41 @@ try {
   assert.equal(saved.answer?.answerText, 'phase5-quiz-offline')
   record('quiz-draft-survives-offline-and-reload')
   await quiz.close()
+
+  // Fault injection into the actual new bundle; disable SW interception here
+  // so the dynamic module request reaches the controlled network failure.
+  dist = newDir
+  const chunkContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' })
+  try {
+    const tab = await chunkContext.newPage()
+    await tab.goto(origin)
+    await tab.getByRole('heading', { name: '오늘의 학습', exact: true }).waitFor()
+    await assertLoadedEntry(tab, newEntry)
+    await tab.evaluate(() => { window.__phase5DocumentMarker = 'original-document' })
+    let missingRequests = 0
+    await tab.route('**/assets/ReviewPage-*.js', async route => {
+      missingRequests++
+      await route.fulfill({ status: 404, contentType: 'text/plain', body: 'injected missing route module' })
+    })
+    await tab.getByRole('navigation', { name: '주요 학습 메뉴' }).getByRole('link', { name: '복습', exact: true }).click()
+    const recovery = tab.getByRole('button', { name: '앱 새로고침', exact: true })
+    await recovery.waitFor()
+    assert(missingRequests > 0, 'expected a real lazy module request')
+    assert.equal(await tab.evaluate(() => window.__phase5DocumentMarker), 'original-document')
+    assert.equal(await tab.evaluate(() => Object.keys(sessionStorage).filter(key => key.startsWith('tanstack_router_reload:')).length), 0)
+    record('lazy-module-404-no-implicit-reload', { missingRequests })
+    await tab.unroute('**/assets/ReviewPage-*.js')
+    await Promise.all([tab.waitForEvent('load'), recovery.click()])
+    await assertLoadedEntry(tab, newEntry)
+    await tab.waitForFunction(() => !document.querySelector('.route-state-error') && Boolean(document.querySelector('.main-content')))
+    assert.equal(await tab.evaluate(() => window.__phase5DocumentMarker), undefined)
+    record('lazy-module-explicit-recovery')
+  } catch (error) {
+    for (const tab of chunkContext.pages()) await tab.screenshot({ path: resolve(outDir, 'chunk-failure.png') }).catch(() => {})
+    throw error
+  } finally {
+    await chunkContext.close()
+  }
 } catch (error) {
   record('failure', { message: String(error) })
   for (const page of context.pages()) await page.screenshot({ path: resolve(outDir, 'failure.png') }).catch(() => {})

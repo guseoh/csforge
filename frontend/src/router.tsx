@@ -22,29 +22,31 @@ import { parseUrlSearch, stringifyUrlSearch } from './lib/url-search'
 import { parseInsightsSearch } from './lib/insights-search'
 import { parseCompareSearch } from './lib/compare-search'
 import { parseBookmarksSearch } from './lib/bookmarks-search'
-import { isStaleLazyChunkError } from './lib/route-errors'
+import { guardRouteImporter, isStaleLazyChunkError } from './lib/route-errors'
+import { flushPendingQuizSaves, getAppUpdateSafetySnapshot } from './lib/app-update-safety'
+import { activateWaitingWorker, applyPwaUpdate } from './lib/pwa-update'
 import type { ReaderPilot } from './pilot/contract'
 
-const PublicLearningPage = lazyRouteComponent(() => import('./pages/PublicLearningPages'), 'PublicLearningPage')
-const PublicAreaPage = lazyRouteComponent(() => import('./pages/PublicLearningPages'), 'PublicAreaPage')
-const PublicConceptPage = lazyRouteComponent(() => import('./pages/PublicLearningPages'), 'PublicConceptPage')
+const PublicLearningPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/PublicLearningPages')), 'PublicLearningPage')
+const PublicAreaPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/PublicLearningPages')), 'PublicAreaPage')
+const PublicConceptPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/PublicLearningPages')), 'PublicConceptPage')
 
-const AreaPage = lazyRouteComponent(() => import('./pages/AreaPage'), 'AreaPage')
-const TopicFocusPage = lazyRouteComponent(() => import('./pages/TopicFocusPage'), 'TopicFocusPage')
-const ConceptPage = lazyRouteComponent(() => import('./pages/ConceptPage'), 'ConceptPage')
-const ConceptComparePage = lazyRouteComponent(() => import('./pages/ConceptComparePage'), 'ConceptComparePage')
-const BookmarksPage = lazyRouteComponent(() => import('./pages/BookmarksPage'), 'BookmarksPage')
-const LearningPage = lazyRouteComponent(() => import('./pages/LearningPage'), 'LearningPage')
-const QuizResultPage = lazyRouteComponent(() => import('./pages/QuizResultPage'), 'QuizResultPage')
-const QuizSessionPage = lazyRouteComponent(() => import('./pages/QuizSessionPage'), 'QuizSessionPage')
-const QuizSetupPage = lazyRouteComponent(() => import('./pages/QuizSetupPage'), 'QuizSetupPage')
-const WrongNotesPage = lazyRouteComponent(() => import('./pages/WrongNotesPage'), 'WrongNotesPage')
-const WrongNoteDetailPage = lazyRouteComponent(() => import('./pages/WrongNoteDetailPage'), 'WrongNoteDetailPage')
-const ReviewPage = lazyRouteComponent(() => import('./pages/ReviewPage'), 'ReviewPage')
-const ImportPage = lazyRouteComponent(() => import('./pages/ImportPage'), 'ImportPage')
-const SearchPage = lazyRouteComponent(() => import('./pages/SearchPage'), 'SearchPage')
-const DashboardPage = lazyRouteComponent(() => import('./pages/DashboardPage'), 'DashboardPage')
-const LoginPage = lazyRouteComponent(() => import('./pages/LoginPage'), 'LoginPage')
+const AreaPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/AreaPage')), 'AreaPage')
+const TopicFocusPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/TopicFocusPage')), 'TopicFocusPage')
+const ConceptPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/ConceptPage')), 'ConceptPage')
+const ConceptComparePage = lazyRouteComponent(guardRouteImporter(() => import('./pages/ConceptComparePage')), 'ConceptComparePage')
+const BookmarksPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/BookmarksPage')), 'BookmarksPage')
+const LearningPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/LearningPage')), 'LearningPage')
+const QuizResultPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/QuizResultPage')), 'QuizResultPage')
+const QuizSessionPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/QuizSessionPage')), 'QuizSessionPage')
+const QuizSetupPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/QuizSetupPage')), 'QuizSetupPage')
+const WrongNotesPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/WrongNotesPage')), 'WrongNotesPage')
+const WrongNoteDetailPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/WrongNoteDetailPage')), 'WrongNoteDetailPage')
+const ReviewPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/ReviewPage')), 'ReviewPage')
+const ImportPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/ImportPage')), 'ImportPage')
+const SearchPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/SearchPage')), 'SearchPage')
+const DashboardPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/DashboardPage')), 'DashboardPage')
+const LoginPage = lazyRouteComponent(guardRouteImporter(() => import('./pages/LoginPage')), 'LoginPage')
 
 const headerNavigation = [
   { to: '/learning', label: '학습', search: defaultLearningSearch },
@@ -244,12 +246,45 @@ function LoadingPage() {
 
 function RouteErrorPage({ error }: { error: unknown }) {
   const staleChunk = isStaleLazyChunkError(error)
+  const [recovering, setRecovering] = useState(false)
+  const [recoveryError, setRecoveryError] = useState<string | null>(null)
+
+  const recover = async () => {
+    if (recovering) return
+    setRecovering(true)
+    setRecoveryError(null)
+    try {
+      const result = await applyPwaUpdate({
+        getSafety: getAppUpdateSafetySnapshot,
+        flushQuizSaves: flushPendingQuizSaves,
+        activateUpdate: async () => {
+          const registration = await navigator.serviceWorker?.getRegistration()
+          const waiting = registration?.waiting
+          if (waiting) {
+            await activateWaitingWorker(waiting, async () => { waiting.postMessage({ type: 'SKIP_WAITING' }) })
+          }
+        },
+        reload: () => window.location.reload(),
+      })
+      if (result.status === 'blocked' || result.status === 'save-failed') {
+        setRecoveryError('저장 또는 제출 중인 작업을 마친 뒤 다시 시도해 주세요.')
+      } else if (result.status === 'activation-failed') {
+        setRecoveryError('업데이트를 완료하지 못했습니다. 연결 상태를 확인하고 다시 시도해 주세요.')
+      }
+    } catch {
+      setRecoveryError('복구하지 못했습니다. 연결 상태를 확인하고 다시 시도해 주세요.')
+    } finally {
+      setRecovering(false)
+    }
+  }
+
   return (
     <div className="route-state route-state-error" role="alert">
-      <strong>{staleChunk ? '새 버전이 배포되었습니다. 앱을 새로고침하세요.' : '페이지를 불러오지 못했습니다.'}</strong>
-      <button className="secondary-button" type="button" onClick={() => window.location.reload()}>
-        {staleChunk ? '앱 새로고침' : '다시 시도'}
+      <strong>{staleChunk ? '페이지 파일을 불러오지 못했습니다. 연결을 확인한 뒤 앱을 새로고침하세요.' : '페이지를 불러오지 못했습니다.'}</strong>
+      <button className="secondary-button" type="button" disabled={recovering} onClick={() => void recover()}>
+        {recovering ? '복구 중…' : staleChunk ? '앱 새로고침' : '다시 시도'}
       </button>
+      {recoveryError && <span className="error-text">{recoveryError}</span>}
     </div>
   )
 }

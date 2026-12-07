@@ -6,6 +6,8 @@ on:
     paths:
       - 'frontend/src/lib/use-pwa-registration*'
       - 'frontend/src/lib/pwa-update*'
+      - 'frontend/src/lib/route-errors*'
+      - 'frontend/src/router.tsx'
       - 'frontend/src/components/AppUpdatePrompt*'
       - 'frontend/scripts/pwa-release-browser-qa.mjs'
       - '.github/workflows/pwa-release-recovery-qa.yml'
