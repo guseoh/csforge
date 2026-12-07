@@ -77,3 +77,9 @@ AuthController/AuthSessionResponse의 LOCAL/owner/anonymous/denied 계약에 따
 ## 2026-12-07 — PostgreSQL 복원 및 readiness 장애 실험
 
 기존 V21→V22 migration, restricted Content Sync DML 및 rollback/철회 테스트는 유지한다. 실제 Cloud profile Tomcat/PostgreSQL 16.4 Testcontainers의 CloudPublicCacheTransportIntegrationTest에 두 회귀를 추가한다. (1) 격리 DB에서 canonical title과 revision counter rewind를 SQL로 모델링하여 이전 generation/revision의 validator 충돌 조건을 만든 뒤, 트래픽 허용 전에 generation 회전, 폐기된 태그 200·새 태그 304·이전 representation v0 태그 200·게시 철회 404/no-store를 확인한다. 실제 pg_dump/restore 및 Neon failover는 아니며 운영에서는 트래픽 격리 후 관리자 수행이 필요하다. (2) 동일 격리 DB의 관리자 connection을 남긴 채 ALLOW_CONNECTIONS false와 pg_terminate_backend로 pool connection을 실제 끊는다. readiness 503, 공개 요청 5xx 및 ETag 부재를 확인하고 finally에서 재접속 허용, bounded recovery 후 readiness 200 및 조건부/전체 읽기 304/200을 확인한다. 운영 DB·운영 트래픽에는 적용하지 않는다. readiness는 DB connection 상태 검사이며 generation rotation 완료를 자동 보장하지 않는다. 새 CI에서 실행 결과를 검증해야 한다.
+
+## 2026-12-07 — PostgreSQL 장애 주입 관리 연결 교정
+
+HEAD 378f6bf3의 [Repository Validation 47745248874](https://github.com/guseoh/csforge/actions/runs/47745248874)는 Backend tests에서 289개 중 1개 실패/3개 skip이었다. readinessAndPublicReadRecoverAfterIsolatedDatabaseConnectionOutage에서 PostgreSQL이 `ERROR: cannot disallow connections for current database`를 반환했다. 장애 주입 관리 연결이 대상 application DB 자체에 연결되어 있었으므로 ALLOW_CONNECTIONS false 명령이 거부됐다. 나머지 PWA & API QA 47745248766, Visual QA 47745248844, Vercel은 성공했다.
+
+동일 Testcontainers 인스턴스의 postgres maintenance DB에 별도 관리 연결을 열고 current_database()를 확인한다. pg_stat_activity의 datname은 정확한 격리 application DB 이름으로 바인딩하여 application client backend만 종료한다. 실제 종료 성공 및 1개 이상의 종료를 확인한다. 기존 readiness 503/public 5xx/ETag 부재, finally에서 ALLOW_CONNECTIONS true 복원 및 readiness 200/304/200 검증은 그대로 유지한다. 운영 코드, DB 설정, Timeout, 검증 조건을 완화하지 않았다. 새 HEAD CI 통과 여부는 재실행 결과로 판단한다.

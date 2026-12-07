@@ -199,23 +199,43 @@ class CloudPublicCacheTransportIntegrationTest {
         String origin = "http://127.0.0.1:" + port;
         var readiness = URI.create(origin + "/actuator/health/readiness");
         var concept = URI.create(origin + "/api/public/concepts/" + id);
-        // Retain one administrative connection only to the disposable Testcontainers DB.
-        // Disable new connections, terminate existing pool connections, always reopen in finally.
-        try (var admin = DriverManager.getConnection(POSTGRES.getJdbcUrl(), POSTGRES.getUsername(), POSTGRES.getPassword());
+        String database = POSTGRES.getDatabaseName();
+        assertEquals("csforge_cloud_cache_test", database);
+        // PostgreSQL forbids disabling connections to the database of the administrative session.
+        // Connect to the maintenance database in the same disposable container instead.
+        String applicationUrl = POSTGRES.getJdbcUrl();
+        String maintenanceUrl = applicationUrl.replace("/" + database, "/postgres");
+        assertNotEquals(applicationUrl, maintenanceUrl);
+        try (var admin = DriverManager.getConnection(maintenanceUrl, POSTGRES.getUsername(), POSTGRES.getPassword());
                 var sql = admin.createStatement();
                 var client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
                         .connectTimeout(Duration.ofSeconds(5)).build()) {
+            try (var identity = sql.executeQuery("select current_database()")) {
+                assertTrue(identity.next());
+                assertEquals("postgres", identity.getString(1));
+            }
             assertEquals(200, get(client, readiness, null).statusCode());
             var initial = get(client, concept, null);
             assertEquals(200, initial.statusCode());
             String tag = initial.headers().firstValue("ETag").orElseThrow();
-            String database = POSTGRES.getDatabaseName();
-            assertEquals("csforge_cloud_cache_test", database);
             try {
                 sql.execute("ALTER DATABASE " + database + " ALLOW_CONNECTIONS false");
-                sql.execute("select pg_terminate_backend(pid, 5000) from pg_stat_activity "
-                        + "where datname = current_database() and pid <> pg_backend_pid() "
-                        + "and backend_type = 'client backend'");
+                // Target only the application database, never the maintenance database.
+                try (var terminate = admin.prepareStatement("""
+                        select pg_terminate_backend(pid, 5000) from pg_stat_activity
+                        where datname = ? and backend_type = 'client backend'
+                        """)) {
+                    terminate.setString(1, database);
+                    try (var terminated = terminate.executeQuery()) {
+                        int count = 0;
+                        while (terminated.next()) {
+                            assertTrue(terminated.getBoolean(1), "application connection did not terminate");
+                            count++;
+                        }
+                        assertTrue(count > 0, "expected at least one application connection");
+                        System.out.println("PHASE5_DB terminated_application_connections=" + count);
+                    }
+                }
                 assertEquals(503, get(client, readiness, null).statusCode());
                 var unavailable = get(client, concept, tag);
                 assertTrue(unavailable.statusCode() >= 500 && unavailable.statusCode() < 600);
