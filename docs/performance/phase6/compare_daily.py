@@ -21,7 +21,10 @@ def read(path):
         assert dataset in ("history20", "history100") and key not in rows
         rows[key] = dict(sql=int(sql), duplicate_shapes=int(duplicates),
                          entities=int(entities), body_bytes=int(body), p50_ms=int(elapsed))
-    assert rows and {key[0] for key in rows} == {"history20", "history100"}
+    expected = {(dataset, route) for dataset in ("history20", "history100")
+                for route in ["Dashboard","Learning areas","Learning area detail","Concept list","Concept detail","Search","Quiz generation","Quiz resume","Quiz result","Wrong note list","Wrong note detail","Review list"]}
+    expected |= {("history100", "Wrong note list 50"), ("history100", "Review list 50")}
+    assert rows.keys() == expected, "missing or unexpected daily audit route"
     return rows
 
 baseline, final = map(read, sys.argv[1:])

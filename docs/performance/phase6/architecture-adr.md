@@ -1,6 +1,6 @@
 # ADR — CSForge V1 최종 렌더링·데이터·복구 아키텍처
 
-상태: **Proposed / Phase 6 검증 중** (2026-12-07). 기준 제품 SHA `2998f6ab742f29ca0f263ae07abbdd07d698b49f`. [Issue #368](https://github.com/guseoh/csforge/issues/368), [PR #369](https://github.com/guseoh/csforge/pull/369), [종합 실측](../final-architecture-phase-6.md). 이 ADR은 제품 기능을 추가하거나 미승인 운영 설정 변경을 승인하지 않는다.
+상태: **Proposed / 실측 검토 완료, 최종 CI 및 승인 대기** (2026-12-07). 기준 제품 SHA `2998f6ab742f29ca0f263ae07abbdd07d698b49f`. [Issue #368](https://github.com/guseoh/csforge/issues/368), [PR #369](https://github.com/guseoh/csforge/pull/369), [종합 실측](../final-architecture-phase-6.md). 이 ADR은 제품 기능을 추가하거나 미승인 운영 설정 변경을 승인하지 않는다.
 
 ## 배경 및 제약
 
@@ -43,7 +43,7 @@ Cloud는 OAuth2 및 JDBC session과 CSRF 경계를 유지하며 LOCAL은 trusted
 | CSR shell/auth 분리 | guest 850ms header 914.5→57ms, auth 2→1, CLS .02083→0 | 전체 LCP는 1238→1220ms, FCP 64→76ms; 화면 표시 지표 구분 |
 | HTTP validator | Concept 200/304 body 6563/0B | conditional request도 origin 요청; list/area shallow는 SQL 및 JSON work 유지 |
 | Global revision | Concept conditional SQL 5→1, JSON 1→0; full SQL 5→6 | unrelated invalidation, 공통 행 lock 및 WAL 증가 |
-| V22 유지 후보 | 200 row batch +1.60ms/+13.2KB WAL 관측, actual 50-change bootstrap n=2/arm | 일상 import 비용의 운영 분포 미확인, 단일 trigger on/off 비교 |
+| V22 유지 | 200 row batch +1.60ms/+13.2KB WAL 관측, actual 50-change bootstrap n=2/arm | 일상 import 비용의 운영 분포 미확인, 단일 trigger on/off 비교 |
 | 기존 PWA/HTTP recovery | Phase 5 실제 2 SHA + HTTP fault 18개 및 격리 DB recovery 성공 | 실제 OAuth/Neon failover, 모든 탭 간 쓰기 원자성 미검증 |
 
 early304가 전체 Concept request의 비율 p일 때 Hibernate SQL 기대값은 6−5p이며 p>0.2에서 Shallow 5 대비 개선된다. p=.0/.1/.2/.5/.8/1.0에서 6/5.5/5/3.5/2/1이다. session 동반 late304는 6 SQL이므로 전체 304 비율과 혼동하지 않는다. 실제 p와 guest/owner traffic mix가 없어 운영 절감량을 주장하지 않는다.
@@ -65,6 +65,6 @@ Phase 4 A/B/C의 guest 850ms cold LCP 1368/528/244ms, owner private title 1382/1
 
 ## 검증 및 완료 게이트
 
-Phase 0~5 merged; Phase 6 initial browser 80, origin 363, Revision write/lock 66, Reader 80 성공. Daily의 최초 역사적 baseline Quiz result 9 SQL(한도 6)은 실패 증거로 보존했고 최신 comparison은 실행 중이다. 기본 strict audit는 유지하고 비교 전용 gate는 신규 SQL/duplicate regression을 검사한다. 신규 회귀는 해결 후에만 완료한다. 기존 부채가 남으면 분리된 follow-up 및 한계를 명시하며 원래 budget을 달성했다고 주장하지 않는다.
+Phase 0~5 merged; Phase 6 initial browser 80, origin 363, Revision write/lock 66, Reader 80 성공. Daily의 최초 역사적 baseline Quiz result 9 SQL(한도 6)은 실패 증거로 보존했다. [47752290054](https://github.com/guseoh/csforge/actions/runs/47752290054)의 4개 job 성공 및 [daily 26개 비교](./evidence/daily-comparison-47752290054.json)에서 SQL/duplicate shape 증가 0건. 기존 한도 위반 5개 조건(Quiz result history20/100 9>6, Review list history20/100 및 page size50 4>3)은 양쪽 SHA에 동일하다. 기본 strict audit는 유지하고 comparative gate는 누락과 신규 regression을 실패시킨다. Search는 2 SQL이어도 p50 567/542ms, Quiz generation은 23 SQL/duplicate shape 2. 이 기존 부채는 [후속 Issue #370](https://github.com/guseoh/csforge/issues/370)으로 분리하되 별도 사용자 승인 전 제품 변경하지 않는다. 기존 hard budget을 달성했다고 주장하지 않는다. 현재 global revision 유지 판단은 일상 single-user 목적 및 실측된 격리 비용에 한정된다. 운영 p/lock/쓰기 빈도 관측에 따라 재검토한다.
 
 Phase 5 main Cloud Run 배포/Readiness/Vercel 성공은 CI에서 확인했다. 실제 운영 공개 API 직접 smoke, OAuth, Neon 백업 restore/failover, field metrics, traffic mix 및 비용은 미확인이다. 운영 부하/쓰기/설정 변경을 하지 않는다. 최신 #369 전체 CI와 완료 계약 확인 및 사용자 승인으로만 병합/최종 확정하며, 모든 승인 범위 완료 후 시스템 디자인 강의로 전환한다.

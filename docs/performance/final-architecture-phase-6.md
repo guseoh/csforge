@@ -86,3 +86,22 @@ Reader는 실제 두 CSR artifact를 **공통 final Spring/PostgreSQL**에 연�
 ## ADR 후보 — 최종 비교 후 확정
 
 [최종 아키텍처 ADR 초안](./phase6/architecture-adr.md)을 추가했다. 기존 운영 구현을 유지하는 판단, 채택하지 않은 대안 및 재검토 trigger를 구체화한다. Daily comparison의 새 결과와 기존 부채 처리, 최신 전체 CI 확인 및 사용자 병합 승인 전 최종 accepted/완료로 표시하지 않는다.
+
+## Daily Route 최종 비교 — 47752290054
+
+[비교 workflow](https://github.com/guseoh/csforge/actions/runs/47752290054)의 browser/origin/writes-and-daily/reader 모두 성공. [daily job](https://github.com/guseoh/csforge/actions/runs/47752290054/job/146407670354), [artifact](https://github.com/guseoh/csforge/actions/runs/47752290054/artifacts/16030538403), [전체 비교 결과 26개](./phase6/evidence/daily-comparison-47752290054.json). history20 12개 및 history100 14개, 동일 fixture. 각 route warmup 1 + 3 calls, latency median, SQL/entity/response는 마지막 call. SQL 및 duplicate shape 신규 증가 0개. 아래는 history100 대표 수치이다.
+
+| Route | SQL 기존→최종 | 최종 중복 shape | p50 ms 기존→최종 |
+| --- | --- | ---: | --- |
+| Dashboard | 12→12 | 0 | 46→37 |
+| Concept detail | 7→7 | 0 | 15→11 |
+| Quiz generation | 23→23 | 2 | 22→19 |
+| Quiz resume | 5→5 | 0 | 21→10 |
+| Quiz result | 9→9 | 0 | 38→16 |
+| Wrong note list | 5→5 | 0 | 54→30 |
+| Review list | 4→4 | 0 | 35→26 |
+| Search | 2→2 | 0 | 566→542 |
+
+Quiz result 9 SQL(limit6) 및 Review list 4 SQL(limit3)의 기존 budget 위반이 history/page size별 5개 조건에 남았다. baseline/final 모두 동일하므로 신규 회귀는 아니다. Dashboard/Quiz generation은 기존 hard budget이 없고, Search는 SQL 횟수 자체가 병목의 충분한 설명이 아니다. 작은 n, 별도 JVM, 캐시/JIT 및 seed/order 영향 때문에 elapsed 차이는 개선 인과로 단정하지 않는다. 기존 strict 감사 계약 유지. 새 comparative parser가 **정확한 26개 dataset/route key**를 요구하도록 보강했다. 두 report가 같은 경로를 누락하더라도 통과할 수 없게 한다. [후속 Issue #370](https://github.com/guseoh/csforge/issues/370)에 부채·원본·완료 기준을 기록했고 승인 전 별도 구현하지 않는다.
+
+[ADR](./phase6/architecture-adr.md)은 관측된 근거를 종합한 최종 후보이다. 기존 운영 CSR, PostgreSQL, global revision 및 현재 복구 설계 유지. SSR/positive TTL 등은 보류, 추가 인프라 도입 없음. 이전 CI 성공은 새 HEAD의 성공과 별개이며 최신 #369 CI, 사용자 승인 및 실제 merge 확인 전 Phase6를 종료하지 않는다.
