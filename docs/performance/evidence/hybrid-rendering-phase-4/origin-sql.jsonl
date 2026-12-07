@@ -1,0 +1,4 @@
+{"sha":"a9b0a3339442a5819e51428552a0c959fd1747b1","variant":"public-200","sql":6,"status":200,"bodyBytes":6223}
+{"sha":"a9b0a3339442a5819e51428552a0c959fd1747b1","variant":"public-early-304","sql":1,"status":304,"bodyBytes":0}
+{"sha":"a9b0a3339442a5819e51428552a0c959fd1747b1","variant":"public-session-304","sql":6,"status":304,"bodyBytes":0}
+{"sha":"a9b0a3339442a5819e51428552a0c959fd1747b1","variant":"private-200","sql":7,"status":200,"bodyBytes":6468}
