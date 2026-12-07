@@ -92,9 +92,10 @@ class DailyRouteQueryAuditTest {
 
         seedHistory(20, 100);
         measureRoutes("history100", rows, repeatedSql);
-        assertBoundedReads(rows);
+        // Preserve the full report even when a historical budget is violated.
         writeReport(rows, repeatedSql);
         writeSearchCountPlan();
+        assertBoundedReads(rows);
     }
 
     private void assertBoundedReads(List<AuditRow> rows) {
@@ -109,10 +110,24 @@ class DailyRouteQueryAuditTest {
         for (AuditRow row : rows) {
             Integer limit = limits.get(row.route());
             if (limit != null) {
-                assertTrue(row.statements() <= limit && row.duplicateShapes() == 0,
-                        row.scenario() + " / " + row.route() + " regressed to " + row.statements() + " statements");
+                boolean withinBudget = row.statements() <= limit && row.duplicateShapes() == 0;
+                if (!withinBudget && comparativeAudit()) {
+                    System.out.println("PHASE6_DAILY_EXISTING_BUDGET_VIOLATION " + row.scenario() + " / "
+                            + row.route() + " SQL=" + row.statements() + " limit=" + limit
+                            + " duplicateShapes=" + row.duplicateShapes());
+                } else {
+                    assertTrue(withinBudget,
+                            row.scenario() + " / " + row.route() + " regressed to " + row.statements() + " statements");
+                }
             }
         }
+    }
+
+    /** Historical comparisons use a separate no-regression gate over both full reports. */
+    private boolean comparativeAudit() {
+        String sha = System.getenv("CSFORGE_DAILY_COMPARISON_SHA");
+        return "c6d108cff8224c531d5d82e148ef35d9055075e0".equals(sha)
+                || "2998f6ab742f29ca0f263ae07abbdd07d698b49f".equals(sha);
     }
 
     private void prepareIds() {

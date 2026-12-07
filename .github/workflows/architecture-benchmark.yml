@@ -170,12 +170,13 @@ jobs:
             (
               cd "$side/backend"
               chmod +x gradlew
-              CSFORGE_PERF_AUDIT=1 ./gradlew test --tests '*DailyRouteQueryAuditTest' --no-daemon --console=plain
+              CSFORGE_PERF_AUDIT=1 CSFORGE_DAILY_COMPARISON_SHA="$(git rev-parse HEAD)" ./gradlew test --tests '*DailyRouteQueryAuditTest' --no-daemon --console=plain
             ) 2>&1 | tee "evidence/writes-and-daily/$side.log"
             cp "$side/backend/build/reports/daily-route-query-audit.md" "evidence/writes-and-daily/$side-daily.md"
             cp "$side/backend/build/reports/daily-route-search-count-plan.md" "evidence/writes-and-daily/$side-search.md"
             cat "evidence/writes-and-daily/$side-daily.md"
           done
+          python3 harness/docs/performance/phase6/compare_daily.py evidence/writes-and-daily/baseline-daily.md evidence/writes-and-daily/final-daily.md | tee evidence/writes-and-daily/daily-comparison.json
       - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
         with:

@@ -51,3 +51,17 @@ Phase 3 revision trigger의 격리 쓰기 비용·lock/WAL, 실제 warm/Reader �
 RevisionWriteAuditTest는 동일 disposable PG에서 **concept_public_revision_update만** on/off ABBA로 바꾼다. 고정 길이 title 변경 1/50/200개 batch 각 block 5회(60건), 실제 canonical bootstrap으로 50개 변경을 되돌리는 ABBA 4건, 별도 행 동시 갱신에서 pg_blocking_pids로 singleton lock 확인 2건. WAL은 cluster-wide insert LSN 차이(배경 WAL·checkpoint 포함 가능), 시간은 JDBC 호출/commit 또는 전체 bootstrap 벽시계. import guard를 우회하는 disjoint DML lock 실험은 메커니즘 확인이지 실제 사용자 동시 import 부하가 아니다. 다른 trigger는 유지하므로 V22 전체 비용의 상한/정확한 총합은 아니다. on/off는 test only, finally 재활성화 및 generation 회전. 실제 canonical 데이터 변경은 disposable DB에만 발생한다.
 
 Reader는 실제 두 CSR artifact를 **공통 final Spring/PostgreSQL**에 연결하여 frontend 차이와 HTTP cache cold/warm을 구분한다. 5회, 30/850ms, guest/owner, cold/reload, 80건. 실제 backend의 단계별 변화는 별도 363건 origin 결과 참조. 테스트 전용 세션이며 Google OAuth가 아니다. owner view 기록이 같은 격리 DB에 누적될 수 있어 완전한 독립 데이터셋이 아니다. browser HTTP cache는 유지하되 SW 차단, hashed assets cache-control 적용, root HTML no-store. 기존 daily route audit를 baseline/final에 동일 파일로 적용하여 20/100 history의 조회 boundedness와 response/latency를 비교한다. 새 workflow 성공 전 후속 결과를 주장하지 않는다. 제품 코드·운영 설정은 변경하지 않는다.
+
+## 두 번째 실행 — Revision 쓰기 실측과 historical budget 차단
+
+[47751715978 / writes-and-daily](https://github.com/guseoh/csforge/actions/runs/47751715978/job/146405831043)에서 RevisionWriteAuditTest는 성공, 66개 실제 JSONL을 [영구 보존](./phase6/evidence/revision-write-47751715978.jsonl)했다. 다음 DailyRouteQueryAuditTest의 역사적 baseline c6d108cf가 history20 Quiz result 9 SQL로 기존 6 SQL 한도를 위반하여 job 실패했다. final 측정까지 도달하지 않았으므로 현재 회귀라고 단정하지 않는다.
+
+| Concept update rows | OFF p50 ms | ON p50 ms | OFF WAL B | ON WAL B |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 0.351763 | 0.455807 | 2268 | 2344 |
+| 50 | 2.279349 | 3.096604 | 123832 | 131488 |
+| 200 | 8.109621 | 9.708162 | 585004 | 598196 |
+
+각 n=10, ON delta 1/50/200, OFF delta 0. 실제 canonical bootstrap 50개 변경 복구 ON 1292.748/977.016ms, OFF 1141.752/1057.767ms; WAL ON 294728/294160, OFF 291400/289736B. n=2/arm 및 전체 bootstrap 변동이 커 인과/절대 처리량 판단 불가. disjoint DML OFF blocked=false 1.442ms, ON blocked=true 20.795ms; 관찰용 poll/release가 ON 시간에 포함, 일반 lock 대기 분포가 아니다. 200개 batch의 추가 wall ~1.60ms와 WAL ~13.2KB는 이 격리 조건의 관측값. trigger는 concept UPDATE 하나만 비교했다. 별도의 실제 origin 363개 [raw](./phase6/evidence/origin-47751715978.jsonl)도 stdout에서 보존했다.
+
+기준선 측정 자체를 실패시키면 기존 부채와 신규 regression을 구분할 수 없다. 기본 opt-in audit의 기존 hard assertion은 그대로 유지한다. 먼저 전체 report를 남기고, 두 고정 SHA를 명시한 comparative audit에서만 기존 budget 위반을 경고/보고한다. 동일 두 report를 비교하는 독립 gate가 모든 route의 SQL·중복 SQL shape 증가, 신규 budget 위반, 누락된 route를 실패시킨다. 두 SHA 모두 이미 기존 한도를 초과하면 그 항목은 현재/역사적 부채로 명시하고 기존 기준을 충족했다고 보고하지 않는다. 이후 실제 결과를 근거로 필요한 수정 또는 별도 후속 범위를 판정한다. 제품 코드 변경 없음. 새 비교 실행 전 final 결과 미확인.
