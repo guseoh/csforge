@@ -1,0 +1,574 @@
+[
+  {
+    "dataset": "history100",
+    "route": "Concept detail",
+    "baseline": {
+      "sql": 7,
+      "duplicate_shapes": 0,
+      "entities": 9,
+      "body_bytes": 9396,
+      "p50_ms": 15
+    },
+    "final": {
+      "sql": 7,
+      "duplicate_shapes": 0,
+      "entities": 9,
+      "body_bytes": 9396,
+      "p50_ms": 11
+    },
+    "budget": 7,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history100",
+    "route": "Concept list",
+    "baseline": {
+      "sql": 2,
+      "duplicate_shapes": 0,
+      "entities": 0,
+      "body_bytes": 13742,
+      "p50_ms": 11
+    },
+    "final": {
+      "sql": 2,
+      "duplicate_shapes": 0,
+      "entities": 0,
+      "body_bytes": 13742,
+      "p50_ms": 10
+    },
+    "budget": null,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history100",
+    "route": "Dashboard",
+    "baseline": {
+      "sql": 12,
+      "duplicate_shapes": 0,
+      "entities": 6,
+      "body_bytes": 37468,
+      "p50_ms": 46
+    },
+    "final": {
+      "sql": 12,
+      "duplicate_shapes": 0,
+      "entities": 6,
+      "body_bytes": 37468,
+      "p50_ms": 37
+    },
+    "budget": null,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history100",
+    "route": "Learning area detail",
+    "baseline": {
+      "sql": 2,
+      "duplicate_shapes": 0,
+      "entities": 1,
+      "body_bytes": 6464,
+      "p50_ms": 7
+    },
+    "final": {
+      "sql": 2,
+      "duplicate_shapes": 0,
+      "entities": 1,
+      "body_bytes": 6464,
+      "p50_ms": 8
+    },
+    "budget": null,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history100",
+    "route": "Learning areas",
+    "baseline": {
+      "sql": 3,
+      "duplicate_shapes": 0,
+      "entities": 0,
+      "body_bytes": 6952,
+      "p50_ms": 25
+    },
+    "final": {
+      "sql": 3,
+      "duplicate_shapes": 0,
+      "entities": 0,
+      "body_bytes": 6952,
+      "p50_ms": 19
+    },
+    "budget": null,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history100",
+    "route": "Quiz generation",
+    "baseline": {
+      "sql": 23,
+      "duplicate_shapes": 2,
+      "entities": 1,
+      "body_bytes": 154,
+      "p50_ms": 22
+    },
+    "final": {
+      "sql": 23,
+      "duplicate_shapes": 2,
+      "entities": 1,
+      "body_bytes": 154,
+      "p50_ms": 19
+    },
+    "budget": null,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history100",
+    "route": "Quiz result",
+    "baseline": {
+      "sql": 9,
+      "duplicate_shapes": 0,
+      "entities": 101,
+      "body_bytes": 25589,
+      "p50_ms": 38
+    },
+    "final": {
+      "sql": 9,
+      "duplicate_shapes": 0,
+      "entities": 101,
+      "body_bytes": 25589,
+      "p50_ms": 16
+    },
+    "budget": 6,
+    "baseline_violation": true,
+    "final_violation": true,
+    "regression": false
+  },
+  {
+    "dataset": "history100",
+    "route": "Quiz resume",
+    "baseline": {
+      "sql": 5,
+      "duplicate_shapes": 0,
+      "entities": 71,
+      "body_bytes": 10198,
+      "p50_ms": 21
+    },
+    "final": {
+      "sql": 5,
+      "duplicate_shapes": 0,
+      "entities": 71,
+      "body_bytes": 10198,
+      "p50_ms": 10
+    },
+    "budget": 5,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history100",
+    "route": "Review list",
+    "baseline": {
+      "sql": 4,
+      "duplicate_shapes": 0,
+      "entities": 60,
+      "body_bytes": 11046,
+      "p50_ms": 35
+    },
+    "final": {
+      "sql": 4,
+      "duplicate_shapes": 0,
+      "entities": 60,
+      "body_bytes": 11046,
+      "p50_ms": 26
+    },
+    "budget": 3,
+    "baseline_violation": true,
+    "final_violation": true,
+    "regression": false
+  },
+  {
+    "dataset": "history100",
+    "route": "Review list 50",
+    "baseline": {
+      "sql": 4,
+      "duplicate_shapes": 0,
+      "entities": 150,
+      "body_bytes": 27199,
+      "p50_ms": 30
+    },
+    "final": {
+      "sql": 4,
+      "duplicate_shapes": 0,
+      "entities": 150,
+      "body_bytes": 27199,
+      "p50_ms": 20
+    },
+    "budget": 3,
+    "baseline_violation": true,
+    "final_violation": true,
+    "regression": false
+  },
+  {
+    "dataset": "history100",
+    "route": "Search",
+    "baseline": {
+      "sql": 2,
+      "duplicate_shapes": 0,
+      "entities": 0,
+      "body_bytes": 17561,
+      "p50_ms": 566
+    },
+    "final": {
+      "sql": 2,
+      "duplicate_shapes": 0,
+      "entities": 0,
+      "body_bytes": 17561,
+      "p50_ms": 542
+    },
+    "budget": null,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history100",
+    "route": "Wrong note detail",
+    "baseline": {
+      "sql": 5,
+      "duplicate_shapes": 0,
+      "entities": 10,
+      "body_bytes": 3134,
+      "p50_ms": 10
+    },
+    "final": {
+      "sql": 5,
+      "duplicate_shapes": 0,
+      "entities": 10,
+      "body_bytes": 3134,
+      "p50_ms": 9
+    },
+    "budget": null,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history100",
+    "route": "Wrong note list",
+    "baseline": {
+      "sql": 5,
+      "duplicate_shapes": 0,
+      "entities": 80,
+      "body_bytes": 12249,
+      "p50_ms": 54
+    },
+    "final": {
+      "sql": 5,
+      "duplicate_shapes": 0,
+      "entities": 80,
+      "body_bytes": 12249,
+      "p50_ms": 30
+    },
+    "budget": 5,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history100",
+    "route": "Wrong note list 50",
+    "baseline": {
+      "sql": 5,
+      "duplicate_shapes": 0,
+      "entities": 200,
+      "body_bytes": 31210,
+      "p50_ms": 36
+    },
+    "final": {
+      "sql": 5,
+      "duplicate_shapes": 0,
+      "entities": 200,
+      "body_bytes": 31210,
+      "p50_ms": 24
+    },
+    "budget": 5,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history20",
+    "route": "Concept detail",
+    "baseline": {
+      "sql": 7,
+      "duplicate_shapes": 0,
+      "entities": 9,
+      "body_bytes": 9396,
+      "p50_ms": 18
+    },
+    "final": {
+      "sql": 7,
+      "duplicate_shapes": 0,
+      "entities": 9,
+      "body_bytes": 9396,
+      "p50_ms": 15
+    },
+    "budget": 7,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history20",
+    "route": "Concept list",
+    "baseline": {
+      "sql": 2,
+      "duplicate_shapes": 0,
+      "entities": 0,
+      "body_bytes": 13661,
+      "p50_ms": 14
+    },
+    "final": {
+      "sql": 2,
+      "duplicate_shapes": 0,
+      "entities": 0,
+      "body_bytes": 13661,
+      "p50_ms": 11
+    },
+    "budget": null,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history20",
+    "route": "Dashboard",
+    "baseline": {
+      "sql": 12,
+      "duplicate_shapes": 0,
+      "entities": 3,
+      "body_bytes": 35317,
+      "p50_ms": 33
+    },
+    "final": {
+      "sql": 12,
+      "duplicate_shapes": 0,
+      "entities": 3,
+      "body_bytes": 35317,
+      "p50_ms": 40
+    },
+    "budget": null,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history20",
+    "route": "Learning area detail",
+    "baseline": {
+      "sql": 2,
+      "duplicate_shapes": 0,
+      "entities": 1,
+      "body_bytes": 6464,
+      "p50_ms": 10
+    },
+    "final": {
+      "sql": 2,
+      "duplicate_shapes": 0,
+      "entities": 1,
+      "body_bytes": 6464,
+      "p50_ms": 9
+    },
+    "budget": null,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history20",
+    "route": "Learning areas",
+    "baseline": {
+      "sql": 3,
+      "duplicate_shapes": 0,
+      "entities": 0,
+      "body_bytes": 6945,
+      "p50_ms": 27
+    },
+    "final": {
+      "sql": 3,
+      "duplicate_shapes": 0,
+      "entities": 0,
+      "body_bytes": 6945,
+      "p50_ms": 34
+    },
+    "budget": null,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history20",
+    "route": "Quiz generation",
+    "baseline": {
+      "sql": 23,
+      "duplicate_shapes": 2,
+      "entities": 1,
+      "body_bytes": 153,
+      "p50_ms": 120
+    },
+    "final": {
+      "sql": 23,
+      "duplicate_shapes": 2,
+      "entities": 1,
+      "body_bytes": 153,
+      "p50_ms": 25
+    },
+    "budget": null,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history20",
+    "route": "Quiz result",
+    "baseline": {
+      "sql": 9,
+      "duplicate_shapes": 0,
+      "entities": 101,
+      "body_bytes": 25589,
+      "p50_ms": 38
+    },
+    "final": {
+      "sql": 9,
+      "duplicate_shapes": 0,
+      "entities": 101,
+      "body_bytes": 25589,
+      "p50_ms": 29
+    },
+    "budget": 6,
+    "baseline_violation": true,
+    "final_violation": true,
+    "regression": false
+  },
+  {
+    "dataset": "history20",
+    "route": "Quiz resume",
+    "baseline": {
+      "sql": 5,
+      "duplicate_shapes": 0,
+      "entities": 71,
+      "body_bytes": 10198,
+      "p50_ms": 25
+    },
+    "final": {
+      "sql": 5,
+      "duplicate_shapes": 0,
+      "entities": 71,
+      "body_bytes": 10198,
+      "p50_ms": 20
+    },
+    "budget": 5,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history20",
+    "route": "Review list",
+    "baseline": {
+      "sql": 4,
+      "duplicate_shapes": 0,
+      "entities": 60,
+      "body_bytes": 10289,
+      "p50_ms": 32
+    },
+    "final": {
+      "sql": 4,
+      "duplicate_shapes": 0,
+      "entities": 60,
+      "body_bytes": 10289,
+      "p50_ms": 30
+    },
+    "budget": 3,
+    "baseline_violation": true,
+    "final_violation": true,
+    "regression": false
+  },
+  {
+    "dataset": "history20",
+    "route": "Search",
+    "baseline": {
+      "sql": 2,
+      "duplicate_shapes": 0,
+      "entities": 0,
+      "body_bytes": 18694,
+      "p50_ms": 556
+    },
+    "final": {
+      "sql": 2,
+      "duplicate_shapes": 0,
+      "entities": 0,
+      "body_bytes": 18694,
+      "p50_ms": 567
+    },
+    "budget": null,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history20",
+    "route": "Wrong note detail",
+    "baseline": {
+      "sql": 5,
+      "duplicate_shapes": 0,
+      "entities": 10,
+      "body_bytes": 3134,
+      "p50_ms": 21
+    },
+    "final": {
+      "sql": 5,
+      "duplicate_shapes": 0,
+      "entities": 10,
+      "body_bytes": 3134,
+      "p50_ms": 19
+    },
+    "budget": null,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  },
+  {
+    "dataset": "history20",
+    "route": "Wrong note list",
+    "baseline": {
+      "sql": 5,
+      "duplicate_shapes": 0,
+      "entities": 80,
+      "body_bytes": 12249,
+      "p50_ms": 61
+    },
+    "final": {
+      "sql": 5,
+      "duplicate_shapes": 0,
+      "entities": 80,
+      "body_bytes": 12249,
+      "p50_ms": 61
+    },
+    "budget": 5,
+    "baseline_violation": false,
+    "final_violation": false,
+    "regression": false
+  }
+]
