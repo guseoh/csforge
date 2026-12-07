@@ -396,8 +396,10 @@ try {
     assert.equal(privateCalls().length, 0)
     assert(attempts('/api/auth/session')[0].closedAt - attempts('/api/auth/session')[0].at >= 7500)
     const retry = sessionNotice(tab).getByRole('button', { name: '다시 확인', exact: true })
+    const malformedResponse = tab.waitForResponse(response => new URL(response.url()).pathname === '/api/auth/session')
     await retry.click()
-    await retry.waitFor()
+    assert.equal((await malformedResponse).status(), 200)
+    await sessionNotice(tab).getByRole('button', { name: '다시 확인', exact: true }).waitFor()
     assert.equal(attempts('/api/auth/session').length, 2)
     assert.equal(privateCalls().length, 0)
     apiSession = ownerSession

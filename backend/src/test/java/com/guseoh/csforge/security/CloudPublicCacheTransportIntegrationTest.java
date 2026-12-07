@@ -173,7 +173,7 @@ class CloudPublicCacheTransportIntegrationTest {
             assertEquals(generation, jdbc.queryForObject(
                     "select generation from public_content_revision where id = 1", UUID.class));
             // Same id/representation/generation/revision would otherwise collide with discardedTag.
-            assertTrue(discardedTag.endsWith("-" + generation + "-" + (revision + 1) + "\\""));
+            assertTrue(discardedTag.endsWith("-" + generation + "-" + (revision + 1) + '"'));
             assertEquals(1, jdbc.update("update public_content_revision set generation = gen_random_uuid() where id = 1"));
             var restored = get(client, uri, discardedTag);
             assertEquals(200, restored.statusCode());
