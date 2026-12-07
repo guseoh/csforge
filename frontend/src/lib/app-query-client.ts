@@ -4,15 +4,18 @@ import { authSessionOptions, clearCloudSession, purgePrivateSession } from './au
 import { ApiRequestError, setPrivateRequestSession } from './http'
 import { SessionChangedError } from './session-generation'
 
+/** Retry only transient query failures, not permanent HTTP errors or cancelled sessions. */
+export function shouldRetryRead(failureCount: number, error: unknown): boolean {
+  if (failureCount >= 2 || error instanceof SessionChangedError) return false
+  if (error instanceof ApiRequestError) return [408, 500, 502, 503, 504].includes(error.status)
+  return error instanceof TypeError || (error instanceof Error && error.name === 'TimeoutError')
+}
+
 export function createAppQueryClient() {
   const client = new QueryClient({
     defaultOptions: {
       queries: {
-        retry: (failureCount, error) => {
-          if (error instanceof SessionChangedError) return false
-          if (error instanceof ApiRequestError && (error.status === 401 || error.status === 403)) return false
-          return failureCount < 2
-        },
+        retry: shouldRetryRead,
       },
       mutations: { retry: false },
     },

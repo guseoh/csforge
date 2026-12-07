@@ -25,10 +25,11 @@ describe('PWA update flow', () => {
       getSafety: () => ({ ...safeState, quizSavePending: 1, noteDirty: 1, notePending: 1 }),
       flushQuizSaves: async () => { order.push('flush'); return true },
       activateUpdate,
+      reload: vi.fn(),
     })
 
     expect(result).toEqual({ status: 'applied' })
-    expect(order).toEqual(['flush', 'apply'])
+    expect(order).toEqual(['flush', 'apply', 'flush'])
     expect(activateUpdate).toHaveBeenCalledOnce()
   })
 
@@ -39,11 +40,13 @@ describe('PWA update flow', () => {
       getSafety: () => ({ ...safeState, quizSaveFailures: 1 }),
       flushQuizSaves,
       activateUpdate,
+      reload: vi.fn(),
     })
     const activeImport = await applyPwaUpdate({
       getSafety: () => ({ ...safeState, importApplying: 1 }),
       flushQuizSaves,
       activateUpdate,
+      reload: vi.fn(),
     })
 
     expect(failedSave).toEqual({ status: 'blocked', blocker: 'quiz-save-failed' })
@@ -58,10 +61,48 @@ describe('PWA update flow', () => {
       getSafety: () => ({ ...safeState, quizSavePending: 1 }),
       flushQuizSaves: async () => false,
       activateUpdate,
+      reload: vi.fn(),
     })
 
     expect(result).toEqual({ status: 'save-failed' })
     expect(activateUpdate).not.toHaveBeenCalled()
+  })
+
+  it('does not reload if an import starts during worker activation', async () => {
+    let state = safeState
+    const reload = vi.fn()
+    const result = await applyPwaUpdate({
+      getSafety: () => state,
+      flushQuizSaves: async () => true,
+      activateUpdate: async () => { state = { ...safeState, importApplying: 1 } },
+      reload,
+    })
+    expect(result).toEqual({ status: 'blocked', blocker: 'import-applying' })
+    expect(reload).not.toHaveBeenCalled()
+  })
+
+  it('flushes answers edited during activation before reloading', async () => {
+    const order: string[] = []
+    const result = await applyPwaUpdate({
+      getSafety: () => safeState,
+      flushQuizSaves: async () => { order.push('flush'); return true },
+      activateUpdate: async () => { order.push('activate') },
+      reload: () => { order.push('reload') },
+    })
+    expect(result).toEqual({ status: 'applied' })
+    expect(order).toEqual(['flush', 'activate', 'flush', 'reload'])
+  })
+
+  it('keeps the page open if a second flush fails after activation', async () => {
+    const reload = vi.fn()
+    const result = await applyPwaUpdate({
+      getSafety: () => safeState,
+      flushQuizSaves: vi.fn().mockResolvedValueOnce(true).mockResolvedValueOnce(false),
+      activateUpdate: async () => {},
+      reload,
+    })
+    expect(result).toEqual({ status: 'save-failed' })
+    expect(reload).not.toHaveBeenCalled()
   })
 })
 

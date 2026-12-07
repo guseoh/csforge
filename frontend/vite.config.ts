@@ -34,6 +34,8 @@ export default defineConfig(({ mode }) => {
       },
       VitePWA({
         registerType: 'prompt',
+        // Native registration owns the guarded update; no implicit reload handler.
+        injectRegister: false,
         workbox: {
           // Read the active release identity from the network, never from an old SW precache.
           globIgnores: ['**/build-info.json'],

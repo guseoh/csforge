@@ -1,6 +1,7 @@
 package com.guseoh.csforge.security;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.net.URI;
@@ -8,6 +9,9 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.sql.DriverManager;
+import java.time.Duration;
+import java.util.UUID;
 import java.util.Base64;
 import java.util.List;
 
@@ -141,6 +145,138 @@ class CloudPublicCacheTransportIntegrationTest {
             assertTrue(response.headers().firstValue("Cache-Control").orElseThrow().contains("no-store"));
             assertTrue(response.headers().firstValue("ETag").isEmpty());
         }
+    }
+
+    @Test
+    void restoredRevisionGenerationCannotValidateAnOldRepresentation() throws Exception {
+        long id = recoveryConcept("restore");
+        var uri = URI.create("http://127.0.0.1:" + port + "/api/public/concepts/" + id);
+        try (var client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
+                .connectTimeout(Duration.ofSeconds(5)).build()) {
+            var initial = get(client, uri, null);
+            assertEquals(200, initial.statusCode());
+            var version = jdbc.queryForMap("select generation, revision from public_content_revision where id = 1");
+            long revision = ((Number) version.get("revision")).longValue();
+            UUID generation = (UUID) version.get("generation");
+            jdbc.update("update concept set title = 'Discarded future content' where id = ?", id);
+            var discarded = get(client, uri, null);
+            assertEquals(200, discarded.statusCode());
+            String discardedTag = discarded.headers().firstValue("ETag").orElseThrow();
+
+            // Model the restored rows and counter in an isolated database, not a production backup restore.
+            // No traffic is admitted between rewinding the counter and rotating its generation.
+            jdbc.update("update concept set title = 'Restored baseline' where id = ?", id);
+            jdbc.update("update public_content_revision set revision = ? where id = 1", revision);
+            jdbc.update("update concept set title = 'New history after restore' where id = ?", id);
+            assertEquals(revision + 1, jdbc.queryForObject(
+                    "select revision from public_content_revision where id = 1", Long.class));
+            assertEquals(generation, jdbc.queryForObject(
+                    "select generation from public_content_revision where id = 1", UUID.class));
+            // Same id/representation/generation/revision would otherwise collide with discardedTag.
+            assertTrue(discardedTag.endsWith("-" + generation + "-" + (revision + 1) + '"'));
+            assertEquals(1, jdbc.update("update public_content_revision set generation = gen_random_uuid() where id = 1"));
+            var restored = get(client, uri, discardedTag);
+            assertEquals(200, restored.statusCode());
+            assertTrue(restored.body().contains("New history after restore"));
+            String tag = restored.headers().firstValue("ETag").orElseThrow();
+            assertNotEquals(discardedTag, tag);
+            assertEquals(304, get(client, uri, tag).statusCode());
+            String oldRepresentation = tag.replace("public-concept-json-v1", "public-concept-json-v0");
+            assertNotEquals(tag, oldRepresentation);
+            assertEquals(200, get(client, uri, oldRepresentation).statusCode());
+            jdbc.update("update concept set status = 'DRAFT' where id = ?", id);
+            var withdrawn = get(client, uri, tag);
+            assertEquals(404, withdrawn.statusCode());
+            assertTrue(withdrawn.headers().firstValue("Cache-Control").orElseThrow().contains("no-store"));
+            assertTrue(withdrawn.headers().firstValue("ETag").isEmpty());
+            System.out.println("PHASE5_DB restore_generation=PASS representation_version=PASS withdrawal=PASS");
+        }
+    }
+
+    @Test
+    void readinessAndPublicReadRecoverAfterIsolatedDatabaseConnectionOutage() throws Exception {
+        long id = recoveryConcept("outage");
+        String origin = "http://127.0.0.1:" + port;
+        var readiness = URI.create(origin + "/actuator/health/readiness");
+        var concept = URI.create(origin + "/api/public/concepts/" + id);
+        String database = POSTGRES.getDatabaseName();
+        assertEquals("csforge_cloud_cache_test", database);
+        // PostgreSQL forbids disabling connections to the database of the administrative session.
+        // Connect to the maintenance database in the same disposable container instead.
+        String applicationUrl = POSTGRES.getJdbcUrl();
+        String maintenanceUrl = applicationUrl.replace("/" + database, "/postgres");
+        assertNotEquals(applicationUrl, maintenanceUrl);
+        try (var admin = DriverManager.getConnection(maintenanceUrl, POSTGRES.getUsername(), POSTGRES.getPassword());
+                var sql = admin.createStatement();
+                var client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
+                        .connectTimeout(Duration.ofSeconds(5)).build()) {
+            try (var identity = sql.executeQuery("select current_database()")) {
+                assertTrue(identity.next());
+                assertEquals("postgres", identity.getString(1));
+            }
+            assertEquals(200, get(client, readiness, null).statusCode());
+            var initial = get(client, concept, null);
+            assertEquals(200, initial.statusCode());
+            String tag = initial.headers().firstValue("ETag").orElseThrow();
+            try {
+                sql.execute("ALTER DATABASE " + database + " ALLOW_CONNECTIONS false");
+                // Target only the application database, never the maintenance database.
+                try (var terminate = admin.prepareStatement("""
+                        select pg_terminate_backend(pid, 5000) from pg_stat_activity
+                        where datname = ? and backend_type = 'client backend'
+                        """)) {
+                    terminate.setString(1, database);
+                    try (var terminated = terminate.executeQuery()) {
+                        int count = 0;
+                        while (terminated.next()) {
+                            assertTrue(terminated.getBoolean(1), "application connection did not terminate");
+                            count++;
+                        }
+                        assertTrue(count > 0, "expected at least one application connection");
+                        System.out.println("PHASE5_DB terminated_application_connections=" + count);
+                    }
+                }
+                assertEquals(503, get(client, readiness, null).statusCode());
+                var unavailable = get(client, concept, tag);
+                assertTrue(unavailable.statusCode() >= 500 && unavailable.statusCode() < 600);
+                assertTrue(unavailable.headers().firstValue("ETag").isEmpty());
+                System.out.println("PHASE5_DB outage_readiness=503 public_status=" + unavailable.statusCode());
+            } finally {
+                sql.execute("ALTER DATABASE " + database + " ALLOW_CONNECTIONS true");
+            }
+            HttpResponse<String> recovered = null;
+            long deadline = System.nanoTime() + Duration.ofSeconds(20).toNanos();
+            do {
+                recovered = get(client, readiness, null);
+                if (recovered.statusCode() == 200) break;
+                Thread.sleep(250);
+            } while (System.nanoTime() < deadline);
+            assertEquals(200, recovered.statusCode());
+            var unchanged = get(client, concept, tag);
+            assertEquals(304, unchanged.statusCode());
+            assertEquals(tag, unchanged.headers().firstValue("ETag").orElseThrow());
+            assertEquals(200, get(client, concept, null).statusCode());
+            System.out.println("PHASE5_DB readiness_recovered=200 conditional_read=304 full_read=200");
+        }
+    }
+
+    private long recoveryConcept(String key) {
+        long topicId = jdbc.queryForObject("""
+                insert into topic(learning_area_id, content_key, slug, title)
+                values ((select id from learning_area where slug = 'java'), ?, ?, 'Recovery')
+                returning id
+                """, Long.class, "recovery." + key + ".topic", "recovery-" + key);
+        return jdbc.queryForObject("""
+                insert into concept(topic_id, content_key, slug, title, content_markdown, level, status)
+                values (?, ?, ?, 'Restored baseline', 'Fixture body', 1, 'PUBLISHED')
+                returning id
+                """, Long.class, topicId, "recovery." + key + ".concept", "recovery-" + key);
+    }
+
+    private HttpResponse<String> get(HttpClient client, URI uri, String tag) throws Exception {
+        var request = HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(12)).GET();
+        if (tag != null) request.header("If-None-Match", tag);
+        return client.send(request.build(), HttpResponse.BodyHandlers.ofString());
     }
 
     static <S extends Session> String storeOwnerCookie(SessionRepository<S> repository) {
