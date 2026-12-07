@@ -1,0 +1,125 @@
+name: Phase 6 architecture benchmark
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/architecture-benchmark.yml'
+      - 'frontend/scripts/final-architecture-benchmark.mjs'
+      - 'docs/performance/phase6/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  BASELINE_SHA: c6d108cff8224c531d5d82e148ef35d9055075e0
+  SHALLOW_SHA: 94aa65f5246882e6c6eef91256e06330f6a2b962
+  FINAL_SHA: 2998f6ab742f29ca0f263ae07abbdd07d698b49f
+  CONTENT_TREE: f2233e6b901238e89227eea20eaf83b0e058037c
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: harness
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.BASELINE_SHA }}
+          path: baseline
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.FINAL_SHA }}
+          path: final
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Build pinned releases
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/browser
+          for side in baseline final; do
+            test "$(git -C "$side" rev-parse HEAD:content)" = "$CONTENT_TREE"
+            git -C "$side" rev-parse HEAD
+            npm ci --prefix "$side/frontend"
+            VERCEL_GIT_COMMIT_SHA="$(git -C "$side" rev-parse HEAD)" npm run build --prefix "$side/frontend"
+          done
+          node --version > evidence/browser/environment.txt
+          uname -a >> evidence/browser/environment.txt
+          lscpu >> evidence/browser/environment.txt
+          git -C harness rev-parse HEAD >> evidence/browser/environment.txt
+      - name: Prepare Chromium
+        working-directory: harness/frontend
+        run: |
+          npm ci
+          npm install --no-save --ignore-scripts playwright@1.65.1
+          npx playwright install --with-deps chromium
+      - name: Paired build comparison in ABBA order
+        run: |
+          set -euo pipefail
+          block=0
+          for side in baseline final final baseline; do
+            block=$((block + 1))
+            node harness/frontend/scripts/final-architecture-benchmark.mjs "$side/frontend/dist" "$(git -C "$side" rev-parse HEAD)" "$block" | tee "evidence/browser/block-$block.jsonl"
+          done
+          python3 harness/docs/performance/phase6/summarize.py browser evidence/browser | tee evidence/browser/summary.json
+      - uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: phase6-browser-evidence
+          path: evidence/browser
+          retention-days: 30
+  origin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: harness
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.BASELINE_SHA }}
+          path: baseline
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SHALLOW_SHA }}
+          path: shallow
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.FINAL_SHA }}
+          path: final
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Run identical opt-in audit on three checkpoints
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/origin
+          java -version 2> evidence/origin/environment.txt
+          uname -a >> evidence/origin/environment.txt
+          lscpu >> evidence/origin/environment.txt
+          git -C harness rev-parse HEAD >> evidence/origin/environment.txt
+          audit=src/test/java/com/guseoh/csforge/performance/PublicHttpCacheAuditTest.java
+          for side in baseline shallow final; do
+            test "$(git -C "$side" rev-parse HEAD:content)" = "$CONTENT_TREE"
+            mkdir -p "$side/backend/$(dirname "$audit")"
+            cp harness/backend/"$audit" "$side/backend/$audit"
+            sed -i 's/private static final int RUNS = 5;/private static final int RUNS = 20;/;s/warmup < RUNS/warmup < 5/' "$side/backend/$audit"
+            (
+              cd "$side/backend"
+              chmod +x gradlew
+              CSFORGE_HTTP_CACHE_PROBE=1 CSFORGE_BUILD_SHA="$(git rev-parse HEAD)" ./gradlew test --tests '*PublicHttpCacheAuditTest' --no-daemon --console=plain
+            ) 2>&1 | tee "evidence/origin/$side.log"
+            cp "$side/backend/build/reports/http-cache-origin.jsonl" "evidence/origin/$side.jsonl"
+          done
+          python3 harness/docs/performance/phase6/summarize.py origin evidence/origin | tee evidence/origin/summary.json
+      - uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: phase6-origin-evidence
+          path: evidence/origin
+          retention-days: 30
