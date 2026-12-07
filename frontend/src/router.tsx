@@ -1,4 +1,4 @@
-import { Link, Outlet, createRootRoute, createRoute, createRouter, lazyRouteComponent, useLocation, useNavigate } from '@tanstack/react-router'
+import { Link, Outlet, createRootRouteWithContext, createRoute, createRouter, lazyRouteComponent, useLocation, useNavigate, useParams, type RouterHistory } from '@tanstack/react-router'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useState, type ReactNode } from 'react'
 import { SearchPalette } from './components/SearchPalette'
@@ -23,6 +23,7 @@ import { parseInsightsSearch } from './lib/insights-search'
 import { parseCompareSearch } from './lib/compare-search'
 import { parseBookmarksSearch } from './lib/bookmarks-search'
 import { isStaleLazyChunkError } from './lib/route-errors'
+import type { ReaderPilot } from './pilot/contract'
 
 const PublicLearningPage = lazyRouteComponent(() => import('./pages/PublicLearningPages'), 'PublicLearningPage')
 const PublicAreaPage = lazyRouteComponent(() => import('./pages/PublicLearningPages'), 'PublicAreaPage')
@@ -53,7 +54,8 @@ const headerNavigation = [
 ] as const
 
 function AppLayout() {
-  return <AuthProvider><AppShell /></AuthProvider>
+  const { pilot } = rootRoute.useRouteContext()
+  return <AuthProvider hydratePublic={pilot?.mode === 'ssr'}><AppShell /></AuthProvider>
 }
 
 function SessionPage({ children, publicPage }: { children: ReactNode; publicPage: ReactNode }) {
@@ -80,6 +82,11 @@ function AreaRoutePage() {
 
 function ConceptRoutePage() {
   const { status } = useAuthSession()
+  const { conceptId } = useParams({ from: '/concepts/$conceptId' })
+  const { pilot } = rootRoute.useRouteContext()
+  if (pilot && pilot.id === Number(conceptId) && status !== 'authenticated') {
+    return <PublicConceptPage loginAvailable={status === 'anonymous'} preload />
+  }
   return <SessionPage publicPage={<PublicConceptPage loginAvailable={status === 'anonymous'} />}><ConceptPage /></SessionPage>
 }
 
@@ -251,7 +258,7 @@ function NotFoundPage() {
   return <div className="route-state"><strong>요청한 페이지를 찾을 수 없습니다.</strong><Link className="secondary-button" to="/">대시보드로 이동</Link></div>
 }
 
-const rootRoute = createRootRoute({
+const rootRoute = createRootRouteWithContext<{ pilot?: ReaderPilot }>()({
   component: AppLayout,
   pendingComponent: LoadingPage,
   errorComponent: RouteErrorPage,
@@ -319,16 +326,23 @@ const routeTree = rootRoute.addChildren([
   importRoute,
 ])
 
-export const router = createRouter({
-  routeTree,
-  defaultPendingComponent: LoadingPage,
-  scrollRestoration: true,
-  parseSearch: parseUrlSearch,
-  stringifySearch: stringifyUrlSearch,
-})
+export function createAppRouter(pilot?: ReaderPilot, history?: RouterHistory) {
+  return createRouter({
+    routeTree,
+    context: { pilot },
+    history,
+    defaultPendingComponent: LoadingPage,
+    // Keep the client scroll lifecycle; pinned Router's server script needs its own inline bootstrap.
+    scrollRestoration: history && pilot?.mode === 'ssr' ? () => false : true,
+    parseSearch: parseUrlSearch,
+    stringifySearch: stringifyUrlSearch,
+  })
+}
+
+export const preloadPublicReader = () => PublicConceptPage.preload?.()
 
 declare module '@tanstack/react-router' {
   interface Register {
-    router: typeof router
+    router: ReturnType<typeof createAppRouter>
   }
 }

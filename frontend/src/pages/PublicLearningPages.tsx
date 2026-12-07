@@ -6,7 +6,7 @@ import { ConceptReferences } from '../components/ConceptReferences'
 import { MarkdownContent } from '../components/MarkdownContent'
 import { ConceptArticleToc, CompactConceptArticleToc, useConceptArticleToc } from '../components/ConceptArticleToc'
 import { useAccess } from '../lib/access-context'
-import { getPublicArea, getPublicAreas, getPublicConcept, getPublicConcepts } from '../lib/public-api'
+import { getPublicArea, getPublicAreas, getPublicConcepts, publicConceptOptions } from '../lib/public-api'
 import { defaultLearningSearch } from '../lib/learning-search'
 import { defaultQuizSearch } from '../lib/quiz-search'
 import { extractInterviewSection } from '../lib/interview-section'
@@ -99,11 +99,11 @@ export function PublicAreaPage() {
   </section>
 }
 
-export function PublicConceptPage({ loginAvailable = true }: { loginAvailable?: boolean } = {}) {
+export function PublicConceptPage({ loginAvailable = true, preload = false }: { loginAvailable?: boolean; preload?: boolean } = {}) {
   const { conceptId } = useParams({ from: '/concepts/$conceptId' })
   const { requestLogin } = useAccess()
   const [tocOpen, setTocOpen] = useState(false)
-  const query = useQuery({ queryKey: ['public', 'concept', Number(conceptId)], queryFn: () => getPublicConcept(Number(conceptId)) })
+  const query = useQuery(publicConceptOptions(Number(conceptId), preload))
   const toc = useConceptArticleToc(Number(conceptId), query.data?.contentMarkdown ?? '')
   if (query.isPending) return <PageSkeleton rows={5} />
   if (query.isError) return <ErrorState onRetry={() => void query.refetch()} />

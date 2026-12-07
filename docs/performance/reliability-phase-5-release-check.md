@@ -43,3 +43,7 @@ HEAD aa89cfef의 Repository Validation 47653354851 및 Visual QA 47653354863은 
 ## 실제 SHA 브라우저 회귀 harness
 
 PWA release recovery QA는 PR base/head를 별도 checkout하고 각 SHA를 VERCEL_GIT_COMMIT_SHA에 넣어 실제 production-mode dist를 생성한다. 동일 loopback origin에서 정적 파일 공급 디렉터리를 바꾸고 Chromium의 실제 Service Worker 설치·대기·활성화·탭 reload를 확인한다. 기존 mock API를 사용하되 Quiz/Note 저장은 실패/복구를 제어하는 합성 상태를 사용한다. old→new 전환, new→old 전환 중 Note draft 복구, Quiz offline/reload 복구를 자동 검증 대상으로 추가했다. 결과 JSONL/실패 screenshot을 CI artifact로 남긴다. 실제 운영 배포·OAuth·Spring 저장 트랜잭션·다중 탭 동시 편집·lazy chunk 실패·HTTP 실제 timeout 검증은 아직 별도 범위다. harness 작성 시점에는 실행 전이며 최신 workflow 결과를 확인해야 한다.
+
+## 2026-12-07 Phase 4 병합과 PWA 브라우저 실패 교정
+
+Phase 4 #365가 0bf08811로 squash merge됐다. Phase 5를 최신 main과 통합하며 유일한 중복 변경 파일 vite.config.ts의 Pilot mode/SSR routing/denylist를 보존하고 injectRegister=false를 결합한다. 7eceef85의 Repository Validation, Visual QA, Vercel은 성공했으나 PWA QA 47657147976은 old-build-controlled 및 old-to-new-worker-activation 기록 이후 Note rollback의 load 대기에서 실패했다. 실패 artifact 15990687590의 실제 screenshot에서 개인 노트 native modal dialog가 열린 채였음을 확인했다. Drawer.tsx는 showModal()을 사용하므로 배경 업데이트 버튼 클릭을 막을 수 있다. 원인 후보인 테스트 순서를 교정하여 노트 닫기 및 draft 보존 assertion 후 업데이트 버튼을 누른다. 기존 reload/draft assertion을 제거하지 않는다. 추가로 network build-info 외에 실제 index entry script 경로를 비교하고 worker 상태 및 prompt를 실패 시 기록한다. 이 교정의 통과 여부는 새 통합 HEAD CI에서 확인해야 한다. Phase 5는 미완료다.

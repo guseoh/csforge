@@ -12,6 +12,18 @@ const newSha = JSON.parse(await readFile(resolve(newDir, 'build-info.json'), 'ut
 assert.match(oldSha, /^[0-9a-f]{40}$/)
 assert.match(newSha, /^[0-9a-f]{40}$/)
 assert.notEqual(oldSha, newSha)
+const entryScript = async dir => {
+  const html = await readFile(resolve(dir, 'index.html'), 'utf8')
+  const match = html.match(/<script\b[^>]*\bsrc="([^"]+)"/)
+  assert(match, 'entry script absent')
+  return match[1]
+}
+const oldEntry = await entryScript(oldDir)
+const newEntry = await entryScript(newDir)
+assert.notEqual(oldEntry, newEntry)
+async function assertLoadedEntry(page, entry) {
+  await page.waitForFunction(expected => Array.from(document.scripts).some(script => script.src && new URL(script.src).pathname === expected), entry)
+}
 await mkdir(outDir, { recursive: true })
 let dist = oldDir
 let failWrites = false
@@ -100,7 +112,8 @@ try {
   await first.goto(origin)
   await ready(first)
   assert.equal(await first.evaluate(async () => (await (await fetch('/build-info.json', { cache: 'no-store' })).json()).sourceSha), oldSha)
-  record('old-build-controlled')
+  await assertLoadedEntry(first, oldEntry)
+  record('old-build-controlled', { entry: oldEntry })
   dist = newDir
   await checkForWaiting(first)
   await update(first).waitFor()
@@ -112,7 +125,8 @@ try {
     const reg = await navigator.serviceWorker.getRegistration()
     return reg?.active?.state === 'activated' && !reg.waiting
   })
-  record('old-to-new-worker-activation')
+  await assertLoadedEntry(first, newEntry)
+  record('old-to-new-worker-activation', { entry: newEntry })
 
   // Exercise native registration on a new-build tab, then use the previous artifact
   // as the next deployment. The rollback direction still uses two real SHA bundles.
@@ -128,10 +142,23 @@ try {
   assert.equal(await page.evaluate(() => navigator.onLine), false)
   assert.equal(await note.inputValue(), 'phase5-note-offline')
   await context.setOffline(false)
+  // The note drawer is a native modal dialog; close it before clicking the background update prompt.
+  await page.getByRole('button', { name: '개인 노트 닫기', exact: true }).click()
+  await page.getByRole('dialog', { name: '개인 노트' }).waitFor({ state: 'hidden' })
+  assert.equal(await page.evaluate(() => localStorage.getItem('csforge:concept:1:note-draft')), 'phase5-note-offline')
   dist = oldDir
   await checkForWaiting(page)
   await update(page).waitFor()
-  await Promise.all([page.waitForEvent('load'), update(page).click()])
+  const reloaded = page.waitForEvent('load', { timeout: 35_000 })
+  await update(page).click()
+  try { await reloaded } catch (error) {
+    record('update-diagnostic', await page.evaluate(async () => {
+      const reg = await navigator.serviceWorker.getRegistration()
+      return { prompt: document.querySelector('.app-update-prompt')?.textContent ?? null, active: reg?.active?.state, waiting: reg?.waiting?.state, installing: reg?.installing?.state, controller: navigator.serviceWorker.controller?.state }
+    }))
+    throw error
+  }
+  await assertLoadedEntry(page, oldEntry)
   const restoredNote = await noteInput(page)
   assert.equal(await restoredNote.inputValue(), 'phase5-note-offline')
   failWrites = false

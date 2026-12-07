@@ -143,7 +143,7 @@ class CloudPublicCacheTransportIntegrationTest {
         }
     }
 
-    private static <S extends Session> String storeOwnerCookie(SessionRepository<S> repository) {
+    static <S extends Session> String storeOwnerCookie(SessionRepository<S> repository) {
         var idToken = OidcIdToken.withTokenValue("fixture")
                 .claim("sub", "test-owner")
                 .claim("email", "owner@example.com")
